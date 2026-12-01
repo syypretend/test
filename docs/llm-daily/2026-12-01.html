@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>大模型技术速递 — 2026年12月01日</title>
+<style>
+:root{
+  --bg:#0b0e14; --card:#141926; --card2:#1a2133;
+  --text:#e8ecf5; --dim:#96a0b5; --accent:#5b8cff; --accent2:#8b5cf6;
+  --green:#2dd4a7; --star:#ffb84d; --border:rgba(255,255,255,.07);
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:linear-gradient(170deg,#0a0d14 0%,#0d1424 45%,#0b111d 100%);
+  color:var(--text);line-height:1.8;font-size:15px;
+  -webkit-font-smoothing:antialiased;min-height:100vh;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 48px}
+
+/* 头部 */
+header.hero{
+  text-align:center;padding:36px 16px 26px;
+  background:radial-gradient(120% 140% at 50% 0%,rgba(91,140,255,.18) 0%,rgba(124,92,246,.08) 45%,transparent 75%);
+  border-bottom:1px solid var(--border);
+}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(91,140,255,.14);
+  border:1px solid rgba(91,140,255,.32);padding:5px 14px;border-radius:999px;
+  font-size:12px;font-weight:600;letter-spacing:1px;color:#9dc2ff;margin-bottom:16px}
+h1.title{font-size:clamp(20px,5vw,27px);font-weight:800;letter-spacing:.5px;
+  background:linear-gradient(120deg,#fff,#a8c8ff);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;margin-bottom:6px}
+.date{color:#96a9c0;font-size:14px;margin-bottom:20px}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.stat{flex:1;max-width:130px;background:rgba(255,255,255,.04);border:1px solid var(--border);
+  border-radius:12px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:22px;font-weight:800;color:var(--accent)}
+.stat.imp b{color:var(--star)} .stat.nor b{color:var(--green)}
+.stat span{font-size:11px;color:var(--dim)}
+
+/* 正文 */
+.content{padding:20px 6px 0}
+.update-intro{background:linear-gradient(135deg,rgba(91,140,255,.1),rgba(124,92,246,.07));
+  border:1px solid rgba(91,140,255,.22);border-left:3px solid var(--accent);
+  border-radius:10px;padding:10px 14px;font-size:13px;color:var(--dim);margin-bottom:24px}
+.update-intro p{margin:0}
+
+/* 章节标题 */
+.section-title{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:800;
+  margin:34px 0 16px;padding-bottom:9px;border-bottom:2px solid rgba(91,140,255,.28)}
+.sec-icon{font-size:17px}
+
+/* 重要动态条目 */
+.imp-item{background:var(--card2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:16px 16px 14px;margin-bottom:16px;
+  box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.imp-item h3{font-size:15.5px;font-weight:700;line-height:1.5;margin-bottom:8px;color:#f0f4ff}
+.imp-item p{color:var(--text);font-size:14px;margin:7px 0}
+.imp-item strong{color:#cfe0ff;font-weight:600}
+.imp-item ul,.imp-item ol{padding-left:20px;margin:6px 0}
+.imp-item li{margin:4px 0;font-size:13.8px;color:var(--text)}
+.imp-item li::marker{color:var(--accent)}
+
+/* 常规动态卡片 */
+.cat-title{font-size:14.5px;font-weight:700;color:#b9c8e8;margin:22px 0 10px;
+  padding-left:10px;border-left:3px solid var(--accent2)}
+.norm-item{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:11px 13px;margin-bottom:9px;font-size:13.8px;color:var(--dim);
+  transition:transform .15s,border-color .15s}
+.norm-item:hover{transform:translateX(3px);border-color:rgba(91,140,255,.4)}
+.norm-item strong{color:var(--text);font-weight:600}
+.norm-item a{color:var(--accent);text-decoration:none;font-size:12.8px;word-break:break-all}
+.norm-item a:hover{text-decoration:underline}
+.norm-item p{margin:0}
+
+/* 表格 */
+.data-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;border-radius:10px;overflow:hidden}
+.data-table th{background:rgba(91,140,255,.16);padding:9px 10px;text-align:left;font-weight:600;color:#d3e2ff}
+.data-table td{padding:8px 10px;border-top:1px solid var(--border);background:rgba(255,255,255,.03)}
+.data-table tr:hover td{background:rgba(91,140,255,.06)}
+
+/* 引用/链接块 */
+.toc{border-left:3px solid var(--accent2);border-radius:0 10px 10px 0;
+  padding:10px 14px;margin:12px 0;background:rgba(255,255,255,.03);color:var(--dim);font-size:13.5px}
+.toc p{margin:0}
+.toc a{color:var(--accent);word-break:break-all}
+
+/* 代码 */
+pre{background:#0d1119;border:1px solid var(--border);border-radius:10px;padding:13px;overflow-x:auto;font-size:12.5px;margin:10px 0}
+code{font-family:"SF Mono",Consolas,"Courier New",monospace;font-size:12.5px}
+h4{font-size:14px;margin:14px 0 6px;color:#cfdbef}
+p{margin:8px 0}
+hr{border:none;border-top:1px solid var(--border);margin:24px 0}
+strong{color:#dbe6ff}
+ul,ol{padding-left:20px;margin:6px 0}
+
+/* 页脚 */
+footer{text-align:center;margin-top:36px;padding:22px 10px 6px;border-top:1px solid var(--border);
+  color:var(--dim);font-size:12.5px}
+footer p{margin:3px 0}
+
+@media(max-width:480px){
+  body{font-size:14px}
+  header.hero{padding:26px 14px 20px}
+  .stats{gap:8px}
+  .stat{max-width:110px}
+  .section-title{font-size:17px}
+  .imp-item{padding:13px 12px 11px}
+  .data-table{font-size:12px}
+  .data-table th,.data-table td{padding:7px 8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <header class="hero">
+      <div class="badge">🤖 LLM TECH DAILY</div>
+      <h1 class="title">大模型技术速递</h1>
+      <p class="date">2026年12月01日</p>
+      <div class="stats">
+        <div class="stat"><b>26</b><span>收录动态</span></div>
+        <div class="stat imp"><b>6</b><span>★ 重要</span></div>
+        <div class="stat nor"><b>20</b><span>· 常规</span></div>
+      </div>
+    </header>
+    
+<div class="content">
+<h1>🤖 大模型技术速递 — 2026年12月01日</h1>
+<div class="update-intro">
+<p>今日共收录 26 条动态，其中 ★重要 6 条，·常规 20 条。</p>
+</div>
+<p>本周（11 月 23 日—30 日）的主线很清晰：<strong>参数竞赛让位于"有效计算深度"与"单位成本"</strong>。智谱把循环 Transformer 放上旗舰，百度把 280B 稀疏 MoE 以 Apache 2.0 开源，Anthropic 把核心 API 从 Python 迁到 Rust 并公开成本账；而在能力之外，评测本身开始被反复质疑——Robots' Last Exam 让 9 个模型在真实工作流上全部挂零，一篇论文证明监控评估可被攻击策略选择带偏。</p>
+<div class="section-title"><span class="sec-icon">★</span> 重要动态</div>
+
+<div class="imp-item">
+<h3>1. 智谱 GLM-5.4：循环 Transformer 首次进入旗舰模型</h3>
+<p><strong>一句话概要</strong>：11 月 23 日晚，智谱发布 GLM-5.4，在约 7500 亿参数基座上把 28 层网络改为共享权重、循环执行两轮，在参数量不增加的情况下获得更深的"有效计算深度"，官方称其智能水平达到 2 万亿至 3 万亿参数区间；同时新增视觉输入，并把代码能力扩展到"泛 Coding"。</p>
+<p><strong>技术要点</strong>：标准 Transformer 中，每一层在一次前向计算里只执行一次，网络深度由层数固定。Loop Transformer 让一组<strong>共享权重的层循环执行多轮</strong>，每一轮都在上一轮的隐状态（hidden state）基础上继续推演，相当于把同一个函数反复迭代，用"计算时间"换取"表达深度"。智谱的做法不是从头训练，而是对成熟基座做结构改造——28 层跑两轮，等同 56 层的推理链路，但权重矩阵没有翻倍。代价同样明显：循环是串行的，轮次增加会线性抬高时延；激活值需要在轮次之间保留，显存与调度策略都要重新设计。</p>
+<p><strong>能力与场景</strong>：官方把"长链路推理"作为核心叙事——大型软件工程、网络安全、3D 建模、物理控制，本质上都是需要沿多步因果链持续推演并保持逻辑自洽的任务。落地形态也从"写函数"扩到 Code to Video、Code to Game、Code to 3D、Code to Image，并支持与第三方建模软件联动；官方演示包含用纯几何与自定义着色器生成 3D 微距场景、用前端代码实时绘制短片。上下文窗口 1M tokens，非高峰时段生成速度最高约 200 tokens/s。</p>
+<p><strong>配套与可用性</strong>：模型即日起向 GLM Coding Plan 全量用户开放，同步上线 ZCode、Trae、WorkBuddy、Qoder 等编码平台；Coding Plan V2、V3 及团队版额度提升至 1.5 倍；API 将在完成安全评估后开放，权重计划以"负责任的方式"开源。推理侧依托超 10 万张国产芯片构建的集群，这一点对国内私有化部署的可行性判断比参数更关键。</p>
+<p><strong>需要保留的怀疑</strong>：VentureBeat 指出，官方"28 层跑两遍"的主要证据来自一个 30B 规模的测试模型，旗舰上的完整对照数据尚未公开；早期测试者反馈循环模型"偏慢"，但在找 bug 与安全漏洞这类需要反复推演的任务上表现不错。"2T–3T 参数级智能水平"是自评口径，缺少第三方基准与同参数 dense 模型的直接比较。用一句话概括风险：<strong>架构红利是真的，等效能级的倍数还需要复现</strong>。</p>
+<p><strong>行业影响</strong>：据 The Information 报道，OpenAI 正在研发的 Astra 也采用类似的循环深度技术，说明"深度换宽度"正在成为继 MoE 之后的第二条降本主线——MoE 省的是每个 token 的激活计算，循环省的是权重与显存。对推理基础设施的直接含义是：瓶颈从"权重装载与显存容量"转向"多轮激活的调度与 KV 管理"，批处理策略、并行切分和时延预算都要重估。</p>
+<blockquote class="toc">
+<p>来源：<a href="https://www.fromgeek.com/info/731903.html" target="_blank" rel="noopener">极客网：智谱正式发布 GLM-5.4</a> ｜ <a href="https://bot.taobao.com/tool-today_discovery/detail/ddc8b1741c3d12cdd27b03b174013027.html" target="_blank" rel="noopener">淘AI：多家头部机构 11 月下旬密集发布与开源</a></p>
+</blockquote>
+</div>
+<div class="imp-item">
+<h3>2. 文心 5.5 Flash Preview 开源：2800 亿总参、140 亿激活、100 万上下文</h3>
+<p><strong>一句话概要</strong>：11 月 24 日，百度以 Apache 2.0 协议开源文心 5.5 Flash Preview（ERNIE 5.5 Flash Preview），权重与配套资源上架 Hugging Face 与 ModelScope，支持 vLLM、SGLang 等主流框架本地部署，这是国内大厂第一次把"百万上下文 + 近三千亿参数"的旗舰级模型以商用友好协议整体放开。</p>
+<p><strong>技术要点</strong>：稀疏 MoE 架构，总参数约 2800 亿，每个 token 只激活约 140 亿——单 token 的计算量接近一个 14B 稠密模型，但知识容量由 2800 亿参数承载。官方披露的组合是<strong>混合稀疏注意力 + 多路由器 MoE + ECHO 多 Token 预测</strong>，并首次引入自研 RSI 技术；生成速度超过 200 tokens/s，上下文最长 100 万 token。这套设计的意图很直接：把"大参数、小激活"做成性价比标杆。</p>
+<p><strong>工程含义</strong>：MoE 的账要分两本算。计算账便宜——激活 140 亿意味着单次前向的 FLOPs 可控；显存账不便宜——2800 亿参数即使 FP8 量化也要约 280GB，单机八卡勉强放下，实际部署通常需要多机或更激进的量化。1M 上下文同样不是免费的：KV cache 随序列长度线性增长，实务中更要看"有效召回长度"而不是标称窗口。</p>
+<p><strong>对比价值</strong>：把它和 GLM-5.4 放在一起看，两条降本路线非常清楚。文心走的是<strong>横向稀疏</strong>——把参数堆到 2800 亿但每次只唤醒 140 亿；GLM-5.4 走的是<strong>纵向循环</strong>——参数不涨但把 28 层跑两遍。前者优化单位 token 的算力，后者优化单位参数的深度。两者都没有解决"长上下文显存"这个共同的硬约束。</p>
+<p><strong>风险提示</strong>：名称里的 Flash 与 Preview 两个词都要认真对待。Flash 系列通常经过蒸馏或推理侧优化，能力分布与同代旗舰不同；Preview 意味着权重、Tokenizer 与对话模板还可能变动，不适合直接锁定为生产基线。另外 Apache 2.0 解决的是<strong>许可</strong>问题，不解决<strong>合规</strong>问题——私有化部署仍要自行完成内容安全与备案。</p>
+<p><strong>对实际工作的启示</strong>：如果要在内网做私有化选型，评估顺序应当调整为：显存下限（能否在现有卡数放下）→ 激活参数（决定并发成本）→ 长文本有效召回（用自家文档测，不看榜单）→ 许可与合规。总参数只在这四步之后才有参考意义。</p>
+<blockquote class="toc">
+<p>来源：<a href="https://stock.10jqka.com.cn/20261124/c682150028.shtml" target="_blank" rel="noopener">同花顺转 IT之家：文心 5.5 Flash Preview 正式开源</a> ｜ <a href="https://baijiahao.baidu.com/s?id=1882823421441799580&amp;wfr=spider&amp;for=pc" target="_blank" rel="noopener">百家号：权重开源细节（混合稀疏注意力/ECHO/RSI）</a></p>
+</blockquote>
+</div>
+<div class="imp-item">
+<h3>3. 循环 Transformer 的公开方法论：MoLT/U-MoLT 与"想太久反而变差"</h3>
+<p><strong>一句话概要</strong>：与 GLM-5.4 同周，arXiv 出现两篇把循环架构讲透的论文——MoLT 回答"循环之间到底该传什么"，另一篇则分析循环 Transformer"想太久反而变差"的潜在动力学。它们把"循环深度"从产品话术变成了可训练、可解码、可省算的工程范式。</p>
+<p><strong>核心方法</strong>：MoLT（Mixture-of-Loops Transformer）的关键判断是：循环架构的表达力—效率前沿，取决于相邻循环之间传递什么。它提出 Mixture-of-Loops Attention（MoLA），把 key/value 当作跨深度与跨循环复用的记忆。两种变体对应两种取舍：MoLT-R 保留残差流、跨循环读取局部 KV，偏向表达力；MoLT-KV 则从 embedding 重新起步，读当前循环的局部 KV 加上前序循环的记忆 KV，偏向效率。</p>
+<p><strong>为什么 MoLT-KV 重要</strong>：它<strong>消除了同位置的跨循环依赖</strong>，配合 loop forcing 做并行训练后，可以在推理时用"单次遍历"解码，超出训练时的循环视野——换句话说，循环轮数变成了一个可以在推理阶段临时加大的预算，而不必重训。U-MoLT 进一步把"记忆构建"与"预测读出"分离，跳过无用的解码遍历且不改变预测结果，等于在不损失质量的前提下砍掉冗余计算。</p>
+<p><strong>实验数据</strong>：400B token 预训练，在 700M/1.5B 稠密与 3B MoE 三档规模上均优于 OLMo3；700M 上达到 1.7 倍的验证集交叉熵 token 效率，3B MoE 的 10 领域困惑度降低 0.75、10 项任务准确率提升 2.1 个百分点。在 Qwen3.5-0.8B-Base 上做 100B token 继续预训练，11 个领域的交叉熵全部下降。</p>
+<p><strong>配套的另一半</strong>：同周提交的《Rectifying Latent Dynamics inside Looped Transformers》分析循环模型"想太久反而变差"的成因，并为测试时扩展提出修正。这一点很关键——循环架构的收益不是单调的，轮数加得越多不一定越好，需要机制层面的校正，否则产品化时会遇到"深度不涨、时延暴涨"的窘境。</p>
+<p><strong>影响分析</strong>：这三件事（旗舰产品、训练方法、失效机理）在同一周出现，说明循环 Transformer 正在从个别实验室的技巧变成一个有理论、有 baseline、有失败模式的子领域。对工程团队的直接价值是：如果你要在开源模型上做"推理时加深"，MoLT-KV 的单次遍历解码与 U-MoLT 的跳遍历，是可以直接借用的省算手段。</p>
+<blockquote class="toc">
+<p>来源：<a href="https://arxiv.org/abs/2611.34923" target="_blank" rel="noopener">arXiv 2611.34923 Mixture-of-Loops Transformer</a></p>
+</blockquote>
+</div>
+<div class="imp-item">
+<h3>4. Robots' Last Exam：9 个顶流模型在真实工作流上全员 0%</h3>
+<p><strong>一句话概要</strong>：11 月 28 日公开的 Robots' Last Exam（RLE）覆盖 8 个场景、16 条完整工作流，考法刻意"不给分步指令、只看最终交付"。结果是：Agent Mode 下 Claude Fable 5.2 完成 5 项（31.25%）已属最好；一旦换到移动双臂机器人本体（Embodied Mode），包括 Fable 5.2 与 GPT-6.2 Astra 在内的 9 个模型全部为 0。</p>
+<p><strong>评测设计的转向</strong>：过去两年 Agent 评测的主流是"单步成功率"或"子任务完成率"，好处是可分解、易复现，坏处是可以被局部优化——模型只要在每一步都做到"看起来对"，就能拿到高分。RLE 把单位改成<strong>端到端交付</strong>：给场景、给目标、给工具，不告诉你怎么拆步骤，最后只验收成品。这一改动直接把"误差累积"和"长时程信用分配"暴露出来。</p>
+<p><strong>数据里的断层</strong>：Opus 5.5 在独立子任务上能完成 48.75%，但完整工作流只做成 2/16。这是典型的"局部能力 ≠ 全局交付"：单步 90% 的成功率，串 20 步之后只剩 12%。装上本体后全零，则说明感知—控制闭环带来的延迟、噪声与安全约束，是纯软件 Agent 从未面对过的维度。</p>
+<p><strong>如何正确解读 0%</strong>：不宜直接读成"模型无用"。16 条工作流的样本量很小，场景选择带有设计者偏好；实体任务全零也可能来自工具接口、标定误差或安全停机策略，而非模型推理能力。更稳妥的结论是：<strong>当前模型在"无分步提示 + 有物理后果"的条件下，尚不具备可靠交付能力</strong>，而这恰好是产业落地最关心的条件。</p>
+<p><strong>对业务的启示</strong>：如果正在做装维、客服、稽核这类业务 Agent，验收指标应当从"单轮回答准确率"换成"端到端工单完成率 + 人工接管率 + 平均返工次数"。同时把失败恢复设计进流程：允许 Agent 主动澄清、主动放弃、主动转人工，比追求一次性跑通更划算。</p>
+<blockquote class="toc">
+<p>来源：<a href="https://blog.csdn.net/debug_fan/article/details/171555446" target="_blank" rel="noopener">每日 AI 研究简报 2026-11-28（转机器之心）</a></p>
+</blockquote>
+</div>
+<div class="imp-item">
+<h3>5. Anthropic 把 Messages API 从 Python 迁到 Rust：零停机、CPU 降 70%</h3>
+<p><strong>一句话概要</strong>：Anthropic 公开了一次核心 API 的语言迁移：把 Messages API 从 Python 重写为 Rust，全程不停机、不冻结功能开发。迁移后每请求 CPU 下降约 70%、内存下降超过 80%、首 Token 中位等待缩短约 20%。</p>
+<p><strong>为什么值得单独讲</strong>：语言迁移的难点从来不是"把 Python 翻译成 Rust"，而是<strong>证明新实现与旧实现等价</strong>。LLM 服务的行为不只取决于代码逻辑，还取决于流式分块、超时、重试、Token 计数、错误码这些边角语义；任何一处偏差都会在长尾请求上放大成线上事故。</p>
+<p><strong>验证方法</strong>：Anthropic 用"影子流量"做差分验证——同一请求只做一次真实推理，把结果同时送入 Python 旧实现与 Rust 新实现，逐字段比对输出；配合检查点（checkpoint）与请求指纹机制，确保可回放、可定位、可回滚。这套组合让迁移可以在生产流量下推进，而不是靠预发环境的有限用例。</p>
+<p><strong>收益结构</strong>：CPU 降 70% 意味着同等机器能承载约 3 倍请求，内存降 80% 意味着单机可驻留更多并发连接；首 Token 延迟降 20% 直接改善体感。对以 token 计费的服务来说，这部分省下来的是纯毛利。更值得注意的是"不停功能开发"——迁移期间新特性照常合入，说明等价性验证被做成了持续流程，而不是一次性项目。</p>
+<p><strong>方法论可迁移</strong>：老系统重写、信创替换、框架升级，都可以复用这三件套：① 生产流量抽样做双端比对（单次推理、双端消费）；② 为每个请求打指纹并设检查点，出错能定位到具体分支；③ 保留旧实现的灰度回滚开关，按百分比逐步放量。相比之下，"先写完再整体切换"才是这类项目最常见的失败原因。</p>
+<p><strong>边界条件</strong>：这套打法成立的前提是——核心路径的输入输出可结构化比对，且能承受影子比对的额外算力。对强状态、强副作用的系统（比如带写操作的业务后端），要先做请求隔离与幂等设计，否则影子流量本身就会产生副作用。</p>
+<blockquote class="toc">
+<p>来源：<a href="https://news.qq.com/rain/a/20261126A07N9Q00" target="_blank" rel="noopener">腾讯新闻转载：Anthropic 用 Claude 将 Messages API 迁至 Rust</a></p>
+</blockquote>
+</div>
+<div class="imp-item">
+<h3>6. Axiom Math 把黎曼猜想推广到全实数域与 CM 域</h3>
+<p><strong>一句话概要</strong>：11 月 30 日，由"00 后"华人洪乐潼创办的 Axiom Math 宣布，在 Claude 原证明框架基础上把黎曼猜想推广到全实数域与 CM 域（扩展黎曼假设 ERH），同步释出 133 万行代码与 73 页证明报告；完整的 ERH 尚未被攻克。此时距 Claude 原证明公开仅 9 天。</p>
+<p><strong>技术路径</strong>：这条新闻的关键不是"AI 又证了一个定理"，而是<strong>用 AI 的证明做下一次 AI 证明</strong>。此前 Anthropic 研究者的黎曼猜想形式化证明约 1740 万行 Lean 代码，后被重构压缩到 7.6 万行（-99.56%），跨多个独立内核交叉验证通过，并以 Apache 2.0 开源。Axiom 的工作直接建立在这套可复用的形式化基座上，9 天内产出 133 万行新证明——形式化代码正在从"成果"变成"生产资料"。</p>
+<p><strong>为什么能加速</strong>：Lean 这类证明助手把"是否正确"变成可机器检验的命题，AI 生成候选证明后可以立刻得到真/假反馈，形成高频闭环；同时，前一份证明已经把定义、引理、库函数铺好，后续推广只需在既有骨架上扩展。这与"从零手写论文"的成本结构完全不同。</p>
+<p><strong>尚未解决的问题</strong>：陶哲轩的批评值得认真对待——AI 批量产出证明像"发电厂排核废料"，产物本身正确，但人类读不完、审不动。7.6 万行 Lean 代码已经超出任何数学家的通读能力；133 万行只会更甚。形式化通过不等于数学理解，同行评审的进度远远落后于新闻热度。此外，"推广到全实数域与 CM 域"与"证明完整 ERH"之间仍有实质性距离，报道口径需要区分。</p>
+<p><strong>对工程实践的类比</strong>：这套"机器可验证产物 + 多内核独立复核 + 版本化回滚"的模式，其实正是高可靠系统的理想形态——验收标准由机器判定，而不是由人或模型自评。把它迁移到代码审查、配置变更、数据口径校验上，价值可能比追逐数学突破更直接。</p>
+<blockquote class="toc">
+<p>来源：<a href="https://blog.csdn.net/debug_fan/article/details/171668500" target="_blank" rel="noopener">每日 AI 研究简报 2026-11-30（转量子位）</a> ｜ <a href="https://www.wired.com/story/ai-solved-maths-most-famous-problem/" target="_blank" rel="noopener">WIRED：AI 解决最著名数学问题</a></p>
+</blockquote>
+</div><div class="section-title"><span class="sec-icon">📋</span> 常规动态</div>
+<div class="cat-title">模型发布</div>
+<div class="norm-item"><strong>商汤开源 SenseNova U1（68B）</strong> — 统一多模态生图模型，首次为 U 系列引入原生图像自修正：生成首稿后对照原始提示检查文字、拼写与编号并输出修正版，密集信息图评测由 86.04 提升到 92.28。<a href="https://bot.taobao.com/tool-today_discovery/detail/ddc8b1741c3d12cdd27b03b174013027.html" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>Sand.ai 发布 480B 视频模型 MAGI-2</strong> — 支持 2 万字符脚本、20 份多模态参考与毫秒级切镜，Video Arena v2.1 平均 Elo 1150.3（较 Preview 提升 151.8 分），1080p 定价 0.5 元/秒，约为同级闭源模型十分之一。<a href="https://www.qbitai.com/2026/11/512916.html" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>腾讯混元 Hy3D 3.6：3D 生成从"能看"到"能用"</strong> — 原生 3D 模型强化高模表面、部件结构与 PBR 贴图，已上线腾讯云 Token Hub 并接入内部创作与游戏资产平台，混元 3D 系列社区下载量超 653 万。<a href="https://www.qbitai.com/2026/11/513155.html" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>蚂蚁灵波开源空间记忆双模型 LingBot-Map 2.0 与 LingBot-Navi</strong> — 前者在推理中随时改写模型内部空间记忆，5.2 公里长轨迹 ATE 从 31.12 米降至 4.72 米（-85%）；后者跨任务复用三维记忆，端到端导航成功率 56.09% 对 GPT-6 Astra 的 51.97%，可端侧部署。<a href="https://www.qbitai.com/2026/11/513211.html" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>Cognition 发布 SWE-2.1 编码模型</strong> — 在 Terminal-Bench 等测试中体现长时程任务与多轮工具调用的提升，与 Claude Ship、SWE 系列共同把编码 Agent 的竞争点推向"长任务稳定性"。<a href="https://bot.taobao.com/tool-today_discovery/detail/ddc8b1741c3d12cdd27b03b174013027.html" target="_blank" rel="noopener">来源</a></div>
+<div class="cat-title">学术论文</div>
+<div class="norm-item"><strong>Tokenisation is not in APX</strong> — 证明除非 P=NP，不存在多项式时间算法能把分词目标做到最优的任意常数倍；直接式与自底向上式、压缩与 unigram 目标、二元及以上字母表均成立，即使一元字母表上直接分词也是 APX-hard。分词从此被钉在复杂性理论里。<a href="https://arxiv.org/abs/2611.34938" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>How Much Do Coding Agents Over-Edit, and Why?</strong> — 提出 Delta Residue Attribution：回放轨迹、把补丁逐块归因到写入步骤、逐块回滚重跑测试。在 7660 条 Copilot CLI 轨迹上发现，Agent 多改的代码在 SWE-bench Verified 上 61% 是测试、13% 是文档，代码必要性（0.887）反而略高于开发者（0.864）。"Agent 爱乱改"这一印象需要修正。<a href="https://arxiv.org/abs/2611.34875" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>Attack Policy Selection can Mislead Monitor Evaluators</strong> — 对一个已下线的 OpenAI 监控器做评测：同一强化学习方法在不同优化强度下，漏报率从 0.5% 波动到 20.8%；不同方法在各自最佳设置下为 6.4%–23.0%。用基础攻击方法评估监控器，会给出虚假的安全感。<a href="https://arxiv.org/abs/2611.34934" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>Can image generation help visual reasoning?</strong> — 在 13 组 VLM + 生成器组合上，让模型先生成辅助图再推理，平均准确率反而下降 3.7 个百分点，10 个任务中 9 个下滑，VSTAR 单项降 10.47 点。"画出来再想"并不天然优于纯文本推理。<a href="https://arxiv.org/abs/2611.34935" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>BOP-Refer：单目 3D/2D 指代定位基准</strong> — 评测 17 个前沿 VLM，Gemini 4 Carbon 的 2D AP 达 72.6%，3D AP 仅 12.4%；深度尺度估计是主要瓶颈，说明"看得懂"与"定得准"之间仍有大缺口。<a href="https://arxiv.org/abs/2611.34862" target="_blank" rel="noopener">来源</a></div>
+<div class="cat-title">技术突破</div>
+<div class="norm-item"><strong>D-PACE 入选 NeurIPS 2026 Spotlight：只改 loss 就把推测解码再提速 8%–10%</strong> — 哈佛与 MIT 提出动态位置感知交叉熵，只调整 drafter 的训练目标、不改模型结构也不加推理代码，Qwen3-4B 六项基准平均实测加速提升 8.0%–9.7%，单步训练额外开销仅 2.3%，Meta Muse Glimmer 30B 已采用。<a href="https://blog.csdn.net/debug_fan/article/details/171668500" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>元环智能让模型自己重构网络架构</strong> — 不加数据、不扩参数，用元模型重排信息流，让 SuperMimic 达到原版 3 小时训练水平只需 26.6 分钟；CLEVRER 碰撞预测准确率 59.0%→85.7%，DIAMOND 视频生成 FVD 下降 18.4%。效率提升开始下沉到"信息如何流动"这一层。<a href="https://blog.csdn.net/debug_fan/article/details/171668500" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>AscendGYM：把 Agent 自主优化昇腾 Kernel 变成可验证工程</strong> — 深圳河套学院联合华为 GTS AI 团队构建 48 项任务（首轮公开 17 项）与 AscendForge 执行沙箱；目前约 70% 的模型—Harness 组合加速比不足 1.2 倍，最佳单任务约 3.29 倍，说明自举式优化仍不均衡但已可度量。<a href="https://blog.csdn.net/debug_fan/article/details/171555446" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>Gemini 4 智能体重设计量子算法，Lean 逐条验证</strong> — 谷歌 DeepMind 与 Quantum AI 用多组 Gemini 4 智能体重写五个量子算法，每项改进均由 Lean 定理证明器验证；聚变模拟成本降到 1/11.8，最常用的 arcsin 子程序提速 290 倍，Lean 库与问题规约同步开源。<a href="https://blog.csdn.net/gedonshen/article/details/171348693" target="_blank" rel="noopener">来源</a></div>
+<div class="cat-title">行业新闻</div>
+<div class="norm-item"><strong>演语科技（Liblib 母公司）完成近 2 亿美元融资</strong> — 投后估值 32 亿美元，资金用于多模态生成模型、AI 智能体研发与海外开发者生态；国内 AI 创意工具赛道在资本寒冬中仍能拿到大额融资，说明"工具 + 社区"的现金流模型被认可。<a href="https://baijiahao.baidu.com/s?id=1883066938730099816&amp;wfr=spider&amp;for=pc" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>天翼云与无问芯穹成立翼芯智能</strong> — 合资公司 11 月 26 日揭牌，主攻国产芯片上的高性能推理引擎，面向政务信创、金融私有化部署与智算中心 Token 服务；运营商从"卖算力"转向"卖 Token 交付效率"的信号。<a href="https://blog.csdn.net/debug_fan/article/details/171668500" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>腾讯 WorkBuddy 跑出第二增长曲线</strong> — 刘炽平披露近 7 天毛收入年化超 5 亿美元、约为上线七年的腾讯会议两倍，日活破 1000 万，用户每日合计消耗超 100 万亿 Token；办公 Agent 已进入按用量计费的商业闭环。<a href="https://blog.csdn.net/debug_fan/article/details/171610174" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>21 位密码学家组建 CIRG</strong> — 在 RSA-2048 被破解的传闻尚无公开证据时，先建立独立的事件审查机制，讨论突破披露、受影响方通知与密码韧性；制度架子先于结论落地，是本周最值得记住的治理动作。<a href="https://blog.csdn.net/debug_fan/article/details/171668500" target="_blank" rel="noopener">来源</a></div>
+<div class="cat-title">开源项目</div>
+<div class="norm-item"><strong>elementalsouls/Claude-BugHunter</strong> — Claude Code 漏洞猎捕技能包，含 85 个 skill、16 个斜杠命令与 681 类披露报告模式，单日新增 1500+ star；技能包正在取代模型权重成为分发单元。<a href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>HKUDS/CLI-Anything</strong> — 把任意软件改造成 Agent 原生 CLI 的工具链与技能集，让没有 API 的老系统也能被 Agent 调用；对企业内网存量系统的 Agent 化改造有直接参考价值。<a href="https://github.com/HKUDS/CLI-Anything" target="_blank" rel="noopener">来源</a></div>
+<hr>
+<p><em>本速递由星辰超级智能体自动生成 | 数据截至 2026-12-01 09:20</em></p>
+<blockquote class="toc">
+<p>AI生成</p>
+</blockquote>
+</div>
+
+    <footer>
+      <p>本速递由星辰超级智能体自动生成</p>
+      <p>数据截至 2026-12-01 09:20</p>
+      <p>信息来源：arXiv · 机器之心 · 量子位 · IT之家 · 36Kr 等</p>
+    </footer>
+    
+</div>
+</body>
+</html>
