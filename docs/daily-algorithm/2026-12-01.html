@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日算法讲解 · 2026年12月01日</title>
+<!-- MathJax for LaTeX math formula rendering -->
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\(', '\)']],
+      displayMath: [['$$', '$$'], ['\[', '\]']],
+      processEscapes: true
+    },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+<style>
+:root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --bg: #0f172a;
+  --card-bg: #1e293b;
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --accent: #818cf8;
+  --border: #334155;
+  --code-bg: #0d1117;
+  --code-text: #e6edf3;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.container { max-width: 1400px; margin: 0 auto; padding: 24px 32px; }
+.header {
+  text-align: center;
+  padding: 40px 0 30px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+.header h1 {
+  font-size: 28px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.header h1 .date { color: var(--accent); }
+.header .subtitle { color: var(--text-dim); font-size: 15px; }
+.repo-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 16px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+.repo-link:hover { background: var(--primary-dark); }
+.history-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 32px;
+  padding: 16px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.history-nav a {
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+  text-decoration: none;
+  background: rgba(99,102,241,0.08);
+  transition: all 0.2s;
+}
+.history-nav a:hover { color: var(--text); background: rgba(99,102,241,0.2); }
+.history-nav a.active { color: #fff; background: var(--primary); }
+.history-nav a.back-index { color: var(--accent); font-weight: 600; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); }
+.history-nav a.back-index:hover { color: #fff; background: var(--primary); border-color: var(--primary); }
+.content { margin-bottom: 40px; max-width: 1100px; }
+.content h2 {
+  font-size: 24px;
+  color: var(--accent);
+  margin: 40px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--primary);
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.content h2:first-child { border-top: none; padding-top: 0; }
+.content h3 {
+  font-size: 18px;
+  color: var(--text);
+  margin: 24px 0 12px;
+}
+.content h4 {
+  font-size: 16px;
+  color: var(--accent);
+  margin: 20px 0 10px;
+}
+.content h5 {
+  font-size: 15px;
+  color: #a5b4fc;
+  font-weight: 600;
+  margin: 18px 0 8px;
+}
+.content p { margin-bottom: 12px; color: var(--text); }
+.content ul { margin: 8px 0 16px 20px; }
+.content li { margin-bottom: 6px; }
+.content strong { color: var(--accent); }
+.content blockquote {
+  border-left: 4px solid var(--primary);
+  padding: 12px 16px;
+  margin: 16px 0;
+  background: rgba(99,102,241,0.08);
+  border-radius: 0 8px 8px 0;
+}
+.content blockquote p { color: var(--text-dim); margin: 4px 0; }
+.content hr {
+  border: none;
+  height: 1px;
+  background: var(--border);
+  margin: 32px 0;
+}
+.code-block {
+  background: var(--code-bg);
+  border-radius: 10px;
+  padding: 18px 24px;
+  overflow-x: auto;
+  margin: 16px 0;
+  border: 1px solid var(--border);
+  max-width: 100%;
+}
+.code-block code {
+  font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+  font-size: 14px;
+  color: var(--code-text);
+  line-height: 1.6;
+  white-space: pre;
+}
+.inline-code {
+  background: rgba(99,102,241,0.15);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: "Consolas", monospace;
+  font-size: 0.9em;
+  color: var(--accent);
+}
+/* Math formula block */
+.content .math-block {
+  background: rgba(99,102,241,0.06);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 24px;
+  margin: 16px 0;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.content .math-label {
+  font-size: 13px; color: var(--text-dim); margin-bottom: 6px; }
+.content .math-vars {
+  margin: 8px 0 16px 20px; }
+.content .math-vars li { margin-bottom: 4px; color: var(--text-dim); }
+.footer {
+  text-align: center;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  background: rgba(99,102,241,0.15);
+  color: var(--accent);
+  margin-left: 8px;
+}
+.content .ref-link {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(99,102,241,0.4);
+  transition: all 0.2s;
+  word-break: break-all;
+}
+.content .ref-link:hover {
+  color: #fff;
+  border-bottom-color: var(--primary);
+}
+.content li {
+  word-break: break-all;
+}
+/* Table */
+.table-wrapper {
+  overflow-x: auto;
+  margin: 16px 0;
+  max-width: 100%;
+}
+.algo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--card-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.algo-table thead {
+  background: rgba(99,102,241,0.15);
+}
+.algo-table th {
+  padding: 10px 16px;
+  text-align: left;
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom: 2px solid var(--primary);
+  white-space: nowrap;
+}
+.algo-table td {
+  padding: 8px 16px;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  word-break: break-all;
+}
+.algo-table tr:last-child td {
+  border-bottom: none;
+}
+.algo-table tr:hover td {
+  background: rgba(99,102,241,0.06);
+}
+/* Algorithm architecture image */
+.algo-image {
+  margin: 20px 0;
+  text-align: center;
+}
+.algo-image img {
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.algo-image .image-caption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.algo-image svg {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* ======== 移动端响应式适配 ======== */
+@media (max-width: 768px) {
+  .container { max-width: 100%; padding: 16px 14px; }
+  .header { padding: 24px 0 20px; margin-bottom: 20px; }
+  .header h1 { font-size: 20px; margin-bottom: 4px; }
+  .header .subtitle { font-size: 13px; }
+  .repo-link { margin-top: 10px; padding: 5px 14px; font-size: 12px; }
+  .history-nav { gap: 6px; padding: 10px 12px; margin-bottom: 20px; }
+  .history-nav a { padding: 3px 10px; font-size: 12px; }
+  .content { max-width: 100%; margin-bottom: 28px; }
+  .content h2 { font-size: 20px; margin: 28px 0 12px; }
+  .content h3 { font-size: 17px; margin: 20px 0 10px; }
+  .content h4 { font-size: 15px; margin: 16px 0 8px; }
+  .content h5 { font-size: 14px; margin: 14px 0 6px; }
+  .content p { font-size: 14px; margin-bottom: 10px; }
+  .content ul { margin: 6px 0 12px 16px; }
+  .content li { font-size: 14px; margin-bottom: 5px; }
+  .content blockquote { padding: 10px 12px; margin: 12px 0; }
+  .content blockquote p { font-size: 13px; }
+  .content .math-block { padding: 10px 14px; margin: 12px 0; }
+  .code-block { padding: 12px 14px; margin: 12px 0; }
+  .code-block code { font-size: 12px; line-height: 1.5; }
+  .inline-code { font-size: 0.88em; padding: 1px 5px; }
+  .algo-table { font-size: 12px; }
+  .algo-table th { padding: 6px 10px; }
+  .algo-table td { padding: 6px 10px; }
+  .algo-image { margin: 14px 0; }
+  .algo-image svg { max-width: 100%; height: auto; }
+  .footer { padding: 18px 0; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>每日算法讲解 · <span class="date">2026年12月01日</span></h1>
+    <p class="subtitle">每天 1 个基础算法 + 2 个 AI/机器学习算法，持续精进</p>
+    <a href="https://syypretend.github.io/test/daily-algorithm" target="_blank" class="repo-link">GitHub 仓库</a>
+  </div>
+  <div class="history-nav"><a href="index.html" class="back-index">← 历史索引</a>
+<a href="2026-12-01.html" class="active">12月01日</a>
+<a href="2026-11-27.html">11月27日</a>
+<a href="2026-11-26.html">11月26日</a>
+<a href="2026-11-12.html">11月12日</a>
+<a href="2026-11-11.html">11月11日</a>
+<a href="2026-11-10.html">11月10日</a>
+<a href="2026-11-09.html">11月09日</a>
+<a href="2026-11-06.html">11月06日</a>
+<a href="2026-11-05.html">11月05日</a>
+<a href="2026-11-04.html">11月04日</a>
+<a href="2026-10-28.html">10月28日</a>
+<a href="2026-10-26.html">10月26日</a>
+<a href="2026-10-19.html">10月19日</a>
+<a href="2026-10-16.html">10月16日</a>
+<a href="2026-10-14.html">10月14日</a>
+<a href="2026-10-13.html">10月13日</a>
+<a href="2026-10-12.html">10月12日</a>
+<a href="2026-10-10.html">10月10日</a>
+<a href="2026-10-09.html">10月09日</a>
+<a href="2026-10-08.html">10月08日</a>
+<a href="2026-09-30.html">09月30日</a>
+<a href="2026-09-29.html">09月29日</a>
+<a href="2026-09-28.html">09月28日</a>
+<a href="2026-09-24.html">09月24日</a>
+<a href="2026-09-17.html">09月17日</a>
+<a href="2026-09-15.html">09月15日</a>
+<a href="2026-09-14.html">09月14日</a>
+<a href="2026-09-11.html">09月11日</a>
+<a href="2026-09-10.html">09月10日</a>
+<a href="2026-09-09.html">09月09日</a>
+<a href="2026-09-08.html">09月08日</a>
+<a href="2026-09-07.html">09月07日</a>
+</div>
+  <div class="content">
+  <h2>每日算法讲解 · 2026-12-01</h2>
+
+<blockquote>
+<p>今日内容：1 个基础算法 + 2 个 AI/机器学习算法 | 逐参数详解</p>
+</blockquote>
+
+<hr>
+
+<h3>Rabin-Karp 字符串匹配</h3>
+
+<p><strong>类别</strong>：字符串算法 | <strong>难度</strong>：中等</p>
+
+<h4>算法简介</h4>
+
+<p>Rabin-Karp 算法由 Michael O. Rabin 与 Richard M. Karp 于 1987 年提出，是一种<strong>基于滚动哈希（Rolling Hash）</strong>的字符串匹配算法。它的核心思想非常朴素却非常强大：<strong>把"字符串比较"转化为"数字比较"</strong>。</p>
+
+<p>在最朴素的暴力匹配中，判断文本串 <code class="inline-code">T</code> 的第 <code class="inline-code">i</code> 个位置是否匹配模式串 <code class="inline-code">P</code>，需要逐字符比较 <code class="inline-code">m</code> 次（<code class="inline-code">m = len(P)</code>），整体复杂度为 <code class="inline-code">O((n-m+1)·m)</code>。Rabin-Karp 则先给模式串算出一个哈希值，然后让一个长度为 <code class="inline-code">m</code> 的窗口在文本串上滑动，<strong>利用"滑动时只需 O(1) 时间更新哈希"的滚动技巧</strong>，把每个位置的比较成本从 <code class="inline-code">O(m)</code> 降到 <code class="inline-code">O(1)</code>。只有当哈希值相等时，才做一次逐字符校验来排除哈希碰撞。</p>
+
+<p>这个算法最大的价值不在于单模式匹配（那是 KMP 的主场），而在于<strong>多模式匹配</strong>：把 <code class="inline-code">k</code> 个模式串的哈希放进一个哈希表，只需扫描一遍文本，就能同时找出所有模式的出现位置，这在抄袭检测、文档去重、病毒特征扫描、DNA 序列比对等场景中极其高效。</p>
+
+<p>算法平均时间复杂度为 <code class="inline-code">O(n + m)</code>，最坏情况（大量哈希碰撞或刻意构造）退化为 <code class="inline-code">O((n-m+1)·m)</code>。工程上通过"双模数哈希"或"自然溢出无符号 64 位哈希"可以把碰撞概率压到可忽略。</p>
+
+<h4>原理示意图</h4>
+
+<p><div class="algo-image"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Rabin-Karp_animation.gif/440px-Rabin-Karp_animation.gif" alt="Rabin-Karp 滚动哈希滑动窗口示意"><div class="image-caption">Rabin-Karp 滚动哈希滑动窗口示意</div></div></p>
+
+<p><div class="algo-image"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 900 420" font-family="sans-serif">
+  <rect width="900" height="420" fill="#1e293b" rx="12"/>
+  <text x="450" y="32" text-anchor="middle" fill="#818cf8" font-size="16" font-weight="600">Rabin-Karp：滚动哈希滑动窗口</text>
+
+  <!-- 文本串 -->
+  <text x="40" y="80" fill="#94a3b8" font-size="13">文本串 T（长度 n=10）</text>
+  <g font-size="16" font-weight="600">
+    <rect x="40" y="95" width="46" height="46" fill="#334155" stroke="#6366f1"/>
+    <text x="63" y="124" text-anchor="middle" fill="#e2e8f0">A</text>
+    <rect x="86" y="95" width="46" height="46" fill="#334155" stroke="#6366f1"/>
+    <text x="109" y="124" text-anchor="middle" fill="#e2e8f0">B</text>
+    <rect x="132" y="95" width="46" height="46" fill="#6366f1" stroke="#818cf8"/>
+    <text x="155" y="124" text-anchor="middle" fill="#ffffff">C</text>
+    <rect x="178" y="95" width="46" height="46" fill="#6366f1" stroke="#818cf8"/>
+    <text x="201" y="124" text-anchor="middle" fill="#ffffff">A</text>
+    <rect x="224" y="95" width="46" height="46" fill="#6366f1" stroke="#818cf8"/>
+    <text x="247" y="124" text-anchor="middle" fill="#ffffff">B</text>
+    <rect x="270" y="95" width="46" height="46" fill="#334155" stroke="#6366f1"/>
+    <text x="293" y="124" text-anchor="middle" fill="#e2e8f0">D</text>
+    <rect x="316" y="95" width="46" height="46" fill="#334155" stroke="#6366f1"/>
+    <text x="339" y="124" text-anchor="middle" fill="#e2e8f0">A</text>
+    <rect x="362" y="95" width="46" height="46" fill="#334155" stroke="#6366f1"/>
+    <text x="385" y="124" text-anchor="middle" fill="#e2e8f0">B</text>
+    <rect x="408" y="95" width="46" height="46" fill="#334155" stroke="#6366f1"/>
+    <text x="431" y="124" text-anchor="middle" fill="#e2e8f0">C</text>
+    <rect x="454" y="95" width="46" height="46" fill="#334155" stroke="#6366f1"/>
+    <text x="477" y="124" text-anchor="middle" fill="#e2e8f0">A</text>
+  </g>
+  <!-- 窗口框 -->
+  <rect x="130" y="90" width="142" height="56" fill="none" stroke="#22c55e" stroke-width="3" rx="4"/>
+  <text x="201" y="170" text-anchor="middle" fill="#22c55e" font-size="12">当前窗口 hash = H(CAB)</text>
+
+  <!-- 模式串 -->
+  <text x="640" y="80" fill="#94a3b8" font-size="13">模式串 P（长度 m=3）</text>
+  <g font-size="16" font-weight="600">
+    <rect x="640" y="95" width="46" height="46" fill="#1f2937" stroke="#f97316"/>
+    <text x="663" y="124" text-anchor="middle" fill="#e2e8f0">C</text>
+    <rect x="686" y="95" width="46" height="46" fill="#1f2937" stroke="#f97316"/>
+    <text x="709" y="124" text-anchor="middle" fill="#e2e8f0">A</text>
+    <rect x="732" y="95" width="46" height="46" fill="#1f2937" stroke="#f97316"/>
+    <text x="755" y="124" text-anchor="middle" fill="#e2e8f0">B</text>
+  </g>
+  <text x="709" y="170" text-anchor="middle" fill="#f97316" font-size="12">hash = H(CAB)</text>
+
+  <!-- 哈希相等提示 -->
+  <text x="450" y="205" text-anchor="middle" fill="#22c55e" font-size="13">哈希相等 → 逐字符校验 → 匹配成功</text>
+
+  <!-- 滚动公式 -->
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="7" refX="5" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#6366f1"/>
+    </marker>
+  </defs>
+  <rect x="60" y="240" width="330" height="140" fill="#0f172a" stroke="#475569" rx="8"/>
+  <text x="225" y="268" text-anchor="middle" fill="#818cf8" font-size="14" font-weight="600">滚动更新（O(1)）</text>
+  <text x="80" y="300" fill="#e2e8f0" font-size="12">旧窗口: C A B</text>
+  <text x="80" y="330" fill="#f97316" font-size="12">移除最高位 C：减去 (C·base^(m-1) mod M)</text>
+  <text x="80" y="360" fill="#22c55e" font-size="12">窗口左移：乘 base，加入新字符 D → A B D</text>
+
+  <line x1="390" y1="310" x2="470" y2="310" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 新窗口 -->
+  <rect x="480" y="270" width="360" height="90" fill="#0f172a" stroke="#22c55e" rx="8"/>
+  <text x="660" y="298" text-anchor="middle" fill="#22c55e" font-size="13">新窗口 hash 由旧 hash + 入/出字符 O(1) 算出</text>
+  <text x="660" y="330" text-anchor="middle" fill="#94a3b8" font-size="12">无需重新扫描 m 个字符 → 总复杂度 O(n+m)</text>
+</svg></div></p>
+
+<h4>数学公式</h4>
+
+<p><strong>1. 多项式的字符串哈希定义</strong></p>
+
+<p>把长度为 <code class="inline-code">m</code> 的字符串 <code class="inline-code">S = s₀s₁…s_{m-1}</code> 视为一个以 <code class="inline-code">base</code> 为底的多项式：</p>
+
+<div class="math-block">$$ H(S) = \left( \sum_{i=0}^{m-1} s_i \cdot \text{base}^{m-1-i} \right) \bmod M $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ s_i $：第 $ i $ 个字符映射成的整数（如 ASCII 码或 <code class="inline-code">ord(c)</code>）</li>
+<li>$ \text{base} $：哈希底数，通常取大于字符集大小的素数（如 131、13331）</li>
+<li>$ M $：取模的数，通常是一个大素数（如 $ 10^9+7 $、$ 2^{61}-1 $）</li>
+<li>$ H(S) $：字符串 $ S $ 的数值指纹，范围 $ [0, M) $</li>
+</ul>
+
+<p><strong>2. 滚动哈希递推公式</strong></p>
+
+<p>设当前窗口为 <code class="inline-code">T[i..i+m-1]</code>，向右滑动一位后的窗口为 <code class="inline-code">T[i+1..i+m]</code>，则：</p>
+
+<div class="math-block">$$ H(T[i+1..i+m]) = \Big( \big(H(T[i..i+m-1]) - T[i]\cdot \text{base}^{m-1}\big)\cdot \text{base} + T[i+m] \Big) \bmod M $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ T[i] $：滑出窗口的最左字符</li>
+<li>$ T[i+m] $：滑入窗口的新字符（即右边界的下一个）</li>
+<li>$ \text{base}^{m-1} $：最高位字符的权重，需预先算好（或预处理幂表）</li>
+<li>整个运算只涉及 2 次乘法、2 次加减、1 次取模，因此是 $ O(1) $</li>
+</ul>
+
+<p><strong>3. 哈希碰撞概率（单模数）</strong></p>
+
+<p>若用素数 $ M $ 对随机字符串取模，任意两个不同字符串碰撞的概率上界为：</p>
+
+<div class="math-block">$$ P(\text{collision}) \le \frac{m}{M} $$</div>
+
+<p><strong>变量解释</strong>：$ m $ 为字符串长度，$ M $ 为模数。取 $ M \approx 10^9 $、$ m \le 10^5 $ 时，单次碰撞概率约 $ 10^{-4} $；使用双模数 $ M_1M_2 \approx 10^{18} $ 后降到约 $ 10^{-13} $，工程上可视为不发生。</p>
+
+<p><strong>4. 复杂度公式</strong></p>
+
+<div class="math-block">$$ \text{Time} = \underbrace{O(m)}_{\text{模式串哈希}} + \underbrace{O(n)}_{\text{滑动一遍}} + \underbrace{O(\text{hits}\cdot m)}_{\text{校验命中位置}} $$</div>
+
+<p>平均情况下命中次数趋近 0，故为 $ O(n+m) $；最坏情况（如模式串全为 <code class="inline-code">a</code>、文本串全为 <code class="inline-code">a</code>）每个位置都命中，退化为 $ O((n-m+1)m) $。</p>
+
+<h4>核心要点</h4>
+
+<ul>
+<li><strong>滚动哈希</strong>：滑动窗口哈希更新只需 O(1)，而不是重新计算 O(m)</li>
+<li><strong>先比哈希、再验字符</strong>：哈希相等并不代表字符串相等，必须做一次"校验"排除碰撞</li>
+<li><strong>多模式匹配是杀手锏</strong>：把 k 个模式串哈希放入 set/dict，一次扫描搞定</li>
+<li><strong>底数 base 与模数 M 的选择决定碰撞率</strong>：优先取大素数，且 base 应大于字符集</li>
+<li><strong>常见工程实现</strong>：<code class="inline-code">unsigned long long</code> 自然溢出（等价于 mod 2^64），实现最短但存在被卡的风险</li>
+</ul>
+
+<h4>技术细节与参数详解</h4>
+
+<h5>参数 1：base（哈希底数）</h5>
+<ul>
+<li><strong>含义</strong>：多项式的"进制"，决定字符在哈希值中的权重分配</li>
+<li><strong>类型</strong>：整数</li>
+<li><strong>默认值</strong>：无统一默认，常见取 <code class="inline-code">131</code>、<code class="inline-code">13331</code></li>
+<li><strong>取值范围</strong>：必须 <code class="inline-code">base > 字符集大小</code>，否则字符权重会重叠（例如 base=26 且字符含 0..25，会出现 <code class="inline-code">"aZ"</code> 与 <code class="inline-code">"Za"</code> 等碰撞）；常用 131、13331、1e9+7 级的随机大素数</li>
+<li><strong>对结果的影响</strong>：base 太小 → 权重区分度低、碰撞率高；base 太大 → 中间值变大需要更频繁取模（对大整数实现有性能影响）</li>
+<li><strong>推荐设置</strong>：<code class="inline-code">base = 131</code>（字符集为字母时）或 <code class="inline-code">base = 13331</code>（一般场景）；若需抗构造攻击，运行期随机取一个 <code class="inline-code">[256, 1e9)</code> 的素数</li>
+</ul>
+
+<h5>参数 2：mod（模数）</h5>
+<ul>
+<li><strong>含义</strong>：哈希值取模的上界，控制哈希值范围与碰撞概率</li>
+<li><strong>类型</strong>：整数（通常为素数）</li>
+<li><strong>默认值</strong>：<code class="inline-code">1_000_000_007</code>（10^9+7）</li>
+<li><strong>取值范围</strong>：任意大于 1 的整数；常用 <code class="inline-code">10^9+7</code>、<code class="inline-code">10^9+9</code>、<code class="inline-code">2^61-1</code></li>
+<li><strong>对结果的影响</strong>：mod 越大碰撞概率越低；单模数与双模数（两个 mod 组合）直接影响正确性置信度</li>
+<li><strong>推荐设置</strong>：竞赛/严谨场景用<strong>双模数</strong> <code class="inline-code">(1e9+7, 1e9+9)</code>；工程性能优先用 <code class="inline-code">unsigned long long</code> 自然溢出（mod 2^64）</li>
+</ul>
+
+<h5>参数 3：char_map（字符映射函数）</h5>
+<ul>
+<li><strong>含义</strong>：把字符映射为整数 $ s_i $ 的规则</li>
+<li><strong>类型</strong>：函数 / 映射表</li>
+<li><strong>默认值</strong>：<code class="inline-code">ord(c)</code>（ASCII/Unicode 码点）</li>
+<li><strong>取值范围</strong>：任意整数映射，但应保证不同字符映射到不同整数</li>
+<li><strong>对结果的影响</strong>：若把空格与 <code class="inline-code">'a'</code> 映射为同值会引入"伪碰撞"；对大小写敏感的场景要区分 <code class="inline-code">'A'</code> 与 <code class="inline-code">'a'</code></li>
+<li><strong>推荐设置</strong>：直接 <code class="inline-code">ord(c)</code>；若字符集很小（如 DNA 只有 ACGT），可映射为 <code class="inline-code">0..3</code> 并配合 <code class="inline-code">base=4</code>，但 base 小时碰撞率高，一般仍建议 base≥131</li>
+</ul>
+
+<h5>参数 4：window_size（窗口长度 = len(P)）</h5>
+<ul>
+<li><strong>含义</strong>：滑动窗口的固定长度，等于模式串长度</li>
+<li><strong>类型</strong>：整数</li>
+<li><strong>默认值</strong>：由模式串长度决定，不可单独设置</li>
+<li><strong>取值范围</strong>：<code class="inline-code">1 ≤ m ≤ n</code></li>
+<li><strong>对结果的影响</strong>：m>n 时直接无解；m 越大，单次窗口哈希计算成本越高，但命中校验次数通常越少</li>
+<li><strong>推荐设置</strong>：等于模式串长度本身；多模式匹配时需按"最长模式"或分组（同长度一组）处理</li>
+</ul>
+
+<h5>参数 5：verify（是否逐字符校验）</h5>
+<ul>
+<li><strong>含义</strong>：哈希相等后是否再做一次真实的字符比较</li>
+<li><strong>类型</strong>：布尔</li>
+<li><strong>默认值</strong>：<code class="inline-code">True</code>（必须为 True 才能保证正确性）</li>
+<li><strong>取值范围</strong>：True / False</li>
+<li><strong>对结果的影响</strong>：False 时可能把"哈希碰撞"误报为匹配，正确性无法保证；True 时正确性 100%，代价是命中位置多花 O(m)</li>
+<li><strong>推荐设置</strong>：永远 <code class="inline-code">True</code>；除非能证明使用无碰撞的完美哈希</li>
+</ul>
+
+<h5>参数 6：patterns（模式集合，多模式匹配时）</h5>
+<ul>
+<li><strong>含义</strong>：要同时查找的多个模式串</li>
+<li><strong>类型</strong>：<code class="inline-code">List[str]</code> / <code class="inline-code">Set[str]</code></li>
+<li><strong>默认值</strong>：单模式时为 <code class="inline-code">[P]</code></li>
+<li><strong>取值范围</strong>：任意长度列表</li>
+<li><strong>对结果的影响</strong>：模式数量 k 只影响建哈希表的 <code class="inline-code">O(k·m)</code> 预处理，扫描仍是 <code class="inline-code">O(n)</code></li>
+<li><strong>推荐设置</strong>：按<strong>模式长度分组</strong>，同一组共用一个窗口长度，可减少无谓的哈希比较</li>
+</ul>
+
+<h4>代码示例</h4>
+
+<p><pre class="code-block"><code class="language-python"># 导入所需模块（typing 用于类型提示）
+from typing import List, Dict
+
+
+def rabin_karp(text: str, pattern: str, base: int = 131, mod: int = 1_000_000_007) -&gt; List[int]:
+    &quot;&quot;&quot;在 text 中查找 pattern，返回所有匹配起始下标&quot;&quot;&quot;
+    n, m = len(text), len(pattern)              # n 文本长度，m 模式长度
+    if m == 0 or m &gt; n:                        # 空模式或模式比文本还长，直接返回空
+        return []
+
+    # 预计算 base^(m-1) mod，作为滚动时&quot;最高位权重&quot;
+    high_pow = pow(base, m - 1, mod)           # 用内置快速幂，O(log m)
+
+    p_hash = 0                                 # 模式串哈希
+    t_hash = 0                                 # 文本首个窗口哈希
+    for i in range(m):                         # 遍历前 m 个字符，计算初始哈希
+        p_hash = (p_hash * base + ord(pattern[i])) % mod   # 多项式累加：前值×base + 新字符
+        t_hash = (t_hash * base + ord(text[i])) % mod      # 文本窗口同理
+
+    result = []                                # 保存所有命中的起始位置
+    for i in range(n - m + 1):                 # 窗口左端点遍历 0 .. n-m
+        if p_hash == t_hash:                   # 哈希相等 → 可能匹配
+            if text[i:i + m] == pattern:       # 逐字符校验，排除哈希碰撞
+                result.append(i)               # 校验通过，记录位置
+
+        if i &lt; n - m:                          # 还没到最后一个窗口，需要滑动
+            # 滚动更新：减去滑出字符的贡献，乘 base，再加上滑入字符
+            t_hash = (t_hash - ord(text[i]) * high_pow) % mod   # 移除最左字符（可能为负）
+            t_hash = (t_hash * base + ord(text[i + m])) % mod   # 左移并加入新字符
+            # Python 的 % 对负数会返回非负结果，无需额外处理
+    return result                              # 返回全部匹配位置
+
+
+def rabin_karp_multi(text: str, patterns: List[str], base: int = 131, mod: int = 1_000_000_007) -&gt; Dict[str, List[int]]:
+    &quot;&quot;&quot;多模式匹配：一次扫描找出所有模式的所有出现位置&quot;&quot;&quot;
+    n = len(text)                              # 文本长度
+    groups: Dict[int, Dict[int, str]] = {}     # 按模式长度分组 -&gt; {哈希: 模式}
+    max_m = 0                                  # 记录最长模式长度
+
+    for p in patterns:                         # 遍历每个模式串
+        m = len(p)                             # 模式长度
+        max_m = max(max_m, m)                  # 更新最长长度
+        h = 0                                  # 计算该模式的哈希
+        for ch in p:
+            h = (h * base + ord(ch)) % mod     # 逐字符累加
+        groups.setdefault(m, {})[h] = p        # 放入对应长度分组
+
+    ans: Dict[str, List[int]] = {p: [] for p in patterns}   # 初始化结果字典
+
+    for m, table in groups.items():            # 对每种长度单独滑动窗口
+        if m &gt; n:                              # 该长度超过文本，跳过
+            continue
+        high_pow = pow(base, m - 1, mod)       # 该长度对应的最高位权重
+        t_hash = 0                             # 当前窗口哈希
+        for i in range(m):                     # 计算初始窗口
+            t_hash = (t_hash * base + ord(text[i])) % mod
+
+        for i in range(n - m + 1):             # 滑动所有窗口
+            if t_hash in table:                # 哈希命中某个模式
+                cand = table[t_hash]           # 取出候选模式
+                if text[i:i + m] == cand:      # 逐字符校验
+                    ans[cand].append(i)        # 记录位置
+            if i &lt; n - m:                      # 继续滑动
+                t_hash = (t_hash - ord(text[i]) * high_pow) % mod
+                t_hash = (t_hash * base + ord(text[i + m])) % mod
+
+    return ans                                 # 返回 {模式: [所有出现位置]}
+
+
+if __name__ == &quot;__main__&quot;:                     # 简单测试
+    print(rabin_karp(&quot;ABABDABACDABABCABAB&quot;, &quot;ABABCABAB&quot;))   # 输出 [10]
+    print(rabin_karp_multi(&quot;abracadabra&quot;, [&quot;abra&quot;, &quot;cad&quot;, &quot;bra&quot;]))  # 多模式测试</code></pre></p>
+
+<h4>复杂度分析</h4>
+
+<p><strong>时间复杂度</strong>：</p>
+<ul>
+<li>预处理：计算模式串哈希与 <code class="inline-code">base^(m-1)</code>，<code class="inline-code">O(m + log m)</code></li>
+<li>主体扫描：窗口从 <code class="inline-code">0</code> 滑到 <code class="inline-code">n-m</code>，共 <code class="inline-code">n-m+1</code> 次，每次滚动 <code class="inline-code">O(1)</code>，命中时校验 <code class="inline-code">O(m)</code></li>
+<li>若命中次数为 <code class="inline-code">h</code>，总时间 <code class="inline-code">O(n + m + h·m)</code></li>
+<li><strong>平均</strong>：碰撞稀疏，<code class="inline-code">h≈0</code>，故 <code class="inline-code">O(n+m)</code></li>
+<li><strong>最坏</strong>：每步都命中（例如 <code class="inline-code">text = "aaaa..."</code>, <code class="inline-code">pattern = "aaa"</code>），<code class="inline-code">h≈n</code>，退化为 <code class="inline-code">O((n-m+1)m)</code>，与暴力法相当</li>
+</ul>
+
+<p><strong>空间复杂度</strong>：</p>
+<ul>
+<li>单模式：仅常数个变量，<code class="inline-code">O(1)</code> 额外空间</li>
+<li>多模式（k 个模式）：哈希表存 k 项，<code class="inline-code">O(k·m)</code> 空间</li>
+</ul>
+
+<h4>应用场景</h4>
+
+<ul>
+<li><strong>抄袭检测 / 文档查重</strong>：用固定长度指纹（如 MOSS、Karp-Rabin 指纹）快速定位相似段落</li>
+<li><strong>多关键词过滤 / 敏感词匹配</strong>：一次扫描同时命中多个关键词</li>
+<li><strong>病毒特征码扫描</strong>：在二进制流中查找已知恶意特征片段</li>
+<li><strong>DNA / 蛋白质序列比对</strong>：生物信息学中的子串搜索</li>
+<li><strong>内容分块去重（CDC）</strong>：rsync 的滚动校验和即 Rabin 指纹思想</li>
+<li><strong>重复子串查找</strong>：配合哈希表找最长重复子串</li>
+</ul>
+
+<h4>参考文档</h4>
+
+<ul>
+<li><a href="https://zhuanlan.zhihu.com/p/629152130" target="_blank" class="ref-link">《算法导论》第 32 章：字符串匹配 · Rabin-Karp</a></li>
+<li><a href="https://blog.csdn.net/m0_72410588/article/details/131218148" target="_blank" class="ref-link">Rabin-Karp 算法超全解释（CSDN）</a></li>
+<li><a href="https://www.cnblogs.com/sevencoding/p/19346889" target="_blank" class="ref-link">字符串匹配算法 · 程序员Seven（博客园）</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/2093058970659315905" target="_blank" class="ref-link">滚动哈希 Rabin-Karp 详解（知乎）</a></li>
+</ul>
+
+<hr>
+
+<h3>GPT 系列</h3>
+
+<p><strong>类别</strong>：NLP | <strong>难度</strong>：困难</p>
+
+<h4>算法简介</h4>
+
+<p>GPT（Generative Pre-trained Transformer）是 OpenAI 提出的<strong>仅解码器（Decoder-only）自回归语言模型</strong>系列。从 2018 年的 GPT-1（1.17 亿参数）到 GPT-3（1750 亿参数）、GPT-3.5 / GPT-4，其核心架构始终是"堆叠的 Transformer Decoder 块 + 因果自注意力（Causal Self-Attention）"。模型通过在海量文本上做"预测下一个 token"的自监督预训练，习得语言的统计规律与世界知识；再通过监督微调（SFT）与基于人类反馈的强化学习（RLHF）对齐为可对话的助手。</p>
+
+<p>GPT 的生成过程本质上是<strong>自回归采样</strong>：给定上下文 $ x_{<t} $，模型输出词表上的概率分布 $ P(x_t \mid x_{<t}) $，然后按某种解码策略（贪心、beam、top-k、top-p、temperature 采样）选出下一个 token，追加到序列末尾，重复直到遇到终止符或达到 <code class="inline-code">max_tokens</code>。</p>
+
+<p>工程实践中，"GPT 系列"更多指 <strong>OpenAI Chat Completions / Responses API 的一整套采样与解码参数</strong>。理解 <code class="inline-code">temperature</code>、<code class="inline-code">top_p</code>、<code class="inline-code">frequency_penalty</code> 等参数如何改变概率分布，是稳定用好大模型的关键。下面重点围绕架构原理与这些参数展开。</p>
+
+<h4>原理示意图</h4>
+
+<p><div class="algo-image"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/The-Transformer_model_architecture.png/440px-The-Transformer_model_architecture.png" alt="GPT Decoder-only 架构与自回归生成"><div class="image-caption">GPT Decoder-only 架构与自回归生成</div></div></p>
+
+<p><div class="algo-image"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 900 470" font-family="sans-serif">
+  <rect width="900" height="470" fill="#1e293b" rx="12"/>
+  <text x="450" y="30" text-anchor="middle" fill="#818cf8" font-size="16" font-weight="600">GPT：Decoder-only 自回归生成与采样</text>
+
+  <defs>
+    <marker id="a2" markerWidth="9" markerHeight="7" refX="5" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#6366f1"/>
+    </marker>
+  </defs>
+
+  <!-- 输入 token -->
+  <rect x="40" y="60" width="120" height="44" rx="6" fill="#334155" stroke="#6366f1"/>
+  <text x="100" y="87" text-anchor="middle" fill="#e2e8f0" font-size="13">输入 tokens</text>
+  <line x1="160" y1="82" x2="205" y2="82" stroke="#6366f1" stroke-width="2" marker-end="url(#a2)"/>
+
+  <!-- Embedding -->
+  <rect x="210" y="60" width="120" height="44" rx="6" fill="#334155" stroke="#6366f1"/>
+  <text x="270" y="87" text-anchor="middle" fill="#e2e8f0" font-size="12">Token + 位置嵌入</text>
+  <line x1="330" y1="82" x2="375" y2="82" stroke="#6366f1" stroke-width="2" marker-end="url(#a2)"/>
+
+  <!-- Transformer blocks -->
+  <rect x="380" y="50" width="180" height="70" rx="8" fill="#1f2937" stroke="#818cf8"/>
+  <text x="470" y="75" text-anchor="middle" fill="#c7d2fe" font-size="13">N × Decoder Block</text>
+  <text x="470" y="100" text-anchor="middle" fill="#94a3b8" font-size="11">因果自注意力 + FFN + LN</text>
+  <line x1="560" y1="82" x2="605" y2="82" stroke="#6366f1" stroke-width="2" marker-end="url(#a2)"/>
+
+  <!-- Logits / softmax -->
+  <rect x="610" y="60" width="120" height="44" rx="6" fill="#334155" stroke="#22c55e"/>
+  <text x="670" y="87" text-anchor="middle" fill="#e2e8f0" font-size="12">logits → softmax</text>
+
+  <!-- 概率分布条形 -->
+  <text x="450" y="150" text-anchor="middle" fill="#94a3b8" font-size="12">词表上的概率分布 P(x_t | x_&lt;t)</text>
+  <g>
+    <rect x="300" y="165" width="40" height="70" fill="#22c55e"/>
+    <rect x="350" y="185" width="40" height="50" fill="#6366f1"/>
+    <rect x="400" y="200" width="40" height="35" fill="#6366f1"/>
+    <rect x="450" y="210" width="40" height="25" fill="#475569"/>
+    <rect x="500" y="218" width="40" height="17" fill="#475569"/>
+    <rect x="550" y="223" width="40" height="12" fill="#475569"/>
+  </g>
+  <text x="320" y="252" text-anchor="middle" fill="#22c55e" font-size="11">the</text>
+  <text x="370" y="252" text-anchor="middle" fill="#94a3b8" font-size="11">a</text>
+  <text x="420" y="252" text-anchor="middle" fill="#94a3b8" font-size="11">cat</text>
+  <text x="470" y="252" text-anchor="middle" fill="#94a3b8" font-size="11">dog</text>
+
+  <!-- 采样策略 -->
+  <text x="140" y="300" fill="#818cf8" font-size="14" font-weight="600">解码策略</text>
+  <rect x="40" y="315" width="250" height="120" rx="8" fill="#0f172a" stroke="#475569"/>
+  <text x="60" y="340" fill="#e2e8f0" font-size="12">temperature：>1 变平，&lt;1 变尖</text>
+  <text x="60" y="365" fill="#e2e8f0" font-size="12">top_p：保留累积概率 p 的 nucleus</text>
+  <text x="60" y="390" fill="#e2e8f0" font-size="12">top_k：仅保留前 k 个候选</text>
+  <text x="60" y="415" fill="#f97316" font-size="12">penalty：惩罚重复 token</text>
+
+  <line x1="295" y1="375" x2="345" y2="375" stroke="#6366f1" stroke-width="2" marker-end="url(#a2)"/>
+
+  <!-- 输出循环 -->
+  <rect x="350" y="340" width="230" height="70" rx="8" fill="#1f2937" stroke="#22c55e"/>
+  <text x="465" y="368" text-anchor="middle" fill="#e2e8f0" font-size="12">采样得到新 token</text>
+  <text x="465" y="392" text-anchor="middle" fill="#94a3b8" font-size="11">追加回输入，循环</text>
+
+  <line x1="580" y1="375" x2="630" y2="375" stroke="#6366f1" stroke-width="2" marker-end="url(#a2)"/>
+  <rect x="635" y="340" width="220" height="70" rx="8" fill="#0f172a" stroke="#818cf8"/>
+  <text x="745" y="368" text-anchor="middle" fill="#c7d2fe" font-size="12">直到 EOS 或</text>
+  <text x="745" y="392" text-anchor="middle" fill="#c7d2fe" font-size="12">max_tokens</text>
+</svg></div></p>
+
+<h4>数学公式</h4>
+
+<p><strong>1. 因果自注意力</strong></p>
+
+<div class="math-block">$$ \text{Attention}(Q,K,V) = \text{softmax}\!\left(\frac{QK^\top + M_{\text{causal}}}{\sqrt{d_k}}\right) V $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ Q, K, V $：查询、键、值矩阵，由输入乘以可学习权重组 $ W_Q, W_K, W_V $ 得到</li>
+<li>$ d_k $：每个注意力头的维度，用于缩放防止点积过大</li>
+<li>$ M_{\text{causal}} $：因果掩码，上三角为 $ -\infty $，保证位置 $ t $ 只能看到 $ \le t $ 的 token</li>
+<li>$ \text{softmax} $：把注意力分数归一化为概率权重</li>
+</ul>
+
+<p><strong>2. 带温度的输出分布</strong></p>
+
+<p>设模型最后一层输出 logits 为 $ z \in \mathbb{R}^{|V|} $，温度 $ T $ 缩放后：</p>
+
+<div class="math-block">$$ P(x_t = w) = \frac{\exp(z_w / T)}{\sum_{w'}\exp(z_{w'} / T)} $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ z_w $：词表中 token $ w $ 的未归一化得分</li>
+<li>$ T $：<code class="inline-code">temperature</code>，$ T \to 0 $ 趋近 argmax（贪心），$ T > 1 $ 使分布更均匀（更随机）</li>
+<li>$ |V| $：词表大小</li>
+</ul>
+
+<p><strong>3. Top-p（nucleus）截断</strong></p>
+
+<p>按概率降序排列，取最小集合 $ V^{(p)} $ 使累积概率达到 $ p $：</p>
+
+<div class="math-block">$$ V^{(p)} = \arg\min_{S \subseteq V}\left\{ |S| : \sum_{w \in S} P(w) \ge p \right\}, \quad P'(w) = \frac{P(w)\cdot\mathbb{1}[w\in V^{(p)}]}{\sum_{w'\in V^{(p)}}P(w')} $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ p $：<code class="inline-code">top_p</code>，常用 0.9~0.95</li>
+<li>$ P'(w) $：截断后重新归一化的概率，只在高概率候选里采样</li>
+</ul>
+
+<p><strong>4. 重复惩罚</strong></p>
+
+<div class="math-block">$$ z'_w = z_w / \theta^{\,\mathbb{1}[w \in \text{已出现}]} $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ \theta $：<code class="inline-code">frequency_penalty</code> 或 <code class="inline-code">presence_penalty</code> 对应的惩罚系数（API 中取值 -2~2）</li>
+<li>已出现过的 token logit 被除 / 减，从而降低重复</li>
+</ul>
+
+<h4>核心要点</h4>
+
+<ul>
+<li><strong>Decoder-only + 因果掩码</strong>：每个位置只能关注自身及左侧，天然适合自回归生成</li>
+<li><strong>预训练目标极简</strong>：最大化 $ \sum_t \log P(x_t \mid x_{<t}) $，即"预测下一个 token"</li>
+<li><strong>temperature 与 top_p 二选一调</strong>：不要同时大改，否则难以归因</li>
+<li><strong>frequency/presence penalty 解决复读</strong>：前者按出现次数惩罚，后者按是否出现惩罚</li>
+<li><strong>logprobs 用于置信度/打分</strong>：返回 top-k token 的对数概率，可做分类、打分、置信度过滤</li>
+<li><strong>种子参数 seed</strong>：尽量提升可复现性，但跨模型版本不保证完全一致</li>
+</ul>
+
+<h4>技术细节与参数详解</h4>
+
+<h5>参数 1：temperature</h5>
+<ul>
+<li><strong>含义</strong>：采样温度，缩放 logits 控制输出随机性</li>
+<li><strong>类型</strong>：float</li>
+<li><strong>默认值</strong>：<code class="inline-code">1.0</code></li>
+<li><strong>取值范围</strong>：<code class="inline-code">0 ~ 2</code>（OpenAI 常见范围，可到 0）</li>
+<li><strong>对结果的影响</strong>：<code class="inline-code">T<1</code>（如 0.2）分布更尖锐、更确定、更保守；<code class="inline-code">T>1</code> 分布更平坦、更发散、更"有创意"但易跑偏；<code class="inline-code">T=0</code> 接近贪心</li>
+<li><strong>推荐设置</strong>：事实问答/代码/抽取 <code class="inline-code">0~0.3</code>；创意写作 <code class="inline-code">0.7~1.0</code>；需要多样性探索 <code class="inline-code">1.0~1.3</code></li>
+</ul>
+
+<h5>参数 2：top_p（nucleus sampling）</h5>
+<ul>
+<li><strong>含义</strong>：只从累积概率达到 p 的最小 token 集合中采样</li>
+<li><strong>类型</strong>：float</li>
+<li><strong>默认值</strong>：<code class="inline-code">1.0</code>（不截断）</li>
+<li><strong>取值范围</strong>：<code class="inline-code">0 ~ 1</code></li>
+<li><strong>对结果的影响</strong>：<code class="inline-code">0.9</code> 表示丢弃尾部累计 10% 的低概率 token，显著降低胡言乱语；越小越保守</li>
+<li><strong>推荐设置</strong>：与 temperature 只调一个；常见 <code class="inline-code">temperature=0.7, top_p=0.9</code> 或 <code class="inline-code">temperature=1, top_p=0.95</code></li>
+</ul>
+
+<h5>参数 3：top_k（原生采样参数，OpenAI 兼容接口可能不暴露）</h5>
+<ul>
+<li><strong>含义</strong>：仅保留概率最高的前 k 个 token 再采样</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：不启用（部分开源推理框架默认 0 或 50）</li>
+<li><strong>取值范围</strong>：<code class="inline-code">1 ~ |V|</code></li>
+<li><strong>对结果的影响</strong>：k 越小越确定；k=1 等价贪心</li>
+<li><strong>推荐设置</strong>：一般交给 top_p；自建推理（transformers/vLLM）时 <code class="inline-code">top_k=40~50</code></li>
+</ul>
+
+<h5>参数 4：max_tokens（新版为 max_completion_tokens）</h5>
+<ul>
+<li><strong>含义</strong>：生成内容的最大 token 数（不含输入）</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：由模型/接口决定（常见为模型上限减输入）</li>
+<li><strong>取值范围</strong>：<code class="inline-code">1 ~ 模型上下文上限</code></li>
+<li><strong>对结果的影响</strong>：太小会截断回答（finish_reason=<code class="inline-code">length</code>）；太大增加成本与延迟</li>
+<li><strong>推荐设置</strong>：按任务预留，摘要 256~512，长文 2000~4000</li>
+</ul>
+
+<h5>参数 5：n</h5>
+<ul>
+<li><strong>含义</strong>：一次请求生成多少个候选回复</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：<code class="inline-code">1</code></li>
+<li><strong>取值范围</strong>：<code class="inline-code">1 ~ 数十（受成本限制）</code></li>
+<li><strong>对结果的影响</strong>：n>1 返回多个 choices，可用于 self-consistency 投票、best-of-n，但 token 成本线性增加</li>
+<li><strong>推荐设置</strong>：通常 1；做采样投票时 5~20</li>
+</ul>
+
+<h5>参数 6：stop</h5>
+<ul>
+<li><strong>含义</strong>：遇到指定字符串即停止生成</li>
+<li><strong>类型</strong>：string 或 string[]</li>
+<li><strong>默认值</strong>：无</li>
+<li><strong>取值范围</strong>：最多 4 个序列（依接口）</li>
+<li><strong>对结果的影响</strong>：用于强制格式截断（如遇到 <code class="inline-code">\n\n</code>、<code class="inline-code">###</code> 停止）</li>
+<li><strong>推荐设置</strong>：结构化输出时设置明确分隔符</li>
+</ul>
+
+<h5>参数 7：frequency_penalty</h5>
+<ul>
+<li><strong>含义</strong>：按 token 在文本中已出现的<strong>次数</strong>降低其再次出现的概率</li>
+<li><strong>类型</strong>：float</li>
+<li><strong>默认值</strong>：<code class="inline-code">0</code></li>
+<li><strong>取值范围</strong>：<code class="inline-code">-2.0 ~ 2.0</code></li>
+<li><strong>对结果的影响</strong>：正值抑制复读，过大导致语句生硬、代词错乱；负值鼓励重复</li>
+<li><strong>推荐设置</strong>：长文生成防复读 <code class="inline-code">0.3~0.8</code>；一般对话 <code class="inline-code">0</code></li>
+</ul>
+
+<h5>参数 8：presence_penalty</h5>
+<ul>
+<li><strong>含义</strong>：按 token <strong>是否已出现</strong>（而非次数）降低其概率，鼓励引入新话题</li>
+<li><strong>类型</strong>：float</li>
+<li><strong>默认值</strong>：<code class="inline-code">0</code></li>
+<li><strong>取值范围</strong>：<code class="inline-code">-2.0 ~ 2.0</code></li>
+<li><strong>对结果的影响</strong>：正值促使模型谈论新内容，过大导致跑题</li>
+<li><strong>推荐设置</strong>：头脑风暴 <code class="inline-code">0.3~0.6</code>；精确任务 <code class="inline-code">0</code></li>
+</ul>
+
+<h5>参数 9：logprobs / top_logprobs</h5>
+<ul>
+<li><strong>含义</strong>：是否返回输出 token 的对数概率，以及返回前多少个候选的对数概率</li>
+<li><strong>类型</strong>：bool / int</li>
+<li><strong>默认值</strong>：<code class="inline-code">false</code> / <code class="inline-code">0</code></li>
+<li><strong>取值范围</strong>：top_logprobs <code class="inline-code">0 ~ 20</code></li>
+<li><strong>对结果的影响</strong>：开启后可计算置信度、做分类打分、检测幻觉风险</li>
+<li><strong>推荐设置</strong>：需要置信度评估时 <code class="inline-code">logprobs=true, top_logprobs=5</code></li>
+</ul>
+
+<h5>参数 10：seed</h5>
+<ul>
+<li><strong>含义</strong>：随机种子，尽力保证可复现</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：随机</li>
+<li><strong>取值范围</strong>：任意整数</li>
+<li><strong>对结果的影响</strong>：相同 seed + 相同参数可提高一致性，但官方声明"尽力而为"，不保证完全复现</li>
+<li><strong>推荐设置</strong>：需要回归测试/评测时固定 seed</li>
+</ul>
+
+<h5>参数 11：logit_bias</h5>
+<ul>
+<li><strong>含义</strong>：对指定 token 的 logit 加偏置</li>
+<li><strong>类型</strong>：<code class="inline-code">dict[token_id, -100~100]</code></li>
+<li><strong>默认值</strong>：无</li>
+<li><strong>取值范围</strong>：-100（禁止）~ 100（强制）</li>
+<li><strong>对结果的影响</strong>：可禁止某些词（如敏感词）或强制输出特定格式 token</li>
+<li><strong>推荐设置</strong>：结构化输出禁词、强制 JSON 关键字时使用</li>
+</ul>
+
+<h5>参数 12：stream</h5>
+<ul>
+<li><strong>含义</strong>：是否以流式（SSE）逐 token 返回</li>
+<li><strong>类型</strong>：bool</li>
+<li><strong>默认值</strong>：<code class="inline-code">false</code></li>
+<li><strong>取值范围</strong>：true/false</li>
+<li><strong>对结果的影响</strong>：改善首字延迟与交互体验；不改变内容本身</li>
+<li><strong>推荐设置</strong>：对话、长文生成开启；批量离线任务关闭</li>
+</ul>
+
+<h5>参数 13：response_format</h5>
+<ul>
+<li><strong>含义</strong>：指定输出格式，如 <code class="inline-code">json_object</code> 或 <code class="inline-code">json_schema</code></li>
+<li><strong>类型</strong>：object</li>
+<li><strong>默认值</strong>：text</li>
+<li><strong>取值范围</strong>：<code class="inline-code">text</code> / <code class="inline-code">json_object</code> / <code class="inline-code">json_schema</code></li>
+<li><strong>对结果的影响</strong>：确保输出可被解析；仍需提示词配合说明 schema</li>
+<li><strong>推荐设置</strong>：需要机器解析时用 <code class="inline-code">json_schema</code> 严格模式</li>
+</ul>
+
+<h4>代码示例</h4>
+
+<p><pre class="code-block"><code class="language-python"># 导入官方 SDK（pip install openai）
+from openai import OpenAI
+
+# 初始化客户端，自动读取环境变量 OPENAI_API_KEY
+client = OpenAI()
+
+response = client.chat.completions.create(
+    model=&quot;gpt-4o-mini&quot;,                 # 指定模型，不同型号能力/价格不同
+    messages=[                           # 对话消息列表，按 role 区分
+        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;你是严谨的技术助手。&quot;},  # 系统提示，设定行为
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;用一句话解释什么是因果自注意力。&quot;},  # 用户问题
+    ],
+    temperature=0.3,                     # 低温度：更确定、更保守
+    top_p=0.9,                           # nucleus 采样，丢弃尾部低概率 token
+    max_tokens=256,                      # 最多生成 256 个 token
+    frequency_penalty=0.2,               # 轻微抑制重复
+    presence_penalty=0.0,                # 不额外鼓励新话题
+    n=1,                                 # 只生成 1 个候选
+    stop=[&quot;\n\n&quot;],                       # 遇到空行提前停止（可选）
+    logprobs=True,                       # 返回输出 token 的对数概率
+    top_logprobs=3,                      # 每个位置返回前 3 个候选概率
+    seed=42,                             # 固定种子，尽力可复现
+    stream=False,                        # 非流式，一次性返回
+)
+
+# 取出第一个候选
+choice = response.choices[0]
+print(choice.message.content)            # 打印生成文本
+print(&quot;finish_reason:&quot;, choice.finish_reason)  # stop / length / content_filter
+# 打印首个 token 的 top-3 候选概率（用于置信度分析）
+if choice.logprobs:
+    for cand in choice.logprobs.content[0].top_logprobs:
+        print(cand.token, cand.logprob)
+
+
+# ---------- 流式生成示例 ----------
+stream = client.chat.completions.create(
+    model=&quot;gpt-4o-mini&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;写一段 100 字的自我介绍&quot;}],
+    temperature=0.7,
+    max_tokens=200,
+    stream=True,                          # 开启流式
+)
+for chunk in stream:                      # 逐块接收
+    delta = chunk.choices[0].delta       # 增量内容
+    if delta.content:                     # 有文本才输出
+        print(delta.content, end=&quot;&quot;, flush=True)</code></pre></p>
+
+<h4>复杂度分析</h4>
+
+<p><strong>推理时间复杂度</strong>（单次前向）：</p>
+<ul>
+<li>自注意力：序列长 $ L $、隐藏维度 $ d $，单层 $ O(L^2 d) $（因需计算 $ L\times L $ 注意力矩阵）</li>
+<li>FFN：单层 $ O(L d^2) $</li>
+<li>总：$ O(N_{\text{layer}}(L^2 d + L d^2)) $，长序列时注意力项主导</li>
+</ul>
+
+<p><strong>生成阶段（KV Cache）</strong>：</p>
+<ul>
+<li>每生成一个 token，只需对"新 token"做注意力，键值缓存复用历史，单步 $ O(L d) $ 而非 $ O(L^2 d) $</li>
+<li>生成 $ T $ 个 token 总成本约 $ O(T \cdot N_{\text{layer}} \cdot L d) $</li>
+</ul>
+
+<p><strong>空间复杂度</strong>：</p>
+<ul>
+<li>权重参数：$ O(N_{\text{param}}) $，GPT-3 级约数百 GB（fp16）</li>
+<li>KV Cache：$ O(N_{\text{layer}} \cdot L \cdot d \cdot 2) $，长上下文时显存瓶颈</li>
+</ul>
+
+<p><strong>采样开销</strong>：softmax + top-k/top-p 为 $ O(|V| \log |V|) $（排序），相对前向可忽略。</p>
+
+<h4>应用场景</h4>
+
+<ul>
+<li><strong>对话助手 / 客服</strong>：低 temperature 保证稳定准确</li>
+<li><strong>代码生成与补全</strong>：temperature 0~0.2，配合 stop 截断</li>
+<li><strong>文本摘要、翻译、抽取</strong>：确定性输出优先</li>
+<li><strong>创意写作 / 营销文案</strong>：提高 temperature 与 presence_penalty</li>
+<li><strong>结构化数据生成</strong>：response_format=json_schema 严格模式</li>
+<li><strong>置信度打分 / 幻觉检测</strong>：logprobs 分析</li>
+<li><strong>批量数据标注</strong>：n=1、固定 seed、流式关闭以控成本</li>
+</ul>
+
+<h4>参考文档</h4>
+
+<ul>
+<li><a href="http://finance.sina.com.cn/wm/2026-06-05/doc-iniakrwk8193402.shtml" target="_blank" class="ref-link">OpenAI API 参数完全入门手册</a></li>
+<li><a href="https://download.csdn.net/blog/column/12680697/145308029" target="_blank" class="ref-link">OpenAI 常用参数详解（max_tokens、temperature、top_p、penalty、stream）</a></li>
+<li><a href="https://blog.csdn.net/xxue345678/article/details/149443957" target="_blank" class="ref-link">主流大模型 API 参数详解（GPT/Claude/Gemini）</a></li>
+<li><a href="https://www.cnblogs.com/aifrontiers/p/19868963" target="_blank" class="ref-link">LLM 核心参数配置指南</a></li>
+<li><a href="https://arxiv.org/abs/1706.03762" target="_blank" class="ref-link">Attention Is All You Need (Vaswani et al., 2017)</a></li>
+</ul>
+
+<hr>
+
+<h3>思维链 Chain-of-Thought</h3>
+
+<p><strong>类别</strong>：大模型推理 | <strong>难度</strong>：中等</p>
+
+<h4>算法简介</h4>
+
+<p>思维链（Chain-of-Thought, CoT）由 Wei 等人于 2022 年在论文《Chain-of-Thought Prompting Elicits Reasoning in Large Language Models》中提出。它发现：<strong>让大模型在给出最终答案前，先"写出中间推理步骤"，可以显著提升其在算术、常识、符号推理等复杂任务上的准确率</strong>。</p>
+
+<p>CoT 的本质不是训练，而是一种<strong>提示（prompting）技巧</strong>：通过在 few-shot 示例中展示"问题 → 推理过程 → 答案"的范式，或在零样本时加一句"Let's think step by step"，诱导模型展开多步推理。其背后机理是：自回归模型每生成一个 token 都要进行一次前向计算，<strong>显式的中间步骤为后续 token 提供了额外的"计算预算"和上下文信息</strong>，把原本需要一步完成的复杂映射拆成多个简单映射。</p>
+
+<p>CoT 演化出多个变体：</p>
+<ul>
+<li><strong>Few-shot CoT</strong>：给几个带推理链的示例</li>
+<li><strong>Zero-shot CoT</strong>：仅加"逐步思考"触发语</li>
+<li><strong>Self-Consistency（自一致性）</strong>：采样多条推理路径，对最终答案投票</li>
+<li><strong>Least-to-Most / Tree-of-Thought（ToT）</strong>：把问题分解或做树搜索</li>
+<li><strong>Program-of-Thought（PoT）</strong>：让模型写代码而非自然语言推理</li>
+</ul>
+
+<p>CoT 的收益具有<strong>涌现性（emergence）</strong>：模型规模越大（通常 >100B）效果越明显，小模型上甚至可能有害。</p>
+
+<h4>原理示意图</h4>
+
+<p><div class="algo-image"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Chain_of_thought_prompting.png/640px-Chain_of_thought_prompting.png" alt="Chain-of-Thought 提示范式对比"><div class="image-caption">Chain-of-Thought 提示范式对比</div></div></p>
+
+<p><div class="algo-image"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 900 440" font-family="sans-serif">
+  <rect width="900" height="440" fill="#1e293b" rx="12"/>
+  <text x="450" y="30" text-anchor="middle" fill="#818cf8" font-size="16" font-weight="600">Chain-of-Thought：直接作答 vs 逐步推理</text>
+
+  <defs>
+    <marker id="a3" markerWidth="9" markerHeight="7" refX="5" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#6366f1"/>
+    </marker>
+  </defs>
+
+  <!-- 左：标准提示 -->
+  <rect x="40" y="55" width="380" height="360" rx="10" fill="#0f172a" stroke="#f97316"/>
+  <text x="230" y="82" text-anchor="middle" fill="#f97316" font-size="14" font-weight="600">Standard Prompting（直接作答）</text>
+
+  <rect x="70" y="100" width="320" height="50" rx="6" fill="#334155" stroke="#475569"/>
+  <text x="90" y="130" fill="#e2e8f0" font-size="12">Q: 小明有 5 个苹果，又买了 3 个，吃了 2 个，还剩几个？</text>
+
+  <line x1="230" y1="150" x2="230" y2="190" stroke="#6366f1" stroke-width="2" marker-end="url(#a3)"/>
+
+  <rect x="70" y="195" width="320" height="55" rx="6" fill="#1f2937" stroke="#475569"/>
+  <text x="90" y="220" fill="#94a3b8" font-size="12">模型（黑箱一步映射）</text>
+  <text x="90" y="240" fill="#94a3b8" font-size="12">问题 → 答案（易错）</text>
+
+  <line x1="230" y1="250" x2="230" y2="290" stroke="#6366f1" stroke-width="2" marker-end="url(#a3)"/>
+
+  <rect x="70" y="295" width="320" height="50" rx="6" fill="#331010" stroke="#ef4444"/>
+  <text x="230" y="325" text-anchor="middle" fill="#f87171" font-size="13">A: 6（可能算错）✗</text>
+  <text x="230" y="380" text-anchor="middle" fill="#94a3b8" font-size="11">复杂计算挤在一次前向中</text>
+
+  <!-- 右：CoT -->
+  <rect x="460" y="55" width="400" height="360" rx="10" fill="#0f172a" stroke="#22c55e"/>
+  <text x="660" y="82" text-anchor="middle" fill="#22c55e" font-size="14" font-weight="600">Chain-of-Thought（逐步推理）</text>
+
+  <rect x="490" y="100" width="340" height="44" rx="6" fill="#334155" stroke="#475569"/>
+  <text x="510" y="127" fill="#e2e8f0" font-size="12">Q: 同样的问题…</text>
+
+  <line x1="660" y1="144" x2="660" y2="170" stroke="#6366f1" stroke-width="2" marker-end="url(#a3)"/>
+
+  <rect x="490" y="175" width="340" height="42" rx="6" fill="#1f2937" stroke="#22c55e"/>
+  <text x="510" y="201" fill="#a7f3d0" font-size="12">Step 1：初始 5 个 → 5</text>
+  <line x1="660" y1="217" x2="660" y2="235" stroke="#6366f1" stroke-width="2" marker-end="url(#a3)"/>
+  <rect x="490" y="240" width="340" height="42" rx="6" fill="#1f2937" stroke="#22c55e"/>
+  <text x="510" y="266" fill="#a7f3d0" font-size="12">Step 2：又买 3 个 → 5+3=8</text>
+  <line x1="660" y1="282" x2="660" y2="300" stroke="#6366f1" stroke-width="2" marker-end="url(#a3)"/>
+  <rect x="490" y="305" width="340" height="42" rx="6" fill="#1f2937" stroke="#22c55e"/>
+  <text x="510" y="331" fill="#a7f3d0" font-size="12">Step 3：吃 2 个 → 8-2=6</text>
+
+  <rect x="490" y="358" width="340" height="44" rx="6" fill="#052e16" stroke="#22c55e"/>
+  <text x="660" y="386" text-anchor="middle" fill="#4ade80" font-size="13">Answer：6 ✓</text>
+
+  <!-- 底部说明 -->
+  <text x="450" y="435" text-anchor="middle" fill="#94a3b8" font-size="11">多步显式推理 = 给模型更多"计算预算"，降低单步映射难度</text>
+</svg></div></p>
+
+<h4>数学公式</h4>
+
+<p><strong>1. 语言模型的分解式生成</strong></p>
+
+<p>标准生成把答案 $ a $ 的条件概率建模为：</p>
+
+<div class="math-block">$$ P(a \mid x) = \prod_{t=1}^{|a|} P(a_t \mid x, a_{<t}) $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ x $：输入问题</li>
+<li>$ a $：输出答案 token 序列，$ a_t $ 为第 $ t $ 个 token</li>
+<li>分解表明：输出越长、中间 token 越多，模型可"利用"的计算步骤就越多</li>
+</ul>
+
+<p><strong>2. CoT 引入推理链后的联合分布</strong></p>
+
+<p>将答案概率写为对推理链 $ r $ 的边际化：</p>
+
+<div class="math-block">$$ P(a \mid x) = \sum_{r} P(a \mid x, r)\, P(r \mid x) $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ r $：中间推理链（reasoning chain），如 "5+3=8, 8-2=6"</li>
+<li>$ P(r\mid x) $：给定问题生成某条推理链的概率</li>
+<li>$ P(a\mid x,r) $：在推理链条件下给出答案的概率</li>
+<li>若存在某条 $ r $ 使 $ P(a\mid x,r) $ 远高于 $ P(a\mid x) $，则边际化后整体提升——这是 CoT 有效的概率论解释</li>
+</ul>
+
+<p><strong>3. Self-Consistency 投票</strong></p>
+
+<p>采样 $ K $ 条独立推理链 $ \{r_1,\dots,r_K\} $，取出现次数最多的答案：</p>
+
+<div class="math-block">$$ \hat{a} = \arg\max_{a} \sum_{k=1}^{K} \mathbb{1}\big[\,\text{Ans}(r_k) = a\,\big] $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ K $：采样路径数（<code class="inline-code">num_samples</code>）</li>
+<li>$ \text{Ans}(r_k) $：第 $ k $ 条推理链得出的最终答案</li>
+<li>$ \mathbb{1}[\cdot] $：指示函数，条件成立为 1</li>
+<li>该式即"多数投票"，用多路径降低单路径错误</li>
+</ul>
+
+<p><strong>4. 采样温度对多样性的作用</strong></p>
+
+<div class="math-block">$$ r_k \sim P(\cdot \mid x; T) $$</div>
+
+<p><strong>变量解释</strong>：$ T $ 为采样温度，Self-Consistency 通常用 $ T>0 $（如 0.7）以获得多样化推理路径，避免所有路径完全相同。</p>
+
+<h4>核心要点</h4>
+
+<ul>
+<li><strong>CoT 是提示技巧，不是训练</strong>：不改权重，只改输入结构</li>
+<li><strong>Few-shot CoT 要示例带推理链</strong>：只给答案不给过程无效</li>
+<li><strong>Zero-shot CoT 一句话触发</strong>："Let's think step by step"</li>
+<li><strong>Self-Consistency 用投票换准确率</strong>：多条路径多数表决，成本线性上升</li>
+<li><strong>规模涌现</strong>：CoT 收益随模型增大而显现，小模型可能无益甚至有害</li>
+<li><strong>推理链要"忠实"</strong>：模型写出的链未必是真实计算过程，需警惕"看似合理实则错误"</li>
+</ul>
+
+<h4>技术细节与参数详解</h4>
+
+<h5>参数 1：mode（CoT 模式）</h5>
+<ul>
+<li><strong>含义</strong>：采用哪种 CoT 形式</li>
+<li><strong>类型</strong>：enum</li>
+<li><strong>默认值</strong>：<code class="inline-code">few_shot</code></li>
+<li><strong>取值范围</strong>：<code class="inline-code">zero_shot</code> / <code class="inline-code">few_shot</code> / <code class="inline-code">self_consistency</code> / <code class="inline-code">tree_of_thought</code></li>
+<li><strong>对结果的影响</strong>：zero-shot 实现最简单但增益有限；few-shot 效果稳定；self-consistency 准确率最高但成本 ×K；ToT 适合需要搜索的难题</li>
+<li><strong>推荐设置</strong>：无标注数据用 zero-shot；追求准确率用 few-shot + self-consistency</li>
+</ul>
+
+<h5>参数 2：num_examples（few-shot 示例数 k）</h5>
+<ul>
+<li><strong>含义</strong>：提示中提供的"问题-推理链-答案"示例数量</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：原论文常用 <code class="inline-code">8</code></li>
+<li><strong>取值范围</strong>：<code class="inline-code">0 ~ 数十</code>（受上下文长度限制）</li>
+<li><strong>对结果的影响</strong>：k 太少格式学不稳；k 太多占用上下文且边际收益递减；示例质量比数量更重要</li>
+<li><strong>推荐设置</strong>：<code class="inline-code">4~8</code>，且示例应覆盖目标推理类型（算术/逻辑/多跳）</li>
+</ul>
+
+<h5>参数 3：trigger_phrase（零样本触发语）</h5>
+<ul>
+<li><strong>含义</strong>：诱导模型逐步推理的提示句</li>
+<li><strong>类型</strong>：string</li>
+<li><strong>默认值</strong>：<code class="inline-code">"Let's think step by step."</code></li>
+<li><strong>取值范围</strong>：任意自然语言，如"请一步一步分析"、"先列条件再计算"</li>
+<li><strong>对结果的影响</strong>：触发语措辞会明显影响效果，中文任务建议用中文触发语</li>
+<li><strong>推荐设置</strong>：中文任务用"让我们一步一步地思考"；数值题可加"先列式计算，再给答案"</li>
+</ul>
+
+<h5>参数 4：num_samples（Self-Consistency 采样路径数 K）</h5>
+<ul>
+<li><strong>含义</strong>：独立采样的推理链条数</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：<code class="inline-code">1</code>（即普通 CoT）</li>
+<li><strong>取值范围</strong>：<code class="inline-code">1 ~ 40+</code></li>
+<li><strong>对结果的影响</strong>：K 增大准确率单调上升但收益递减；K 从 1 到 5 提升最明显，之后趋缓；成本线性增长</li>
+<li><strong>推荐设置</strong>：<code class="inline-code">5~20</code>；对成本敏感用 5，对准确率优先用 20~40</li>
+</ul>
+
+<h5>参数 5：temperature（推理链采样温度）</h5>
+<ul>
+<li><strong>含义</strong>：生成推理链时的采样温度</li>
+<li><strong>类型</strong>：float</li>
+<li><strong>默认值</strong>：Self-Consistency 中常用 <code class="inline-code">0.7</code></li>
+<li><strong>取值范围</strong>：<code class="inline-code">0 ~ 1.5</code></li>
+<li><strong>对结果的影响</strong>：太低（0）所有路径相同、失去投票意义；太高（>1.2）推理链质量下降</li>
+<li><strong>推荐设置</strong>：<code class="inline-code">0.5~0.8</code></li>
+</ul>
+
+<h5>参数 6：answer_extractor（答案抽取规则）</h5>
+<ul>
+<li><strong>含义</strong>：从推理链文本中提取最终答案的规则（正则/关键词）</li>
+<li><strong>类型</strong>：函数 / 正则表达式</li>
+<li><strong>默认值</strong>：匹配 <code class="inline-code">"答案是："</code> 后的内容</li>
+<li><strong>取值范围</strong>：任意抽取逻辑</li>
+<li><strong>对结果的影响</strong>：抽取错误会让投票统计失真，尤其格式不统一时问题严重</li>
+<li><strong>推荐设置</strong>：提示中强制要求"最后一行输出 <code class="inline-code">答案：X</code>"，再用正则 <code class="inline-code">答案[：:]\s*(.+)</code> 提取</li>
+</ul>
+
+<h5>参数 7：stop（停止符）</h5>
+<ul>
+<li><strong>含义</strong>：推理链结束的截断标记</li>
+<li><strong>类型</strong>：string / string[]</li>
+<li><strong>默认值</strong>：无</li>
+<li><strong>取值范围</strong>：如 <code class="inline-code">"\n答案："</code>、<code class="inline-code">"####"</code></li>
+<li><strong>对结果的影响</strong>：可防止模型在给出答案后继续"编"更多步骤</li>
+<li><strong>推荐设置</strong>：与 answer_extractor 配合，使用统一分隔符</li>
+</ul>
+
+<h4>代码示例</h4>
+
+<p><pre class="code-block"><code class="language-python"># 导入正则与官方 SDK
+import re
+from collections import Counter
+from openai import OpenAI
+
+client = OpenAI()                              # 初始化客户端
+
+# ---------- 构造 few-shot CoT 提示 ----------
+FEW_SHOT = &quot;&quot;&quot;                # 示例块：每个示例都带完整推理链
+Q: 小明有 5 个苹果，又买了 3 个，吃了 2 个，还剩几个？
+A: 初始 5 个，又买 3 个，5+3=8；吃了 2 个，8-2=6。所以答案是：6
+
+Q: 一个班 40 人，60% 是女生，女生中有 1/4 戴眼镜，戴眼镜的女生多少人？
+A: 女生人数 40×0.6=24；戴眼镜女生 24×0.25=6。所以答案是：6
+&quot;&quot;&quot;                            # 保持&quot;条件→计算→结论&quot;的固定范式
+
+def build_prompt(question: str) -&gt; str:
+    &quot;&quot;&quot;把示例和当前问题拼成完整提示&quot;&quot;&quot;
+    return FEW_SHOT + f&quot;\nQ: {question}\nA: 让我们一步一步地思考。&quot;   # 触发语放最后
+
+
+# ---------- 单条 CoT ----------
+def cot_answer(question: str) -&gt; str:
+    &quot;&quot;&quot;普通 CoT：一次采样，返回答案与推理链&quot;&quot;&quot;
+    resp = client.chat.completions.create(
+        model=&quot;gpt-4o-mini&quot;,                  # 模型
+        messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: build_prompt(question)}],  # 提示
+        temperature=0.0,                      # 单条 CoT 用低温，减少随机
+        max_tokens=400,                       # 给推理链足够长度
+        stop=[&quot;\nQ:&quot;],                        # 防止模型接着编下一题
+    )
+    text = resp.choices[0].message.content # 取出生成文本
+    return text
+
+
+# ---------- Self-Consistency ----------
+def extract_answer(text: str) -&gt; str:
+    &quot;&quot;&quot;从推理链末尾抽取答案，统一格式便于投票&quot;&quot;&quot;
+    m = re.findall(r&quot;答案[：:]\s*([^\n。]+)&quot;, text)   # 匹配所有&quot;答案：X&quot;
+    return m[-1].strip() if m else text.strip()[-20:]  # 取最后一个，兜底截尾
+
+
+def self_consistency(question: str, k: int = 5) -&gt; tuple[str, Counter]:
+    &quot;&quot;&quot;采样 k 条推理链，多数投票&quot;&quot;&quot;
+    answers = []                              # 收集每条链的答案
+    for _ in range(k):                        # 采样 k 次
+        resp = client.chat.completions.create(
+            model=&quot;gpt-4o-mini&quot;,
+            messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: build_prompt(question)}],
+            temperature=0.7,                  # 温度&gt;0 保证路径多样
+            top_p=0.95,                       # 轻微截断尾部
+            max_tokens=400,
+        )
+        text = resp.choices[0].message.content
+        answers.append(extract_answer(text))  # 抽取答案
+    votes = Counter(answers)                  # 统计各答案出现次数
+    best = votes.most_common(1)[0][0]         # 票数最多的答案
+    return best, votes                        # 返回最终答案与投票分布
+
+
+if __name__ == &quot;__main__&quot;:
+    q = &quot;一箱牛奶 24 盒，喝了 1/3，又买了 5 盒，现在多少盒？&quot;
+    ans, votes = self_consistency(q, k=5)     # 5 条路径投票
+    print(&quot;最终答案:&quot;, ans)                    # 打印结果
+    print(&quot;投票分布:&quot;, votes)                   # 查看各答案票数</code></pre></p>
+
+<h4>复杂度分析</h4>
+
+<p><strong>时间复杂度</strong>：</p>
+<ul>
+<li>单条 CoT：生成推理链长度 $ L_r $ 与答案 $ L_a $，成本 $ O((L_r+L_a)\cdot C_{\text{per-token}}) $</li>
+<li>相比直接作答（仅 $ L_a $），多出 $ O(L_r) $ 的生成开销，通常 $ L_r \gg L_a $（数倍到数十倍）</li>
+<li>Self-Consistency：$ O(K \cdot (L_r+L_a)) $，线性放大 K 倍</li>
+<li>ToT/搜索类：$ O(b^d) $，$ b $ 为分支因子、$ d $ 为深度，指数级</li>
+</ul>
+
+<p><strong>空间复杂度</strong>：</p>
+<ul>
+<li>提示上下文：few-shot 示例占用 $ O(k \cdot L_{\text{demo}}) $</li>
+<li>推理链缓存：Self-Consistency 需存 K 条链，$ O(K \cdot L_r) $</li>
+</ul>
+
+<p><strong>权衡</strong>：CoT 用"更多 token 计算"换"更高准确率"，本质是把推理时的算力转化为性能（test-time compute scaling）。</p>
+
+<h4>应用场景</h4>
+
+<ul>
+<li><strong>数学应用题</strong>：GSM8K、数学竞赛题，CoT 提升显著</li>
+<li><strong>多跳问答</strong>：需要串联多个事实的问答</li>
+<li><strong>逻辑推理 / 谜题</strong>：数独、逻辑推演</li>
+<li><strong>代码调试推理</strong>：先分析报错原因再给修复</li>
+<li><strong>医疗 / 法律推理</strong>：需要给出推理依据的场景（但需注意可解释性≠正确性）</li>
+<li><strong>Agent 规划</strong>：把任务分解为子步骤</li>
+<li><strong>数据标注与评测</strong>：用 Self-Consistency 提高标注一致性</li>
+</ul>
+
+<h4>参考文档</h4>
+
+<ul>
+<li><a href="https://arxiv.org/abs/2201.11903" target="_blank" class="ref-link">Chain-of-Thought Prompting Elicits Reasoning in LLMs (Wei et al., 2022)</a></li>
+<li><a href="https://arxiv.org/abs/2203.11171" target="_blank" class="ref-link">Self-Consistency Improves Chain of Thought Reasoning (Wang et al., 2022)</a></li>
+<li><a href="https://www.cnblogs.com/bonelee/p/17406692.html" target="_blank" class="ref-link">大模型思维链技术原理（博客园）</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/644756445" target="_blank" class="ref-link">思维链定义原理详解、Zero-shot CoT、Few-shot CoT（知乎）</a></li>
+<li><a href="https://blog.csdn.net/m0_56255097/article/details/143865341" target="_blank" class="ref-link">17 种 Prompt Engineering 方法大集合（CSDN）</a></li>
+</ul>
+
+<blockquote>
+<p>AI生成</p>
+</blockquote>
+
+  </div>
+  <div class="footer">
+    <p>由 TeleAgent · 每日算法推送 技能自动生成 | 2026-12-01 09:53</p>
+  </div>
+</div>
+</body>
+</html>
