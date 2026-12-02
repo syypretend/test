@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>大模型技术速递 — 2026年12月02日</title>
+<style>
+:root{
+  --bg:#0b0e14; --card:#141926; --card2:#1a2133;
+  --text:#e8ecf5; --dim:#96a0b5; --accent:#5b8cff; --accent2:#8b5cf6;
+  --green:#2dd4a7; --star:#ffb84d; --border:rgba(255,255,255,.07);
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:linear-gradient(170deg,#0a0d14 0%,#0d1424 45%,#0b111d 100%);
+  color:var(--text);line-height:1.8;font-size:15px;
+  -webkit-font-smoothing:antialiased;min-height:100vh;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 48px}
+
+/* 头部 */
+header.hero{
+  text-align:center;padding:36px 16px 26px;
+  background:radial-gradient(120% 140% at 50% 0%,rgba(91,140,255,.18) 0%,rgba(124,92,246,.08) 45%,transparent 75%);
+  border-bottom:1px solid var(--border);
+}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(91,140,255,.14);
+  border:1px solid rgba(91,140,255,.32);padding:5px 14px;border-radius:999px;
+  font-size:12px;font-weight:600;letter-spacing:1px;color:#9dc2ff;margin-bottom:16px}
+h1.title{font-size:clamp(20px,5vw,27px);font-weight:800;letter-spacing:.5px;
+  background:linear-gradient(120deg,#fff,#a8c8ff);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;margin-bottom:6px}
+.date{color:#96a9c0;font-size:14px;margin-bottom:20px}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.stat{flex:1;max-width:130px;background:rgba(255,255,255,.04);border:1px solid var(--border);
+  border-radius:12px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:22px;font-weight:800;color:var(--accent)}
+.stat.imp b{color:var(--star)} .stat.nor b{color:var(--green)}
+.stat span{font-size:11px;color:var(--dim)}
+
+/* 正文 */
+.content{padding:20px 6px 0}
+.update-intro{background:linear-gradient(135deg,rgba(91,140,255,.1),rgba(124,92,246,.07));
+  border:1px solid rgba(91,140,255,.22);border-left:3px solid var(--accent);
+  border-radius:10px;padding:10px 14px;font-size:13px;color:var(--dim);margin-bottom:24px}
+.update-intro p{margin:0}
+
+/* 章节标题 */
+.section-title{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:800;
+  margin:34px 0 16px;padding-bottom:9px;border-bottom:2px solid rgba(91,140,255,.28)}
+.sec-icon{font-size:17px}
+
+/* 重要动态条目 */
+.imp-item{background:var(--card2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:16px 16px 14px;margin-bottom:16px;
+  box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.imp-item h3{font-size:15.5px;font-weight:700;line-height:1.5;margin-bottom:8px;color:#f0f4ff}
+.imp-item p{color:var(--text);font-size:14px;margin:7px 0}
+.imp-item strong{color:#cfe0ff;font-weight:600}
+.imp-item ul,.imp-item ol{padding-left:20px;margin:6px 0}
+.imp-item li{margin:4px 0;font-size:13.8px;color:var(--text)}
+.imp-item li::marker{color:var(--accent)}
+
+/* 常规动态卡片 */
+.cat-title{font-size:14.5px;font-weight:700;color:#b9c8e8;margin:22px 0 10px;
+  padding-left:10px;border-left:3px solid var(--accent2)}
+.norm-item{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:11px 13px;margin-bottom:9px;font-size:13.8px;color:var(--dim);
+  transition:transform .15s,border-color .15s}
+.norm-item:hover{transform:translateX(3px);border-color:rgba(91,140,255,.4)}
+.norm-item strong{color:var(--text);font-weight:600}
+.norm-item a{color:var(--accent);text-decoration:none;font-size:12.8px;word-break:break-all}
+.norm-item a:hover{text-decoration:underline}
+.norm-item p{margin:0}
+
+/* 表格 */
+.data-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;border-radius:10px;overflow:hidden}
+.data-table th{background:rgba(91,140,255,.16);padding:9px 10px;text-align:left;font-weight:600;color:#d3e2ff}
+.data-table td{padding:8px 10px;border-top:1px solid var(--border);background:rgba(255,255,255,.03)}
+.data-table tr:hover td{background:rgba(91,140,255,.06)}
+
+/* 引用/链接块 */
+.toc{border-left:3px solid var(--accent2);border-radius:0 10px 10px 0;
+  padding:10px 14px;margin:12px 0;background:rgba(255,255,255,.03);color:var(--dim);font-size:13.5px}
+.toc p{margin:0}
+.toc a{color:var(--accent);word-break:break-all}
+
+/* 代码 */
+pre{background:#0d1119;border:1px solid var(--border);border-radius:10px;padding:13px;overflow-x:auto;font-size:12.5px;margin:10px 0}
+code{font-family:"SF Mono",Consolas,"Courier New",monospace;font-size:12.5px}
+h4{font-size:14px;margin:14px 0 6px;color:#cfdbef}
+p{margin:8px 0}
+hr{border:none;border-top:1px solid var(--border);margin:24px 0}
+strong{color:#dbe6ff}
+ul,ol{padding-left:20px;margin:6px 0}
+
+/* 页脚 */
+footer{text-align:center;margin-top:36px;padding:22px 10px 6px;border-top:1px solid var(--border);
+  color:var(--dim);font-size:12.5px}
+footer p{margin:3px 0}
+
+@media(max-width:480px){
+  body{font-size:14px}
+  header.hero{padding:26px 14px 20px}
+  .stats{gap:8px}
+  .stat{max-width:110px}
+  .section-title{font-size:17px}
+  .imp-item{padding:13px 12px 11px}
+  .data-table{font-size:12px}
+  .data-table th,.data-table td{padding:7px 8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <header class="hero">
+      <div class="badge">🤖 LLM TECH DAILY</div>
+      <h1 class="title">大模型技术速递</h1>
+      <p class="date">2026年12月02日</p>
+      <div class="stats">
+        <div class="stat"><b>23</b><span>收录动态</span></div>
+        <div class="stat imp"><b>4</b><span>★ 重要</span></div>
+        <div class="stat nor"><b>19</b><span>· 常规</span></div>
+      </div>
+    </header>
+    
+<div class="content">
+<h1>🤖 大模型技术速递 — 2026年12月02日</h1>
+<div class="update-intro">
+<p>今日共收录 23 条动态，其中 ★重要 4 条，·常规 19 条。
+覆盖窗口：2026-11-25 至 2026-12-02。本周主线是「开放权重 + 自研芯片」的软硬一体打法（亚马逊 Ergo、英伟达 Nemotron 4、微软 MAI 全家桶）与「推理成本」的工程化收敛（KV 压缩、模型路由、缓存计费）。</p>
+</div>
+<hr>
+<div class="section-title"><span class="sec-icon">★</span> 重要动态</div>
+
+<div class="imp-item">
+<h3>1. 亚马逊首发开放权重模型 Ergo：1.1T 总参 / 55B 激活，配 Trainium3SR 把解码拉到 2200 token/s</h3>
+<p>当地时间 12 月 1 日，AWS 在拉斯维加斯 re:Invent 上发布公司史上第一个自研开放权重模型 <strong>Amazon Ergo</strong>，同场推出专为解码设计的推理芯片 <strong>Trainium3SR</strong>，并提前放出 Trainium4 路线图。这是一次典型的「模型—芯片—云平台」三件套捆绑：模型权重放到 Hugging Face 供免费下载与商用修改，托管版本跑在自家 Bedrock 与 Trainium3 上，价格压到每百万 token 输入 1 美元、输出 3 美元。</p>
+<p><strong>技术要点：</strong></p>
+<ul>
+<li><strong>架构</strong>：稀疏 MoE Transformer，总参数 1.1 万亿、每 token 激活约 550 亿，上下文窗口 100 万 token，定位是「智能体编程 + 专业办公」而非通用聊天。</li>
+<li><strong>权重开放度</strong>：不是「仅研究可用」的半开放许可，允许修改并整合进商业产品；这一点被 AWS 高层明确表述为「客户越来越希望拿到美国本土开发的开放权重模型」。</li>
+<li><strong>软硬协同</strong>：Ergo 主跑在 Trainium3 上，标准配置输出约 400 token/s；Turbo 模式交由 Trainium3SR 处理——该芯片用片上 SRAM 承担解码阶段的权重驻留，减少对外部 HBM 的往返依赖，输出速度提升到 2200 token/s。</li>
+<li><strong>路线图</strong>：Trainium4 被描述为算力可达现款约 10 倍，2027 年推进；Trainium3SR 目前是有限预览。</li>
+</ul>
+<p><strong>关键数据：</strong></p>
+<table class="data-table">
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+<th>对照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总参数 / 激活参数</td>
+<td>1.1T / 55B</td>
+<td>稀疏 MoE</td>
+</tr>
+<tr>
+<td>上下文窗口</td>
+<td>1M token</td>
+<td>—</td>
+</tr>
+<tr>
+<td>输出速度（标准 / Turbo）</td>
+<td>400 / 2200 token·s⁻¹</td>
+<td>约 5 倍</td>
+</tr>
+<tr>
+<td>Bedrock 价格（输入 / 输出）</td>
+<td>$1 / $3 每百万 token</td>
+<td>低于同级闭源</td>
+</tr>
+<tr>
+<td>编程基准</td>
+<td>7 项均列美国开放权重模型第一</td>
+<td>AWS 自述</td>
+</tr>
+<tr>
+<td>推理利润率（第三方测算）</td>
+<td>73.5%（Trainium3 + vLLM，跑 GLM-5.3）</td>
+<td>GB300 + SGLang 为 53%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>影响分析：</strong></p>
+<p>第一，开放权重赛道正式变成「四强 + 一巨头」：中国阵营（Qwen、Kimi、DeepSeek、GLM）之外，Meta、英伟达、Mistral、Thinking Machines 之外，多了亚马逊这个自带云与芯片的玩家。它的差异化不在榜单顶点，而在「训练—推理—计费」闭环：模型可以亏，算力与云账单不能亏，这也是 SemiAnalysis 给出 73.5% 推理利润率的意义——卖 token 比拼的是每 token 的毛利结构。</p>
+<p>第二，1M 上下文 + MoE + 低成本解码的组合，指向的是「长时程 Agent」这一 workload：上下文越长，KV 与权重带宽越吃紧，把解码搬到 SRAM 上正是针对这一点。对国内做私有化部署的团队，Trainium 生态仍是空白区，但「预填充与解码分离、按阶段选硬件」的架构思路可以直接借鉴。</p>
+<p><strong>局限与待验证点：</strong> 榜单成绩均为 AWS 自述，缺少第三方独立复现；「美国开放权重第一」的说法把中国模型排除在比较之外，实际横向位置需看 OpenRouter 等真实流量侧数据；权重许可的具体条款（商用规模上限、蒸馏限制）尚未见到完整文本。</p>
+<blockquote class="toc">
+<p>来源：<a href="https://finance.eastmoney.com/a/202612023944896767.html" target="_blank" rel="noopener">东方财富·亚马逊加码 AI 全栈布局</a>、<a href="https://tech.ifeng.com/c/8yW9OHecj0A" target="_blank" rel="noopener">凤凰网科技·Ergo 与 Trainium3SR</a>、<a href="https://baike.baidu.com/item/Trainium3SR/69938092" target="_blank" rel="noopener">百度百科·Trainium3SR</a>、<a href="https://baijiahao.baidu.com/s?id=1883250925675955838&amp;wfr=spider&amp;for=pc" target="_blank" rel="noopener">快科技·Trainium3 推理利润率 73.5%</a></p>
+</blockquote>
+</div>
+<div class="imp-item">
+<h3>2. CompilerKV（NeurIPS 2026）：只留 1.56% 的 KV 缓存，128K 长文仍拿 73 分，解码吞吐 2.45 倍</h3>
+<p>长上下文推理的显存瓶颈已经被量化得很清楚：7B 模型在 128K 上下文下，光 KV Cache 就可能吃掉 100 GB 以上。中科院自动化所、电子科大、港中大（深圳）、天津大学与北科大联合提出的 <strong>CompilerKV</strong> 换了个思路——不再「在线逐条判断哪些 token 重要」，而是承认「重要性判断本身是可以离线编译的架构先验」，把决策压成两张不到 100 KB 的查找表。</p>
+<p><strong>技术要点：</strong></p>
+<ul>
+<li><strong>核心洞察</strong>：单条 prompt 是「错误的统计单元」。注意力头的功能可靠性在单条输入内信噪比极低，但跨 prompt 极稳定——在 arXiv+PubMed 与 ShareGPT+UltraChat 两套语料上独立统计各头可靠性排名，Spearman 相关系数达 ρ=0.90。哪些头负责长程检索、哪些只管局部窗口，是模型自带的先验，不该在线上逐条重算。</li>
+<li><strong>三件套</strong>：① 无参数的稳定 token 效用（观测窗口内聚合注意力质量，用 Value 范数归一化，压掉瞬时毛刺）；② 离线编译的头异构表（约 5 万条校准语料 + CQL 正则化离线奖励回归，逐层逐头输出可靠性权重）；③ 风险自适应阈值查找表（以层、注意力熵、局部困惑度、层预算为索引，O(1) 查表动态调阈值）。</li>
+<li><strong>GQA 细节</strong>：权重索引刻意保留在更细的 Query Head 粒度，层内用加权最大池化汇总——同组内只要有一个负责长程检索的 query head 认为某 token 关键，就能「一票否决」局部头的平均化倾向。</li>
+<li><strong>工程落地</strong>：不改底层解码算子，只在 Prefill/Decode 交界做一次 KV 槽位重映射，把选中的 512 个物理块拷进紧凑空间，逻辑长度（32,768）与物理长度（512）解耦，因此天然兼容 SGLang 的分页内存引擎。</li>
+</ul>
+<p><strong>实验结果（32K 上下文、每层仅留 512 token，即 1.56%）：</strong></p>
+<table class="data-table">
+<thead>
+<tr>
+<th>指标</th>
+<th>CompilerKV</th>
+<th>对照</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LongBench 平均（4 个 7B/8B 基座）</td>
+<td>42.31</td>
+<td>FullKV 42.14；最强 Prefill-only 基线 +1.67 分</td>
+<td>压缩后反超全缓存</td>
+</tr>
+<tr>
+<td>Qwen3-8B @512 预算</td>
+<td>49.67</td>
+<td>FullKV 49.46；最佳压缩基线 48.93</td>
+<td>—</td>
+</tr>
+<tr>
+<td>128K RULER</td>
+<td>≈73</td>
+<td>SnapKV 38；FullKV 79</td>
+<td>同比例外推</td>
+</tr>
+<tr>
+<td>32K NIAH 检索准确率</td>
+<td>0.89</td>
+<td>SnapKV 0.42</td>
+<td>2.1 倍</td>
+</tr>
+<tr>
+<td>32K 输入 + 8K 输出吞吐</td>
+<td>28.50 token/s</td>
+<td>FullKV 11.65 token/s</td>
+<td>2.45 倍</td>
+</tr>
+<tr>
+<td>Batch-16 @32K</td>
+<td>正常服务（吞吐最高 4.4×）</td>
+<td>FullKV 直接 OOM</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>代价与收益：</strong> 单卡 A100-80GB 上，8B 模型全流程离线编译约 20 GPU 小时，72B 约 169 GPU 小时；其中 96% 以上是冻结前向收集统计量，真正拟合不到 3 小时。按 2.45 倍吞吐算，连续服务数天即可回本。编译产物还具备跨模型迁移性：同族迁移仅掉 0.3–0.4 分，跨族平均掉 0.4–0.8 分。</p>
+<p><strong>影响分析：</strong> 这篇工作的价值不在「又一个压缩方法」，而在把「哪些动态启发式其实是对固定先验的重复低效估算」这句话讲透了。同一逻辑可以外推到推测解码的 draft 长度、批调度策略、甚至路由阈值——凡是「本该离线沉淀、却在线上逐条重算」的决策，都值得重新审一遍成本。对做推理服务的人来说，&lt;100 KB 的静态表 + 不改算子的接入方式，落地成本远低于重训一个压缩器。</p>
+<p><strong>局限：</strong> 评测集中在 LongBench / RULER / NIAH 这类「检索型」长文任务，对需要跨段落做多跳数值推理的场景证据偏少；压缩比例固定 1.56% 的外推是否在 256K 以上仍成立，论文未给出。</p>
+<blockquote class="toc">
+<p>论文：CompilerKV: Risk-Adaptive KV Cache Compression via Offline Experience Compilation（arXiv: 2602.08686）
+代码：<a href="https://github.com/Chengzhi-W/CompilerKV" target="_blank" rel="noopener">Chengzhi-W/CompilerKV</a>
+解读：<a href="http://finance.sina.com.cn/roll/2026-11-26/doc-inizzsip3785136.shtml" target="_blank" rel="noopener">机器之心·新浪财经转载</a></p>
+</blockquote>
+</div>
+<div class="imp-item">
+<h3>3. Google DeepMind 开源 CellGemma：把细胞写成「基因句子」，在计算机里先筛一遍药</h3>
+<p>12 月 1 日，DeepMind 发布开源模型 <strong>CellGemma</strong>，基于 Gemma 4 E4B 架构，用超过 <strong>5.64 亿个细胞状态</strong>训练，能预测细胞对小分子药物、免疫信号蛋白、CRISPR 基因编辑以及真实患者肿瘤数据的反应。它的定位不是聊天，而是「虚拟实验台」：先在模型里跑上百万次模拟，只把最有希望的候选送进湿实验。</p>
+<p><strong>技术要点：</strong></p>
+<ul>
+<li><strong>表示方式</strong>：给近 2 万个基因各配一个专用 token，把细胞的表达谱表示成一个有序的「基因句子」，于是细胞状态预测变成序列建模问题，直接复用 Gemma 的架构与训练栈。</li>
+<li><strong>能力边界</strong>：小分子扰动、细胞因子/免疫信号扰动、CRISPR 敲除、患者来源肿瘤样本四类输入；输出是扰动后的表达状态，可用于虚拟筛选与机制假设生成。</li>
+<li><strong>评测</strong>：在 32 项基准中，CellGemma 是唯一全部超过「群体平均水平」的模型（即每个任务都不低于各模型均值），这是多任务泛化能力的直接证据。</li>
+<li><strong>落地成本</strong>：Apache 2.0 许可，单张工作站级 GPU 可跑，小团队与高校实验室可直接上手。</li>
+</ul>
+<p><strong>实验链路（论文中的闭环示例）：</strong></p>
+<table class="data-table">
+<thead>
+<tr>
+<th>环节</th>
+<th>规模 / 结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>虚拟筛选空间</td>
+<td>近 2 万个基因 × 1.5 万种药物</td>
+</tr>
+<tr>
+<td>模拟次数</td>
+<td>上百万次</td>
+</tr>
+<tr>
+<td>目标</td>
+<td>找到能提升肿瘤细胞 GPNMB 表达的化合物</td>
+</tr>
+<tr>
+<td>湿实验验证</td>
+<td>甲状腺癌细胞中，先用候选药物预处理，原本对 CAR-T 不敏感的肿瘤细胞可被清除</td>
+</tr>
+</tbody>
+</table>
+<p><strong>影响分析：</strong> 这类「基础模型 + 领域 tokenizer」的范式正在科研场景快速复制：把领域对象编码成模型能读的序列，再用领域数据做大规模预训练，最后用少量湿实验闭合环路。它的经济意义在于把「试错成本」从试剂和时间转移到算力——对小团队尤其关键。对国内做行业模型的团队，可迁移的经验是「专用 token 化 + 多任务统一评测 + 单卡可跑」这套工程取舍，而不是去拼参数。</p>
+<p><strong>局限与待验证点：</strong> 官方模型卡明确标注「仅供研究、不得用于临床决策」；验证停留在细胞系层面，离动物实验与临床还有很长距离；GPNMB 这一靶点的成功不能简单外推为「模型能筛出好药」，更准确的说法是「模型能缩小候选集」。</p>
+<blockquote class="toc">
+<p>来源：<a href="https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/" target="_blank" rel="noopener">Google DeepMind 官方博客</a>、<a href="https://post.smzdm.com/p/ak8o02mk/" target="_blank" rel="noopener">今日 AI 圈动态汇总（含解读）</a></p>
+</blockquote>
+</div>
+<div class="imp-item">
+<h3>4. Hugging Face《2026 年秋季开源现状报告》：中国模型占住人气榜，开放与闭源的差距缩到 2–5 个月</h3>
+<p>12 月 1 日，Hugging Face 发布半年一度的《2026 年秋季开源现状报告》。这份报告之所以重要，是因为它第一次用平台级流量数据把「开源追赶到什么程度」量化出来：领先开放模型在部分基准上追平顶尖闭源模型的时间差已压缩到 <strong>2 至 5 个月</strong>，部分场景成本只有后者的<strong>十分之一</strong>。</p>
+<p><strong>关键数据：</strong></p>
+<table class="data-table">
+<thead>
+<tr>
+<th>维度</th>
+<th>数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台规模</td>
+<td>300 万+ 公开模型、100 万数据集、150 万 Spaces；2026 前 10 个月新增约 200 万仓库</td>
+</tr>
+<tr>
+<td>人气纪录</td>
+<td>Qwen3.8-27B 发布首月 1.3 万赞，创平台最快涨赞纪录，不到三个月近 1.9 万；千问衍生模型超 17 万个</td>
+</tr>
+<tr>
+<td>设计能力</td>
+<td>Design Arena 单轮 HTML 设计：GLM-5.2 超过 Claude Fable 5；输出价 4.4 vs 50 美元/百万 token</td>
+</tr>
+<tr>
+<td>软件工程</td>
+<td>统一 Agent 框架下 DeepSWE：GLM-5.3 与 Kimi K3 均 69%，Claude Fable 5 为 70%，领先模型 74%；平均任务成本 3.99 vs 13.41 美元</td>
+</tr>
+<tr>
+<td>科研短板</td>
+<td>Terminal-Bench-Science：DeepSeek V4.1 Flash 13%，GPT-6 Astra 63%，多数开放模型不足 10%</td>
+</tr>
+<tr>
+<td>Agent 化</td>
+<td>9 月每 7 个新增仓库约 1 个由带 Agent 标识的客户端创建；Spaces 从 4 月 3000 增至 9 月 6500</td>
+</tr>
+<tr>
+<td>具身数据</td>
+<td>机器人数据集一年增长 15 倍，跃居平台第二大数据类型；近 30 天下载前二为智元 AgiBotWorld2026 与北大 Open-HumanWAM-50K，均超 90 万次</td>
+</tr>
+<tr>
+<td>硬件格局</td>
+<td>约一半头部模型未披露训练硬件；英伟达对应模型占 41.6%（6 月为 40.8%）</td>
+</tr>
+<tr>
+<td>学术侧</td>
+<td>NeurIPS/ICLR/ICML 最近一届论文中，仅用开放权重模型的论文数量是用闭源模型的 3 倍</td>
+</tr>
+</tbody>
+</table>
+<p><strong>三个值得记住的判断：</strong></p>
+<p>其一，「开源落后闭源两年」的旧叙事已经失效。差距现在是 2–5 个月，而且是在编程、网页设计这类高价值任务上；成本差一个数量级意味着很多企业场景的性价比拐点已经过了——不是「能不能用」，而是「用哪个更划得来」。</p>
+<p>其二，开源生态的重心正在从「模型权重」转向「Agent 运行时」。每 7 个新仓库 1 个由 Agent 客户端创建、MCP 与 Skills 相关 Spaces 占比从 3% 升到 20%，说明分发单元正在从权重变成技能包。这与本周 GitHub 周榜 15 席中 13 席是 Agent 项目互为印证。</p>
+<p>其三，科研场景仍是开放模型的结构性短板（13% vs 63%）。这不是参数量问题，而是长时程工具调用与领域数据配比问题——也解释了为什么 DeepMind 用 CellGemma 这种「开源小模型 + 领域数据」而非通用大模型去打科研。</p>
+<p><strong>局限：</strong> 报告数据由平台自述，人气（点赞）与真实使用量不完全等价；「2–5 个月」取自 AI World 综合排行榜，不同任务差异极大；成本对比未计入自建推理的运维与折旧。</p>
+<blockquote class="toc">
+<p>来源：<a href="https://fund.eastmoney.com/a/202612013943628464.html" target="_blank" rel="noopener">凤凰网科技·HF 秋季开源报告（东方财富转载）</a>、<a href="https://tech.ifeng.com/c/8yWJvO8WCNS" target="_blank" rel="noopener">IT之家·机器人数据集跃居第二</a></p>
+</blockquote>
+</div><div class="section-title"><span class="sec-icon">📋</span> 常规动态</div>
+<div class="cat-title">模型发布</div>
+<div class="norm-item"><strong>微软 Ignite 2026 一次上 7 款「专才」模型</strong> — 5 款新模型/升级 + 2 款进展：MAI Code 2 与 Code 2 Flash 分工「啃硬骨头 / 日常缝补」，官方称 Code 2 综合成绩约为 GPT-6.1 Sol 的 98%、成本约 40%，对 Claude Opus 5.5 约为 96%、成本约 5%；MAI Cyber 2 Flash 做漏洞检测，单项成本不到 GPT-6 Astra 的 2%；另有首个实时语音到语音模型 MAI Realtime1、转录模型 MAI Transcribe2（已承接 Dragon Copilot 全部医患对话转录）、图像编辑榜第一的 MAI Image2.7，以及只做「派活」的 Decision-1.1（决策指数 68 分，Copilot 路由速度提升两倍以上，4000+ 客户在用）。信号很明确：不比谁的模型最强，比谁让企业用得起。<a href="http://mp.weixin.qq.com/s?__biz=MzU0ODExNTc5MQ==&amp;mid=2247611362&amp;idx=1&amp;sn=b246b4dc74ee92fe0100a1fb7f545e0e&amp;chksm=fa6f5cb0a98a8cdd0397abc70679a58c540ec83adc3976f306f44a866e0b5fcb63f0f3a83cd6&amp;scene=27" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>百度开源文心 Unlimited SVG：3B 总参 / 0.5B 激活，图片一键转可编辑矢量图</strong> — 基于 DeepSeek-OCR 构建，不走扩散拟合像素，而是用坐标、线条与色值把图片「一笔一笔」重绘成 SVG：输入侧把 2048×2048 压成 1024 个视觉 token，解码侧靠 MoE 稀疏激活实时输出 1 万+ token 的矢量图。MIT 许可，支持 Transformers 与 vLLM，普通 PC 可本地跑；色块分明的卡通、图标、户型图、论文示意图效果较好，写实人像与低对比度文字仍弱。<a href="https://post.smzdm.com/p/ak8o02mk/" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>英伟达在 GTC 华盛顿预告 Nemotron 4 开放权重家族</strong> — 与亚马逊 Ergo 同日放出，黄仁勋回归后继续押注开放权重，对冲「英伟达只卖铲子」的叙事；具体规格与许可条款待官方文档。<a href="https://baijiahao.baidu.com/s?id=1883422040437926996&amp;wfr=spider&amp;for=pc" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>汤森路透 12 月上线自研「汤森 1.1」，底座用智谱 GLM + 谷歌开源轻量模型</strong> — 法律与财税科技巨头不走「采购美国商业 API」路线，改为在开源底座上做领域微调，是「行业知识 + 开源权重」的典型组合；对国内法律、财税、客服类行业模型有直接参照意义。<a href="https://www.sohu.com/a/1107094876_122066679" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>我国发布地球大模型引擎 SUICE V0.1</strong> — 11 月 27 日在北京太空数据中心建设推进大会上发布，采用「旁路式接入」：把遥感认知能力做成模块化专家挂到通用大模型框架旁，保留语言推理的同时获得地物分割、目标识别、变化分析能力，实现语言知识与遥感信息双向增强。<a href="http://finance.sina.com.cn/roll/2026-11-28/doc-inkafyfk7435460.shtml" target="_blank" rel="noopener">来源</a></div>
+<div class="cat-title">学术论文</div>
+<div class="norm-item"><strong>When LLM Routers Overpay（NeurIPS 2026）：预算越宽松，路由越爱选贵的</strong> — 南大与港科大发现，RouterBench/MMR-Bench/RouterEval 中分别有 94.7%/93.2%/97.0% 的请求存在「效果相当但价格不同」的候选，而路由器因强模型的整体平均分更高而系统性偏向贵模型；无预算约束下 Jev 1.14 在 79.05% 的请求上出现「质量不降低的过度支付」。提出的 EquiRouter 改为两两比较「谁能带来真实质量提升、谁能同质更便宜」，在四个基准上达到最强单模型质量所需成本再降 8.6%/11.2%/1.3%/10.8%。<a href="https://arxiv.org/abs/2602.03478" target="_blank" rel="noopener">arXiv</a> · <a href="https://github.com/LAMDA-Model-Reuse/EquiRouter" target="_blank" rel="noopener">代码</a> · <a href="https://finance.sina.cn/tech/2026-11-28/detail-inkahkvk4987060.d.html" target="_blank" rel="noopener">解读</a></div>
+<div class="norm-item"><strong>斯坦福团队用 GPT-6 Astra 烧 4 亿 token 推量子引力框架</strong> — 物理学家文卡特萨·钱德拉塞卡兰（同时任职 OpenAI）11 月 25 日在 arXiv 提交一套 4 维时空量子引力数学框架，称调用 GPT-6 Astra 完成核心计算与证明，尝试统一广义相对论与量子力学并解释黑洞熵。无论结论是否成立，「AI 参与理论物理推导」的科研协作模式本身值得跟踪，也再次暴露「模型输出需人工逐条验证」的刚性约束。<a href="http://baijiahao.baidu.com/s?id=1883276406030156168&amp;wfr=spider&amp;for=pc" target="_blank" rel="noopener">来源</a></div>
+<div class="cat-title">技术突破</div>
+<div class="norm-item"><strong>实测：Claude 的 5 分钟缓存 TTL 吃掉编码账单的 23%</strong> — 基于 30 天生产编码流量的分析显示，Claude 编码账单 23.1% 花在停顿后重建过期提示词缓存上，GPT 仅 9.3%，根因是默认 TTL 5 分钟 vs 30 分钟；5–10 分钟的短停顿就吃掉 8%，比所有超过 1 小时的休息加起来还贵——一次 8 分钟停顿可把 0.04 美元的缓存读取变成 1.05 美元的缓存写入。用 <code>max_tokens: 0</code> 的自适应保活 ping 净省约 8–9%。<a href="https://aihot.news/items/anylwn82d8d8m9dmmt9gvrjt9" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>AWS 推出 Quick Docs / Sheets / Slides：Agent 与人共用一个文件</strong> — 不是「在 Word 里塞个聊天框」，而是 Agent 优先架构：Agent 可直接在文件里更新数据、添加或回复批注、留痕编辑，且有独立光标让人看清 AI 正在改哪里；文件可连接邮件、聊天记录、CRM 与数据库。Quick Sheets 计算引擎用 Rust 重写，AWS 称核心部分由 AI Agent 完成；3M、Allianz、BMW、New York Life 等已在使用。<a href="https://finance.sina.com.cn/roll/2026-12-01/doc-inkaqzyh7515444.shtml" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>物原科技 TensorOrbit：一张照片 10 秒生成可交互仿真场景</strong> — 成立 5 个月的团队发布物理世界模拟器，给一张真实照片或第一视角视频即可搭出可反复练手的虚拟考场，而传统仿真器重建同一场景需 3 小时 42 分钟；已完成 100 万个场景转换。具身智能的数据瓶颈正从「采集」转向「生成 + 校验」。<a href="https://zhuanlan.zhihu.com/p/2111114539815249622" target="_blank" rel="noopener">来源</a></div>
+<div class="cat-title">行业新闻</div>
+<div class="norm-item"><strong>OpenAI 今年现金消耗预计 450 亿美元，融资估值反缩水</strong> — The Information 称 2026 年烧钱比年初预期高约 80%，2027 年还要再烧 400 亿；收入预期今年约 350 亿、明年约 1050 亿；但当前以 1.25 万亿美元估值募 200 亿（原计划 1.4 万亿募 300 亿），IPO 推迟到 2027 上半年。「收入涨、估值降、烧钱加速」同时发生，是一级市场重新定价 AI 巨头的明确信号。<a href="https://www.pymnts.com/news/artificial-intelligence/2026/openai-raises-2026-cash-burn-projection-80percent-45-billion-dollars" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>智元机器人两个月内二次融资，估值超 600 亿元</strong> — 本轮数十亿元，股东含国家人工智能产业投资基金、国泰海通、黄浦江资本及正大、鱼跃医疗、复星等产业资本；10 月中旬刚完成 15 亿元、估值约 500 亿，已完成 12 轮。有报道称 2026 上半年营收近 20 亿、出货 9700 台。注意消息源为「知情人士」，公司未官宣；按港交所规则递表后挂牌前完成新融资需满 120 日，上市节奏大概率后延。<a href="https://www.stcn.com/article/detail/4361430.html" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>巴克莱：2026 年至今 AI 相关融资 4620 亿美元，交易进入风险规避阶段</strong> — 报告称本轮调整由信用风险驱动，定价重心从需求端转向融资端，高杠杆新云厂商与数据中心资产受冲击最大；叠加欧央行 11 月 18 日、英央行 11 月 26 日对 AI 融资的金融稳定警示，算力扩张的「钱从哪来」正成为比「卡够不够」更硬的约束。<a href="https://baijiahao.baidu.com/s?id=1883360461910522200&amp;wfr=spider&amp;for=pc" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>B 站推出 AI 开源先锋计划，亿级流量扶持</strong> — 平台侧开始用流量而非现金补贴开源作者，目标是让开源项目在内容社区完成「曝光—反馈—迭代」闭环；对国内开源模型的冷启动是一条新渠道。<a href="https://baijiahao.baidu.com/s?id=1883422040437926996&amp;wfr=spider&amp;for=pc" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>中国牵头的 AI 数据质量标准被欧盟采纳为合规技术参考</strong> — 《人工智能 分析和机器学习的数据质量 第 4 部分：数据质量过程框架》进入欧盟 AI 合规评估参考体系；我国已牵头制定 78 项 AI 国际标准，以 12 种语言对外转化，ISO/IEC AI 领域注册专家近 400 人。注意「技术参考」与「强制标准」是两回事，不宜过度解读。<a href="https://paper.people.com.cn/rmrbhwb/pc/content/202612/01/content_30194113.html" target="_blank" rel="noopener">来源</a></div>
+<div class="cat-title">开源项目</div>
+<div class="norm-item"><strong>GitHub 周榜：15 席中 13 席是 Agent，Skills 生态接管榜单</strong> — 统计截至 11 月 30 日，新增 Star 前三均为 Agent Skills 仓库（last30days-skill +4898、ffmpeg-skill +3016、stitch-skills +2387）；13 个可查仓库累计 40.6 万 Star，许可证全为 Apache-2.0 或 MIT。三个信号：Skills 从「提示词」变成可版本控制、可 <code>npx skills add</code> 的软件；MCP 从协议变成默认配置项，出现「SKILL.md 管怎么想 + MCP tool 管怎么连」的双形态交付；代码评审成为继写作、补全之后的第三主战场。<a href="https://article.juejin.cn/post/7713421043817627682" target="_blank" rel="noopener">榜单解读</a></div>
+<div class="norm-item"><strong>mvanhorn/last30days-skill</strong> — 单周新增 4898 Star 登顶，把「研究一个话题近 30 天的信息」这件事做成完整技能包，支持 Claude Code 插件市场与 <code>npx skills add</code> 两种安装方式；典型「把一件具体的事做完整」而非通用框架。<a href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener">GitHub</a></div>
+<div class="norm-item"><strong>ChromeDevTools/chrome-devtools-mcp</strong> — 累计近 6 万 Star，把 Chrome DevTools 的能力暴露给编码 Agent，让模型能读控制台、抓网络、跑性能面板；MCP 作为「Agent 的外设总线」已进入默认配置阶段。<a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">GitHub</a></div>
+<div class="norm-item"><strong>阿里 open-code-review</strong> — 5 月创建、半年累积 5.7 万 Star，采用「确定性流水线 + LLM Agent」混合架构，内置 NPE、线程安全、XSS、SQL 注入等规则集；与 Anthropic 11 月 23 日的 Claude Ship、人在回路的 plannotator 共同指向「机器先扫一遍、人只看剩下的」。<a href="https://article.juejin.cn/post/7713421043817627682" target="_blank" rel="noopener">榜单解读</a></div>
+<hr>
+<div class="section-title"><span class="sec-icon">📊</span> 本日趋势小结</div>
+<ol>
+<li><strong>开放权重成了巨头的「第二战场」，且必须配芯片</strong>：亚马逊 Ergo + Trainium3SR、英伟达 Nemotron 4、微软 MAI 全家桶同周落地。比的不是榜单顶点，而是每 token 毛利与部署闭环。</li>
+<li><strong>成本优化从「换更小的模型」下沉到「改决策方式」</strong>：CompilerKV 把在线启发式改成离线编译查表（1.56% 缓存换 2.45 倍吞吐），EquiRouter 把「选贵的」纠正为「同质选便宜的」，Claude 缓存 TTL 实测则说明账单浪费常常藏在默认参数里。</li>
+<li><strong>开源生态的分发单元从权重变成技能包</strong>：GitHub 周榜 13/15 是 Agent 项目、HF 每 7 个新仓库 1 个由 Agent 客户端创建，这两组数据互为佐证。</li>
+<li><strong>科研场景是开放模型最明显的短板</strong>（Terminal-Bench-Science 13% vs 63%），也正因如此，DeepMind 选择用「开源小模型 + 领域 tokenizer」的 CellGemma 路线切入，而不是拼通用能力。</li>
+<li><strong>资本侧开始给 AI 重新定价</strong>：OpenAI 烧钱上调 80% 而估值缩水、巴克莱提示信用风险，算力扩张的约束正从供应链转向融资端。</li>
+</ol>
+<hr>
+<p><em>本速递由星辰超级智能体自动生成 | 数据截至 2026-12-02 09:30</em>
+<em>信息来源：arXiv、Hugging Face、GitHub Trending、AWS/Google DeepMind 官方博客、机器之心、凤凰网科技、财联社、新浪财经等</em></p>
+<blockquote class="toc">
+<p>AI生成</p>
+</blockquote>
+</div>
+
+    <footer>
+      <p>本速递由星辰超级智能体自动生成</p>
+      <p>数据截至 2026-12-02 09:30</p>
+      <p>信息来源：arXiv · 机器之心 · 量子位 · IT之家 · 36Kr 等</p>
+    </footer>
+    
+</div>
+</body>
+</html>
