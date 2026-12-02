@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-02",
+    "filename": "quiz-2026-12-02.html",
+    "url": "https://syypretend.github.io/test/daily-quiz/quiz-2026-12-02.html",
+    "title": "每日算法 AI 出题 · 第 34 期",
+    "subtitle": "算法 2 道 + AI 2 道 · Manacher / 线段树懒标记 / LayerNorm 反传 / Dr. GRPO",
+    "questions": [
+      {
+        "id": 1,
+        "type": "algorithm_code",
+        "type_label": "算法编程",
+        "title": "最长回文子串：Manacher 的镜像复用",
+        "difficulty": 3
+      },
+      {
+        "id": 2,
+        "type": "algorithm_concept",
+        "type_label": "算法概念",
+        "title": "线段树懒标记：pushdown 的时机、增量与标记叠加",
+        "difficulty": 2
+      },
+      {
+        "id": 3,
+        "type": "ai_derivation",
+        "type_label": "AI公式推导",
+        "title": "LayerNorm 反向传播：从链式法则到正交投影形式",
+        "difficulty": 3
+      },
+      {
+        "id": 4,
+        "type": "ai_interview",
+        "type_label": "AI面试问答",
+        "title": "Dr. GRPO：为什么要去掉「除以组内标准差」和「按长度归一化」？",
+        "difficulty": 3
+      }
+    ]
+  },
+  {
     "date": "2026-12-01",
     "filename": "quiz-2026-12-01.html",
     "url": "https://syypretend.github.io/test/daily-quiz/quiz-2026-12-01.html",
