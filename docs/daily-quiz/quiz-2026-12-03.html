@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>每日算法 AI 出题 · 2026-12-03</title>
+  <!-- KaTeX 数学公式渲染 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card-bg: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-dim: #8b949e;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --orange: #d29922;
+      --red: #f85149;
+      --purple: #a855f7;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+      line-height: 1.7;
+      padding: 16px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      padding: 24px 0 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .header h1 {
+      font-size: 1.5em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .header .subtitle {
+      color: var(--text-dim);
+      font-size: 0.9em;
+    }
+    .header .date-tag {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 2px 12px;
+      border-radius: 12px;
+      background: var(--border);
+      font-size: 0.8em;
+      color: var(--text-dim);
+    }
+
+    /* 题目卡片 */
+    .question-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .question-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .type-badge {
+      padding: 2px 10px;
+      border-radius: 10px;
+      font-size: 0.75em;
+      color: white;
+      font-weight: 600;
+    }
+    .difficulty { font-size: 0.85em; }
+    .qid-label { color: var(--text-dim); font-size: 0.8em; margin-left: auto; }
+    .question-title {
+      font-size: 1.25em;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .question-body { margin-bottom: 14px; }
+    .question-body code.inline-code {
+      background: var(--border);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+
+    /* 信息块 */
+    .info-block {
+      background: rgba(88,166,255,0.05);
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      margin: 10px 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .info-label {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85em;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .info-block pre {
+      white-space: pre-wrap;
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-size: 0.85em;
+      color: var(--text);
+    }
+
+    /* 示例 */
+    .example-block {
+      background: rgba(63,185,80,0.05);
+      border: 1px solid rgba(63,185,80,0.2);
+      border-radius: 8px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    .example-title {
+      color: var(--green);
+      font-weight: 600;
+      font-size: 0.85em;
+      margin-bottom: 6px;
+    }
+    .example-io {
+      font-family: monospace;
+      font-size: 0.85em;
+      white-space: pre-wrap;
+      margin: 2px 0;
+    }
+    .io-label { color: var(--text-dim); }
+    .example-explanation {
+      color: var(--text-dim);
+      font-size: 0.85em;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* 选项 */
+    .options-container { margin: 12px 0; }
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 14px;
+      margin: 6px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .option-item:hover { border-color: var(--accent); background: rgba(88,166,255,0.05); }
+    .option-item.correct { border-color: var(--green); background: rgba(63,185,80,0.1); }
+    .option-item.wrong { border-color: var(--red); background: rgba(248,81,73,0.1); }
+    .option-item input[type=radio] { accent-color: var(--accent); margin-top: 4px; }
+    .option-letter {
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 20px;
+    }
+    .option-text { flex: 1; font-size: 0.9em; }
+    .option-feedback {
+      margin: 8px 0;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.85em;
+      display: none;
+    }
+    .option-feedback.show { display: block; }
+    .option-feedback.correct {
+      background: rgba(63,185,80,0.1);
+      color: var(--green);
+    }
+    .option-feedback.wrong { background: rgba(248,81,73,0.1); color: var(--red); }
+
+    /* 代码编辑器 */
+    .code-section {
+      margin: 16px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: rgba(88,166,255,0.08);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85em;
+      color: var(--accent);
+    }
+    .editor-wrap {
+      position: relative;
+    }
+    .code-editor {
+      min-height: 180px;
+      max-height: 400px;
+      overflow: auto;
+      padding: 12px;
+      font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre;
+      color: var(--text);
+      background: #0d1117;
+      outline: none;
+      tabs: 4;
+    }
+    .btn-run {
+      background: var(--green);
+      color: white;
+      border: none;
+      padding: 4px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85em;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-run:hover { opacity: 0.85; }
+    .btn-run:disabled { opacity: 0.5; cursor: not-allowed; }
+    .code-result {
+      padding: 12px;
+      background: #0d1117;
+      border-top: 1px solid var(--border);
+      font-family: monospace;
+      font-size: 0.85em;
+      white-space: pre-wrap;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .code-result .test-pass { color: var(--green); }
+    .code-result .test-fail { color: var(--red); }
+    .code-result .stderr { color: var(--orange); }
+
+    /* 显示解析按钮 */
+    .btn-reveal {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 16px;
+      background: transparent;
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      color: var(--text-dim);
+      font-size: 0.95em;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-reveal:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(88,166,255,0.03);
+    }
+    .btn-reveal.loading {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    /* 解析区域 */
+    .solution-section {
+      margin-top: 16px;
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn { from{opacity:0; transform:translateY(10px) } to{opacity:1; transform:translateY(0) } }
+    .solution-divider {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.8em;
+      margin: 16px 0;
+      letter-spacing: 1px;
+    }
+    .answer-highlight {
+      background: rgba(63,185,80,0.1);
+      border: 1px solid var(--green);
+      border-radius: 8px;
+      padding: 10px 16px;
+      margin: 10px 0;
+      font-size: 1.05em;
+      color: var(--green);
+      font-weight: 600;
+    }
+    .solution-block {
+      margin: 14px 0;
+      padding: 14px;
+      background: rgba(255,255,255,0.02);
+      border-radius: 8px;
+    }
+    .solution-block h4 {
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-size: 0.95em;
+    }
+    .solution-block ul.answer-points {
+      padding-left: 20px;
+    }
+    .solution-block ul.answer-points li {
+      margin: 6px 0;
+      font-size: 0.9em;
+    }
+    .code-block {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-size: 0.85em;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--text);
+    }
+    .complexity-tag {
+      display: inline-block;
+      padding: 2px 10px;
+      margin-right: 8px;
+      border-radius: 6px;
+      background: var(--border);
+      font-size: 0.85em;
+      font-family: monospace;
+    }
+    .derivation-content {
+      font-size: 0.9em;
+      line-height: 1.8;
+    }
+
+    /* 运行中加载动画 */
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--text-dim);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* 底部 */
+    .footer {
+      text-align: center;
+      padding: 24px 0;
+      color: var(--text-dim);
+      font-size: 0.8em;
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 8px; }
+      .question-card { padding: 14px; }
+      .question-title { font-size: 1.1em; }
+      .code-editor { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>每日算法 AI 出题</h1>
+  <div class="subtitle">第 37 期 · 算法 2 道 + AI 2 道 · 0-1 Trie / B+ 树索引 / 梯度检查点 / Decoder-only</div>
+  <div class="date-tag">📅 2026-12-03 ｜ 算法 2 道 · AI 2 道</div>
+</div>
+
+<div class="question-card" data-qid="1">
+
+    <div class="question-header">
+      <span class="type-badge" style="background:#3b82f6">算法编程</span>
+      <span class="difficulty">⭐⭐</span>
+      <span class="qid-label">第 1 题</span>
+    </div>
+<h2 class="question-title">最大异或对：0-1 Trie 的高位贪心</h2>
+<div class="question-body">设备管理平台给每台设备分配了一个 32 位非负整数<strong>能力掩码</strong>（第 0～30 位有效）。两台设备的“能力差异度”定义为两个掩码的按位异或值。给定 $n$ 台设备的掩码数组 <code class="inline-code">nums</code>，请找出任意两台设备异或值的最大值。<br>
+<br>
+要求用 <strong>0-1 Trie</strong>（二进制字典树）实现：把所有数按二进制位从高到低插入树中，对每个数尽量沿“相反位”分支查询，使结果的高位尽可能为 1。</div>
+<div class="info-block"><span class="info-label">输入</span><pre>一个整数数组 `nums`，长度 $n \ge 2$。</pre></div>
+<div class="info-block"><span class="info-label">输出</span><pre>一个整数，表示 $\max_{i \ne j}(nums[i] \oplus nums[j])$。</pre></div>
+<div class="example-block">
+<div class="example-title">示例 1</div>
+<pre class="example-io"><span class="io-label">输入：</span>nums = [3, 10, 5, 25, 2, 8]</pre>
+<pre class="example-io"><span class="io-label">输出：</span>28</pre>
+<div class="example-explanation">5 的二进制是 00101，25 是 11001，5 ⊕ 25 = 11100 = 28，为最大值。</div>
+</div>
+<div class="example-block">
+<div class="example-title">示例 2</div>
+<pre class="example-io"><span class="io-label">输入：</span>nums = [0, 0]</pre>
+<pre class="example-io"><span class="io-label">输出：</span>0</pre>
+<div class="example-explanation">只有两个 0，异或结果为 0。</div>
+</div>
+<div class="info-block"><span class="info-label">约束</span><div>$2 \le n \le 2 \times 10^5$；$0 \le nums[i] &lt; 2^{31}$；要求时间复杂度 $O(31n)$，空间复杂度 $O(31n)$。</div></div>
+
+    <div class="code-section">
+      <div class="code-header">
+        <span>🧑‍💻 在线代码编辑器</span>
+        <button class="btn-run" onclick="runCode(1)" id="run_btn_1">▶ 运行</button>
+      </div>
+      <div class="editor-wrap">
+        <div class="code-editor" id="editor_1" contenteditable="true" spellcheck="false">def max_xor(nums):
+    # 提示：把所有数按二进制位从高到低插入 0-1 Trie；
+    # 对每个 x，尽量沿着与当前位相反的分支走，即可让高位尽可能为 1。
+    # 复杂度目标：O(31 * n)
+    pass
+</div>
+      </div>
+      <div class="code-result" id="result_1" style="display:none;"></div>
+      <input type="hidden" id="func_name_1" value="max_xor">
+      <input type="hidden" id="test_cases_1" value='[[[3, 10, 5, 25, 2, 8]], [[0, 0]], [[1, 2]], [[0, 1]], [[5, 5, 5]], [[1, 2, 4, 8, 16]], [[7, 7, 7, 7, 0]], [[1023, 512, 0]], [[1073741824, 1073741823]], [[0, 2147483647]], [[1, 1, 2, 2, 3, 3]], [[1000000000, 999999999]], [[3, 10, 5, 25, 2, 8, 8, 25, 10, 3]], [[269615468, 96021311, 375507089, 666337474, 582036425, 664278447, 183805355, 780969183, 280636686, 200692610, 913439659, 947190420, 323049740, 908373804, 659366306, 375638125, 578253409, 947044654, 282113720, 845881144, 75500934, 846775804, 991175150, 81044681, 967134658, 3982819, 945391566, 357665642, 639900947, 635486496, 540325020, 591912338, 707936029, 562585400, 895908325, 149230659, 258929208, 923617698, 395496626, 235922297, 641627619, 198521028, 699702546, 345797146, 629817533, 606149432, 992535695, 89100125, 162506918, 46605735, 1046497465, 898021489, 238113487, 176855489, 7432926, 472438940, 846699611, 1059277858, 294978268, 479932973, 883185822, 837778972, 343259194, 1063365194, 638078479, 444871136, 163534801, 360189822, 83486932, 278880442, 359696162, 707048689, 446304504, 642207237, 407960965, 442879133, 222988043, 400995303, 44601647, 272614007, 691393029, 466667738, 710677372, 544096897, 842164878, 913182237, 1057102584, 675514702, 387540200, 761489275, 745332507, 525342587, 81595559, 160748046, 1033965342, 90795692, 321231170, 205858763, 741005177, 142223850, 999663958, 118194170, 286218923, 121987312, 651620727, 1056292850, 907388551, 790528180, 536953745, 39184501, 357380055, 52731207, 311786832, 352607488, 694529278, 231917611, 1040556237, 453393841, 631071443, 12735028, 335292677, 100638976, 257729153, 1052114171, 844454346, 630044427, 136299409, 613531197, 374090942, 689315568, 939175221, 663005508, 151343671, 681353550, 1066762272, 22635206, 634762054, 1036494902, 255025073, 1053291354, 217398005, 566003679, 987983909, 424699818, 1028781767, 630666238, 408112820, 599396176, 987849269, 1013976321, 905296106, 144790753, 29990514, 136300878, 461240987, 557373762, 210064081, 697081176, 800880708, 1073685648, 110912003, 11002020, 1014677482, 677028806, 239603462, 692667052, 891934979, 786991870, 1066351605, 110374882, 142803096, 852358397, 150923603, 434336049, 849525130, 267673232, 496174346, 514981493, 614093261, 332462318, 953853194, 380578929, 55491064, 765298534, 186061034, 941731104, 378203350, 396675925, 510273053, 354087062, 955914223, 222243929, 821131969, 957479631, 193239961, 396587487, 1045828464, 980722239, 351322044, 522542338]]]'>
+      <input type="hidden" id="expected_outputs_1" value='[28, 0, 3, 1, 0, 24, 7, 1023, 2147483647, 2147483647, 3, 1023, 28, 1073637523]'>
+    </div>
+
+    <button class="btn-reveal" onclick="revealSolution(1)" id="reveal_btn_1">
+      📖 显示答案与解析
+    </button>
+<div class="solution-section" id="solution_1" style="display:none;">
+<div class="solution-divider">--- 以下为答案与解析 ---</div>
+<div class="solution-block"><h4>💡 解题思路</h4><div>把每个数看成 31 位二进制串，建立 0-1 Trie（根到叶的路径就是一个数的二进制表示）。对每个 $x$ 查询时，从最高位开始：如果当前位是 0，就优先走 1 的分支；如果是 1，就优先走 0 的分支。这样当前位一定能为异或结果贡献 1。若相反分支不存在，只能走相同分支，当前位贡献 0。先查询后插入可避免“自己和自己异或”的干扰（虽然结果为 0 不影响最大值，但语义更清晰）。</div></div>
+<div class="solution-block"><h4>📝 参考代码（python）</h4><pre class="code-block">def max_xor(nums):
+    # 0-1 Trie：每个节点只有 0/1 两个子节点，从第 30 位到第 0 位建树
+    trie = [[-1, -1]]          # trie[node][bit] = 子节点编号，-1 表示不存在
+
+    def insert(x):
+        node = 0
+        for b in range(30, -1, -1):
+            bit = (x &gt;&gt; b) &amp; 1
+            if trie[node][bit] == -1:
+                trie[node][bit] = len(trie)
+                trie.append([-1, -1])
+            node = trie[node][bit]
+
+    def query(x):
+        # 贪心：能走相反位就走，答案当前位记 1；否则只能走相同位
+        node, res = 0, 0
+        for b in range(30, -1, -1):
+            bit = (x &gt;&gt; b) &amp; 1
+            want = bit ^ 1
+            if trie[node][want] != -1:
+                res |= (1 &lt;&lt; b)
+                node = trie[node][want]
+            else:
+                node = trie[node][bit]
+        return res
+
+    ans = 0
+    insert(nums[0])            # 先插入第一个，保证 query 时集合非空
+    for x in nums[1:]:
+        ans = max(ans, query(x))
+        insert(x)              # 查询后再插入，避免自己和自己异或
+    return ans
+</pre></div>
+<div class="solution-block"><h4>⚡ 复杂度分析</h4><div>
+<span class="complexity-tag">时间 O(31n) = O(n)</span>
+<span class="complexity-tag">空间 O(31n)</span>
+</div></div>
+<div class="solution-block"><h4>🎯 考点</h4><div>0-1 Trie 的节点结构；二进制高位贪心的正确性（高位权重 2^b 大于所有低位之和）；查询与插入的顺序；位运算 (x &gt;&gt; b) &amp; 1 与 (1 &lt;&lt; b)。</div></div>
+</div>
+</div>
+<div class="question-card" data-qid="2">
+
+    <div class="question-header">
+      <span class="type-badge" style="background:#10b981">算法概念</span>
+      <span class="difficulty">⭐⭐</span>
+      <span class="qid-label">第 2 题</span>
+    </div>
+<h2 class="question-title">B+ 树为什么成为关系型数据库索引的首选？</h2>
+<div class="question-body">MySQL InnoDB 等关系型数据库通常使用 B+ 树作为索引结构，而不是 B 树、哈希表或 AVL 树。下列关于这一选择的原因，哪一项是<strong>正确</strong>的？</div>
+<div class="options-container">
+
+            <label class="option-item" data-letter="A">
+              <input type="radio" name="quiz_2" value="A" onchange="checkAnswer(2, 'A')">
+              <span class="option-letter">A</span>
+              <span class="option-text">B+ 树的非叶节点只存键、不存数据，扇出更大、树更矮；数据全部在叶子节点且叶子按序用链表相连，等值查询稳定走到叶子，范围查询和排序可顺序扫描，磁盘 IO 次数更少。</span>
+            </label>
+
+            <label class="option-item" data-letter="B">
+              <input type="radio" name="quiz_2" value="B" onchange="checkAnswer(2, 'B')">
+              <span class="option-letter">B</span>
+              <span class="option-text">B+ 树的每个节点都存储完整数据记录，因此点查询可以在内部节点提前命中，单点查询一定优于 B 树。</span>
+            </label>
+
+            <label class="option-item" data-letter="C">
+              <input type="radio" name="quiz_2" value="C" onchange="checkAnswer(2, 'C')">
+              <span class="option-letter">C</span>
+              <span class="option-text">哈希索引既支持等值查询又支持范围查询，且没有哈希冲突；B+ 树只在等值查询上有优势，范围查询必须全表扫描。</span>
+            </label>
+
+            <label class="option-item" data-letter="D">
+              <input type="radio" name="quiz_2" value="D" onchange="checkAnswer(2, 'D')">
+              <span class="option-letter">D</span>
+              <span class="option-text">B+ 树靠旋转维持严格平衡，单条记录的插入和删除代价是 O(1)，因此比 AVL 树更适合写多读少的场景。</span>
+            </label>
+</div>
+<div class="option-feedback" id="feedback_2"></div>
+
+    <button class="btn-reveal" onclick="revealSolution(2)" id="reveal_btn_2">
+      📖 显示答案与解析
+    </button>
+<div class="solution-section" id="solution_2" style="display:none;">
+<div class="solution-divider">--- 以下为答案与解析 ---</div>
+<div class="answer-highlight">✅ 正确答案：A</div>
+<div class="solution-block"><h4>💡 解题思路</h4><div>数据库索引的性能瓶颈是磁盘 IO，核心目标是降低树高、提高单次 IO 的有效信息量。B+ 树非叶节点只存键，同样大小的页能容纳更多分支（扇出大），树高更低；数据集中在叶子并按序链表连接，范围查询只需定位起点后顺序扫描，不必反复回溯。</div></div>
+<div class="solution-block"><h4>🎯 考点</h4><div>磁盘 IO 与页大小；B 树 vs B+ 树（数据位置、扇出、树高）；叶子链表与范围扫描；哈希索引的适用边界；平衡树的旋转 vs B+ 树的分裂合并。</div></div>
+<div class="solution-block"><h4>🔍 逐项分析</h4><ul class="answer-points">
+<li>A 正确：非叶节点不存数据 → 扇出大 → 树矮 → IO 少；叶子有序链表 → 范围查询和 ORDER BY 可顺序扫描，这是 B+ 树相对 B 树的关键优势。</li>
+<li>B 错误：B+ 树的内部节点只存键和子指针，数据只存在叶子；能在内部节点提前命中数据的是 B 树，不是 B+ 树。</li>
+<li>C 错误：哈希索引只适合等值查询，不支持范围查询和排序；且哈希存在冲突，冲突多时性能退化，通常还需回表。</li>
+<li>D 错误：B+ 树通过节点分裂与合并维持平衡，不是 AVL 那种旋转；单条更新代价是 O(log n) 而非 O(1)，且“写多读少”并不是 B+ 树相对 AVL 的主要优势。</li>
+</ul></div>
+</div>
+</div>
+<div class="question-card" data-qid="3">
+
+    <div class="question-header">
+      <span class="type-badge" style="background:#a855f7">AI公式推导</span>
+      <span class="difficulty">⭐⭐⭐</span>
+      <span class="qid-label">第 3 题</span>
+    </div>
+<h2 class="question-title">梯度检查点（activation recomputation）的显存—算力账</h2>
+<div class="question-body">训练深层网络时，反向传播需要用到前向产生的中间激活。标准做法是把所有层的激活都保存在显存中，显存随层数线性增长。<strong>梯度检查点</strong>只保存少量“检查点”，反向时重新计算段内激活。请推导：<br>
+<br>
+1. 全量保存激活的显存与计算量；<br>
+2. 每 $k$ 层设一个检查点时，显存随 $k$ 的变化；<br>
+3. 最优的 $k$ 以及最小显存；<br>
+4. 重算带来的额外计算量上界。<br>
+<br>
+设网络共 $L$ 层，每层激活含 $a$ 个元素，一次前向通过一层的计算代价为 $c$。</div>
+
+    <button class="btn-reveal" onclick="revealSolution(3)" id="reveal_btn_3">
+      📖 显示答案与解析
+    </button>
+<div class="solution-section" id="solution_3" style="display:none;">
+<div class="solution-divider">--- 以下为答案与解析 ---</div>
+<div class="solution-block"><h4>🎯 考点</h4><div>激活显存随层数线性增长；检查点分段后峰值显存 (L/k + k)a；均值不等式/求导得 k*=√L；重算额外前向的上界 1/3；与梯度累积、ZeRO、offload 正交，可叠加使用。</div></div>
+<div class="solution-block"><h4>📐 推导过程</h4><div class="derivation-content"><strong>第一步：全量保存的基线。</strong><br>
+<br>
+前向需要保存每一层的输出激活，显存为<br>
+$$M_{\text{full}} = \sum_{l=1}^{L} a = L a.$$<br>
+<br>
+计算量方面，一次前向经过 $L$ 层，代价为 $Lc$。反向传播每层要做两类矩阵运算：对输入求梯度、对权重求梯度，合计约为前向的 $2$ 倍，即 $2Lc$。因此训练一步的总计算量约为<br>
+$$T_{\text{full}} \approx Lc + 2Lc = 3Lc.$$<br>
+<br>
+<strong>第二步：每 $k$ 层一个检查点。</strong><br>
+<br>
+把网络切成 $n = L/k$ 段，每段只保存段首的激活，共 $n$ 个检查点。反向进入某一段时，从段首开始重新前向计算该段 $k$ 层的激活，因此任意时刻额外需要保留的段内激活最多 $k$ 层。于是峰值显存为<br>
+$$M(k) = \underbrace{\frac{L}{k} a}_{\text{检查点}} + \underbrace{k a}_{\text{当前段重算缓冲}} = \left(\frac{L}{k} + k\right) a.$$<br>
+<br>
+<strong>第三步：求最优分段。</strong><br>
+<br>
+对 $k$ 求导并令其为零：<br>
+$$\frac{dM}{dk} = \left(-\frac{L}{k^2} + 1\right) a = 0 \;\Longrightarrow\; k^{*} = \sqrt{L}.$$<br>
+<br>
+代回得最小显存<br>
+$$M_{\min} = \left(\frac{L}{\sqrt{L}} + \sqrt{L}\right) a = 2\sqrt{L}\, a.$$<br>
+<br>
+与全量保存相比，显存从 $O(L)$ 降到 $O(\sqrt{L})$，约节省 $\frac{L}{2\sqrt{L}} = \frac{\sqrt{L}}{2}$ 倍。例如 $L=80$ 时 $k^{*}\approx 9$，显存从 $80a$ 降到约 $18a$，约省 $4.4$ 倍。<br>
+<br>
+<strong>第四步：重算的额外计算量。</strong><br>
+<br>
+反向时每一段都要重新做一次长度为 $k$ 的前向，共 $n$ 段；若最后一段的激活仍保留、不重算，则额外前向代价为 $(n-1)kc = (L-k)c$。因此总计算量<br>
+$$T_{\text{ckpt}} = 3Lc + (L-k)c = \left(4 - \frac{k}{L}\right)Lc.$$<br>
+<br>
+由于 $k \ge 1$，有 $T_{\text{ckpt}} \le 4Lc$，即额外开销最多为<br>
+$$\frac{4Lc - 3Lc}{3Lc} = \frac{1}{3} \approx 33\%.$$<br>
+<br>
+更一般地，若所有段都重算，则 $T_{\text{ckpt}} = 4Lc$，正好是基线的 $4/3$；若 $n$ 段中保留最后一段，则比值为 $4 - 1/n$，随分段数增加趋近于 $4$。<br>
+<br>
+<strong>第五步：结论。</strong><br>
+<br>
+$$\boxed{M(k)=\left(\frac{L}{k}+k\right)a,\quad k^{*}=\sqrt{L},\quad M_{\min}=2\sqrt{L}a,\quad T_{\text{ckpt}}\le \frac{4}{3}T_{\text{full}}.}$$<br>
+<br>
+实践中还会做<strong>选择性检查点</strong>：只对显存占用最大的部分（如注意力输出、长序列激活）设检查点，或把小激活留在显存、大激活重算，从而在 $\sqrt{L}$ 的框架下进一步降低重算比例。</div></div>
+<div class="solution-block"><h4>🧠 直觉解释</h4><div>用“多算一次前向”换“少存大量中间激活”：显存从线性降为平方根级，代价是计算量最多增加约 1/3，是训练大模型时最常用的显存优化手段之一。</div></div>
+</div>
+</div>
+<div class="question-card" data-qid="4">
+
+    <div class="question-header">
+      <span class="type-badge" style="background:#f59e0b">AI面试问答</span>
+      <span class="difficulty">⭐⭐</span>
+      <span class="qid-label">第 4 题</span>
+    </div>
+<h2 class="question-title">为什么主流大模型几乎都是 Decoder-only？与 Encoder-Decoder、Prefix-LM 如何取舍？</h2>
+<div class="question-body">面试官问：GPT 系列、Llama、Qwen 等主流大模型都采用 Decoder-only 架构。请解释这种选择的原因，并对比 Encoder-Decoder 与 Prefix-LM 的优缺点。</div>
+
+    <button class="btn-reveal" onclick="revealSolution(4)" id="reveal_btn_4">
+      📖 显示答案与解析
+    </button>
+<div class="solution-section" id="solution_4" style="display:none;">
+<div class="solution-divider">--- 以下为答案与解析 ---</div>
+<div class="solution-block"><h4>📌 回答要点</h4><ul class="answer-points">
+<li><strong>训练目标统一且监督信号密集</strong>：Decoder-only 用 next-token prediction，每个位置都提供一个预测目标，普通文本无需额外标注或构造 span；预训练、SFT、RLHF 可以共用同一套自回归目标，工程链路最短。</li>
+<li><strong>推理与工程实现简单</strong>：只有一套因果注意力和一份 KV Cache，没有 Encoder-Decoder 的 cross-attention 额外 KV；自回归生成天然支持流式输出，FlashAttention、连续批处理、PagedAttention 等优化只需针对一种结构实现。</li>
+<li><strong>上下文学习与规模化更顺</strong>：因果注意力让 prompt 和生成共享同一表征空间，in-context learning、指令微调、思维链等能力随规模提升更直接；GPT-3 之后的规模化验证也集中在 Decoder-only 上。</li>
+<li><strong>架构可扩展性强</strong>：MoE、长上下文、多模态、工具调用都可以在同一个 Decoder block 上增量改造，不需要同时维护编码器和解码器两套参数与并行策略。</li>
+<li><strong>Encoder-Decoder 的优势场景仍存在</strong>：翻译、语音识别、摘要等输入输出长度差异大、需要显式源端编码的任务，编码器的双向注意力仍有优势（如 T5、Whisper）；但差距随规模缩小，且训练/推理系统更复杂。</li>
+<li><strong>Prefix-LM 是折中方案</strong>：前缀部分双向、生成部分因果（如 UniLM/GLM 的思路），理论上兼顾理解与生成，但需要自定义 attention mask，训练目标与推理不完全一致，优化器和并行策略不通用，收益不稳定，因此没有成为主流。</li>
+</ul></div>
+<div class="solution-block"><h4>⭐ 加分项</h4><ul class="answer-points">
+<li>能指出 Encoder-only（BERT 类）仍主导判别式任务与检索 embedding：RAG 的向量模型、分类、NER 常用双向编码器，因为它能直接看到完整上下文。</li>
+<li>能说明 Decoder-only 的代价：因果注意力使每个 token 只能看到左侧，某些需要全局理解的任务不如双向编码器；长上下文下 KV Cache 随序列长度线性增长，推理显存压力大。</li>
+<li>能从“单位 FLOPs 的有效学习信号”角度解释：Decoder-only 每 token 的计算路径短、无 cross-attention，同等算力下可训练更多 token；而 Encoder-Decoder 的 encoder 输出只被 decoder 间接使用，监督密度和梯度路径更长。</li>
+<li>能提到 Prefix-LM 的实现细节：用分块 causal mask 让前缀 token 互相可见、后缀 token 只能看前缀和左侧后缀；GLM 早期用空白填充目标，属于这一类折中。</li>
+</ul></div>
+<div class="solution-block"><h4>🔮 追问预测</h4><ul class="answer-points">
+<li>追问“Prefix-LM 到底是什么？”——回答：把序列分成前缀和后缀，前缀内部双向注意力，后缀对前缀全部可见、对后缀左侧可见；可用一个分块 attention mask 实现，代表工作是 UniLM/GLM 早期版本。优点是理解任务不吃亏，缺点是 mask 非标准、训练和推理优化不如纯 causal 通用。</li>
+<li>追问“什么任务 Encoder-Decoder 仍然更好？”——回答：输入输出长度差异大、需要显式对齐的任务，如机器翻译、语音识别、长文档摘要；编码器可双向编码源序列，解码器再交叉注意，T5/Whisper 是代表。</li>
+<li>追问“BERT 为什么不能直接做生成？”——回答：双向注意力让每个位置看到未来 token，破坏自回归因果性；MLM 目标也不是 next-token，且没有 KV Cache 复用的推理路径。</li>
+<li>追问“Decoder-only 的参数量主要花在哪？”——回答：通常 MLP 占约 2/3，注意力占约 1/3（具体随模型设计变化）；embedding 与输出层在词表大时也不可忽视，Llama 类模型常做 weight tying 或调整词表。</li>
+</ul></div>
+</div>
+</div>
+
+<div class="footer">
+  坚持每日练习，积少成多 💪<br>
+  Powered by TeleAgent · daily-algo-ai-quiz
+</div>
+
+<script>
+// ===== Pyodide 隔离执行测试运行器 =====
+const RUNNER_CODE = "\nimport json, traceback, io, contextlib\n\ndef run_tests(user_code, func_name, test_cases, expected):\n    ns = {}\n    user_stdout = io.StringIO()\n    user_error = None\n\n    try:\n        with contextlib.redirect_stdout(user_stdout):\n            exec(user_code, ns)\n    except Exception:\n        user_error = traceback.format_exc()\n\n    user_out = user_stdout.getvalue()\n\n    if user_error:\n        return {\"error\": user_error, \"stdout\": user_out}\n\n    func = ns.get(func_name)\n    if func is None:\n        return {\"error\": \"未找到函数 \" + str(func_name) + \"，请确保代码中定义了该函数\", \"stdout\": user_out}\n\n    test_results = []\n    for i, tc in enumerate(test_cases):\n        try:\n            actual = func(*tc)\n            exp = expected[i]\n            passed = actual == exp\n            test_results.append({\n                \"passed\": passed,\n                \"input\": str(tc),\n                \"expected\": str(exp),\n                \"actual\": str(actual)\n            })\n        except Exception as e:\n            exp = str(expected[i]) if i < len(expected) else \"N/A\"\n            test_results.append({\n                \"passed\": False,\n                \"input\": str(tc),\n                \"expected\": exp,\n                \"actual\": \"Error: \" + str(e)\n            })\n\n    return {\"stdout\": user_out, \"tests\": test_results}\n";
+
+// ===== 显示/隐藏解析 =====
+function revealSolution(qid) {
+  const sol = document.getElementById('solution_' + qid);
+  const btn = document.getElementById('reveal_btn_' + qid);
+  if (sol.style.display === 'none') {
+    sol.style.display = 'block';
+    btn.innerHTML = '📕 收起解析';
+    // 渲染该区域数学公式
+    if (typeof renderMathInElement !== 'undefined') {
+      renderMathInElement(sol, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '$', right: '$', display: false}
+        ]
+      });
+    }
+  } else {
+    sol.style.display = 'none';
+    btn.innerHTML = '📖 显示答案与解析';
+  }
+}
+
+// ===== 选择题作答反馈 =====
+function checkAnswer(qid, selected) {
+  const card = document.querySelector(`[data-qid="${qid}"]`);
+  if (!card) return;
+  const correctAnswer = card.getAttribute('data-correct') || '';
+  // 从全局 quizData 获取
+  const qData = window.__quizData__.questions.find(q => q.id == qid);
+  if (!qData || !qData.correct_answer) return;
+
+  const correct = qData.correct_answer;
+  const feedback = document.getElementById('feedback_' + qid);
+  const options = card.querySelectorAll('.option-item');
+
+  options.forEach(opt => {
+    const letter = opt.getAttribute('data-letter');
+    opt.classList.remove('correct', 'wrong');
+    if (letter === correct) {
+      opt.classList.add('correct');
+    } else if (letter === selected && selected !== correct) {
+      opt.classList.add('wrong');
+    }
+  });
+
+  if (feedback) {
+    feedback.className = 'option-feedback show ' + (selected === correct ? 'correct' : 'wrong');
+    feedback.textContent = selected === correct
+      ? '✅ 回答正确！'
+      : `❌ 正确答案是 ${correct}，再想想？`;
+    feedback.style.display = 'block';
+  }
+}
+
+// ===== Pyodide 代码执行 =====
+let pyodideReady = null;
+let pyodideLoading = false;
+
+function loadPyodideAsync() {
+  if (pyodideReady) return pyodideReady;
+  if (pyodideLoading) return pyodideReady;
+  pyodideLoading = true;
+
+  pyodideReady = new Promise((resolve, reject) => {
+    if (typeof loadPyodide !== 'undefined') {
+      loadPyodide({
+        indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.25.0/full/'
+      }).then(py => {
+        pyodideLoading = false;
+        resolve(py);
+      }).catch(reject);
+    } else {
+      // 动态加载 Pyodide
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js';
+      script.onload = () => {
+        loadPyodide({
+          indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.25.0/full/'
+        }).then(py => {
+          pyodideLoading = false;
+          resolve(py);
+        }).catch(reject);
+      };
+      script.onerror = () => {
+        pyodideLoading = false;
+        reject(new Error('Pyodide 加载失败，请检查网络连接'));
+      };
+      document.head.appendChild(script);
+    }
+  });
+  return pyodideReady;
+}
+
+async function runCode(qid) {
+    const editor = document.getElementById('editor_' + qid);
+    const resultDiv = document.getElementById('result_' + qid);
+    const btn = document.getElementById('run_btn_' + qid);
+    const code = editor.innerText;
+    const funcNameInput = document.getElementById('func_name_' + qid);
+    const funcName = funcNameInput ? funcNameInput.value : 'solve';
+    const tcInput = document.getElementById('test_cases_' + qid);
+    const eoInput = document.getElementById('expected_outputs_' + qid);
+    let testCases = [];
+    let expectedOutputs = [];
+    try {
+        testCases = JSON.parse(tcInput.value || '[]');
+        expectedOutputs = JSON.parse(eoInput.value || '[]');
+    } catch(e) {}
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> 运行中...';
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = '<span style="color:var(--text-dim)">⏳ 正在加载 Python 运行环境...</span>';
+
+    try {
+        const pyodide = await loadPyodideAsync();
+        resultDiv.innerHTML = '<span style="color:var(--text-dim)">⏳ 正在执行代码...</span>';
+
+        // 确保 run_tests 函数只定义一次
+        if (!window.__runner_ready__) {
+            pyodide.runPython(RUNNER_CODE);
+            window.__runner_ready__ = true;
+        }
+
+        // 调用 run_tests 函数，通过返回值获取结果（不依赖 stdout，每次调用独立）
+        const runTests = pyodide.globals.get('run_tests');
+        const pyResult = runTests(code, funcName, testCases, expectedOutputs);
+        // pyResult 是 Python dict，转为 JS 对象
+        const result = pyResult.toJs({dict_converter: Object.fromEntries});
+
+        let resultHtml = '';
+
+        // 显示用户代码标准输出
+        if (result.stdout && result.stdout.trim()) {
+            resultHtml += '<div style="color:var(--text)">📝 标准输出：</div>';
+            resultHtml += '<pre style="color:var(--text);margin:4px 0;">' + escapeHtml(result.stdout) + '</pre>';
+        }
+
+        // 显示错误信息
+        if (result.error) {
+            resultHtml += '<div class="stderr">⚠️ 错误信息：</div>';
+            resultHtml += '<pre class="stderr" style="margin:4px 0;">' + escapeHtml(result.error) + '</pre>';
+        }
+
+        // 显示测试用例结果
+        if (result.tests && result.tests.length > 0) {
+            let allPassed = result.tests.every(t => t.passed);
+            resultHtml += '<div style="margin-top:8px;color:' + (allPassed ? 'var(--green)' : 'var(--accent)') + '">';
+            resultHtml += allPassed ? '🎉 全部通过！' : '🧪 测试用例结果：';
+            resultHtml += '</div>';
+
+            for (let i = 0; i < result.tests.length; i++) {
+                const t = result.tests[i];
+                if (t.passed) {
+                    resultHtml += '<div class="test-pass">✅ 用例 ' + (i+1) + ' 通过</div>';
+                } else {
+                    resultHtml += '<div class="test-fail">❌ 用例 ' + (i+1) + ' 未通过</div>';
+                    resultHtml += '<pre style="color:var(--text-dim);margin:2px 0;">  输入: ' + escapeHtml(t.input) + '\n  期望: ' + escapeHtml(t.expected) + '\n  实际: ' + escapeHtml(t.actual) + '</pre>';
+                }
+            }
+        }
+
+        if (!resultHtml) {
+            resultHtml = '<span style="color:var(--text-dim)">（代码执行完毕，无输出）</span>';
+        }
+
+        resultDiv.innerHTML = resultHtml;
+
+    } catch(e) {
+        resultDiv.innerHTML = '<div class="stderr">❌ ' + escapeHtml(e.message || String(e)) + '</div>';
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '▶ 运行';
+    }
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// Ctrl+Enter 运行代码
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    const focused = document.activeElement;
+    if (focused && focused.classList.contains('code-editor')) {
+      const qid = focused.id.replace('editor_', '');
+      runCode(qid);
+    }
+  }
+});
+
+// Tab 键在编辑器中插入空格
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab' && document.activeElement.classList.contains('code-editor')) {
+    e.preventDefault();
+    document.execCommand('insertText', false, '    ');
+  }
+});
+
+// 将 quiz 数据存入全局变量供选择题使用
+window.__quizData__ = {"date": "2026-12-03", "title": "每日算法 AI 出题", "subtitle": "第 37 期 · 算法 2 道 + AI 2 道 · 0-1 Trie / B+ 树索引 / 梯度检查点 / Decoder-only", "questions": [{"id": 1, "type": "algorithm_code", "type_label": "算法编程", "difficulty": 2, "title": "最大异或对：0-1 Trie 的高位贪心", "description": "设备管理平台给每台设备分配了一个 32 位非负整数**能力掩码**（第 0～30 位有效）。两台设备的“能力差异度”定义为两个掩码的按位异或值。给定 $n$ 台设备的掩码数组 `nums`，请找出任意两台设备异或值的最大值。\n\n要求用 **0-1 Trie**（二进制字典树）实现：把所有数按二进制位从高到低插入树中，对每个数尽量沿“相反位”分支查询，使结果的高位尽可能为 1。", "input_format": "一个整数数组 `nums`，长度 $n \\ge 2$。", "output_format": "一个整数，表示 $\\max_{i \\ne j}(nums[i] \\oplus nums[j])$。", "examples": [{"input": "nums = [3, 10, 5, 25, 2, 8]", "output": "28", "explanation": "5 的二进制是 00101，25 是 11001，5 ⊕ 25 = 11100 = 28，为最大值。"}, {"input": "nums = [0, 0]", "output": "0", "explanation": "只有两个 0，异或结果为 0。"}], "constraints": "$2 \\le n \\le 2 \\times 10^5$；$0 \\le nums[i] < 2^{31}$；要求时间复杂度 $O(31n)$，空间复杂度 $O(31n)$。", "solution": {"approach": "把每个数看成 31 位二进制串，建立 0-1 Trie（根到叶的路径就是一个数的二进制表示）。对每个 $x$ 查询时，从最高位开始：如果当前位是 0，就优先走 1 的分支；如果是 1，就优先走 0 的分支。这样当前位一定能为异或结果贡献 1。若相反分支不存在，只能走相同分支，当前位贡献 0。先查询后插入可避免“自己和自己异或”的干扰（虽然结果为 0 不影响最大值，但语义更清晰）。", "code": "def max_xor(nums):\n    # 0-1 Trie：每个节点只有 0/1 两个子节点，从第 30 位到第 0 位建树\n    trie = [[-1, -1]]          # trie[node][bit] = 子节点编号，-1 表示不存在\n\n    def insert(x):\n        node = 0\n        for b in range(30, -1, -1):\n            bit = (x >> b) & 1\n            if trie[node][bit] == -1:\n                trie[node][bit] = len(trie)\n                trie.append([-1, -1])\n            node = trie[node][bit]\n\n    def query(x):\n        # 贪心：能走相反位就走，答案当前位记 1；否则只能走相同位\n        node, res = 0, 0\n        for b in range(30, -1, -1):\n            bit = (x >> b) & 1\n            want = bit ^ 1\n            if trie[node][want] != -1:\n                res |= (1 << b)\n                node = trie[node][want]\n            else:\n                node = trie[node][bit]\n        return res\n\n    ans = 0\n    insert(nums[0])            # 先插入第一个，保证 query 时集合非空\n    for x in nums[1:]:\n        ans = max(ans, query(x))\n        insert(x)              # 查询后再插入，避免自己和自己异或\n    return ans\n", "starter_code": "def max_xor(nums):\n    # 提示：把所有数按二进制位从高到低插入 0-1 Trie；\n    # 对每个 x，尽量沿着与当前位相反的分支走，即可让高位尽可能为 1。\n    # 复杂度目标：O(31 * n)\n    pass\n", "code_language": "python", "complexity_time": "O(31n) = O(n)", "complexity_space": "O(31n)", "key_points": "0-1 Trie 的节点结构；二进制高位贪心的正确性（高位权重 2^b 大于所有低位之和）；查询与插入的顺序；位运算 (x >> b) & 1 与 (1 << b)。", "test_cases": [[[3, 10, 5, 25, 2, 8]], [[0, 0]], [[1, 2]], [[0, 1]], [[5, 5, 5]], [[1, 2, 4, 8, 16]], [[7, 7, 7, 7, 0]], [[1023, 512, 0]], [[1073741824, 1073741823]], [[0, 2147483647]], [[1, 1, 2, 2, 3, 3]], [[1000000000, 999999999]], [[3, 10, 5, 25, 2, 8, 8, 25, 10, 3]], [[269615468, 96021311, 375507089, 666337474, 582036425, 664278447, 183805355, 780969183, 280636686, 200692610, 913439659, 947190420, 323049740, 908373804, 659366306, 375638125, 578253409, 947044654, 282113720, 845881144, 75500934, 846775804, 991175150, 81044681, 967134658, 3982819, 945391566, 357665642, 639900947, 635486496, 540325020, 591912338, 707936029, 562585400, 895908325, 149230659, 258929208, 923617698, 395496626, 235922297, 641627619, 198521028, 699702546, 345797146, 629817533, 606149432, 992535695, 89100125, 162506918, 46605735, 1046497465, 898021489, 238113487, 176855489, 7432926, 472438940, 846699611, 1059277858, 294978268, 479932973, 883185822, 837778972, 343259194, 1063365194, 638078479, 444871136, 163534801, 360189822, 83486932, 278880442, 359696162, 707048689, 446304504, 642207237, 407960965, 442879133, 222988043, 400995303, 44601647, 272614007, 691393029, 466667738, 710677372, 544096897, 842164878, 913182237, 1057102584, 675514702, 387540200, 761489275, 745332507, 525342587, 81595559, 160748046, 1033965342, 90795692, 321231170, 205858763, 741005177, 142223850, 999663958, 118194170, 286218923, 121987312, 651620727, 1056292850, 907388551, 790528180, 536953745, 39184501, 357380055, 52731207, 311786832, 352607488, 694529278, 231917611, 1040556237, 453393841, 631071443, 12735028, 335292677, 100638976, 257729153, 1052114171, 844454346, 630044427, 136299409, 613531197, 374090942, 689315568, 939175221, 663005508, 151343671, 681353550, 1066762272, 22635206, 634762054, 1036494902, 255025073, 1053291354, 217398005, 566003679, 987983909, 424699818, 1028781767, 630666238, 408112820, 599396176, 987849269, 1013976321, 905296106, 144790753, 29990514, 136300878, 461240987, 557373762, 210064081, 697081176, 800880708, 1073685648, 110912003, 11002020, 1014677482, 677028806, 239603462, 692667052, 891934979, 786991870, 1066351605, 110374882, 142803096, 852358397, 150923603, 434336049, 849525130, 267673232, 496174346, 514981493, 614093261, 332462318, 953853194, 380578929, 55491064, 765298534, 186061034, 941731104, 378203350, 396675925, 510273053, 354087062, 955914223, 222243929, 821131969, 957479631, 193239961, 396587487, 1045828464, 980722239, 351322044, 522542338]]], "expected_outputs": [28, 0, 3, 1, 0, 24, 7, 1023, 2147483647, 2147483647, 3, 1023, 28, 1073637523]}}, {"id": 2, "type": "algorithm_concept", "type_label": "算法概念", "difficulty": 2, "title": "B+ 树为什么成为关系型数据库索引的首选？", "description": "MySQL InnoDB 等关系型数据库通常使用 B+ 树作为索引结构，而不是 B 树、哈希表或 AVL 树。下列关于这一选择的原因，哪一项是**正确**的？", "options": ["B+ 树的非叶节点只存键、不存数据，扇出更大、树更矮；数据全部在叶子节点且叶子按序用链表相连，等值查询稳定走到叶子，范围查询和排序可顺序扫描，磁盘 IO 次数更少。", "B+ 树的每个节点都存储完整数据记录，因此点查询可以在内部节点提前命中，单点查询一定优于 B 树。", "哈希索引既支持等值查询又支持范围查询，且没有哈希冲突；B+ 树只在等值查询上有优势，范围查询必须全表扫描。", "B+ 树靠旋转维持严格平衡，单条记录的插入和删除代价是 O(1)，因此比 AVL 树更适合写多读少的场景。"], "correct_answer": "A", "solution": {"approach": "数据库索引的性能瓶颈是磁盘 IO，核心目标是降低树高、提高单次 IO 的有效信息量。B+ 树非叶节点只存键，同样大小的页能容纳更多分支（扇出大），树高更低；数据集中在叶子并按序链表连接，范围查询只需定位起点后顺序扫描，不必反复回溯。", "option_analysis": ["A 正确：非叶节点不存数据 → 扇出大 → 树矮 → IO 少；叶子有序链表 → 范围查询和 ORDER BY 可顺序扫描，这是 B+ 树相对 B 树的关键优势。", "B 错误：B+ 树的内部节点只存键和子指针，数据只存在叶子；能在内部节点提前命中数据的是 B 树，不是 B+ 树。", "C 错误：哈希索引只适合等值查询，不支持范围查询和排序；且哈希存在冲突，冲突多时性能退化，通常还需回表。", "D 错误：B+ 树通过节点分裂与合并维持平衡，不是 AVL 那种旋转；单条更新代价是 O(log n) 而非 O(1)，且“写多读少”并不是 B+ 树相对 AVL 的主要优势。"], "key_points": "磁盘 IO 与页大小；B 树 vs B+ 树（数据位置、扇出、树高）；叶子链表与范围扫描；哈希索引的适用边界；平衡树的旋转 vs B+ 树的分裂合并。"}}, {"id": 3, "type": "ai_derivation", "type_label": "AI公式推导", "difficulty": 3, "title": "梯度检查点（activation recomputation）的显存—算力账", "description": "训练深层网络时，反向传播需要用到前向产生的中间激活。标准做法是把所有层的激活都保存在显存中，显存随层数线性增长。**梯度检查点**只保存少量“检查点”，反向时重新计算段内激活。请推导：\n\n1. 全量保存激活的显存与计算量；\n2. 每 $k$ 层设一个检查点时，显存随 $k$ 的变化；\n3. 最优的 $k$ 以及最小显存；\n4. 重算带来的额外计算量上界。\n\n设网络共 $L$ 层，每层激活含 $a$ 个元素，一次前向通过一层的计算代价为 $c$。", "solution": {"derivation": "**第一步：全量保存的基线。**\n\n前向需要保存每一层的输出激活，显存为\n$$M_{\\text{full}} = \\sum_{l=1}^{L} a = L a.$$\n\n计算量方面，一次前向经过 $L$ 层，代价为 $Lc$。反向传播每层要做两类矩阵运算：对输入求梯度、对权重求梯度，合计约为前向的 $2$ 倍，即 $2Lc$。因此训练一步的总计算量约为\n$$T_{\\text{full}} \\approx Lc + 2Lc = 3Lc.$$\n\n**第二步：每 $k$ 层一个检查点。**\n\n把网络切成 $n = L/k$ 段，每段只保存段首的激活，共 $n$ 个检查点。反向进入某一段时，从段首开始重新前向计算该段 $k$ 层的激活，因此任意时刻额外需要保留的段内激活最多 $k$ 层。于是峰值显存为\n$$M(k) = \\underbrace{\\frac{L}{k} a}_{\\text{检查点}} + \\underbrace{k a}_{\\text{当前段重算缓冲}} = \\left(\\frac{L}{k} + k\\right) a.$$\n\n**第三步：求最优分段。**\n\n对 $k$ 求导并令其为零：\n$$\\frac{dM}{dk} = \\left(-\\frac{L}{k^2} + 1\\right) a = 0 \\;\\Longrightarrow\\; k^{*} = \\sqrt{L}.$$\n\n代回得最小显存\n$$M_{\\min} = \\left(\\frac{L}{\\sqrt{L}} + \\sqrt{L}\\right) a = 2\\sqrt{L}\\, a.$$\n\n与全量保存相比，显存从 $O(L)$ 降到 $O(\\sqrt{L})$，约节省 $\\frac{L}{2\\sqrt{L}} = \\frac{\\sqrt{L}}{2}$ 倍。例如 $L=80$ 时 $k^{*}\\approx 9$，显存从 $80a$ 降到约 $18a$，约省 $4.4$ 倍。\n\n**第四步：重算的额外计算量。**\n\n反向时每一段都要重新做一次长度为 $k$ 的前向，共 $n$ 段；若最后一段的激活仍保留、不重算，则额外前向代价为 $(n-1)kc = (L-k)c$。因此总计算量\n$$T_{\\text{ckpt}} = 3Lc + (L-k)c = \\left(4 - \\frac{k}{L}\\right)Lc.$$\n\n由于 $k \\ge 1$，有 $T_{\\text{ckpt}} \\le 4Lc$，即额外开销最多为\n$$\\frac{4Lc - 3Lc}{3Lc} = \\frac{1}{3} \\approx 33\\%.$$\n\n更一般地，若所有段都重算，则 $T_{\\text{ckpt}} = 4Lc$，正好是基线的 $4/3$；若 $n$ 段中保留最后一段，则比值为 $4 - 1/n$，随分段数增加趋近于 $4$。\n\n**第五步：结论。**\n\n$$\\boxed{M(k)=\\left(\\frac{L}{k}+k\\right)a,\\quad k^{*}=\\sqrt{L},\\quad M_{\\min}=2\\sqrt{L}a,\\quad T_{\\text{ckpt}}\\le \\frac{4}{3}T_{\\text{full}}.}$$\n\n实践中还会做**选择性检查点**：只对显存占用最大的部分（如注意力输出、长序列激活）设检查点，或把小激活留在显存、大激活重算，从而在 $\\sqrt{L}$ 的框架下进一步降低重算比例。", "intuition": "用“多算一次前向”换“少存大量中间激活”：显存从线性降为平方根级，代价是计算量最多增加约 1/3，是训练大模型时最常用的显存优化手段之一。", "key_points": "激活显存随层数线性增长；检查点分段后峰值显存 (L/k + k)a；均值不等式/求导得 k*=√L；重算额外前向的上界 1/3；与梯度累积、ZeRO、offload 正交，可叠加使用。"}}, {"id": 4, "type": "ai_interview", "type_label": "AI面试问答", "difficulty": 2, "title": "为什么主流大模型几乎都是 Decoder-only？与 Encoder-Decoder、Prefix-LM 如何取舍？", "description": "面试官问：GPT 系列、Llama、Qwen 等主流大模型都采用 Decoder-only 架构。请解释这种选择的原因，并对比 Encoder-Decoder 与 Prefix-LM 的优缺点。", "solution": {"answer_points": ["**训练目标统一且监督信号密集**：Decoder-only 用 next-token prediction，每个位置都提供一个预测目标，普通文本无需额外标注或构造 span；预训练、SFT、RLHF 可以共用同一套自回归目标，工程链路最短。", "**推理与工程实现简单**：只有一套因果注意力和一份 KV Cache，没有 Encoder-Decoder 的 cross-attention 额外 KV；自回归生成天然支持流式输出，FlashAttention、连续批处理、PagedAttention 等优化只需针对一种结构实现。", "**上下文学习与规模化更顺**：因果注意力让 prompt 和生成共享同一表征空间，in-context learning、指令微调、思维链等能力随规模提升更直接；GPT-3 之后的规模化验证也集中在 Decoder-only 上。", "**架构可扩展性强**：MoE、长上下文、多模态、工具调用都可以在同一个 Decoder block 上增量改造，不需要同时维护编码器和解码器两套参数与并行策略。", "**Encoder-Decoder 的优势场景仍存在**：翻译、语音识别、摘要等输入输出长度差异大、需要显式源端编码的任务，编码器的双向注意力仍有优势（如 T5、Whisper）；但差距随规模缩小，且训练/推理系统更复杂。", "**Prefix-LM 是折中方案**：前缀部分双向、生成部分因果（如 UniLM/GLM 的思路），理论上兼顾理解与生成，但需要自定义 attention mask，训练目标与推理不完全一致，优化器和并行策略不通用，收益不稳定，因此没有成为主流。"], "bonus": ["能指出 Encoder-only（BERT 类）仍主导判别式任务与检索 embedding：RAG 的向量模型、分类、NER 常用双向编码器，因为它能直接看到完整上下文。", "能说明 Decoder-only 的代价：因果注意力使每个 token 只能看到左侧，某些需要全局理解的任务不如双向编码器；长上下文下 KV Cache 随序列长度线性增长，推理显存压力大。", "能从“单位 FLOPs 的有效学习信号”角度解释：Decoder-only 每 token 的计算路径短、无 cross-attention，同等算力下可训练更多 token；而 Encoder-Decoder 的 encoder 输出只被 decoder 间接使用，监督密度和梯度路径更长。", "能提到 Prefix-LM 的实现细节：用分块 causal mask 让前缀 token 互相可见、后缀 token 只能看前缀和左侧后缀；GLM 早期用空白填充目标，属于这一类折中。"], "followup_predictions": ["追问“Prefix-LM 到底是什么？”——回答：把序列分成前缀和后缀，前缀内部双向注意力，后缀对前缀全部可见、对后缀左侧可见；可用一个分块 attention mask 实现，代表工作是 UniLM/GLM 早期版本。优点是理解任务不吃亏，缺点是 mask 非标准、训练和推理优化不如纯 causal 通用。", "追问“什么任务 Encoder-Decoder 仍然更好？”——回答：输入输出长度差异大、需要显式对齐的任务，如机器翻译、语音识别、长文档摘要；编码器可双向编码源序列，解码器再交叉注意，T5/Whisper 是代表。", "追问“BERT 为什么不能直接做生成？”——回答：双向注意力让每个位置看到未来 token，破坏自回归因果性；MLM 目标也不是 next-token，且没有 KV Cache 复用的推理路径。", "追问“Decoder-only 的参数量主要花在哪？”——回答：通常 MLP 占约 2/3，注意力占约 1/3（具体随模型设计变化）；embedding 与输出层在词表大时也不可忽视，Llama 类模型常做 weight tying 或调整词表。"]}}]};
+</script>
+</body>
+</html>
