@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日算法讲解 · 2026年12月03日</title>
+<!-- MathJax for LaTeX math formula rendering -->
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\(', '\)']],
+      displayMath: [['$$', '$$'], ['\[', '\]']],
+      processEscapes: true
+    },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+<style>
+:root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --bg: #0f172a;
+  --card-bg: #1e293b;
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --accent: #818cf8;
+  --border: #334155;
+  --code-bg: #0d1117;
+  --code-text: #e6edf3;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.container { max-width: 1400px; margin: 0 auto; padding: 24px 32px; }
+.header {
+  text-align: center;
+  padding: 40px 0 30px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+.header h1 {
+  font-size: 28px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.header h1 .date { color: var(--accent); }
+.header .subtitle { color: var(--text-dim); font-size: 15px; }
+.repo-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 16px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+.repo-link:hover { background: var(--primary-dark); }
+.history-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 32px;
+  padding: 16px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.history-nav a {
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+  text-decoration: none;
+  background: rgba(99,102,241,0.08);
+  transition: all 0.2s;
+}
+.history-nav a:hover { color: var(--text); background: rgba(99,102,241,0.2); }
+.history-nav a.active { color: #fff; background: var(--primary); }
+.history-nav a.back-index { color: var(--accent); font-weight: 600; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); }
+.history-nav a.back-index:hover { color: #fff; background: var(--primary); border-color: var(--primary); }
+.content { margin-bottom: 40px; max-width: 1100px; }
+.content h2 {
+  font-size: 24px;
+  color: var(--accent);
+  margin: 40px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--primary);
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.content h2:first-child { border-top: none; padding-top: 0; }
+.content h3 {
+  font-size: 18px;
+  color: var(--text);
+  margin: 24px 0 12px;
+}
+.content h4 {
+  font-size: 16px;
+  color: var(--accent);
+  margin: 20px 0 10px;
+}
+.content h5 {
+  font-size: 15px;
+  color: #a5b4fc;
+  font-weight: 600;
+  margin: 18px 0 8px;
+}
+.content p { margin-bottom: 12px; color: var(--text); }
+.content ul { margin: 8px 0 16px 20px; }
+.content li { margin-bottom: 6px; }
+.content strong { color: var(--accent); }
+.content blockquote {
+  border-left: 4px solid var(--primary);
+  padding: 12px 16px;
+  margin: 16px 0;
+  background: rgba(99,102,241,0.08);
+  border-radius: 0 8px 8px 0;
+}
+.content blockquote p { color: var(--text-dim); margin: 4px 0; }
+.content hr {
+  border: none;
+  height: 1px;
+  background: var(--border);
+  margin: 32px 0;
+}
+.code-block {
+  background: var(--code-bg);
+  border-radius: 10px;
+  padding: 18px 24px;
+  overflow-x: auto;
+  margin: 16px 0;
+  border: 1px solid var(--border);
+  max-width: 100%;
+}
+.code-block code {
+  font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+  font-size: 14px;
+  color: var(--code-text);
+  line-height: 1.6;
+  white-space: pre;
+}
+.inline-code {
+  background: rgba(99,102,241,0.15);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: "Consolas", monospace;
+  font-size: 0.9em;
+  color: var(--accent);
+}
+/* Math formula block */
+.content .math-block {
+  background: rgba(99,102,241,0.06);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 24px;
+  margin: 16px 0;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.content .math-label {
+  font-size: 13px; color: var(--text-dim); margin-bottom: 6px; }
+.content .math-vars {
+  margin: 8px 0 16px 20px; }
+.content .math-vars li { margin-bottom: 4px; color: var(--text-dim); }
+.footer {
+  text-align: center;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  background: rgba(99,102,241,0.15);
+  color: var(--accent);
+  margin-left: 8px;
+}
+.content .ref-link {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(99,102,241,0.4);
+  transition: all 0.2s;
+  word-break: break-all;
+}
+.content .ref-link:hover {
+  color: #fff;
+  border-bottom-color: var(--primary);
+}
+.content li {
+  word-break: break-all;
+}
+/* Table */
+.table-wrapper {
+  overflow-x: auto;
+  margin: 16px 0;
+  max-width: 100%;
+}
+.algo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--card-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.algo-table thead {
+  background: rgba(99,102,241,0.15);
+}
+.algo-table th {
+  padding: 10px 16px;
+  text-align: left;
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom: 2px solid var(--primary);
+  white-space: nowrap;
+}
+.algo-table td {
+  padding: 8px 16px;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  word-break: break-all;
+}
+.algo-table tr:last-child td {
+  border-bottom: none;
+}
+.algo-table tr:hover td {
+  background: rgba(99,102,241,0.06);
+}
+/* Algorithm architecture image */
+.algo-image {
+  margin: 20px 0;
+  text-align: center;
+}
+.algo-image img {
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.algo-image .image-caption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.algo-image svg {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* ======== 移动端响应式适配 ======== */
+@media (max-width: 768px) {
+  .container { max-width: 100%; padding: 16px 14px; }
+  .header { padding: 24px 0 20px; margin-bottom: 20px; }
+  .header h1 { font-size: 20px; margin-bottom: 4px; }
+  .header .subtitle { font-size: 13px; }
+  .repo-link { margin-top: 10px; padding: 5px 14px; font-size: 12px; }
+  .history-nav { gap: 6px; padding: 10px 12px; margin-bottom: 20px; }
+  .history-nav a { padding: 3px 10px; font-size: 12px; }
+  .content { max-width: 100%; margin-bottom: 28px; }
+  .content h2 { font-size: 20px; margin: 28px 0 12px; }
+  .content h3 { font-size: 17px; margin: 20px 0 10px; }
+  .content h4 { font-size: 15px; margin: 16px 0 8px; }
+  .content h5 { font-size: 14px; margin: 14px 0 6px; }
+  .content p { font-size: 14px; margin-bottom: 10px; }
+  .content ul { margin: 6px 0 12px 16px; }
+  .content li { font-size: 14px; margin-bottom: 5px; }
+  .content blockquote { padding: 10px 12px; margin: 12px 0; }
+  .content blockquote p { font-size: 13px; }
+  .content .math-block { padding: 10px 14px; margin: 12px 0; }
+  .code-block { padding: 12px 14px; margin: 12px 0; }
+  .code-block code { font-size: 12px; line-height: 1.5; }
+  .inline-code { font-size: 0.88em; padding: 1px 5px; }
+  .algo-table { font-size: 12px; }
+  .algo-table th { padding: 6px 10px; }
+  .algo-table td { padding: 6px 10px; }
+  .algo-image { margin: 14px 0; }
+  .algo-image svg { max-width: 100%; height: auto; }
+  .footer { padding: 18px 0; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>每日算法讲解 · <span class="date">2026年12月03日</span></h1>
+    <p class="subtitle">每天 1 个基础算法 + 2 个 AI/机器学习算法，持续精进</p>
+    <a href="https://syypretend.github.io/test/daily-algorithm" target="_blank" class="repo-link">GitHub 仓库</a>
+  </div>
+  <div class="history-nav"><a href="index.html" class="back-index">← 历史索引</a>
+<a href="2026-12-03.html" class="active">12月03日</a>
+<a href="2026-12-01.html">12月01日</a>
+<a href="2026-11-27.html">11月27日</a>
+<a href="2026-11-26.html">11月26日</a>
+<a href="2026-11-12.html">11月12日</a>
+<a href="2026-11-11.html">11月11日</a>
+<a href="2026-11-10.html">11月10日</a>
+<a href="2026-11-09.html">11月09日</a>
+<a href="2026-11-06.html">11月06日</a>
+<a href="2026-11-05.html">11月05日</a>
+<a href="2026-11-04.html">11月04日</a>
+<a href="2026-10-28.html">10月28日</a>
+<a href="2026-10-26.html">10月26日</a>
+<a href="2026-10-19.html">10月19日</a>
+<a href="2026-10-16.html">10月16日</a>
+<a href="2026-10-14.html">10月14日</a>
+<a href="2026-10-13.html">10月13日</a>
+<a href="2026-10-12.html">10月12日</a>
+<a href="2026-10-10.html">10月10日</a>
+<a href="2026-10-09.html">10月09日</a>
+<a href="2026-10-08.html">10月08日</a>
+<a href="2026-09-30.html">09月30日</a>
+<a href="2026-09-29.html">09月29日</a>
+<a href="2026-09-28.html">09月28日</a>
+<a href="2026-09-24.html">09月24日</a>
+<a href="2026-09-17.html">09月17日</a>
+<a href="2026-09-15.html">09月15日</a>
+<a href="2026-09-14.html">09月14日</a>
+<a href="2026-09-11.html">09月11日</a>
+<a href="2026-09-10.html">09月10日</a>
+<a href="2026-09-09.html">09月09日</a>
+<a href="2026-09-08.html">09月08日</a>
+<a href="2026-09-07.html">09月07日</a>
+</div>
+  <div class="content">
+  <h2>每日算法讲解 · 2026-12-03</h2>
+
+<blockquote>
+<p>今日内容：1 个基础算法 + 2 个 AI/机器学习算法 | 逐参数详解</p>
+</blockquote>
+
+<hr>
+
+<h3>后缀自动机（Suffix Automaton）</h3>
+
+<p><strong>类别</strong>：字符串算法 | <strong>难度</strong>：困难</p>
+
+<h4>算法简介</h4>
+
+<p>后缀自动机（Suffix Automaton，SAM）是<strong>接受字符串 $ s $ 全部后缀的最小确定性有限自动机（DFA）</strong>，也是"把所有子串压缩进 $ O(n) $ 个状态"的数据结构。它最初由 Blumer 等人在 1983 年证明规模是线性的，1985 年 Crochemore 与 Blumer 分别给出了线性构造算法。</p>
+
+<p>理解 SAM 的关键是 <strong>endpos 等价类</strong>：对任意非空子串 $ t $，记 $ endpos(t) $ 为 $ t $ 在 $ s $ 中每次出现时的<strong>结束位置集合</strong>。若两个子串的 endpos 完全相同，就把它们归为同一类。SAM 的每一个状态恰好对应一个 endpos 等价类；同一状态内的所有子串互为后缀，且长度恰好填满一个连续区间 $ [\text{minlen}(v),\text{len}(v)] $。把每个状态的区间长度累加，就得到本质不同子串的总数。</p>
+
+<p>由此得到三个"反直觉但极其有用"的性质：第一，从初始状态出发的任意一条路径都拼出 $ s $ 的一个子串，反之每个子串也对应唯一一条路径，因此 SAM 等价于"所有子串的压缩字典"；第二，状态数不超过 $ 2n-1 $、转移数不超过 $ 3n-4 $，与字符集大小无关；第三，它可以在线构建——每读入一个字符，只新建 $ 1 $ 个状态、至多再克隆 $ 1 $ 个状态，总时间均摊 $ O(n) $。</p>
+
+<p>正因如此，SAM 能在线性时间内解决一大批字符串问题：子串存在性判定、子串出现次数、本质不同子串计数与总长度、两个/多个串的最长公共子串、字典序第 $ k $ 小子串、最小循环移位等。它常被视为后缀树的后继者——同样是线性规模，但构建更简单、常数更小、不需要先建后缀数组。</p>
+
+<h4>原理示意图</h4>
+
+<p>下图以 $ s=\text{"abab"} $ 为例。左侧是自动机本体：圆圈内为状态编号与 $ \text{len} $，实线箭头是字符转移；右侧是后缀链接树，它同时就是 endpos 集合的包含树（父节点的 endpos 包含子节点的 endpos）。</p>
+
+<p><div class="algo-image"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 960 480" font-family="sans-serif">
+  <defs>
+    <marker id="samArrow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#818cf8"/>
+    </marker>
+    <marker id="samLink" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#f97316"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="480" fill="#1e293b" rx="12"/>
+  <text x="480" y="32" text-anchor="middle" fill="#818cf8" font-size="17" font-weight="600">后缀自动机 s = "abab"：状态转移图与后缀链接树</text>
+
+  <rect x="20" y="52" width="580" height="404" rx="10" fill="#0f172a" stroke="#334155"/>
+  <text x="310" y="76" text-anchor="middle" fill="#94a3b8" font-size="13">状态 = endpos 等价类，路径 = 子串</text>
+
+  <line x1="116" y1="242" x2="218" y2="156" stroke="#818cf8" stroke-width="2" marker-end="url(#samArrow)"/>
+  <text x="158" y="186" fill="#22c55e" font-size="14" font-weight="600">a</text>
+
+  <line x1="116" y1="278" x2="218" y2="364" stroke="#818cf8" stroke-width="2" marker-end="url(#samArrow)"/>
+  <text x="158" y="338" fill="#22c55e" font-size="14" font-weight="600">b</text>
+
+  <line x1="266" y1="166" x2="266" y2="334" stroke="#818cf8" stroke-width="2" marker-end="url(#samArrow)"/>
+  <text x="278" y="256" fill="#22c55e" font-size="14" font-weight="600">b</text>
+
+  <line x1="290" y1="364" x2="424" y2="176" stroke="#818cf8" stroke-width="2" marker-end="url(#samArrow)"/>
+  <text x="346" y="282" fill="#22c55e" font-size="14" font-weight="600">a</text>
+
+  <line x1="496" y1="166" x2="496" y2="334" stroke="#818cf8" stroke-width="2" marker-end="url(#samArrow)"/>
+  <text x="508" y="256" fill="#22c55e" font-size="14" font-weight="600">b</text>
+
+  <circle cx="90" cy="260" r="30" fill="#334155" stroke="#6366f1" stroke-width="2"/>
+  <text x="90" y="256" text-anchor="middle" fill="#e2e8f0" font-size="13">0</text>
+  <text x="90" y="271" text-anchor="middle" fill="#94a3b8" font-size="10">len=0</text>
+
+  <circle cx="266" cy="140" r="30" fill="#334155" stroke="#6366f1" stroke-width="2"/>
+  <text x="266" y="136" text-anchor="middle" fill="#e2e8f0" font-size="13">1</text>
+  <text x="266" y="151" text-anchor="middle" fill="#94a3b8" font-size="10">len=1</text>
+  <text x="266" y="108" text-anchor="middle" fill="#94a3b8" font-size="11">"a"</text>
+
+  <circle cx="266" cy="360" r="30" fill="#334155" stroke="#6366f1" stroke-width="2"/>
+  <text x="266" y="356" text-anchor="middle" fill="#e2e8f0" font-size="13">2</text>
+  <text x="266" y="371" text-anchor="middle" fill="#94a3b8" font-size="10">len=2</text>
+  <text x="266" y="404" text-anchor="middle" fill="#94a3b8" font-size="11">"b" / "ab"</text>
+
+  <circle cx="472" cy="140" r="30" fill="#334155" stroke="#6366f1" stroke-width="2"/>
+  <text x="472" y="136" text-anchor="middle" fill="#e2e8f0" font-size="13">3</text>
+  <text x="472" y="151" text-anchor="middle" fill="#94a3b8" font-size="10">len=3</text>
+  <text x="472" y="108" text-anchor="middle" fill="#94a3b8" font-size="11">"ba" / "aba"</text>
+
+  <circle cx="496" cy="360" r="30" fill="#334155" stroke="#6366f1" stroke-width="2"/>
+  <text x="496" y="356" text-anchor="middle" fill="#e2e8f0" font-size="13">4</text>
+  <text x="496" y="371" text-anchor="middle" fill="#94a3b8" font-size="10">len=4</text>
+  <text x="496" y="404" text-anchor="middle" fill="#94a3b8" font-size="11">"bab" / "abab"</text>
+
+  <rect x="620" y="52" width="320" height="404" rx="10" fill="#0f172a" stroke="#334155"/>
+  <text x="780" y="76" text-anchor="middle" fill="#94a3b8" font-size="13">link 树 = endpos 包含树</text>
+
+  <line x1="766" y1="128" x2="706" y2="204" stroke="#f97316" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#samLink)"/>
+  <line x1="794" y1="128" x2="854" y2="204" stroke="#f97316" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#samLink)"/>
+  <line x1="682" y1="244" x2="662" y2="324" stroke="#f97316" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#samLink)"/>
+  <line x1="878" y1="244" x2="886" y2="324" stroke="#f97316" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#samLink)"/>
+
+  <circle cx="780" cy="110" r="24" fill="#334155" stroke="#6366f1"/>
+  <text x="780" y="115" text-anchor="middle" fill="#e2e8f0" font-size="13">0</text>
+
+  <circle cx="690" cy="220" r="24" fill="#334155" stroke="#6366f1"/>
+  <text x="690" y="225" text-anchor="middle" fill="#e2e8f0" font-size="13">1</text>
+  <text x="646" y="225" text-anchor="end" fill="#94a3b8" font-size="10">|endpos|=2</text>
+
+  <circle cx="870" cy="220" r="24" fill="#334155" stroke="#6366f1"/>
+  <text x="870" y="225" text-anchor="middle" fill="#e2e8f0" font-size="13">2</text>
+  <text x="900" y="214" fill="#94a3b8" font-size="10">|endpos|=2</text>
+
+  <circle cx="650" cy="350" r="24" fill="#334155" stroke="#6366f1"/>
+  <text x="650" y="355" text-anchor="middle" fill="#e2e8f0" font-size="13">3</text>
+  <text x="650" y="392" text-anchor="middle" fill="#94a3b8" font-size="10">|endpos|=1</text>
+
+  <circle cx="890" cy="350" r="24" fill="#334155" stroke="#6366f1"/>
+  <text x="890" y="355" text-anchor="middle" fill="#e2e8f0" font-size="13">4</text>
+  <text x="890" y="392" text-anchor="middle" fill="#94a3b8" font-size="10">|endpos|=1</text>
+
+  <text x="780" y="422" text-anchor="middle" fill="#94a3b8" font-size="11">橙色虚线：link[v] 指向最长真后缀</text>
+  <text x="780" y="440" text-anchor="middle" fill="#94a3b8" font-size="11">所在的另一个等价类</text>
+</svg></div></p>
+
+<p>对照上图可以读出：状态 2 的类包含 <code class="inline-code">"b"</code>（长度 1）与 <code class="inline-code">"ab"</code>（长度 2），对应区间 $ [1,2] $；状态 3 的类包含 <code class="inline-code">"ba"</code> 与 <code class="inline-code">"aba"</code>，对应区间 $ [2,3] $。所有状态贡献的区间长度之和为 $ 1+2+2+2=7 $，正是 <code class="inline-code">"abab"</code> 的本质不同子串数：<code class="inline-code">a, b, ab, ba, aba, bab, abab</code> 共 7 个。</p>
+
+<div class="table-wrapper"><table class="algo-table"><thead><tr><th>状态</th><th>类内最长子串</th><th>$ \text{len} $</th><th>$ \text{minlen}=\text{len(link)}+1 $</th><th>link</th><th>endpos</th></tr></thead><tbody><tr><td>0</td><td>空串</td><td>0</td><td>—</td><td>-1</td><td>全部位置</td></tr><tr><td>1</td><td><code class="inline-code">a</code></td><td>1</td><td>1</td><td>0</td><td>{1,3}</td></tr><tr><td>2</td><td><code class="inline-code">ab</code>（含 <code class="inline-code">b</code>）</td><td>2</td><td>1</td><td>0</td><td>{2,4}</td></tr><tr><td>3</td><td><code class="inline-code">aba</code>（含 <code class="inline-code">ba</code>）</td><td>3</td><td>2</td><td>1</td><td>{3}</td></tr><tr><td>4</td><td><code class="inline-code">abab</code>（含 <code class="inline-code">bab</code>）</td><td>4</td><td>3</td><td>2</td><td>{4}</td></tr></tbody></table></div>
+
+<h4>数学公式</h4>
+
+<p><strong>（1）endpos 等价与区间性质</strong></p>
+
+<div class="math-block">$$ u \equiv v \iff endpos(u)=endpos(v),\qquad \forall\, t\in [\text{minlen}(v),\text{len}(v)]:\ t \text{ 是该状态的合法子串} $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ u,v $：字符串 $ s $ 的两个非空子串。</li>
+<li>$ endpos(t) $：$ t $ 在 $ s $ 中所有出现位置的<strong>结束下标</strong>集合。</li>
+<li>$ \text{len}(v) $：状态 $ v $ 所代表的最长子串长度。</li>
+<li>$ \text{minlen}(v) $：状态 $ v $ 所代表的最短子串长度，满足下式。</li>
+</ul>
+
+<div class="math-block">$$ \text{minlen}(v)=\text{len}(\text{link}(v))+1 $$</div>
+
+<ul>
+<li>$ \text{link}(v) $：后缀链接，指向 $ v $ 的类内最长子串的<strong>最长真后缀</strong>所在的另一个状态；根节点 $ \text{link}(0)=-1 $。</li>
+</ul>
+
+<p><strong>（2）本质不同子串计数</strong></p>
+
+<div class="math-block">$$ \text{distinct}(s)=\sum_{v\neq 0}\big(\text{len}(v)-\text{len}(\text{link}(v))\big) $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>求和遍历除初始状态外的所有状态。</li>
+<li>$ \text{len}(v)-\text{len}(\text{link}(v)) $ 就是该状态贡献的子串个数，因为类内子串长度从 $ \text{len(link)}+1 $ 连续到 $ \text{len}(v) $，两两不同且跨类不重复。</li>
+</ul>
+
+<p><strong>（3）出现次数（endpos 大小）的树上递推</strong></p>
+
+<div class="math-block">$$ cnt(v)=\mathbb{1}[v \text{ 是前缀状态}]+\sum_{u:\,\text{link}(u)=v} cnt(u) $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ cnt(v) $：状态 $ v $ 对应子串在原串中的出现次数，等于 $ |endpos(v)| $。</li>
+<li>$ \mathbb{1}[\cdot] $：指示函数，若 $ v $ 是某个前缀（即构建时每步新建的 <code class="inline-code">cur</code>）则计 1，表示该位置贡献一次出现。</li>
+<li>递推按 $ \text{len} $ 从大到小进行，等价于在 link 树上自底向上合并。</li>
+</ul>
+
+<p><strong>（4）转移的连续性与克隆判据</strong></p>
+
+<div class="math-block">$$ \text{continuous}(p,q)\iff \text{len}(p)+1=\text{len}(q) $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ p $：沿后缀链接找到的第一个已存在字符 $ c $ 转移的状态。</li>
+<li>$ q $：$ p $ 经 $ c $ 转移到达的状态。</li>
+<li>若等式成立，直接令 $ \text{link}(cur)=q $；否则必须克隆 $ q $，令 $ \text{len}(clone)=\text{len}(p)+1 $，并把 $ \text{link}(q) $、$ \text{link}(cur) $ 都指向 clone。</li>
+</ul>
+
+<p><strong>（5）规模上界</strong></p>
+
+<div class="math-block">$$ |\text{states}|\le 2n-1,\qquad |\text{transitions}|\le 3n-4\quad(n\ge 3) $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ n $：原串长度。</li>
+<li>状态数上界来自"每次插入新建 1 个、至多克隆 1 个"；转移数上界由连续转移（构成生成树，$ \le 2n-2 $）与非连续转移（每条对应一个后缀，$ \le n-1 $）相加并收紧得到。</li>
+</ul>
+
+<h4>核心要点</h4>
+
+<ul>
+<li>状态 = endpos 等价类；一条路径 = 一个子串，路径不重复即子串不重复。</li>
+<li>$ \text{len} $ 是类内最长长度，$ \text{len(link)}+1 $ 是最短长度，区间内每个长度恰好一个子串。</li>
+<li>构建是在线的：读入一个字符只做"补边 + 可能克隆"两件事。</li>
+<li>克隆的本质是<strong>拆分等价类</strong>：让较短的子串单独成类，保证 $ \text{len}(p)+1 $ 这个长度有归属。</li>
+<li>link 树自上而下是 endpos 的包含关系，自底向上合并即可统计出现次数。</li>
+<li>字符集大小 $ k $ 视为常数时构建 $ O(n) $；用平衡树存转移则 $ O(n\log k) $。</li>
+</ul>
+
+<h4>技术细节与参数详解</h4>
+
+<p>SAM 没有"库函数参数"，它的可调项是<strong>状态字段、存储结构与构造策略</strong>。下面逐项说明，这些字段的取值直接决定正确性与复杂度。</p>
+
+<h5>参数 1：<code class="inline-code">len[v]</code>（状态最长子串长度）</h5>
+
+<ul>
+<li><strong>含义</strong>：状态 $ v $ 所代表的 endpos 等价类中，最长子串的长度；同时是 DAG 上从根走到 $ v $ 的最长路径长度。</li>
+<li><strong>类型</strong>：整型数组，长度等于状态数。</li>
+<li><strong>默认值</strong>：根节点 <code class="inline-code">len[0] = 0</code>，其余在创建时赋值。</li>
+<li><strong>取值范围</strong>：$ 0 \le \text{len}[v] \le n $，且沿转移边严格递增、沿 link 严格递减。</li>
+<li><strong>对结果的影响</strong>：决定每个状态贡献的子串区间；<code class="inline-code">len</code> 写错会直接导致去重计数错误、拓扑序错误。</li>
+<li><strong>推荐设置</strong>：完全由算法维护，<strong>不要手工修改</strong>；若需要按长度排序做 DP，用计数排序可将排序降到 $ O(n) $。</li>
+</ul>
+
+<h5>参数 2：<code class="inline-code">link[v]</code>（后缀链接）</h5>
+
+<ul>
+<li><strong>含义</strong>：指向 $ v $ 的类内最长子串的<strong>最长真后缀</strong>所在状态；根节点为 <code class="inline-code">-1</code>（虚拟态）。</li>
+<li><strong>类型</strong>：整型数组。</li>
+<li><strong>默认值</strong>：根 <code class="inline-code">-1</code>；新状态在构造结束时确定。</li>
+<li><strong>取值范围</strong>：$ -1 \le \text{link}[v] < v $（按创建顺序），且 $ \text{len}[\text{link}[v]] < \text{len}[v] $。</li>
+<li><strong>对结果的影响</strong>：决定 link 树形态，是统计 endpos、求最长公共子串、跳转匹配的核心；写错会导致死循环或计数泄漏。</li>
+<li><strong>推荐设置</strong>：算法自动维护；做多串广义 SAM 时注意每个串结束后把 <code class="inline-code">last</code> 重置为根。</li>
+</ul>
+
+<h5>参数 3：<code class="inline-code">next[v]</code>（转移表）</h5>
+
+<ul>
+<li><strong>含义</strong>：状态 $ v $ 在读到字符 $ c $ 后跳转到的状态，即 DFA 的转移函数 $ \delta(v,c) $。</li>
+<li><strong>类型</strong>：字典/哈希表/定长数组/平衡树，取决于字符集。</li>
+<li><strong>默认值</strong>：空字典。</li>
+<li><strong>取值范围</strong>：键为字符集 $ \Sigma $ 中字符，值为合法状态编号；同一状态出发的字符互不相同（确定性）。</li>
+<li><strong>对结果的影响</strong>：决定匹配速度与内存。哈希表均摊 $ O(1) $ 但常数大；定长数组 $ O(1) $ 但内存 $ O(nk) $；<code class="inline-code">std::map</code> 为 $ O(\log k) $。</li>
+<li><strong>推荐设置</strong>：字符集小（如小写字母 26）用定长数组最快；字符集大（Unicode）用哈希表；需要有序遍历时用平衡树。</li>
+</ul>
+
+<h5>参数 4：<code class="inline-code">last</code>（当前整串对应状态）</h5>
+
+<ul>
+<li><strong>含义</strong>：插入完当前前缀后，代表"整个当前字符串"的状态，也是下一次插入的起点。</li>
+<li><strong>类型</strong>：整型。</li>
+<li><strong>默认值</strong>：<code class="inline-code">0</code>（空串）。</li>
+<li><strong>取值范围</strong>：$ 0 \le last < sz $。</li>
+<li><strong>对结果的影响</strong>：所有新转移都从 <code class="inline-code">last</code> 沿 link 链补出；<code class="inline-code">last</code> 不更新会导致后续插入全部错误。</li>
+<li><strong>推荐设置</strong>：每次 <code class="inline-code">extend</code> 末尾必须执行 <code class="inline-code">last = cur</code>；多串建广义 SAM 时，每个串开始前执行 <code class="inline-code">last = 0</code>。</li>
+</ul>
+
+<h5>参数 5：<code class="inline-code">sz</code>（状态计数）/ <code class="inline-code">MAXLEN</code></h5>
+
+<ul>
+<li><strong>含义</strong>：当前状态总数；<code class="inline-code">MAXLEN</code> 是预分配容量。</li>
+<li><strong>类型</strong>：整型。</li>
+<li><strong>默认值</strong>：<code class="inline-code">sz = 1</code>（仅根）。</li>
+<li><strong>取值范围</strong>：$ 1 \le sz \le 2n $（含克隆，实际 $ \le 2n-1 $）。</li>
+<li><strong>对结果的影响</strong>：容量不足会越界；容量过大浪费内存。</li>
+<li><strong>推荐设置</strong>：静态数组开 <code class="inline-code">2*n+5</code>；动态列表则无需预估。</li>
+</ul>
+
+<h5>参数 6：<code class="inline-code">clone</code>（克隆状态）</h5>
+
+<ul>
+<li><strong>含义</strong>：当 $ \text{len}(p)+1 < \text{len}(q) $ 时复制 $ q $ 的转移与 link、并把 <code class="inline-code">len</code> 改为 $ \text{len}(p)+1 $ 的新状态。</li>
+<li><strong>类型</strong>：构造过程中的临时状态。</li>
+<li><strong>默认值</strong>：无。</li>
+<li><strong>取值范围</strong>：每次插入至多 1 个。</li>
+<li><strong>对结果的影响</strong>：不克隆会使 $ \text{len} $ 区间断裂，短子串被错误归入长串的类，导致计数偏小、匹配失败。</li>
+<li><strong>推荐设置</strong>：克隆后必须做两件事——<code class="inline-code">link[q] = link[cur] = clone</code>，并从 $ p $ 沿 link 把仍指向 $ q $ 的 $ c $ 转移改指 clone。</li>
+</ul>
+
+<h5>参数 7：<code class="inline-code">terminal</code> / <code class="inline-code">cnt</code>（终止标记与出现次数）</h5>
+
+<ul>
+<li><strong>含义</strong>：标记哪些状态对应原串后缀；<code class="inline-code">cnt</code> 统计 endpos 大小。</li>
+<li><strong>类型</strong>：布尔数组 / 整型数组。</li>
+<li><strong>默认值</strong>：全 <code class="inline-code">False</code> / 全 <code class="inline-code">0</code>。</li>
+<li><strong>取值范围</strong>：<code class="inline-code">cnt[v]</code> 在 $ [1,n] $。</li>
+<li><strong>对结果的影响</strong>：只有终止状态才对应"后缀"；统计子串出现次数时不能用终止标记代替 <code class="inline-code">cnt</code>。</li>
+<li><strong>推荐设置</strong>：构建时对每个 <code class="inline-code">cur</code> 令 <code class="inline-code">cnt[cur]=1</code>，再按 <code class="inline-code">len</code> 降序执行 <code class="inline-code">cnt[link[v]] += cnt[v]</code>，一次 $ O(n) $ 得到全部答案。</li>
+</ul>
+
+<h5>参数 8：字符集大小 <code class="inline-code">k</code> 与构建方式</h5>
+
+<ul>
+<li><strong>含义</strong>：转移表的实现成本参数；也决定理论复杂度写法。</li>
+<li><strong>类型</strong>：整数 / 枚举（数组、哈希、平衡树）。</li>
+<li><strong>默认值</strong>：依题目而定（小写字母 $ k=26 $）。</li>
+<li><strong>取值范围</strong>：$ 1 \le k \le |\Sigma| $。</li>
+<li><strong>对结果的影响</strong>：$ k $ 大时定长数组内存爆炸；哈希表在构造期可能退化。</li>
+<li><strong>推荐设置</strong>：$ k\le 64 $ 用数组；$ k $ 大用哈希；需要 $ O(n\log k) $ 稳定上界用平衡树。</li>
+</ul>
+
+<h4>代码示例</h4>
+
+<p>下面是一份可直接运行的 Python 实现，包含构建、子串存在性、不同子串计数、出现次数与最长公共子串。每一行都加了注释。</p>
+
+<p><pre class="code-block"><code class="language-python">class SuffixAutomaton:
+    def __init__(self):
+        # next[v]：状态 v 的转移表，键为字符，值为目标状态编号
+        self.next = [{}]
+        # link[v]：后缀链接；根节点设为 -1 表示不存在
+        self.link = [-1]
+        # length[v]：状态 v 代表的最长子串长度
+        self.length = [0]
+        # cnt[v]：状态 v 的 endpos 大小（出现次数），构建后再合并
+        self.cnt = [0]
+        # last：当前整个字符串对应的状态，初始为根
+        self.last = 0
+        # sz：当前状态总数，初始只有根
+        self.sz = 1
+
+    def _new_state(self, length, link=-1):
+        # 追加一个空转移表
+        self.next.append({})
+        # 记录该状态的最长长度
+        self.length.append(length)
+        # 记录后缀链接，默认 -1
+        self.link.append(link)
+        # 出现次数计数器先置 0
+        self.cnt.append(0)
+        # 状态数加一
+        self.sz += 1
+        # 返回新状态编号
+        return self.sz - 1
+
+    def extend(self, c):
+        # 新建 cur，代表加入 c 之后的整个字符串
+        cur = self._new_state(self.length[self.last] + 1)
+        # cur 是新的前缀终点，出现次数先记 1
+        self.cnt[cur] = 1
+        # 从 last 开始沿后缀链接向上补转移
+        p = self.last
+        # 只要 p 还没有字符 c 的转移，就补一条指向 cur 的边
+        while p != -1 and c not in self.next[p]:
+            # 补边：p 读入 c 到达 cur
+            self.next[p][c] = cur
+            # 继续沿后缀链接向上
+            p = self.link[p]
+        # 情况一：一直补到了虚拟根之外，说明 c 从未出现过
+        if p == -1:
+            # cur 的最长真后缀是空串，link 指向根
+            self.link[cur] = 0
+        else:
+            # p 已存在 c 转移，取出目标状态 q
+            q = self.next[p][c]
+            # 情况二：转移连续，长度正好衔接
+            if self.length[p] + 1 == self.length[q]:
+                # 直接把 cur 链接到 q
+                self.link[cur] = q
+            else:
+                # 情况三：转移不连续，需要克隆 q 拆分类
+                clone = self._new_state(self.length[p] + 1, self.link[q])
+                # 克隆 q 的全部转移（浅拷贝，字符键不可变所以安全）
+                self.next[clone] = self.next[q].copy()
+                # 从 p 沿 link 把仍指向 q 的 c 转移改指 clone
+                while p != -1 and self.next[p].get(c) == q:
+                    # 改向
+                    self.next[p][c] = clone
+                    # 继续向上
+                    p = self.link[p]
+                # q 的后缀链接改为 clone
+                self.link[q] = clone
+                # cur 的后缀链接也指向 clone
+                self.link[cur] = clone
+        # 更新 last 为当前整串状态
+        self.last = cur
+
+    def build(self, s):
+        # 逐字符在线插入
+        for ch in s:
+            # 复用 extend
+            self.extend(ch)
+        # 按长度降序排序，等价于 link 树的逆拓扑序
+        order = sorted(range(self.sz), key=lambda v: self.length[v], reverse=True)
+        # 自底向上把出现次数合并给后缀链接
+        for v in order:
+            # 跳过根
+            if self.link[v] != -1:
+                # 父状态累加子状态的 endpos 大小
+                self.cnt[self.link[v]] += self.cnt[v]
+        # 返回自身便于链式调用
+        return self
+
+    def contains(self, t):
+        # 从根出发按字符走转移
+        v = 0
+        # 遍历模式串每个字符
+        for ch in t:
+            # 没有对应转移说明不是子串
+            if ch not in self.next[v]:
+                return False
+            # 走到下一个状态
+            v = self.next[v][ch]
+        # 全部字符走完说明存在
+        return True
+
+    def distinct_substrings(self):
+        # 每个状态贡献 len[v] - len[link[v]] 个不同子串
+        return sum(self.length[v] - self.length[self.link[v]] for v in range(1, self.sz))
+
+    def occurrences(self, t):
+        # 先沿转移走到模式串对应状态
+        v = 0
+        for ch in t:
+            if ch not in self.next[v]:
+                return 0
+            v = self.next[v][ch]
+        # 该状态的 endpos 大小就是出现次数
+        return self.cnt[v]
+
+    def longest_common_substring(self, other):
+        # v 为当前匹配状态，l 为当前匹配长度，best 记录历史最优
+        v, l, best = 0, 0, 0
+        # 逐字符扫描另一个串
+        for ch in other:
+            # 失配时沿 link 回退，直到有转移或回到根
+            while v and ch not in self.next[v]:
+                v = self.link[v]
+                l = self.length[v]
+            # 有转移则前进并延长
+            if ch in self.next[v]:
+                v = self.next[v][ch]
+                l += 1
+            else:
+                # 根也没有该字符，重置
+                v, l = 0, 0
+            # 更新答案
+            best = max(best, l)
+        return best
+
+
+if __name__ == &quot;__main__&quot;:
+    sam = SuffixAutomaton().build(&quot;abab&quot;)
+    print(&quot;状态数:&quot;, sam.sz)                       # 5（含根）
+    print(&quot;不同子串数:&quot;, sam.distinct_substrings())  # 7
+    print(&quot;包含 &#x27;aba&#x27;:&quot;, sam.contains(&quot;aba&quot;))        # True
+    print(&quot;&#x27;ab&#x27; 出现次数:&quot;, sam.occurrences(&quot;ab&quot;))   # 2
+    print(&quot;与 &#x27;baba&#x27; 的最长公共子串:&quot;, sam.longest_common_substring(&quot;baba&quot;))  # 3 (&quot;aba&quot;/&quot;bab&quot;)</code></pre></p>
+
+<h4>复杂度分析</h4>
+
+<p><strong>时间复杂度的推导</strong>：一次 <code class="inline-code">extend</code> 由三个循环组成，逐个摊还分析。</p>
+
+<p>1. <strong>补转移的第一个 while</strong>：每轮都给某个状态新增一条从未有过的 $ c $ 转移。转移一旦新增，之后只可能被 clone 改指向、不会删除，而总转移数不超过 $ 3n-4 $，因此整个构建过程中该循环总轮数为 $ O(n) $。</p>
+<p>2. <strong>克隆时复制转移</strong>：复制的是 $ q $ 的出边，成本等于 $ q $ 的出度；每条转移只会随克隆被复制常数次，总额 $ O(n) $。</p>
+<p>3. <strong>重定向的第二个 while</strong>：每轮把一条原本指向 $ q $ 的边改指 clone，等价于沿 link 链上移。可以证明被改指的目标串在 $ s $ 中的后缀位置单调右移，总轮数不超过 $ n $。</p>
+
+<p>三部分相加得 $ O(n) $（字符集大小 $ k $ 视为常数，转移查找 $ O(1) $）。若用平衡树存转移，每次查找 $ O(\log k) $，总时间 $ O(n\log k) $。</p>
+
+<p><strong>空间复杂度</strong>：状态数 $ \le 2n-1 $、转移数 $ \le 3n-4 $，均为 $ O(n) $。用定长数组存转移时空间为 $ O(nk) $，用哈希/平衡树时为 $ O(n) $。</p>
+
+<p><strong>查询复杂度</strong>：子串存在性 $ O(|t|) $；出现次数 $ O(|t|) $；不同子串数 $ O(n) $（构建后一次线性扫描）；最长公共子串 $ O(|other|) $，因为每次失配沿 link 上移的总次数也被摊还为线性。</p>
+
+<h4>应用场景</h4>
+
+<ul>
+<li><strong>子串存在性判定</strong>：对文本建 SAM，任意模式串 $ O(|P|) $ 匹配，适合大规模文本的多模式查询。</li>
+<li><strong>本质不同子串计数/总长度</strong>：利用 $ \sum(\text{len}-\text{len(link)}) $ 与等差数列求和，$ O(n) $ 完成。</li>
+<li><strong>子串出现次数</strong>：link 树上合并 <code class="inline-code">cnt</code>，可回答"某模式串出现几次"。</li>
+<li><strong>最长公共子串（LCS）</strong>：对一个串建 SAM，另一个串在上面跑匹配；多串则对每个串记录在每个状态的最长匹配并沿 link 取 min/max。</li>
+<li><strong>字典序第 $ k $ 小子串</strong>：在 DAG 上 DP 统计路径数后逐位贪心。</li>
+<li><strong>最小循环移位</strong>：对 $ s+s $ 建 SAM 后贪心走最小字符。</li>
+<li><strong>生物信息学</strong>：基因组序列的重复片段检测、motif 统计。</li>
+<li><strong>查重与抄袭检测</strong>：把文档看作长串，用 SAM 找长公共子串。</li>
+<li><strong>作为后缀树的替代</strong>：构建更简单、常数更小，常用于竞赛与工业字符串处理库。</li>
+</ul>
+
+<h4>参考文档</h4>
+
+<ul>
+<li><a href="https://cp-algorithms.com/string/suffix-automaton.html" target="_blank" class="ref-link">Suffix Automaton — CP-Algorithms</a></li>
+<li><a href="https://oi-wiki.org/string/sam/" target="_blank" class="ref-link">后缀自动机 — OI Wiki</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/665086302" target="_blank" class="ref-link">SAM 后缀自动机详讲 — 知乎</a></li>
+<li><a href="https://blog.csdn.net/QY8765/article/details/163646677" target="_blank" class="ref-link">后缀自动机(Suffix Automaton)详解：原理、构建与应用 — CSDN</a></li>
+<li>Blumer A., Blumer J., Haussler D., Ehrenfeucht A., Chen M.T., Seiferas J. <em>The Smallest Automaton Recognizing the Subwords of a Text</em>, Theoretical Computer Science, 1985.</li>
+<li>Crochemore M. <em>Transducers and Repetitions</em>, Theoretical Computer Science, 1986.</li>
+</ul>
+
+<hr>
+
+<h3>TF-IDF 文本特征（TF-IDF Vectorization）</h3>
+
+<p><strong>类别</strong>：NLP | <strong>难度</strong>：入门</p>
+
+<h4>算法简介</h4>
+
+<p>TF-IDF（Term Frequency–Inverse Document Frequency）是信息检索与文本挖掘中最经典的<strong>词权重表示</strong>方法。它的核心直觉只有一句话：<strong>一个词在本文档中出现得越多、在整个语料库中出现得越少，它对这个文档的区分度就越高</strong>。</p>
+
+<p>具体地，词频 TF 衡量"词在文档内的重要性"，逆文档频率 IDF 衡量"词在语料层面的稀缺性"，二者相乘得到权重。把一篇文档表示成"词表维度上的稀疏向量"，向量每一维就是该词的 TF-IDF 值。相比纯粹的词袋计数，TF-IDF 会压低"的、是、and、the"这类到处都有的高频词，抬高高信息量的专有名词与术语，因此在没有预训练模型的年代长期是搜索排序、文本分类、关键词抽取的默认基线；即使在今天，它仍是 BM25、稀疏检索（SPLADE 的对照基线）、聚类预处理的常用组件。</p>
+
+<p>在 scikit-learn 中，<code class="inline-code">TfidfVectorizer</code> 把"分词 → 构建词表 → 统计词频 → 计算 IDF → 相乘 → 归一化"六步封装为一个 <code class="inline-code">fit_transform</code>。需要特别注意的是：<strong>IDF 必须只在训练集上 <code class="inline-code">fit</code></strong>，否则验证集/测试集的词频信息会泄漏进特征，造成离线指标虚高。</p>
+
+<h4>原理示意图</h4>
+
+<p><div class="algo-image"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 960 430" font-family="sans-serif">
+  <defs>
+    <marker id="tfArrow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#818cf8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="430" fill="#1e293b" rx="12"/>
+  <text x="480" y="30" text-anchor="middle" fill="#818cf8" font-size="17" font-weight="600">TF-IDF 特征抽取流水线</text>
+
+  <rect x="24" y="58" width="190" height="70" rx="8" fill="#334155" stroke="#6366f1"/>
+  <text x="119" y="88" text-anchor="middle" fill="#e2e8f0" font-size="13">原始文档集</text>
+  <text x="119" y="108" text-anchor="middle" fill="#94a3b8" font-size="11">D = {d₁ … d_N}</text>
+
+  <rect x="252" y="58" width="200" height="70" rx="8" fill="#334155" stroke="#6366f1"/>
+  <text x="352" y="84" text-anchor="middle" fill="#e2e8f0" font-size="13">预处理 + 分词</text>
+  <text x="352" y="104" text-anchor="middle" fill="#94a3b8" font-size="11">小写 / 去停用词 / jieba</text>
+
+  <rect x="490" y="58" width="200" height="70" rx="8" fill="#334155" stroke="#6366f1"/>
+  <text x="590" y="84" text-anchor="middle" fill="#e2e8f0" font-size="13">词表 + n-gram</text>
+  <text x="590" y="104" text-anchor="middle" fill="#94a3b8" font-size="11">V 维，min_df/max_df 过滤</text>
+
+  <rect x="728" y="58" width="208" height="70" rx="8" fill="#334155" stroke="#6366f1"/>
+  <text x="832" y="84" text-anchor="middle" fill="#e2e8f0" font-size="13">TF 计数矩阵</text>
+  <text x="832" y="104" text-anchor="middle" fill="#94a3b8" font-size="11">N × V 稀疏矩阵</text>
+
+  <line x1="214" y1="93" x2="248" y2="93" stroke="#818cf8" stroke-width="2" marker-end="url(#tfArrow)"/>
+  <line x1="452" y1="93" x2="486" y2="93" stroke="#818cf8" stroke-width="2" marker-end="url(#tfArrow)"/>
+  <line x1="690" y1="93" x2="724" y2="93" stroke="#818cf8" stroke-width="2" marker-end="url(#tfArrow)"/>
+
+  <line x1="832" y1="128" x2="832" y2="196" stroke="#818cf8" stroke-width="2" marker-end="url(#tfArrow)"/>
+  <text x="844" y="168" fill="#f97316" font-size="11">统计 df</text>
+
+  <rect x="728" y="200" width="208" height="70" rx="8" fill="#312e81" stroke="#f97316"/>
+  <text x="832" y="226" text-anchor="middle" fill="#e2e8f0" font-size="13">IDF 向量</text>
+  <text x="832" y="246" text-anchor="middle" fill="#fdba74" font-size="11">idf = ln((1+N)/(1+df))+1</text>
+
+  <rect x="490" y="200" width="200" height="70" rx="8" fill="#312e81" stroke="#f97316"/>
+  <text x="590" y="226" text-anchor="middle" fill="#e2e8f0" font-size="13">逐元素相乘</text>
+  <text x="590" y="246" text-anchor="middle" fill="#fdba74" font-size="11">tf × idf</text>
+
+  <rect x="252" y="200" width="200" height="70" rx="8" fill="#312e81" stroke="#f97316"/>
+  <text x="352" y="226" text-anchor="middle" fill="#e2e8f0" font-size="13">行归一化</text>
+  <text x="352" y="246" text-anchor="middle" fill="#fdba74" font-size="11">l2：v / ‖v‖₂</text>
+
+  <rect x="24" y="200" width="190" height="70" rx="8" fill="#312e81" stroke="#f97316"/>
+  <text x="119" y="226" text-anchor="middle" fill="#e2e8f0" font-size="13">TF-IDF 稀疏向量</text>
+  <text x="119" y="246" text-anchor="middle" fill="#fdba74" font-size="11">可直接算余弦相似度</text>
+
+  <line x1="724" y1="235" x2="694" y2="235" stroke="#818cf8" stroke-width="2" marker-end="url(#tfArrow)"/>
+  <line x1="486" y1="235" x2="456" y2="235" stroke="#818cf8" stroke-width="2" marker-end="url(#tfArrow)"/>
+  <line x1="248" y1="235" x2="218" y2="235" stroke="#818cf8" stroke-width="2" marker-end="url(#tfArrow)"/>
+
+  <rect x="24" y="300" width="912" height="104" rx="8" fill="#0f172a" stroke="#334155"/>
+  <text x="480" y="326" text-anchor="middle" fill="#22c55e" font-size="13" font-weight="600">权重公式</text>
+  <text x="480" y="352" text-anchor="middle" fill="#e2e8f0" font-size="13">w(t,d) = tf(t,d) · idf(t) / ‖v_d‖₂</text>
+  <text x="480" y="378" text-anchor="middle" fill="#94a3b8" font-size="11">词在本文档越频繁、在语料中越罕见 → 权重越高；归一化消除文档长度差异</text>
+</svg></div></p>
+
+<h4>数学公式</h4>
+
+<p><strong>（1）词频 TF</strong></p>
+
+<div class="math-block">$$ \text{tf}(t,d)=\frac{n_{t,d}}{\sum_{t'\in d} n_{t',d}}\quad\text{或}\quad \text{tf}(t,d)=n_{t,d} $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ t $：词表中的某个词项（term）。</li>
+<li>$ d $：一篇文档。</li>
+<li>$ n_{t,d} $：词 $ t $ 在文档 $ d $ 中出现的原始次数。</li>
+<li>分母是该文档所有词频之和；scikit-learn 默认使用<strong>原始计数</strong>，不做长度归一（长度影响由最后的 <code class="inline-code">norm</code> 统一处理）。</li>
+</ul>
+
+<p><strong>（2）平滑逆文档频率 IDF</strong></p>
+
+<div class="math-block">$$ \text{idf}(t)=\ln\frac{1+N}{1+\text{df}(t)}+1 $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ N $：训练语料中的文档总数。</li>
+<li>$ \text{df}(t) $：包含词 $ t $ 的文档数（document frequency）。</li>
+<li>分子分母各加 1 是拉普拉斯式平滑，避免 $ \text{df}=N $ 时 $ \ln 1=0 $ 之外再出现负值或除零；最后的 $ +1 $ 保证即使词在所有文档出现，权重也不为 0。</li>
+<li>当 <code class="inline-code">smooth_idf=False</code> 时退化为 $ \text{idf}(t)=\ln\frac{N}{\text{df}(t)}+1 $。</li>
+</ul>
+
+<p><strong>（3）次线性词频（可选）</strong></p>
+
+<div class="math-block">$$ \text{tf}_{\text{sub}}(t,d)=1+\ln n_{t,d} $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>当 <code class="inline-code">sublinear_tf=True</code> 时启用，用对数压制"某词重复 100 次"带来的线性膨胀，适合长文档或词频分布极不均的场景。</li>
+</ul>
+
+<p><strong>（4）TF-IDF 权重与归一化</strong></p>
+
+<div class="math-block">$$ w(t,d)=\text{tf}(t,d)\cdot\text{idf}(t),\qquad \hat{w}(t,d)=\frac{w(t,d)}{\lVert \mathbf{v}_d\rVert_2},\quad \lVert \mathbf{v}_d\rVert_2=\sqrt{\sum_{t} w(t,d)^2} $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ w(t,d) $：未归一化的权重。</li>
+<li>$ \mathbf{v}_d $：文档 $ d $ 的权重向量，维度为词表大小 $ V $。</li>
+<li>$ \lVert\cdot\rVert_2 $：L2 范数；<code class="inline-code">norm='l1'</code> 时分母改为 $ \sum_t |w(t,d)| $，<code class="inline-code">norm=None</code> 则不归一化。</li>
+</ul>
+
+<p><strong>（5）余弦相似度</strong></p>
+
+<div class="math-block">$$ \cos(\mathbf{v}_a,\mathbf{v}_b)=\frac{\mathbf{v}_a\cdot\mathbf{v}_b}{\lVert\mathbf{v}_a\rVert_2\,\lVert\mathbf{v}_b\rVert_2} $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>由于 L2 归一化后模长均为 1，余弦相似度退化为点积，计算成本极低。这也是 <code class="inline-code">norm='l2'</code> 成为默认值的根本原因。</li>
+</ul>
+
+<h4>核心要点</h4>
+
+<ul>
+<li>TF 管"文档内"，IDF 管"语料内"，两者相乘体现区分度。</li>
+<li>平滑 IDF 与 $ +1 $ 偏移保证权重恒正、不除零。</li>
+<li>归一化让不同长度文档可比，余弦相似度等价于点积。</li>
+<li><code class="inline-code">max_df</code>/<code class="inline-code">min_df</code> 是最有效的降维与去噪手段，优先于 <code class="inline-code">max_features</code>。</li>
+<li>中文必须自带分词器，默认的 <code class="inline-code">\w\w+</code> 正则会按空格切分，效果很差。</li>
+<li>IDF 只能在训练集上拟合，否则数据泄漏。</li>
+</ul>
+
+<h4>技术细节与参数详解</h4>
+
+<p><code class="inline-code">TfidfVectorizer</code> 的参数分为两类：继承自 <code class="inline-code">CountVectorizer</code> 的"分词与词表"参数，以及自身新增的"加权与归一化"参数。下表先给出全量速查，随后对关键参数展开。</p>
+
+<div class="table-wrapper"><table class="algo-table"><thead><tr><th>参数</th><th>类型</th><th>默认值</th><th>取值范围</th><th>作用与影响</th><th>推荐设置</th></tr></thead><tbody><tr><td><code class="inline-code">input</code></td><td>str</td><td><code class="inline-code">'content'</code></td><td>content / filename / file</td><td>输入是文本、文件名还是文件对象</td><td>一般 <code class="inline-code">content</code></td></tr><tr><td><code class="inline-code">encoding</code></td><td>str</td><td><code class="inline-code">'utf-8'</code></td><td>任意合法编码</td><td>读文件时的解码方式</td><td><code class="inline-code">utf-8</code></td></tr><tr><td><code class="inline-code">decode_error</code></td><td>str</td><td><code class="inline-code">'strict'</code></td><td>strict / ignore / replace</td><td>解码失败时的处理</td><td>先清洗数据，保持 strict</td></tr><tr><td><code class="inline-code">strip_accents</code></td><td>str/None</td><td><code class="inline-code">None</code></td><td>None / ascii / unicode</td><td>去除重音符号（café→cafe）</td><td>英文 <code class="inline-code">unicode</code></td></tr><tr><td><code class="inline-code">lowercase</code></td><td>bool</td><td><code class="inline-code">True</code></td><td>True / False</td><td>是否统一转小写</td><td>英文 True；中文无影响</td></tr><tr><td><code class="inline-code">preprocessor</code></td><td>callable</td><td><code class="inline-code">None</code></td><td>任意函数</td><td>分词前的自定义清洗</td><td>去 HTML/URL 时传入</td></tr><tr><td><code class="inline-code">tokenizer</code></td><td>callable</td><td><code class="inline-code">None</code></td><td>任意函数</td><td>自定义分词函数</td><td>中文必须配合 jieba</td></tr><tr><td><code class="inline-code">analyzer</code></td><td>str/callable</td><td><code class="inline-code">'word'</code></td><td>word / char / char_wb / callable</td><td>特征粒度</td><td>中文词级 <code class="inline-code">word</code>；抗 OOV 用 <code class="inline-code">char</code></td></tr><tr><td><code class="inline-code">stop_words</code></td><td>str/list</td><td><code class="inline-code">None</code></td><td>'english' / list / None</td><td>停用词表</td><td>中文传自定义列表</td></tr><tr><td><code class="inline-code">token_pattern</code></td><td>str</td><td><code class="inline-code">r"(?u)\b\w\w+\b"</code></td><td>任意正则</td><td>词级切分规则（长度≥2）</td><td>自定义 tokenizer 时设 <code class="inline-code">None</code></td></tr><tr><td><code class="inline-code">ngram_range</code></td><td>tuple</td><td><code class="inline-code">(1,1)</code></td><td><code class="inline-code">(1,2)</code>、<code class="inline-code">(1,3)</code> 等</td><td>是否加入词组特征</td><td>短文本 <code class="inline-code">(1,2)</code></td></tr><tr><td><code class="inline-code">max_df</code></td><td>float/int</td><td><code class="inline-code">1.0</code></td><td>[0,1] 或正整数</td><td>过滤<strong>高频</strong>词（语料级）</td><td>0.85~0.95</td></tr><tr><td><code class="inline-code">min_df</code></td><td>float/int</td><td><code class="inline-code">1</code></td><td>[0,1] 或正整数</td><td>过滤<strong>低频</strong>词</td><td>2~5 或 0.001</td></tr><tr><td><code class="inline-code">max_features</code></td><td>int/None</td><td><code class="inline-code">None</code></td><td>正整数</td><td>按词频保留 top-k</td><td>1e4~1e5</td></tr><tr><td><code class="inline-code">vocabulary</code></td><td>Mapping</td><td><code class="inline-code">None</code></td><td>词→索引字典</td><td>固定词表，保证训练/推理对齐</td><td>线上服务时使用</td></tr><tr><td><code class="inline-code">binary</code></td><td>bool</td><td><code class="inline-code">False</code></td><td>True / False</td><td>词频是否只记 0/1</td><td>短文本/情感分类可 True</td></tr><tr><td><code class="inline-code">dtype</code></td><td>type</td><td><code class="inline-code">np.int64</code></td><td>float32/float64</td><td>输出矩阵元素类型</td><td><code class="inline-code">np.float32</code> 省内存</td></tr><tr><td><code class="inline-code">norm</code></td><td>str/None</td><td><code class="inline-code">'l2'</code></td><td>l1 / l2 / None</td><td>行向量归一化方式</td><td>余弦相似度用 <code class="inline-code">l2</code></td></tr><tr><td><code class="inline-code">use_idf</code></td><td>bool</td><td><code class="inline-code">True</code></td><td>True / False</td><td>是否乘 IDF</td><td>一般 True</td></tr><tr><td><code class="inline-code">smooth_idf</code></td><td>bool</td><td><code class="inline-code">True</code></td><td>True / False</td><td>IDF 分子分母是否加 1</td><td>小语料 True</td></tr><tr><td><code class="inline-code">sublinear_tf</code></td><td>bool</td><td><code class="inline-code">False</code></td><td>True / False</td><td>是否用 1+log(tf)</td><td>长文档 True</td></tr></tbody></table></div>
+
+<h5>参数 1：<code class="inline-code">analyzer</code></h5>
+
+<ul>
+<li><strong>含义</strong>：决定"什么是一个特征"。<code class="inline-code">'word'</code> 以词为单位，<code class="inline-code">'char'</code> 以字符为单位，<code class="inline-code">'char_wb'</code> 只在词边界内切字符 n-gram，也可传入自定义函数。</li>
+<li><strong>类型</strong>：str 或 callable。</li>
+<li><strong>默认值</strong>：<code class="inline-code">'word'</code>。</li>
+<li><strong>取值范围</strong>：<code class="inline-code">'word'</code>、<code class="inline-code">'char'</code>、<code class="inline-code">'char_wb'</code> 或返回 token 列表的函数。</li>
+<li><strong>对结果的影响</strong>：中文若用 <code class="inline-code">'word'</code> 而没接分词器，会因缺少空格而把整句当成一个词，特征几乎失效；<code class="inline-code">'char'</code> 对错别字、未登录词更鲁棒，但维度高、语义弱。</li>
+<li><strong>推荐设置</strong>：中文新闻/评论用 <code class="inline-code">'word'</code> + jieba；短文本、搜索 query、拼写容错场景用 <code class="inline-code">'char_wb'</code> 配合 <code class="inline-code">ngram_range=(2,4)</code>。</li>
+</ul>
+
+<h5>参数 2：<code class="inline-code">tokenizer</code> 与 <code class="inline-code">token_pattern</code></h5>
+
+<ul>
+<li><strong>含义</strong>：<code class="inline-code">tokenizer</code> 是自定义切词函数；<code class="inline-code">token_pattern</code> 是默认词级切分的正则。</li>
+<li><strong>类型</strong>：callable / str。</li>
+<li><strong>默认值</strong>：<code class="inline-code">None</code> / <code class="inline-code">r"(?u)\b\w\w+\b"</code>。</li>
+<li><strong>取值范围</strong>：任意接受字符串、返回 token 列表的函数；任意合法正则。</li>
+<li><strong>对结果的影响</strong>：默认正则要求 token 至少 2 个字符，会丢掉"的、了、是"等单字，也会把中文长句按空格切；同时若同时传 <code class="inline-code">tokenizer</code> 和 <code class="inline-code">token_pattern</code>，旧版本会告警、新版本要求 <code class="inline-code">token_pattern=None</code>。</li>
+<li><strong>推荐设置</strong>：<code class="inline-code">TfidfVectorizer(tokenizer=jieba.lcut, token_pattern=None)</code>；并关闭 <code class="inline-code">lowercase</code>（中文无意义）以省一次遍历。</li>
+</ul>
+
+<h5>参数 3：<code class="inline-code">ngram_range</code></h5>
+
+<ul>
+<li><strong>含义</strong>：词/字符 n-gram 的最小与最大阶数，<code class="inline-code">(1,2)</code> 表示同时使用 unigram 与 bigram。</li>
+<li><strong>类型</strong>：tuple[int,int]。</li>
+<li><strong>默认值</strong>：<code class="inline-code">(1,1)</code>。</li>
+<li><strong>取值范围</strong>：$ 1\le \text{min}\le \text{max} $，通常 max ≤ 3。</li>
+<li><strong>对结果的影响</strong>：引入 bigram 能捕获"不 满意""非常 好"这类否定与搭配，提升短文本效果；但特征数近似按 $ V^k $ 膨胀，稀疏性与内存压力上升，且长文档中 bigram 大多只出现一次，反而稀释权重。</li>
+<li><strong>推荐设置</strong>：情感分析、搜索 query 用 <code class="inline-code">(1,2)</code>；长文档分类保持 <code class="inline-code">(1,1)</code>；字符级用 <code class="inline-code">(2,4)</code>。</li>
+</ul>
+
+<h5>参数 4：<code class="inline-code">max_df</code> / <code class="inline-code">min_df</code></h5>
+
+<ul>
+<li><strong>含义</strong>：文档频率的上/下阈值。float 表示"占比"，int 表示"文档数"。</li>
+<li><strong>类型</strong>：float 或 int。</li>
+<li><strong>默认值</strong>：<code class="inline-code">max_df=1.0</code>、<code class="inline-code">min_df=1</code>。</li>
+<li><strong>取值范围</strong>：<code class="inline-code">max_df ∈ (0,1]</code> 或正整数；<code class="inline-code">min_df ∈ [0,1)</code> 或正整数。</li>
+<li><strong>对结果的影响</strong>：<code class="inline-code">max_df=0.9</code> 会剔除出现在 90% 以上文档中的词（近似自动停用词）；<code class="inline-code">min_df=2</code> 会剔除只出现一次的词（降噪、防过拟合）。注意 <code class="inline-code">max_df</code> 是<strong>语料级</strong>统计，可能误删领域关键词（如所有文档都含"客服"），需结合业务判断。</li>
+<li><strong>推荐设置</strong>：中小语料 <code class="inline-code">min_df=2~5</code>、<code class="inline-code">max_df=0.85~0.95</code>；大语料用比例形式 <code class="inline-code">min_df=0.001</code> 更稳。</li>
+</ul>
+
+<h5>参数 5：<code class="inline-code">max_features</code></h5>
+
+<ul>
+<li><strong>含义</strong>：按语料词频降序只保留前 $ k $ 个特征。</li>
+<li><strong>类型</strong>：int 或 None。</li>
+<li><strong>默认值</strong>：<code class="inline-code">None</code>（不限制）。</li>
+<li><strong>取值范围</strong>：正整数，通常 $ 10^3\sim10^6 $。</li>
+<li><strong>对结果的影响</strong>：直接决定向量维度与模型内存；截断会丢弃长尾词，可能损失稀有但高信息量的实体。</li>
+<li><strong>推荐设置</strong>：作为"兜底保险"而非首选降维手段，先调 <code class="inline-code">min_df</code> 再设 <code class="inline-code">max_features</code>；文本分类常用 2e4~1e5。</li>
+</ul>
+
+<h5>参数 6：<code class="inline-code">sublinear_tf</code></h5>
+
+<ul>
+<li><strong>含义</strong>：是否把词频替换为 $ 1+\ln(\text{tf}) $。</li>
+<li><strong>类型</strong>：bool。</li>
+<li><strong>默认值</strong>：<code class="inline-code">False</code>。</li>
+<li><strong>取值范围</strong>：True / False。</li>
+<li><strong>对结果的影响</strong>：开启后，词频从 1 增到 2 的收益远大于从 100 增到 101，能抑制关键词被反复堆砌主导；对长文档、网页正文效果明显。</li>
+<li><strong>推荐设置</strong>：文档长度差异大或存在关键词堆砌时设 <code class="inline-code">True</code>；短文本可保持 <code class="inline-code">False</code>。</li>
+</ul>
+
+<h5>参数 7：<code class="inline-code">norm</code></h5>
+
+<ul>
+<li><strong>含义</strong>：对每个文档向量做的范数归一化方式。</li>
+<li><strong>类型</strong>：str 或 None。</li>
+<li><strong>默认值</strong>：<code class="inline-code">'l2'</code>。</li>
+<li><strong>取值范围</strong>：<code class="inline-code">'l1'</code>、<code class="inline-code">'l2'</code>、<code class="inline-code">None</code>。</li>
+<li><strong>对结果的影响</strong>：<code class="inline-code">l2</code> 使余弦相似度等于点积，适合检索与相似度；<code class="inline-code">l1</code> 使权重和为 1，适合概率式解释；<code class="inline-code">None</code> 保留原始量级，若下游是线性模型需自己处理尺度。</li>
+<li><strong>推荐设置</strong>：相似度/检索一律 <code class="inline-code">l2</code>；主题模型输入可用 <code class="inline-code">l1</code>；调试公式时用 <code class="inline-code">None</code> 观察原始值。</li>
+</ul>
+
+<h5>参数 8：<code class="inline-code">smooth_idf</code> 与 <code class="inline-code">use_idf</code></h5>
+
+<ul>
+<li><strong>含义</strong>：<code class="inline-code">use_idf</code> 控制是否乘 IDF；<code class="inline-code">smooth_idf</code> 控制 IDF 公式是否加 1 平滑。</li>
+<li><strong>类型</strong>：bool。</li>
+<li><strong>默认值</strong>：均为 <code class="inline-code">True</code>。</li>
+<li><strong>取值范围</strong>：True / False。</li>
+<li><strong>对结果的影响</strong>：<code class="inline-code">use_idf=False</code> 时退化为"归一化词频"；<code class="inline-code">smooth_idf=False</code> 在词出现在全部文档时会得到 $ \ln 1+1=1 $ 而非 0，仍不为零；小语料下不平滑容易产生极端权重。</li>
+<li><strong>推荐设置</strong>：默认全开；只有在做对照实验或需要严格复现论文公式时才关闭平滑。</li>
+</ul>
+
+<h5>参数 9：<code class="inline-code">binary</code></h5>
+
+<ul>
+<li><strong>含义</strong>：是否忽略词频，只记录"出现/未出现"。</li>
+<li><strong>类型</strong>：bool。</li>
+<li><strong>默认值</strong>：<code class="inline-code">False</code>。</li>
+<li><strong>取值范围</strong>：True / False。</li>
+<li><strong>对结果的影响</strong>：短文本中一个词重复多次往往是噪声，二值化可提升稳健性；长文档会丢失强度信息。</li>
+<li><strong>推荐设置</strong>：情感分析、短评论、标题分类可设 <code class="inline-code">True</code>；正文检索保持 <code class="inline-code">False</code>。</li>
+</ul>
+
+<h4>代码示例</h4>
+
+<p><pre class="code-block"><code class="language-python"># 导入中文分词库
+import jieba
+# 导入 TF-IDF 向量化器
+from sklearn.feature_extraction.text import TfidfVectorizer
+# 导入余弦相似度
+from sklearn.metrics.pairwise import cosine_similarity
+# 导入 numpy 用于手工验证公式
+import numpy as np
+
+# 构造一个小语料：3 篇文档
+docs = [
+    &quot;宽带 故障 无法 上网 请 尽快 处理&quot;,
+    &quot;宽带 网速 慢 经常 掉线 怎么 办&quot;,
+    &quot;手机 套餐 资费 咨询 与 办理&quot;,
+]
+
+# 自定义分词函数：先 jieba 切词，再去掉空白 token
+def tokenize(text):
+    # lcut 返回词列表
+    return [w for w in jieba.lcut(text) if w.strip()]
+
+# 实例化向量化器，逐参数给出推荐配置
+vectorizer = TfidfVectorizer(
+    tokenizer=tokenize,      # 使用 jieba 分词，适配中文
+    token_pattern=None,      # 关闭默认正则，避免与 tokenizer 冲突
+    lowercase=False,         # 中文无需转小写，省一次遍历
+    ngram_range=(1, 2),      # 同时使用单字词与二元词组
+    min_df=1,                # 至少出现在 1 篇文档中
+    max_df=0.95,             # 剔除出现在 95% 以上文档的词
+    max_features=5000,       # 最多保留 5000 维
+    sublinear_tf=True,       # 用 1+log(tf) 抑制高频堆砌
+    norm=&quot;l2&quot;,               # L2 归一化，便于余弦相似度
+    smooth_idf=True,         # IDF 加 1 平滑
+    use_idf=True,            # 启用 IDF 加权
+    dtype=np.float32,        # 单精度，节省内存
+)
+
+# 在训练语料上拟合词表并转换（线上应先 fit 再 transform 测试集）
+X = vectorizer.fit_transform(docs)
+
+# 输出矩阵形状：文档数 × 特征数
+print(&quot;矩阵形状:&quot;, X.shape)
+# 输出非零元素个数，观察稀疏程度
+print(&quot;非零元素:&quot;, X.nnz)
+# 取回词表（sklearn 1.0+ 使用 get_feature_names_out）
+vocab = vectorizer.get_feature_names_out()
+# 打印前 10 个特征名
+print(&quot;前 10 个特征:&quot;, vocab[:10])
+
+# 将第一篇文档转为稠密数组，便于观察权重
+dense0 = X[0].toarray()[0]
+# 按权重降序取前 5 个词的索引
+top_idx = np.argsort(dense0)[::-1][:5]
+# 打印关键词及其 TF-IDF 权重
+for i in top_idx:
+    # 过滤掉权重为 0 的维度
+    if dense0[i] &gt; 0:
+        print(f&quot;{vocab[i]}: {dense0[i]:.4f}&quot;)
+
+# 计算三篇文档两两之间的余弦相似度
+sim = cosine_similarity(X)
+# 打印相似度矩阵，保留两位小数
+print(&quot;相似度矩阵:\n&quot;, np.round(sim, 2))
+
+# ---- 手工复现公式，验证 sklearn 的计算口径 ----
+# 文档数 N
+N = len(docs)
+# 统计每个词的文档频率 df
+df = np.asarray((X &gt; 0).sum(axis=0)).ravel()
+# 按 sklearn 的平滑公式计算 idf：ln((1+N)/(1+df)) + 1
+idf_manual = np.log((1 + N) / (1 + df)) + 1
+# 打印手工 idf 的前 5 个，便于与 vectorizer.idf_ 对照
+print(&quot;手工 idf 前 5 个:&quot;, np.round(idf_manual[:5], 4))</code></pre></p>
+
+<h4>复杂度分析</h4>
+
+<p><strong>时间复杂度</strong>：设语料共 $ N $ 篇文档、总 token 数 $ T $、词表大小 $ V $、平均文档长度 $ L $。</p>
+
+<ul>
+<li>分词与建词表：$ O(T) $，若开启 n-gram 且最大阶为 $ k $，每篇文档产生 $ O(kL) $ 个候选，总 $ O(kT) $。</li>
+<li>文档频率统计：遍历稀疏矩阵的非零元，$ O(\text{nnz}) $，$ \text{nnz}\le T $。</li>
+<li>IDF 计算：$ O(V) $。</li>
+<li>权重相乘与归一化：$ O(\text{nnz}) $，归一化需对每行求范数，仍是非零元级别。</li>
+<li>合计 $ O(T + V) $；由于 $ V\le T $，可简写为 $ O(T) $（n-gram 时乘 $ k $）。</li>
+</ul>
+
+<p><strong>空间复杂度</strong>：稀疏矩阵存储 $ O(\text{nnz}) $，词表 $ O(V) $；若 <code class="inline-code">analyzer='char'</code> 且 <code class="inline-code">ngram_range=(1,4)</code>，$ V $ 会显著增大，需用 <code class="inline-code">max_features</code> 截断。</p>
+
+<p><strong>查询/相似度</strong>：单对文档余弦相似度 $ O(\text{nnz}_a+\text{nnz}_b) $，全库检索用倒排索引可降到与命中数相关；暴力 $ N $ 篇排序为 $ O(N\cdot\bar{\text{nnz}}) $。</p>
+
+<h4>应用场景</h4>
+
+<ul>
+<li><strong>搜索引擎排序基线</strong>：query 与文档向量算余弦，配合 BM25 做召回/粗排。</li>
+<li><strong>文本分类</strong>：作为线性 SVM/逻辑回归的输入特征，小样本下常与深度模型差距不大。</li>
+<li><strong>关键词抽取</strong>：按文档内 TF-IDF 权重排序取 top-k。</li>
+<li><strong>文本聚类与去重</strong>：新闻聚合、工单归并、相似问句召回。</li>
+<li><strong>推荐系统冷启动</strong>：物品描述文本向量化后算内容相似度。</li>
+<li><strong>日志与告警聚类</strong>：把告警模板文本向量化，聚合同类故障。</li>
+<li><strong>Embedding 的对照基线</strong>：评估稠密检索收益时必须报告 TF-IDF/BM25 基线。</li>
+</ul>
+
+<h4>参考文档</h4>
+
+<ul>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html" target="_blank" class="ref-link">sklearn.feature_extraction.text.TfidfVectorizer 官方文档</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction" target="_blank" class="ref-link">Feature extraction — scikit-learn User Guide</a></li>
+<li><a href="https://blog.csdn.net/qq_62634342/article/details/162944838" target="_blank" class="ref-link">TF-IDF 算法详解与 TfidfVectorizer 全参数精讲 — CSDN</a></li>
+<li><a href="https://cloud.tencent.com/developer/article/2583113" target="_blank" class="ref-link">Python 文本特征提取（TF-IDF）— 腾讯云开发者社区</a></li>
+<li>Salton G., Buckley C. <em>Term-weighting approaches in automatic text retrieval</em>, Information Processing & Management, 1988.</li>
+<li>Robertson S., Zaragoza H. <em>The Probabilistic Relevance Framework: BM25 and Beyond</em>, Foundations and Trends in IR, 2009.</li>
+</ul>
+
+<hr>
+
+<h3>RLVR 可验证奖励强化学习（Reinforcement Learning with Verifiable Rewards）</h3>
+
+<p><strong>类别</strong>：大模型对齐 | <strong>难度</strong>：困难</p>
+
+<h4>算法简介</h4>
+
+<p>RLVR（Reinforcement Learning with Verifiable Rewards）是 2024–2025 年推动大模型推理能力跃迁的核心训练范式。它与 RLHF 的根本区别在于<strong>奖励从哪来</strong>：RLHF 依赖人类偏好数据训练一个奖励模型（Reward Model），再用它给模型输出打分；RLVR 则直接用<strong>可程序化验证的规则</strong>判断答案对错——数学题比对最终答案、代码题跑单元测试、SQL 题执行结果比对、逻辑题检查约束满足——答对给 1、答错给 0，不需要任何人类偏好标注。</p>
+
+<p>这套信号之所以有效，是因为它<strong>不可被"讨好"</strong>：奖励模型可以被模型学会钻空子（reward hacking），而一个确定性的验证器只认客观结果。DeepSeekMath 提出的 GRPO（Group Relative Policy Optimization）为 RLVR 提供了高效的优化器：对同一个 prompt 采样一组 $ G $ 个回答，用组内奖励的均值与标准差做归一化得到优势，从而<strong>去掉了 PPO 中与策略同规模的价值网络（Critic）</strong>，显存占用大幅下降。DeepSeek-R1 进一步证明了"冷启动 + 大规模 RLVR"可以让模型自发涌现出长链思维、自我检查与反思行为；Tülu 3、Qwen 系列、Kimi k1.5 等也采用了类似路线。</p>
+
+<p>一句话概括：<strong>RLVR = 可验证的稀疏奖励 + 组内相对优势 + 带 KL 约束的策略梯度</strong>。它的威力在于把"推理能力"变成了一个可以用算力规模化搜索的问题；它的边界也很清晰——只适用于答案能被可靠验证的任务。</p>
+
+<h4>原理示意图</h4>
+
+<p><div class="algo-image"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 960 470" font-family="sans-serif">
+  <defs>
+    <marker id="rlArrow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#818cf8"/>
+    </marker>
+    <marker id="rlArrowG" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#22c55e"/>
+    </marker>
+  </defs>
+  <rect width="960" height="470" fill="#1e293b" rx="12"/>
+  <text x="480" y="30" text-anchor="middle" fill="#818cf8" font-size="17" font-weight="600">RLVR / GRPO 训练闭环</text>
+
+  <rect x="190" y="52" width="230" height="58" rx="8" fill="#334155" stroke="#6366f1"/>
+  <text x="305" y="76" text-anchor="middle" fill="#e2e8f0" font-size="13">对 prompt q 采样 G 个回答</text>
+  <text x="305" y="96" text-anchor="middle" fill="#94a3b8" font-size="11">o₁ … o_G ~ π_θold(·|q)</text>
+
+  <rect x="520" y="52" width="250" height="58" rx="8" fill="#334155" stroke="#6366f1"/>
+  <text x="645" y="76" text-anchor="middle" fill="#e2e8f0" font-size="13">验证器 Verifier</text>
+  <text x="645" y="96" text-anchor="middle" fill="#94a3b8" font-size="11">数学答案 / 单测 / 约束检查</text>
+
+  <rect x="800" y="170" width="140" height="70" rx="8" fill="#312e81" stroke="#f97316"/>
+  <text x="870" y="198" text-anchor="middle" fill="#e2e8f0" font-size="13">奖励 r_i</text>
+  <text x="870" y="218" text-anchor="middle" fill="#fdba74" font-size="11">0 / 1 (+格式分)</text>
+
+  <rect x="520" y="330" width="250" height="58" rx="8" fill="#312e81" stroke="#f97316"/>
+  <text x="645" y="354" text-anchor="middle" fill="#e2e8f0" font-size="13">组内归一化优势</text>
+  <text x="645" y="374" text-anchor="middle" fill="#fdba74" font-size="11">Â_i = (r_i − mean) / std</text>
+
+  <rect x="190" y="330" width="250" height="58" rx="8" fill="#334155" stroke="#22c55e"/>
+  <text x="315" y="354" text-anchor="middle" fill="#e2e8f0" font-size="13">策略梯度更新</text>
+  <text x="315" y="374" text-anchor="middle" fill="#86efac" font-size="11">clip(ρ, 1±ε) · Â − β·KL</text>
+
+  <circle cx="120" cy="230" r="52" fill="#1e3a8a" stroke="#6366f1" stroke-width="2"/>
+  <text x="120" y="226" text-anchor="middle" fill="#e2e8f0" font-size="14">策略 π_θ</text>
+  <text x="120" y="246" text-anchor="middle" fill="#94a3b8" font-size="10">LLM</text>
+
+  <rect x="20" y="352" width="140" height="60" rx="8" fill="#0f172a" stroke="#334155"/>
+  <text x="90" y="376" text-anchor="middle" fill="#94a3b8" font-size="12">参考模型 π_ref</text>
+  <text x="90" y="396" text-anchor="middle" fill="#64748b" font-size="10">冻结，约束 KL</text>
+
+  <line x1="190" y1="215" x2="180" y2="110" stroke="#818cf8" stroke-width="2" marker-end="url(#rlArrow)"/>
+  <line x1="420" y1="81" x2="516" y2="81" stroke="#818cf8" stroke-width="2" marker-end="url(#rlArrow)"/>
+  <line x1="770" y1="90" x2="852" y2="166" stroke="#818cf8" stroke-width="2" marker-end="url(#rlArrow)"/>
+  <line x1="860" y1="240" x2="760" y2="326" stroke="#818cf8" stroke-width="2" marker-end="url(#rlArrow)"/>
+  <line x1="520" y1="359" x2="444" y2="359" stroke="#818cf8" stroke-width="2" marker-end="url(#rlArrow)"/>
+  <line x1="315" y1="330" x2="270" y2="266" stroke="#22c55e" stroke-width="2" marker-end="url(#rlArrowG)"/>
+  <line x1="160" y1="352" x2="140" y2="284" stroke="#f97316" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#rlArrow)"/>
+  <text x="132" y="320" fill="#f97316" font-size="10">KL</text>
+
+  <text x="480" y="440" text-anchor="middle" fill="#94a3b8" font-size="12">GRPO 用"同题多答"的组内相对优势替代 Critic 价值网络 → 显存与工程复杂度显著下降</text>
+  <text x="480" y="458" text-anchor="middle" fill="#64748b" font-size="10">奖励来自确定性验证器，不可被奖励模型"讨好"，因此适合数学、代码、可执行任务</text>
+</svg></div></p>
+
+<h4>数学公式</h4>
+
+<p><strong>（1）GRPO 目标函数</strong></p>
+
+<div class="math-block">$$ J_{\text{GRPO}}(\theta)=\mathbb{E}_{q\sim P(Q),\,\{o_i\}_{i=1}^{G}\sim\pi_{\theta_{old}}(O\mid q)}\left[\frac{1}{G}\sum_{i=1}^{G}\frac{1}{|o_i|}\sum_{t=1}^{|o_i|}\min\!\Big(\rho_{i,t}\hat{A}_i,\ \operatorname{clip}(\rho_{i,t},1-\epsilon,1+\epsilon)\hat{A}_i\Big)-\beta\,D_{\mathrm{KL}}\big(\pi_\theta\,\|\,\pi_{ref}\big)\right] $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ q $：从提示分布 $ P(Q) $ 中采样的一个问题/prompt。</li>
+<li>$ G $：每个 prompt 采样的回答个数（组大小，<code class="inline-code">num_generations</code>）。</li>
+<li>$ o_i $：第 $ i $ 个回答序列，$ |o_i| $ 为其 token 数。</li>
+<li>$ \pi_\theta $：当前正在训练的策略（LLM）；$ \pi_{\theta_{old}} $：采样时的旧策略（rollout 时的快照）。</li>
+<li>$ \rho_{i,t} $：重要性采样比，见公式（2）。</li>
+<li>$ \hat{A}_i $：第 $ i $ 个回答的组内归一化优势，见公式（3）。</li>
+<li>$ \epsilon $：裁剪阈值（<code class="inline-code">epsilon</code>），限制单步策略变化幅度。</li>
+<li>$ \beta $：KL 惩罚系数（<code class="inline-code">beta</code>），防止策略偏离参考模型过远。</li>
+<li>$ D_{\mathrm{KL}} $：当前策略与参考策略的 KL 散度。</li>
+</ul>
+
+<p><strong>（2）重要性采样比</strong></p>
+
+<div class="math-block">$$ \rho_{i,t}=\frac{\pi_\theta(o_{i,t}\mid q,o_{i,<t})}{\pi_{\theta_{old}}(o_{i,t}\mid q,o_{i,<t})} $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ o_{i,t} $：第 $ i $ 个回答的第 $ t $ 个 token。</li>
+<li>$ o_{i,<t} $：该回答中第 $ t $ 个 token 之前的所有 token（上下文）。</li>
+<li>比值大于 1 表示当前策略比旧策略更倾向生成该 token；裁剪把比值限制在 $ [1-\epsilon,1+\epsilon] $，避免一次更新走太远。</li>
+</ul>
+
+<p><strong>（3）组内相对优势</strong></p>
+
+<div class="math-block">$$ \hat{A}_i=\frac{r_i-\operatorname{mean}(\{r_1,\dots,r_G\})}{\operatorname{std}(\{r_1,\dots,r_G\})+\varepsilon} $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ r_i $：第 $ i $ 个回答的标量奖励。</li>
+<li>$ \operatorname{mean}(\cdot) $、$ \operatorname{std}(\cdot) $：组内均值与标准差。</li>
+<li>$ \varepsilon $：数值稳定项，通常取 $ 10^{-4} $；当整组奖励相同（全对或全错）时标准差为 0，优势全为 0，该组不产生梯度。</li>
+<li>这一步是 GRPO 的灵魂：同一个问题内部比较，自动消掉了"这题本身难不难"的基线，无需 Critic。</li>
+</ul>
+
+<p><strong>（4）奖励构成</strong></p>
+
+<div class="math-block">$$ r_i=\underbrace{\mathbb{1}\big[\operatorname{verify}(o_i,y)=1\big]}_{\text{正确性}}+\lambda_1\underbrace{\mathbb{1}\big[\operatorname{format}(o_i)=1\big]}_{\text{格式}}+\lambda_2\, f_{\text{len}}(o_i) $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ y $：标准答案或可执行测试。</li>
+<li>$ \operatorname{verify}(\cdot) $：验证器，返回 0/1；数学题为答案等价判定，代码题为单测通过率是否达阈值。</li>
+<li>$ \operatorname{format}(\cdot) $：格式检查，如要求答案放在 <code class="inline-code">\boxed{}</code> 中或输出特定 JSON 结构。</li>
+<li>$ \lambda_1,\lambda_2 $：各项权重；长度项 $ f_{\text{len}} $ 常取负值以抑制冗长，或分段给分以鼓励必要推理。</li>
+<li>注意：格式分只是"脚手架"，权重过大会诱导模型只写格式不解题。</li>
+</ul>
+
+<p><strong>（5）KL 散度的无偏估计（k3）</strong></p>
+
+<div class="math-block">$$ D_{\mathrm{KL}}\approx \frac{\pi_{ref}(o_{i,t}\mid q,o_{i,<t})}{\pi_\theta(o_{i,t}\mid q,o_{i,<t})}-\log\frac{\pi_{ref}(o_{i,t}\mid q,o_{i,<t})}{\pi_\theta(o_{i,t}\mid q,o_{i,<t})}-1\;\ge 0 $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>令 $ \Delta=\log\pi_{ref}-\log\pi_\theta $，则估计式为 $ e^{\Delta}-\Delta-1 $，恒非负且方差较低。</li>
+<li>逐 token 计算后取平均，作为 $ D_{\mathrm{KL}} $ 的蒙特卡洛估计。</li>
+</ul>
+
+<p><strong>（6）验证器与 pass@k</strong></p>
+
+<div class="math-block">$$ \operatorname{verify}(o,y)=\mathbb{1}\big[\operatorname{normalize}(o)=y\big],\qquad \text{pass@}k=\mathbb{E}\Big[1-\frac{\binom{n-c}{k}}{\binom{n}{k}}\Big] $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ \operatorname{normalize} $：答案解析与规范化（去空格、统一分数/小数、提取 boxed 内容）。</li>
+<li>$ n $：每题的采样数，$ c $：其中正确的个数；pass@k 衡量"采 k 次至少对一次"的概率，训练时更关注 pass@1。</li>
+</ul>
+
+<h4>核心要点</h4>
+
+<ul>
+<li>奖励来自<strong>确定性验证器</strong>，不是学习出来的奖励模型，因此难以被 reward hacking。</li>
+<li>GRPO 用<strong>同题组内均值/标准差</strong>做基线，去掉 Critic，显存约为 PPO 的一半。</li>
+<li>优势按组计算：全对或全错的组梯度为 0，这是"难度自适应"的天然机制。</li>
+<li>裁剪 + KL 双重约束，保证训练稳定、不崩坏语言能力。</li>
+<li>适用边界清晰：答案必须<strong>可自动验证</strong>（数学、代码、SQL、约束满足、工具调用结果）。</li>
+<li>常见病症：熵塌缩（输出趋同）、长度膨胀、格式刷分、验证器漏洞被利用。</li>
+</ul>
+
+<h4>技术细节与参数详解</h4>
+
+<p>RLVR 的"参数"是训练超参数与奖励设计。下表为全量速查，随后对关键项展开。</p>
+
+<div class="table-wrapper"><table class="algo-table"><thead><tr><th>参数</th><th>类型</th><th>默认值</th><th>取值范围</th><th>作用与影响</th><th>推荐设置</th></tr></thead><tbody><tr><td><code class="inline-code">num_generations</code> (G)</td><td>int</td><td>8</td><td>2 ~ 64</td><td>组大小，决定优势估计方差与显存</td><td>8 ~ 16</td></tr><tr><td><code class="inline-code">temperature</code></td><td>float</td><td>0.9</td><td>0.6 ~ 1.2</td><td>采样多样性</td><td>0.9 ~ 1.0</td></tr><tr><td><code class="inline-code">top_p</code></td><td>float</td><td>1.0</td><td>0.8 ~ 1.0</td><td>核采样截断</td><td>0.95 ~ 1.0</td></tr><tr><td><code class="inline-code">max_completion_length</code></td><td>int</td><td>1024</td><td>256 ~ 16384</td><td>单条回答最大 token 数</td><td>数学 2048~8192</td></tr><tr><td><code class="inline-code">max_prompt_length</code></td><td>int</td><td>512</td><td>128 ~ 4096</td><td>prompt 截断长度</td><td>1024</td></tr><tr><td><code class="inline-code">learning_rate</code></td><td>float</td><td>1e-6</td><td>1e-7 ~ 5e-6</td><td>步长</td><td>1e-6（LoRA 可 1e-5）</td></tr><tr><td><code class="inline-code">beta</code> (KL 系数)</td><td>float</td><td>0.001</td><td>0 ~ 0.1</td><td>KL 惩罚强度</td><td>0.001 ~ 0.04</td></tr><tr><td><code class="inline-code">epsilon</code> (clip)</td><td>float</td><td>0.2</td><td>0.1 ~ 0.3</td><td>信赖域半径</td><td>0.2</td></tr><tr><td><code class="inline-code">per_device_train_batch_size</code></td><td>int</td><td>1</td><td>1 ~ 16</td><td>每卡 prompt 数</td><td>1 ~ 8</td></tr><tr><td><code class="inline-code">gradient_accumulation_steps</code></td><td>int</td><td>1</td><td>1 ~ 64</td><td>等效 batch</td><td>8 ~ 32</td></tr><tr><td><code class="inline-code">num_iterations</code> (μ)</td><td>int</td><td>1</td><td>1 ~ 4</td><td>每批数据复用次数</td><td>1</td></tr><tr><td><code class="inline-code">loss_type</code></td><td>str</td><td><code class="inline-code">grpo</code></td><td>grpo / bnpo / dr_grpo</td><td>损失归一化方式</td><td><code class="inline-code">grpo</code></td></tr><tr><td><code class="inline-code">scale_rewards</code></td><td>bool</td><td>True</td><td>True / False</td><td>是否除以组内标准差</td><td>True（G≥8）</td></tr><tr><td><code class="inline-code">entropy_coef</code></td><td>float</td><td>0.0</td><td>0 ~ 0.01</td><td>熵奖励，抗塌缩</td><td>0（必要时 0.001）</td></tr><tr><td><code class="inline-code">reward</code> 权重</td><td>float</td><td>—</td><td>0 ~ 1</td><td>正确性/格式/长度权重</td><td>1.0 / 0.1 / 负值</td></tr><tr><td><code class="inline-code">verifier timeout</code></td><td>float</td><td>2.0</td><td>0.5 ~ 10</td><td>单测执行上限（秒）</td><td>2 ~ 5</td></tr><tr><td><code class="inline-code">rollout_backend</code></td><td>str</td><td><code class="inline-code">vllm</code></td><td>vllm / sglang / hf</td><td>采样引擎</td><td><code class="inline-code">vllm</code>（吞吐高）</td></tr><tr><td><code class="inline-code">seed</code></td><td>int</td><td>42</td><td>任意整数</td><td>复现性</td><td>固定</td></tr></tbody></table></div>
+
+<h5>参数 1：<code class="inline-code">num_generations</code>（组大小 G）</h5>
+
+<ul>
+<li><strong>含义</strong>：每个 prompt 采样多少个回答来估计组内基线。</li>
+<li><strong>类型</strong>：int。</li>
+<li><strong>默认值</strong>：8（TRL 默认）。</li>
+<li><strong>取值范围</strong>：$ 2\sim64 $，受显存与序列长度限制。</li>
+<li><strong>对结果的影响</strong>：$ G $ 越大，均值/标准差估计越稳，优势信号噪声越小；但 rollout 成本与显存线性增长。$ G $ 太小时，若组内全对或全错，梯度直接为 0，样本利用率低。</li>
+<li><strong>推荐设置</strong>：7B 级模型单机 8 卡常用 $ G=8\sim16 $；小模型或短序列可上 32；显存紧张时优先降 $ G $ 而不是降 <code class="inline-code">max_completion_length</code>（后者会破坏推理链完整性）。</li>
+</ul>
+
+<h5>参数 2：<code class="inline-code">beta</code>（KL 惩罚系数）</h5>
+
+<ul>
+<li><strong>含义</strong>：控制当前策略偏离参考策略的代价，防止语言能力退化与模式坍缩。</li>
+<li><strong>类型</strong>：float。</li>
+<li><strong>默认值</strong>：0.001（部分实现 0.04）。</li>
+<li><strong>取值范围</strong>：$ 0\sim0.1 $。</li>
+<li><strong>对结果的影响</strong>：$ \beta $ 过小 → 策略快速漂移，可能输出乱码、丧失通用能力；$ \beta $ 过大 → 更新被束缚，推理能力提升缓慢。DeepSeek-R1 在 RL 阶段使用了相对较小的 KL 约束。</li>
+<li><strong>推荐设置</strong>：从 0.001 起调；若观察到验证集通用任务掉点，逐步加到 0.01~0.04；若训练前期几乎不涨，尝试降到 0.0005。</li>
+</ul>
+
+<h5>参数 3：<code class="inline-code">epsilon</code>（裁剪阈值）</h5>
+
+<ul>
+<li><strong>含义</strong>：PPO 式裁剪的半径，限制单次更新的策略比。</li>
+<li><strong>类型</strong>：float。</li>
+<li><strong>默认值</strong>：0.2。</li>
+<li><strong>取值范围</strong>：0.1~0.3。</li>
+<li><strong>对结果的影响</strong>：小 $ \epsilon $ 训练稳但慢；大 $ \epsilon $ 学得快但易震荡。RLVR 的奖励是稀疏 0/1，梯度噪声大，通常不宜放大。</li>
+<li><strong>推荐设置</strong>：0.2；若 loss 剧烈波动可降到 0.1，若长期不涨且 KL 很小可升到 0.28。</li>
+</ul>
+
+<h5>参数 4：<code class="inline-code">learning_rate</code></h5>
+
+<ul>
+<li><strong>含义</strong>：策略优化的步长。</li>
+<li><strong>类型</strong>：float。</li>
+<li><strong>默认值</strong>：1e-6（全参 RL）。</li>
+<li><strong>取值范围</strong>：$ 10^{-7}\sim5\times10^{-6} $；LoRA 可到 $ 10^{-5} $。</li>
+<li><strong>对结果的影响</strong>：过大导致熵骤降、输出重复；过小则训练极慢、算力浪费。</li>
+<li><strong>推荐设置</strong>：全参 1e-6；LoRA 1e-5；先用小规模 run 观察 entropy 与 reward 曲线再定。</li>
+</ul>
+
+<h5>参数 5：<code class="inline-code">temperature</code> / <code class="inline-code">top_p</code></h5>
+
+<ul>
+<li><strong>含义</strong>：rollout 阶段的采样温度与核采样阈值。</li>
+<li><strong>类型</strong>：float。</li>
+<li><strong>默认值</strong>：0.9 / 1.0（TRL 中 temperature 默认 0.9）。</li>
+<li><strong>取值范围</strong>：temperature 0.6~1.2；top_p 0.8~1.0。</li>
+<li><strong>对结果的影响</strong>：温度过低 → $ G $ 个回答几乎相同，组内方差为 0，学不到东西；温度过高 → 大量无效输出，验证器全判错。这是 RLVR 最容易踩的坑。</li>
+<li><strong>推荐设置</strong>：数学/代码 0.8~1.0；需要探索多样性时 1.0~1.1；配合 <code class="inline-code">top_p=0.95</code> 防止长尾乱码。</li>
+</ul>
+
+<h5>参数 6：<code class="inline-code">max_completion_length</code></h5>
+
+<ul>
+<li><strong>含义</strong>：单条回答允许生成的最大 token 数。</li>
+<li><strong>类型</strong>：int。</li>
+<li><strong>默认值</strong>：1024。</li>
+<li><strong>取值范围</strong>：256~16384，取决于任务推理长度。</li>
+<li><strong>对结果的影响</strong>：太小会截断思维链，正确答案被"腰斩"，奖励恒为 0；太大会让 rollout 极慢且显存爆炸。</li>
+<li><strong>推荐设置</strong>：数学竞赛题 4096~8192；代码 2048~4096；简单指令跟随 512~1024；并监控"因超长被截断"的比例。</li>
+</ul>
+
+<h5>参数 7：<code class="inline-code">loss_type</code> 与 <code class="inline-code">scale_rewards</code></h5>
+
+<ul>
+<li><strong>含义</strong>：损失在 token/序列/组维度上的归一化方式，以及是否用组内标准差缩放优势。</li>
+<li><strong>类型</strong>：str / bool。</li>
+<li><strong>默认值</strong>：<code class="inline-code">grpo</code> / <code class="inline-code">True</code>。</li>
+<li><strong>取值范围</strong>：<code class="inline-code">grpo</code>、<code class="inline-code">bnpo</code>、<code class="inline-code">dr_grpo</code>；True/False。</li>
+<li><strong>对结果的影响</strong>：<code class="inline-code">grpo</code> 按 token 数归一，长回答梯度被稀释；<code class="inline-code">dr_grpo</code> 用常数归一，避免长度偏置；<code class="inline-code">scale_rewards=False</code> 时优势只减均值不除标准差，适合奖励尺度本身有意义的场景。</li>
+<li><strong>推荐设置</strong>：默认 <code class="inline-code">grpo</code> + <code class="inline-code">scale_rewards=True</code>；若发现模型倾向冗长，改用 <code class="inline-code">dr_grpo</code> 或对长度加惩罚。</li>
+</ul>
+
+<h5>参数 8：奖励函数设计（正确性 / 格式 / 长度）</h5>
+
+<ul>
+<li><strong>含义</strong>：把验证结果映射为标量奖励的规则。</li>
+<li><strong>类型</strong>：callable 列表。</li>
+<li><strong>默认值</strong>：仅正确性 0/1。</li>
+<li><strong>取值范围</strong>：任意可微分为 0 的分段常数/线性函数。</li>
+<li><strong>对结果的影响</strong>：格式分能显著加快收敛（先学会输出可解析答案），但权重过大会出现"只写格式不推理"；长度惩罚能抑制啰嗦，过强会导致推理被压缩、正确率下降。</li>
+<li><strong>推荐设置</strong>：正确性 1.0、格式 0.1、长度惩罚 -0.0001/token 起步；所有奖励项必须<strong>可复现、无随机性</strong>，并对验证器做单元测试。</li>
+</ul>
+
+<h4>代码示例</h4>
+
+<p>下面给出三段核心代码：验证器与奖励函数、GRPO 损失的手工实现、以及基于 TRL 的训练配置。每一行都加了注释。</p>
+
+<p><pre class="code-block"><code class="language-python"># 导入正则，用于从模型输出中抽取最终答案
+import re
+# 导入数学库，用于数值比较
+import math
+# 导入 PyTorch
+import torch
+
+
+# ---------- 1. 可验证奖励：数学答案解析 + 格式检查 ----------
+def extract_boxed(text):
+    # 匹配 \boxed{...}，允许内部再嵌套一层花括号
+    m = re.search(r&quot;\\boxed\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}&quot;, text)
+    # 找到则返回内容，否则返回 None
+    return m.group(1).strip() if m else None
+
+
+def normalize_answer(ans):
+    # 去掉首尾空白
+    ans = ans.strip()
+    # 去掉常见单位与货币符号
+    ans = ans.replace(&quot;$&quot;, &quot;&quot;).replace(&quot;,&quot;, &quot;&quot;).replace(&quot;%&quot;, &quot;&quot;)
+    # 去掉末尾句号
+    ans = ans.rstrip(&quot;.&quot;)
+    # 尝试转成浮点数做数值等价判断
+    try:
+        return float(ans)
+    # 转不了就当作字符串答案
+    except ValueError:
+        return ans.lower()
+
+
+def correctness_reward(completions, answer, **kwargs):
+    # completions 是 G 条回答的文本列表
+    rewards = []
+    # 逐条解析并比对
+    for comp in completions:
+        # 抽取 boxed 答案
+        pred = extract_boxed(comp)
+        # 没按格式写答案直接判错
+        if pred is None:
+            rewards.append(0.0)
+            continue
+        # 规范化预测与标准答案
+        p, g = normalize_answer(pred), normalize_answer(answer[0])
+        # 数值答案允许 1e-4 误差
+        if isinstance(p, float) and isinstance(g, float):
+            rewards.append(1.0 if math.isclose(p, g, rel_tol=1e-4, abs_tol=1e-4) else 0.0)
+        else:
+            # 字符串答案要求完全一致
+            rewards.append(1.0 if p == g else 0.0)
+    # 返回与 completions 等长的奖励列表
+    return rewards
+
+
+def format_reward(completions, **kwargs):
+    # 格式分：要求同时出现推理过程与 boxed 答案
+    rewards = []
+    # 逐条检查
+    for comp in completions:
+        # 有 boxed 且长度适中给 0.1
+        ok = (&quot;\\boxed{&quot; in comp) and (50 &lt;= len(comp) &lt;= 8000)
+        # 记录格式奖励
+        rewards.append(0.1 if ok else 0.0)
+    # 返回格式分
+    return rewards
+
+
+# ---------- 2. GRPO 损失（核心 6 行） ----------
+def grpo_loss(logps, old_logps, ref_logps, rewards,
+              group_size=8, clip_eps=0.2, kl_coef=0.001):
+    # logps/old_logps/ref_logps: [G, T]，已 mask 掉 padding
+    # rewards: [G]，同一 prompt 的 G 条奖励
+    r = rewards.view(-1, group_size)                       # 还原成 [1, G]
+    mean = r.mean(dim=1, keepdim=True)                     # 组内均值
+    std = r.std(dim=1, keepdim=True)                       # 组内标准差
+    adv = ((r - mean) / (std + 1e-4)).view(-1, 1)          # 归一化优势 [G,1]
+    ratio = torch.exp(logps - old_logps)                   # 重要性采样比 ρ
+    surr1 = ratio * adv                                    # 未裁剪目标
+    surr2 = torch.clamp(ratio, 1 - clip_eps, 1 + clip_eps) * adv  # 裁剪目标
+    pg_loss = -torch.min(surr1, surr2).mean()              # 策略梯度损失
+    log_ratio = ref_logps - logps                          # log(π_ref/π_θ)
+    kl = (torch.exp(log_ratio) - log_ratio - 1).mean()     # k3 KL 估计
+    return pg_loss + kl_coef * kl                          # 总损失
+
+
+# ---------- 3. 基于 TRL 的训练配置（示意） ----------
+from trl import GRPOConfig, GRPOTrainer
+from datasets import load_dataset
+
+# 加载数学推理数据集（字段：prompt / answer）
+train_ds = load_dataset(&quot;your-org/math-rlvr&quot;, split=&quot;train&quot;)
+
+# 配置超参数，逐项对应上文参数表
+cfg = GRPOConfig(
+    output_dir=&quot;./grpo-out&quot;,              # 输出目录
+    num_generations=8,                    # 组大小 G
+    temperature=0.9,                      # 采样温度
+    top_p=0.95,                           # 核采样
+    max_prompt_length=1024,               # prompt 最大长度
+    max_completion_length=4096,           # 回答最大长度
+    learning_rate=1e-6,                   # 学习率
+    beta=0.001,                           # KL 系数
+    epsilon=0.2,                          # 裁剪阈值
+    per_device_train_batch_size=1,        # 每卡 prompt 数
+    gradient_accumulation_steps=16,       # 梯度累积
+    num_iterations=1,                     # 每批数据复用次数
+    loss_type=&quot;grpo&quot;,                     # 损失归一化方式
+    scale_rewards=True,                   # 是否除以组内 std
+    logging_steps=10,                     # 日志间隔
+    save_steps=200,                       # 存档间隔
+    bf16=True,                            # 混合精度
+    seed=42,                              # 随机种子
+)
+
+# 构造 trainer，传入两个奖励函数
+trainer = GRPOTrainer(
+    model=&quot;Qwen/Qwen2.5-7B-Instruct&quot;,     # 基座模型
+    reward_funcs=[correctness_reward, format_reward],  # 奖励函数列表
+    args=cfg,                             # 超参配置
+    train_dataset=train_ds,               # 训练集
+)
+
+# 启动训练
+trainer.train()</code></pre></p>
+
+<h4>复杂度分析</h4>
+
+<p>设每个 prompt 生成 $ G $ 条回答、平均长度 $ T $、模型参数量 $ P $、隐藏维度 $ d $。</p>
+
+<p><strong>采样（rollout）</strong>：自回归生成 $ G\times T $ 个 token，每 token 需一次前向，计算量约 $ O(G\cdot T\cdot P) $；使用 vLLM 的 PagedAttention 与连续批处理可把吞吐提升数倍，但显存随并发序列数线性增长。KV Cache 显存约 $ O(G\cdot T\cdot d\cdot L) $（$ L $ 为层数）。</p>
+
+<p><strong>训练前向/反向</strong>：对 $ G\times T $ 个 token 做一次前向与反向，约 $ O(G\cdot T\cdot P) $；由于去掉了 Critic，显存约为 PPO 的 $ 1/2 $（PPO 需同时存策略、价值、参考、奖励四个模型）。</p>
+
+<p><strong>验证器</strong>：数学题为字符串/数值比较，$ O(T) $；代码题为执行单元测试，成本取决于测试用例数与超时设置，通常远大于文本比较，需要沙箱与超时保护。</p>
+
+<p><strong>总体</strong>：单步成本 $ O(G\cdot T\cdot P + G\cdot T\cdot d) $，与 $ G $ 和 $ T $ 线性相关。工程上 $ G $ 与 <code class="inline-code">max_completion_length</code> 是最直接的两个成本旋钮；显存不足时优先用 LoRA、梯度检查点、vLLM 卸载与序列并行。</p>
+
+<h4>应用场景</h4>
+
+<ul>
+<li><strong>数学推理</strong>：GSM8K、MATH、AIME，答案可精确比对，是 RLVR 最成熟的落地场景。</li>
+<li><strong>代码生成</strong>：用单元测试通过率作为奖励，训练竞赛编程与函数补全能力。</li>
+<li><strong>SQL / 数据分析</strong>：执行生成的 SQL，比对结果集是否与标准查询一致。</li>
+<li><strong>工具调用与 Agent</strong>：校验最终状态是否满足约束（文件是否创建、API 是否返回预期字段）。</li>
+<li><strong>指令跟随</strong>：把"必须包含三个要点""输出 JSON 且字段齐全"写成可程序化检查的约束。</li>
+<li><strong>逻辑与规划</strong>：数独、24 点、图着色等可验证约束满足任务。</li>
+<li><strong>RAG 答案 groundedness</strong>：检查答案中的每个引用是否能在检索片段中找到（需谨慎设计验证器）。</li>
+<li><strong>不适用场景</strong>：开放式写作、主观对话质量、创意生成——这些没有可靠验证器，仍应使用 RLHF/DPO/奖励模型。</li>
+</ul>
+
+<h4>参考文档</h4>
+
+<ul>
+<li><a href="https://arxiv.org/abs/2402.03300" target="_blank" class="ref-link">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models（GRPO 原始论文）</a></li>
+<li><a href="https://arxiv.org/abs/2501.12948" target="_blank" class="ref-link">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a></li>
+<li><a href="https://arxiv.org/abs/2411.15124" target="_blank" class="ref-link">Tülu 3: Pushing Frontiers in Open Language Model Post-Training</a></li>
+<li><a href="https://baijiahao.baidu.com/s?id=1855732984214429786" target="_blank" class="ref-link">揭秘 RLVR/GRPO 中那些长期被忽略的关键缺陷 — 百家号</a></li>
+<li><a href="https://blog.csdn.net/weixin_29035405/article/details/171259973" target="_blank" class="ref-link">从 RLHF 到 RLVR：GRPO 解锁大模型推理能力的训练全解析 — CSDN</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/2047990233053016068" target="_blank" class="ref-link">GRPO、RLVR 与大模型推理强化学习 — 知乎</a></li>
+<li><a href="https://huggingface.co/docs/trl/main/en/grpo_trainer" target="_blank" class="ref-link">TRL GRPOTrainer 文档</a></li>
+</ul>
+
+<blockquote>
+<p>AI生成</p>
+</blockquote>
+
+  </div>
+  <div class="footer">
+    <p>由 TeleAgent · 每日算法推送 技能自动生成 | 2026-12-03 09:41</p>
+  </div>
+</div>
+</body>
+</html>
