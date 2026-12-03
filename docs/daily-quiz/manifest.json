@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-03",
+    "filename": "quiz-2026-12-03.html",
+    "url": "https://syypretend.github.io/test/daily-quiz/quiz-2026-12-03.html",
+    "title": "每日算法 AI 出题",
+    "subtitle": "第 37 期 · 算法 2 道 + AI 2 道 · 0-1 Trie / B+ 树索引 / 梯度检查点 / Decoder-only",
+    "questions": [
+      {
+        "id": 1,
+        "type": "algorithm_code",
+        "type_label": "算法编程",
+        "title": "最大异或对：0-1 Trie 的高位贪心",
+        "difficulty": 2
+      },
+      {
+        "id": 2,
+        "type": "algorithm_concept",
+        "type_label": "算法概念",
+        "title": "B+ 树为什么成为关系型数据库索引的首选？",
+        "difficulty": 2
+      },
+      {
+        "id": 3,
+        "type": "ai_derivation",
+        "type_label": "AI公式推导",
+        "title": "梯度检查点（activation recomputation）的显存—算力账",
+        "difficulty": 3
+      },
+      {
+        "id": 4,
+        "type": "ai_interview",
+        "type_label": "AI面试问答",
+        "title": "为什么主流大模型几乎都是 Decoder-only？与 Encoder-Decoder、Prefix-LM 如何取舍？",
+        "difficulty": 2
+      }
+    ]
+  },
+  {
     "date": "2026-12-02",
     "filename": "quiz-2026-12-02.html",
     "url": "https://syypretend.github.io/test/daily-quiz/quiz-2026-12-02.html",
