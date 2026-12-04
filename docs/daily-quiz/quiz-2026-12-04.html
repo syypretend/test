@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>每日算法 AI 出题 · 第 36 期 · 2026-12-04</title>
+  <!-- KaTeX 数学公式渲染 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card-bg: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-dim: #8b949e;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --orange: #d29922;
+      --red: #f85149;
+      --purple: #a855f7;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+      line-height: 1.7;
+      padding: 16px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      padding: 24px 0 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .header h1 {
+      font-size: 1.5em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .header .subtitle {
+      color: var(--text-dim);
+      font-size: 0.9em;
+    }
+    .header .date-tag {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 2px 12px;
+      border-radius: 12px;
+      background: var(--border);
+      font-size: 0.8em;
+      color: var(--text-dim);
+    }
+
+    /* 题目卡片 */
+    .question-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .question-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .type-badge {
+      padding: 2px 10px;
+      border-radius: 10px;
+      font-size: 0.75em;
+      color: white;
+      font-weight: 600;
+    }
+    .difficulty { font-size: 0.85em; }
+    .qid-label { color: var(--text-dim); font-size: 0.8em; margin-left: auto; }
+    .question-title {
+      font-size: 1.25em;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .question-body { margin-bottom: 14px; }
+    .question-body code.inline-code {
+      background: var(--border);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+
+    /* 信息块 */
+    .info-block {
+      background: rgba(88,166,255,0.05);
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      margin: 10px 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .info-label {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85em;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .info-block pre {
+      white-space: pre-wrap;
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-size: 0.85em;
+      color: var(--text);
+    }
+
+    /* 示例 */
+    .example-block {
+      background: rgba(63,185,80,0.05);
+      border: 1px solid rgba(63,185,80,0.2);
+      border-radius: 8px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    .example-title {
+      color: var(--green);
+      font-weight: 600;
+      font-size: 0.85em;
+      margin-bottom: 6px;
+    }
+    .example-io {
+      font-family: monospace;
+      font-size: 0.85em;
+      white-space: pre-wrap;
+      margin: 2px 0;
+    }
+    .io-label { color: var(--text-dim); }
+    .example-explanation {
+      color: var(--text-dim);
+      font-size: 0.85em;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* 选项 */
+    .options-container { margin: 12px 0; }
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 14px;
+      margin: 6px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .option-item:hover { border-color: var(--accent); background: rgba(88,166,255,0.05); }
+    .option-item.correct { border-color: var(--green); background: rgba(63,185,80,0.1); }
+    .option-item.wrong { border-color: var(--red); background: rgba(248,81,73,0.1); }
+    .option-item input[type=radio] { accent-color: var(--accent); margin-top: 4px; }
+    .option-letter {
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 20px;
+    }
+    .option-text { flex: 1; font-size: 0.9em; }
+    .option-feedback {
+      margin: 8px 0;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.85em;
+      display: none;
+    }
+    .option-feedback.show { display: block; }
+    .option-feedback.correct {
+      background: rgba(63,185,80,0.1);
+      color: var(--green);
+    }
+    .option-feedback.wrong { background: rgba(248,81,73,0.1); color: var(--red); }
+
+    /* 代码编辑器 */
+    .code-section {
+      margin: 16px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: rgba(88,166,255,0.08);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85em;
+      color: var(--accent);
+    }
+    .editor-wrap {
+      position: relative;
+    }
+    .code-editor {
+      min-height: 180px;
+      max-height: 400px;
+      overflow: auto;
+      padding: 12px;
+      font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre;
+      color: var(--text);
+      background: #0d1117;
+      outline: none;
+      tabs: 4;
+    }
+    .btn-run {
+      background: var(--green);
+      color: white;
+      border: none;
+      padding: 4px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85em;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-run:hover { opacity: 0.85; }
+    .btn-run:disabled { opacity: 0.5; cursor: not-allowed; }
+    .code-result {
+      padding: 12px;
+      background: #0d1117;
+      border-top: 1px solid var(--border);
+      font-family: monospace;
+      font-size: 0.85em;
+      white-space: pre-wrap;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .code-result .test-pass { color: var(--green); }
+    .code-result .test-fail { color: var(--red); }
+    .code-result .stderr { color: var(--orange); }
+
+    /* 显示解析按钮 */
+    .btn-reveal {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 16px;
+      background: transparent;
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      color: var(--text-dim);
+      font-size: 0.95em;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-reveal:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(88,166,255,0.03);
+    }
+    .btn-reveal.loading {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    /* 解析区域 */
+    .solution-section {
+      margin-top: 16px;
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn { from{opacity:0; transform:translateY(10px) } to{opacity:1; transform:translateY(0) } }
+    .solution-divider {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.8em;
+      margin: 16px 0;
+      letter-spacing: 1px;
+    }
+    .answer-highlight {
+      background: rgba(63,185,80,0.1);
+      border: 1px solid var(--green);
+      border-radius: 8px;
+      padding: 10px 16px;
+      margin: 10px 0;
+      font-size: 1.05em;
+      color: var(--green);
+      font-weight: 600;
+    }
+    .solution-block {
+      margin: 14px 0;
+      padding: 14px;
+      background: rgba(255,255,255,0.02);
+      border-radius: 8px;
+    }
+    .solution-block h4 {
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-size: 0.95em;
+    }
+    .solution-block ul.answer-points {
+      padding-left: 20px;
+    }
+    .solution-block ul.answer-points li {
+      margin: 6px 0;
+      font-size: 0.9em;
+    }
+    .code-block {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-size: 0.85em;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--text);
+    }
+    .complexity-tag {
+      display: inline-block;
+      padding: 2px 10px;
+      margin-right: 8px;
+      border-radius: 6px;
+      background: var(--border);
+      font-size: 0.85em;
+      font-family: monospace;
+    }
+    .derivation-content {
+      font-size: 0.9em;
+      line-height: 1.8;
+    }
+
+    /* 运行中加载动画 */
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--text-dim);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* 底部 */
+    .footer {
+      text-align: center;
+      padding: 24px 0;
+      color: var(--text-dim);
+      font-size: 0.8em;
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 8px; }
+      .question-card { padding: 14px; }
+      .question-title { font-size: 1.1em; }
+      .code-editor { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>每日算法 AI 出题 · 第 36 期</h1>
+  <div class="subtitle">算法 2 道 + AI 2 道 · Z 函数 / 背包遍历方向 / 混合精度 loss scaling / YaRN 长上下文</div>
+  <div class="date-tag">📅 2026-12-04 ｜ 算法 2 道 · AI 2 道</div>
+</div>
+
+<div class="question-card" data-qid="1">
+
+    <div class="question-header">
+      <span class="type-badge" style="background:#3b82f6">算法编程</span>
+      <span class="difficulty">⭐⭐</span>
+      <span class="qid-label">第 1 题</span>
+    </div>
+<h2 class="question-title">遥测帧的最小重复单元：Z 函数求最短循环节</h2>
+<div class="question-body">一条遥测帧由某个&quot;最小重复单元&quot;重复若干次拼接而成（允许只重复 1 次，即整串本身不是周期串）。<br>
+<br>
+给定帧字符串 <code class="inline-code">s</code>，请返回其<strong>最短循环节长度</strong> $p$：要求 $p \mid n$，且 <code class="inline-code">s</code> 恰好等于长度为 $p$ 的前缀重复 $n/p$ 次。若不存在更短的循环节，返回 $n$。<br>
+<br>
+要求时间复杂度 $O(n)$，提示：使用 <strong>Z 函数</strong>，<code class="inline-code">z[i]</code> 表示 <code class="inline-code">s</code> 与 <code class="inline-code">s[i:]</code> 的最长公共前缀长度。</div>
+<div class="info-block"><span class="info-label">输入</span><pre>一行，一个仅含小写英文字母的字符串 s。</pre></div>
+<div class="info-block"><span class="info-label">输出</span><pre>一个整数，表示最短循环节长度 p。</pre></div>
+<div class="example-block">
+<div class="example-title">示例 1</div>
+<pre class="example-io"><span class="io-label">输入：</span>ababab</pre>
+<pre class="example-io"><span class="io-label">输出：</span>2</pre>
+<div class="example-explanation">最小重复单元是 <code class="inline-code">ab</code>，重复 3 次。</div>
+</div>
+<div class="example-block">
+<div class="example-title">示例 2</div>
+<pre class="example-io"><span class="io-label">输入：</span>abcab</pre>
+<pre class="example-io"><span class="io-label">输出：</span>5</pre>
+<div class="example-explanation">长度为 2、3、4 的前缀都不能整除 5；整串只能看作自身重复 1 次，故返回 5。</div>
+</div>
+<div class="info-block"><span class="info-label">约束</span><div>1 ≤ |s| ≤ 10^6；字符集为小写英文字母 a–z。</div></div>
+
+    <div class="code-section">
+      <div class="code-header">
+        <span>🧑‍💻 在线代码编辑器</span>
+        <button class="btn-run" onclick="runCode(1)" id="run_btn_1">▶ 运行</button>
+      </div>
+      <div class="editor-wrap">
+        <div class="code-editor" id="editor_1" contenteditable="true" spellcheck="false">def shortest_period(s: str) -&gt; int:
+    n = len(s)
+    # TODO:
+    # 1) 线性构造 Z 数组，z[i] = LCP(s, s[i:])
+    # 2) 从小到大找最小的 p，满足 n % p == 0 且 z[p] &gt;= n - p
+    # 3) 找不到则返回 n
+    return n
+</div>
+      </div>
+      <div class="code-result" id="result_1" style="display:none;"></div>
+      <input type="hidden" id="func_name_1" value="shortest_period">
+      <input type="hidden" id="test_cases_1" value='[[&quot;ababab&quot;], [&quot;abcabcabc&quot;], [&quot;abcab&quot;], [&quot;a&quot;], [&quot;aaaa&quot;], [&quot;abcd&quot;], [&quot;ababa&quot;], [&quot;abcabcab&quot;], [&quot;aaaaabaaaaab&quot;], [&quot;xyzxyzxyzxyz&quot;], [&quot;aabaab&quot;], [&quot;abcdefghij&quot;], [&quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;], [&quot;abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab&quot;], [&quot;abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcab&quot;], [&quot;abacaba&quot;], [&quot;abab&quot;], [&quot;mississippi&quot;], [&quot;abcabcabcabcabcabc&quot;], [&quot;abaabaaba&quot;], [&quot;abcdabcdabcd&quot;], [&quot;aaabaaab&quot;], [&quot;abababa&quot;]]'>
+      <input type="hidden" id="expected_outputs_1" value='[2, 3, 5, 1, 1, 4, 5, 8, 6, 3, 3, 10, 1, 2, 3002, 7, 2, 11, 3, 3, 4, 4, 7]'>
+    </div>
+
+    <button class="btn-reveal" onclick="revealSolution(1)" id="reveal_btn_1">
+      📖 显示答案与解析
+    </button>
+<div class="solution-section" id="solution_1" style="display:none;">
+<div class="solution-divider">--- 以下为答案与解析 ---</div>
+<div class="solution-block"><h4>💡 解题思路</h4><div><strong>核心是 Z 函数</strong>：<code class="inline-code">z[i]</code> 表示后缀 <code class="inline-code">s[i:]</code> 与整个串 <code class="inline-code">s</code> 的最长公共前缀长度（LCP）。它可以在 $O(n)$ 内求出。<br>
+<br>
+1. 若长度 $p$ 是一个周期，则必须满足 $s[i]=s[i-p]$（对所有 $i\ge p$），等价于后缀 <code class="inline-code">s[p:]</code> 与 <code class="inline-code">s</code> 的前缀完全匹配，即 <code class="inline-code">z[p] &gt;= n-p</code>。<br>
+2. 题目还要求&quot;由前缀重复整数次构成&quot;，因此额外要求 $p \mid n$。<br>
+3. 从 $p=1$ 开始从小到大检查，第一个满足 $n\%p=0$ 且 <code class="inline-code">z[p] &gt;= n-p</code> 的 $p$ 就是最短循环节；都不满足则返回 $n$（整个串只重复一次）。<br>
+<br>
+<strong>Z 数组的线性构造</strong>：维护当前最靠右的 Z-box $[l,r)$。若 $i&lt;r$，利用镜像位置 $i-l$ 先取 <code class="inline-code">z[i]=min(r-i, z[i-l])</code>，再暴力向右扩展；每个字符最多被扩展一次，因此总复杂度 $O(n)$。</div></div>
+<div class="solution-block"><h4>📝 参考代码（python）</h4><pre class="code-block">def shortest_period(s: str) -&gt; int:
+    n = len(s)
+    if n == 0:
+        return 0
+
+    # z[i] = LCP(s, s[i:])
+    z = [0] * n
+    z[0] = n
+    l, r = 0, 0
+    for i in range(1, n):
+        if i &lt; r:
+            z[i] = min(r - i, z[i - l])
+        while i + z[i] &lt; n and s[z[i]] == s[i + z[i]]:
+            z[i] += 1
+        if i + z[i] &gt; r:
+            l, r = i, i + z[i]
+
+    for p in range(1, n):
+        if n % p == 0 and z[p] &gt;= n - p:
+            return p
+    return n
+
+
+if __name__ == &quot;__main__&quot;:
+    print(shortest_period(&quot;ababab&quot;))       # 2
+    print(shortest_period(&quot;abcabcabc&quot;))    # 3
+    print(shortest_period(&quot;abcab&quot;))        # 5
+</pre></div>
+<div class="solution-block"><h4>⚡ 复杂度分析</h4><div>
+<span class="complexity-tag">时间 O(n)</span>
+<span class="complexity-tag">空间 O(n)（Z 数组）</span>
+</div></div>
+<div class="solution-block"><h4>🎯 考点</h4><div>Z 函数的线性构造与「周期 ⇔ 后缀与前缀匹配」的等价转化；整除条件不可漏；这是 KMP next 数组之外的另一种周期检测视角（<code class="inline-code">z[p] &gt;= n-p</code> 与 <code class="inline-code">next[n-p]</code> 的判断等价）。</div></div>
+</div>
+</div>
+<div class="question-card" data-qid="2">
+
+    <div class="question-header">
+      <span class="type-badge" style="background:#10b981">算法概念</span>
+      <span class="difficulty">⭐⭐</span>
+      <span class="qid-label">第 2 题</span>
+    </div>
+<h2 class="question-title">一维滚动数组：0-1 背包与完全背包的遍历方向</h2>
+<div class="question-body">把二维背包 DP 压缩成一维数组 <code class="inline-code">dp[j]</code> 后，0-1 背包与完全背包的内层容量循环方向恰好相反。下列关于<strong>遍历方向与正确性</strong>的解释，哪一项是正确的？</div>
+<div class="options-container">
+
+            <label class="option-item" data-letter="A">
+              <input type="radio" name="quiz_2" value="A" onchange="checkAnswer(2, 'A')">
+              <span class="option-letter">A</span>
+              <span class="option-text">0-1 背包的内层容量应从小到大遍历，因为 `dp[j]` 只依赖上一行，从小到大可以提前复用已算好的状态。</span>
+            </label>
+
+            <label class="option-item" data-letter="B">
+              <input type="radio" name="quiz_2" value="B" onchange="checkAnswer(2, 'B')">
+              <span class="option-letter">B</span>
+              <span class="option-text">0-1 背包的内层容量必须从大到小遍历，保证 `dp[j-w]` 仍是「尚未选当前物品」的旧值；完全背包从小到大遍历，使 `dp[j-w]` 可以包含当前物品，从而允许同一物品被重复选取。</span>
+            </label>
+
+            <label class="option-item" data-letter="C">
+              <input type="radio" name="quiz_2" value="C" onchange="checkAnswer(2, 'C')">
+              <span class="option-letter">C</span>
+              <span class="option-text">两类背包的内层容量都必须从大到小遍历，否则同一物品会被重复选取。</span>
+            </label>
+
+            <label class="option-item" data-letter="D">
+              <input type="radio" name="quiz_2" value="D" onchange="checkAnswer(2, 'D')">
+              <span class="option-letter">D</span>
+              <span class="option-text">遍历方向不影响结果，只要外层枚举物品、内层枚举容量，先更新哪个容量都一样。</span>
+            </label>
+</div>
+<div class="option-feedback" id="feedback_2"></div>
+
+    <button class="btn-reveal" onclick="revealSolution(2)" id="reveal_btn_2">
+      📖 显示答案与解析
+    </button>
+<div class="solution-section" id="solution_2" style="display:none;">
+<div class="solution-divider">--- 以下为答案与解析 ---</div>
+<div class="answer-highlight">✅ 正确答案：B</div>
+<div class="solution-block"><h4>💡 解题思路</h4><div>回到二维定义最清楚：<br>
+<br>
+- 0-1 背包：<code class="inline-code">dp[i][j] = max(dp[i-1][j], dp[i-1][j-w] + v)</code>，第二项来自<strong>上一行</strong> <code class="inline-code">i-1</code>。<br>
+- 完全背包：<code class="inline-code">dp[i][j] = max(dp[i-1][j], dp[i][j-w] + v)</code>，第二项来自<strong>本行</strong> <code class="inline-code">i</code>（当前物品可再选）。<br>
+<br>
+压缩成一维后，数组会被原地覆盖。0-1 背包若从小到大遍历，<code class="inline-code">dp[j-w]</code> 已经是本物品更新后的值，等于偷偷把物品选了多次，退化成完全背包；因此必须从大到小，让 <code class="inline-code">dp[j-w]</code> 保持上一轮（即上一物品）的旧值。完全背包正相反，需要 <code class="inline-code">dp[j-w]</code> 是本轮已更新的值，所以从小到大。</div></div>
+<div class="solution-block"><h4>🎯 考点</h4><div>二维状态转移方程的记忆 + 一维压缩时「依赖上一行还是本行」的判断；进一步要能区分「恰好装满」（除 dp[0]=0 外初始化为 -∞）与「容量不超过」（全部初始化为 0）。</div></div>
+<div class="solution-block"><h4>🔍 逐项分析</h4><ul class="answer-points">
+<li>A 错：<code class="inline-code">dp[j]</code> 在一维写法中不再区分「行」，原地更新会覆盖旧值；从小到大恰好让 <code class="inline-code">dp[j-w]</code> 变成已选当前物品的新值，这不是 0-1 背包要的「上一行」。</li>
+<li>B 对：从大到小保证 <code class="inline-code">dp[j-w]</code> 尚未被当前物品更新（旧行），完全背包从小到大则主动利用已更新的值实现无限次选取。</li>
+<li>C 错：完全背包必须从小到大；若从大到小，每种物品最多用一次，就退化成了 0-1 背包。</li>
+<li>D 错：反例：<code class="inline-code">w=1, v=1, cap=3</code>，初始 <code class="inline-code">dp=[0,0,0,0]</code>。从小到大得到 3（同一物品用了 3 次），从大到小得到 1，结果显然不同。</li>
+</ul></div>
+</div>
+</div>
+<div class="question-card" data-qid="3">
+
+    <div class="question-header">
+      <span class="type-badge" style="background:#a855f7">AI公式推导</span>
+      <span class="difficulty">⭐⭐⭐</span>
+      <span class="qid-label">第 3 题</span>
+    </div>
+<h2 class="question-title">混合精度训练：loss scaling 的梯度等价性与 FP16 下溢边界</h2>
+<div class="question-body">混合精度训练中，前向与反向用 FP16 计算，而参数主副本和优化器状态用 FP32。由于部分梯度可小到 $10^{-8}$ 量级，直接在 FP16 中反传会下溢为 0。<br>
+<br>
+请完成以下推导：<br>
+<br>
+1. 证明把损失乘以常数 $S$ 后反传，每个参数梯度恰好是原梯度的 $S$ 倍，因此「更新前除以 $S$」与不缩放数学等价；<br>
+2. 由 FP16 的位宽给出梯度下溢/上溢边界，并说明如何选取 $S$；<br>
+3. 写出动态 loss scale 的溢出回退与增长规则；<br>
+4. 解释为什么 BF16 通常不需要 loss scaling。</div>
+
+    <button class="btn-reveal" onclick="revealSolution(3)" id="reveal_btn_3">
+      📖 显示答案与解析
+    </button>
+<div class="solution-section" id="solution_3" style="display:none;">
+<div class="solution-divider">--- 以下为答案与解析 ---</div>
+<div class="solution-block"><h4>🎯 考点</h4><div>梯度对损失的整体缩放是 1 次齐次的（$\nabla(SL)=S\nabla L$）；FP16 最小规格化数 $2^{-14}$、最小次正规数 $2^{-24}$、最大值 65504；FP32 主副本存在的必要性（$w+\eta g$ 的增量常低于 FP16 在 $w$ 附近的表示间隔）；动态缩放的「溢出跳步 + 稳定后倍增」；BF16 8 位指数 vs FP16 5 位指数。</div></div>
+<div class="solution-block"><h4>📐 推导过程</h4><div class="derivation-content"><strong>符号约定</strong>：参数为 $\theta$，损失为 $L(\theta)$；混合精度训练中前向/反向的中间张量用 FP16，参数主副本（master weights）与优化器状态用 FP32。缩放后的损失记为<br>
+<br>
+$$L_S(\theta) = S \cdot L(\theta), \qquad S&gt;0 .$$<br>
+<br>
+### 1. 损失缩放不改变梯度方向：$\nabla_\theta L_S = S\nabla_\theta L$<br>
+<br>
+对任意参数 $\theta_k$，由常数倍求导法则直接有<br>
+<br>
+$$\frac{\partial L_S}{\partial \theta_k} = S\,\frac{\partial L}{\partial \theta_k}.$$<br>
+<br>
+更严格地，对计算图中的任一中间变量 $u$，设其伴随量为 $\delta_u = \partial L/\partial u$。反向传播的每一步都是「上游伴随量 × 本地雅可比」：<br>
+<br>
+$$\delta_{u}^{(S)} = \sum_{v \in \mathrm{child}(u)} \delta_{v}^{(S)} \cdot \frac{\partial v}{\partial u}.$$<br>
+<br>
+对计算图做归纳：若所有直接依赖 $L_S$ 的输出伴随量都乘了 $S$，那么每一层线性组合后仍乘 $S$，故对全部中间变量与参数都有<br>
+<br>
+$$\delta_u^{(S)} = S\,\delta_u, \qquad \nabla_\theta L_S = S\,\nabla_\theta L .$$<br>
+<br>
+因此缩放只是把所有梯度整体放大 $S$ 倍，<strong>方向完全不变</strong>。<br>
+<br>
+### 2. 反缩放后与普通更新等价<br>
+<br>
+设学习率 $\eta$，用缩放梯度更新并在更新前除以 $S$：<br>
+<br>
+$$\theta_{t+1} = \theta_t - \eta\,\frac{1}{S}\nabla_\theta L_S(\theta_t)<br>
+= \theta_t - \eta\,\frac{1}{S}\cdot S\nabla_\theta L(\theta_t)<br>
+= \theta_t - \eta\,\nabla_\theta L(\theta_t).$$<br>
+<br>
+实数运算下与不做缩放<strong>逐位等价</strong>；浮点下只差一次除法带来的舍入，且除法在 FP32 中完成，误差可忽略。<br>
+<br>
+### 3. 为什么需要缩放：FP16 的下溢边界<br>
+<br>
+FP16 为 1 位符号、5 位指数、10 位尾数。规格化数的最小正值与最大值分别为<br>
+<br>
+$$x_{\min}^{\text{normal}} = 2^{-14} \approx 6.10\times 10^{-5},\qquad<br>
+x_{\max} = (2-2^{-10})\cdot 2^{15} = 65504 .$$<br>
+<br>
+最小次正规数为 $2^{-24}\approx 5.96\times 10^{-8}$。若某个梯度 $|g| &lt; 2^{-24}$，在 FP16 中直接舍入为 0；即使落在 $[2^{-24}, 2^{-14})$，也只有极少的有效位，梯度方向会被严重污染。缩放后存储的是 $\hat g = S g$，只要<br>
+<br>
+$$2^{-14} \lesssim S\,|g|_{\text{typical}}, \qquad S\,|g|_{\max} &lt; 65504,$$<br>
+<br>
+就能同时避开下溢与上溢。于是 $S$ 的可行区间为<br>
+<br>
+$$\frac{2^{-14}}{|g|_{\text{typical}}} \lesssim S \lesssim \frac{65504}{|g|_{\max}}.$$<br>
+<br>
+<strong>数值例子</strong>：若典型小梯度 $|g|_{\text{typical}}\sim 10^{-8}$、最大梯度 $|g|_{\max}\sim 1$，则 $S\gtrsim 6.1\times10^{3}$ 且 $S&lt;6.55\times10^{4}$，取 $S=2^{13}=8192$：小梯度变为 $8.2\times10^{-5}$（规格化），最大梯度为 $8192$，安全。<br>
+<br>
+### 4. 动态 loss scale 的更新规则<br>
+<br>
+梯度幅值会随训练阶段变化，固定 $S$ 要么下溢要么溢出，故采用动态缩放。设第 $t$ 步缩放因子为 $S_t$，反缩放后梯度为 $g_t=\hat g_t/S_t$：<br>
+<br>
+$$<br>
+S_{t+1}=<br>
+\begin{cases}<br>
+S_t / 2, &amp; \text{若 } g_t \text{ 出现 Inf/NaN（本步跳过参数更新）},\\[4pt]<br>
+\min(2S_t,\,S_{\max}), &amp; \text{若连续 } N \text{ 步无溢出（如 } N=2000\text{）},\\[4pt]<br>
+S_t, &amp; \text{其他情况}.<br>
+\end{cases}<br>
+$$<br>
+<br>
+溢出时<strong>必须跳过该步</strong>（否则 FP32 主副本会被 Inf 污染），同时把增长计数器清零；稳定若干步后再试探性放大。这样 $S_t$ 会自动贴在「刚好不溢出」的量级附近。<br>
+<br>
+### 5. 为什么 BF16 通常不需要 loss scaling<br>
+<br>
+BF16 为 1 位符号、<strong>8 位指数</strong>、7 位尾数。它的指数位宽与 FP32 相同，因此动态范围几乎与 FP32 一致：<br>
+<br>
+$$x_{\min}^{\text{normal, BF16}} = 2^{-126}\approx 1.18\times10^{-38},\qquad<br>
+x_{\max}\approx 3.39\times10^{38}.$$<br>
+<br>
+正常训练中的梯度很难小到 $10^{-38}$，所以<strong>下溢不是主要矛盾</strong>，不需要 loss scaling。代价是尾数只有 7 位，相对舍入误差约<br>
+<br>
+$$\varepsilon_{\text{BF16}}\approx 2^{-8}\approx 3.9\times10^{-3},$$<br>
+<br>
+明显大于 FP16 的 $2^{-11}\approx 4.9\times10^{-4}$。因此 BF16 训练仍要保留 FP32 主副本、用 FP32 做梯度累加与归约，必要时配合随机舍入；它省的是「缩放与溢出处理」的工程复杂度，而不是精度。<br>
+<br>
+### 6. 一句话结论<br>
+<br>
+$$\boxed{\ \nabla_\theta (S L)=S\,\nabla_\theta L,\quad<br>
+\theta\leftarrow\theta-\eta\,\frac{\nabla_\theta (SL)}{S}=\theta-\eta\nabla_\theta L\ }$$<br>
+<br>
+loss scaling 只是把梯度的「小数点」整体右移，避开 FP16 的下溢区间；BF16 因指数范围与 FP32 相同，通常无需这一操作。</div></div>
+<div class="solution-block"><h4>🧠 直觉解释</h4><div>loss scaling 等价于把整条反向链路上的梯度统一乘一个常数，方向不变、只改数量级；它把容易掉进 FP16「数值地板」的小梯度抬到可表示区间，更新前再除回去即可。BF16 的指数范围与 FP32 相同，地板本来就极低，所以不需要这层保护。</div></div>
+</div>
+</div>
+<div class="question-card" data-qid="4">
+
+    <div class="question-header">
+      <span class="type-badge" style="background:#f59e0b">AI面试问答</span>
+      <span class="difficulty">⭐⭐</span>
+      <span class="qid-label">第 4 题</span>
+    </div>
+<h2 class="question-title">长上下文外推：位置插值 PI、NTK-aware 与 YaRN 如何取舍？</h2>
+<div class="question-body">面试官问：一个只在 4K 长度上训练过的 RoPE 模型，如何把可用上下文扩展到 32K？请比较 Position Interpolation（PI）、NTK-aware 缩放和 YaRN 三种方案，并说明各自的原理、代价与适用场景。</div>
+
+    <button class="btn-reveal" onclick="revealSolution(4)" id="reveal_btn_4">
+      📖 显示答案与解析
+    </button>
+<div class="solution-section" id="solution_4" style="display:none;">
+<div class="solution-divider">--- 以下为答案与解析 ---</div>
+<div class="solution-block"><h4>📌 回答要点</h4><ul class="answer-points">
+<li><strong>先说清问题本质</strong>：RoPE 让注意力分数只依赖相对位移 $m-n$，但训练时只见过 $|m-n|\le L_{\text{train}}$ 的相位组合。直接外推到更长距离时，低频维度（长波长）转过的角度进入未见区间，高频维度出现相位混叠，注意力 logits 分布变平、熵增大，模型无法区分远近，困惑度迅速恶化。</li>
+<li><strong>PI（Position Interpolation）</strong>：把真实位置 $m$ 线性压缩为 $m&#x27;=m\cdot L_{\text{train}}/L_{\text{target}}$，相当于把所有位置的旋转角整体缩小 $s=L_{\text{target}}/L_{\text{train}}$ 倍，使 32K 内的相对位移都落在训练见过的范围内。优点是实现最简单、短文本行为可控；缺点是所有频率被同等压缩，高频（局部词序）分辨率下降，通常需要继续预训练几千步来适应。</li>
+<li><strong>NTK-aware</strong>：不改位置索引，而改 RoPE 的底数。取<br>
+$$\text{base}&#x27;=\text{base}\cdot s^{\frac{d}{d-2}},\qquad s=\frac{L_{\text{target}}}{L_{\text{train}}},$$<br>
+使最低频维度的波长拉伸约 $s$ 倍，而高频维度几乎不变——长程关系被展宽、局部顺序仍保留。它常被称为「免训练」方案，但频率分配是启发式的，且没有校正注意力熵，直接使用往往仍有明显困惑度退化。</li>
+<li><strong>YaRN</strong>：在 NTK-aware 基础上做两件事。① <strong>NTK-by-parts</strong>：按每个维度波长 $\lambda_i$ 与训练长度的比值 $r=L_{\text{train}}/\lambda_i$ 分段——$r$ 小（高频）保持外推、$r$ 大（低频）做插值，中间用线性 ramp 平滑过渡；② <strong>注意力温度校正</strong>：把 logits 除以 $t=0.1\ln s+1$，抵消长上下文下 softmax 熵增大导致的「注意力发散」。YaRN 通常只需约 400–1000 步、约 2.5% 的训练 token 即可获得约 10× 外推，质量最好，但实现最复杂。</li>
+<li><strong>工程取舍</strong>：追求简单、可接受微调成本选 PI；想快速免训扩张、扩展倍数不大可选 NTK-aware（或 Dynamic NTK：按当前序列长度实时计算 base）；追求长文质量且能承担少量微调选 YaRN。三者可以组合，例如 vLLM 中同时提供 dynamic NTK 与 YaRN scaling。评估不能只看「大海捞针」，还要看长文检索、多跳推理、困惑度以及短文本能力是否回退。</li>
+</ul></div>
+<div class="solution-block"><h4>⭐ 加分项</h4><ul class="answer-points">
+<li><strong>温度项不是玄学</strong>：序列越长，参与 softmax 的 key 越多，logits 的方差随长度增大，softmax 趋于平坦、注意力接近均匀。除以 $t&gt;1$ 相当于降低温度、重新锐化分布；YaRN 取 $t=0.1\ln s+1$ 是经验拟合。</li>
+<li><strong>NTK-aware 公式的来源</strong>：第 $i$ 维波长为 $\lambda_i\propto \text{base}^{2i/d}$。令底数变为 $\text{base}\cdot s^{d/(d-2)}$，则 $\lambda_i&#x27;=\lambda_i\cdot s^{2i/(d-2)}$：$i$ 越小（高频）拉伸越少，$i\to d/2$ 时拉伸趋近 $s$，正好实现「长程展宽、局部保真」。</li>
+<li><strong>外推失败不只怪位置编码</strong>：训练数据缺少长文档、注意力 $O(L^2)$ 与 KV Cache 显存、分布式序列并行、长文本的检索与推理能力，都会限制有效上下文。位置编码只是「让模型能看见」，并不等于「看得懂」。</li>
+<li><strong>其他路线</strong>：ALiBi 用固定斜率偏置实现长度外推、实现极简但长文检索偏弱；LongRoPE 通过非均匀位置重标定做到 200 万级；稀疏/滑窗注意力从复杂度侧解决长文，二者可与 RoPE 缩放叠加。</li>
+</ul></div>
+<div class="solution-block"><h4>🔮 追问预测</h4><ul class="answer-points">
+<li><strong>追问：为什么直接把位置索引外推到训练长度之外会崩？</strong> 答：RoPE 的相位随位置增长，超出训练范围后相对位移对应的旋转角进入模型从未见过的组合；低频维度尤其明显，注意力无法保持「距离越远分数越低」的归纳偏置，同时高频维度出现周期混叠。</li>
+<li><strong>追问：PI 和 NTK-aware 哪个更好？</strong> 答：没有绝对优劣。PI 所有频率等比例压缩，简单但损失局部分辨率、需要微调；NTK-aware 保留高频、拉伸低频，免训可用，但缺少温度校正、扩展倍数大时退化。扩展倍数小选 NTK-aware，追求质量且能微调选 PI+微调或 YaRN。</li>
+<li><strong>追问：YaRN 的 ramp 为什么按维度而不是整层统一？</strong> 答：不同维度的波长差异巨大，高频负责局部词序、低频负责长程位置。统一缩放会牺牲局部精度；按 $r=L_{\text{train}}/\lambda_i$ 分段，才能让低频插值、高频外推，兼顾长程与局部。</li>
+<li><strong>追问：除了位置编码还要改什么？</strong> 答：训练数据要混入长文档并调整长度分布；推理要处理 KV Cache 显存与 prefill 吞吐（PagedAttention、FlashAttention、序列并行）；评估要覆盖检索、多跳推理、摘要与短文本回归，避免只测单一 needle 任务。</li>
+</ul></div>
+</div>
+</div>
+
+<div class="footer">
+  坚持每日练习，积少成多 💪<br>
+  Powered by TeleAgent · daily-algo-ai-quiz
+</div>
+
+<script>
+// ===== Pyodide 隔离执行测试运行器 =====
+const RUNNER_CODE = "\nimport json, traceback, io, contextlib\n\ndef run_tests(user_code, func_name, test_cases, expected):\n    ns = {}\n    user_stdout = io.StringIO()\n    user_error = None\n\n    try:\n        with contextlib.redirect_stdout(user_stdout):\n            exec(user_code, ns)\n    except Exception:\n        user_error = traceback.format_exc()\n\n    user_out = user_stdout.getvalue()\n\n    if user_error:\n        return {\"error\": user_error, \"stdout\": user_out}\n\n    func = ns.get(func_name)\n    if func is None:\n        return {\"error\": \"未找到函数 \" + str(func_name) + \"，请确保代码中定义了该函数\", \"stdout\": user_out}\n\n    test_results = []\n    for i, tc in enumerate(test_cases):\n        try:\n            actual = func(*tc)\n            exp = expected[i]\n            passed = actual == exp\n            test_results.append({\n                \"passed\": passed,\n                \"input\": str(tc),\n                \"expected\": str(exp),\n                \"actual\": str(actual)\n            })\n        except Exception as e:\n            exp = str(expected[i]) if i < len(expected) else \"N/A\"\n            test_results.append({\n                \"passed\": False,\n                \"input\": str(tc),\n                \"expected\": exp,\n                \"actual\": \"Error: \" + str(e)\n            })\n\n    return {\"stdout\": user_out, \"tests\": test_results}\n";
+
+// ===== 显示/隐藏解析 =====
+function revealSolution(qid) {
+  const sol = document.getElementById('solution_' + qid);
+  const btn = document.getElementById('reveal_btn_' + qid);
+  if (sol.style.display === 'none') {
+    sol.style.display = 'block';
+    btn.innerHTML = '📕 收起解析';
+    // 渲染该区域数学公式
+    if (typeof renderMathInElement !== 'undefined') {
+      renderMathInElement(sol, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '$', right: '$', display: false}
+        ]
+      });
+    }
+  } else {
+    sol.style.display = 'none';
+    btn.innerHTML = '📖 显示答案与解析';
+  }
+}
+
+// ===== 选择题作答反馈 =====
+function checkAnswer(qid, selected) {
+  const card = document.querySelector(`[data-qid="${qid}"]`);
+  if (!card) return;
+  const correctAnswer = card.getAttribute('data-correct') || '';
+  // 从全局 quizData 获取
+  const qData = window.__quizData__.questions.find(q => q.id == qid);
+  if (!qData || !qData.correct_answer) return;
+
+  const correct = qData.correct_answer;
+  const feedback = document.getElementById('feedback_' + qid);
+  const options = card.querySelectorAll('.option-item');
+
+  options.forEach(opt => {
+    const letter = opt.getAttribute('data-letter');
+    opt.classList.remove('correct', 'wrong');
+    if (letter === correct) {
+      opt.classList.add('correct');
+    } else if (letter === selected && selected !== correct) {
+      opt.classList.add('wrong');
+    }
+  });
+
+  if (feedback) {
+    feedback.className = 'option-feedback show ' + (selected === correct ? 'correct' : 'wrong');
+    feedback.textContent = selected === correct
+      ? '✅ 回答正确！'
+      : `❌ 正确答案是 ${correct}，再想想？`;
+    feedback.style.display = 'block';
+  }
+}
+
+// ===== Pyodide 代码执行 =====
+let pyodideReady = null;
+let pyodideLoading = false;
+
+function loadPyodideAsync() {
+  if (pyodideReady) return pyodideReady;
+  if (pyodideLoading) return pyodideReady;
+  pyodideLoading = true;
+
+  pyodideReady = new Promise((resolve, reject) => {
+    if (typeof loadPyodide !== 'undefined') {
+      loadPyodide({
+        indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.25.0/full/'
+      }).then(py => {
+        pyodideLoading = false;
+        resolve(py);
+      }).catch(reject);
+    } else {
+      // 动态加载 Pyodide
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js';
+      script.onload = () => {
+        loadPyodide({
+          indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.25.0/full/'
+        }).then(py => {
+          pyodideLoading = false;
+          resolve(py);
+        }).catch(reject);
+      };
+      script.onerror = () => {
+        pyodideLoading = false;
+        reject(new Error('Pyodide 加载失败，请检查网络连接'));
+      };
+      document.head.appendChild(script);
+    }
+  });
+  return pyodideReady;
+}
+
+async function runCode(qid) {
+    const editor = document.getElementById('editor_' + qid);
+    const resultDiv = document.getElementById('result_' + qid);
+    const btn = document.getElementById('run_btn_' + qid);
+    const code = editor.innerText;
+    const funcNameInput = document.getElementById('func_name_' + qid);
+    const funcName = funcNameInput ? funcNameInput.value : 'solve';
+    const tcInput = document.getElementById('test_cases_' + qid);
+    const eoInput = document.getElementById('expected_outputs_' + qid);
+    let testCases = [];
+    let expectedOutputs = [];
+    try {
+        testCases = JSON.parse(tcInput.value || '[]');
+        expectedOutputs = JSON.parse(eoInput.value || '[]');
+    } catch(e) {}
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> 运行中...';
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = '<span style="color:var(--text-dim)">⏳ 正在加载 Python 运行环境...</span>';
+
+    try {
+        const pyodide = await loadPyodideAsync();
+        resultDiv.innerHTML = '<span style="color:var(--text-dim)">⏳ 正在执行代码...</span>';
+
+        // 确保 run_tests 函数只定义一次
+        if (!window.__runner_ready__) {
+            pyodide.runPython(RUNNER_CODE);
+            window.__runner_ready__ = true;
+        }
+
+        // 调用 run_tests 函数，通过返回值获取结果（不依赖 stdout，每次调用独立）
+        const runTests = pyodide.globals.get('run_tests');
+        const pyResult = runTests(code, funcName, testCases, expectedOutputs);
+        // pyResult 是 Python dict，转为 JS 对象
+        const result = pyResult.toJs({dict_converter: Object.fromEntries});
+
+        let resultHtml = '';
+
+        // 显示用户代码标准输出
+        if (result.stdout && result.stdout.trim()) {
+            resultHtml += '<div style="color:var(--text)">📝 标准输出：</div>';
+            resultHtml += '<pre style="color:var(--text);margin:4px 0;">' + escapeHtml(result.stdout) + '</pre>';
+        }
+
+        // 显示错误信息
+        if (result.error) {
+            resultHtml += '<div class="stderr">⚠️ 错误信息：</div>';
+            resultHtml += '<pre class="stderr" style="margin:4px 0;">' + escapeHtml(result.error) + '</pre>';
+        }
+
+        // 显示测试用例结果
+        if (result.tests && result.tests.length > 0) {
+            let allPassed = result.tests.every(t => t.passed);
+            resultHtml += '<div style="margin-top:8px;color:' + (allPassed ? 'var(--green)' : 'var(--accent)') + '">';
+            resultHtml += allPassed ? '🎉 全部通过！' : '🧪 测试用例结果：';
+            resultHtml += '</div>';
+
+            for (let i = 0; i < result.tests.length; i++) {
+                const t = result.tests[i];
+                if (t.passed) {
+                    resultHtml += '<div class="test-pass">✅ 用例 ' + (i+1) + ' 通过</div>';
+                } else {
+                    resultHtml += '<div class="test-fail">❌ 用例 ' + (i+1) + ' 未通过</div>';
+                    resultHtml += '<pre style="color:var(--text-dim);margin:2px 0;">  输入: ' + escapeHtml(t.input) + '\n  期望: ' + escapeHtml(t.expected) + '\n  实际: ' + escapeHtml(t.actual) + '</pre>';
+                }
+            }
+        }
+
+        if (!resultHtml) {
+            resultHtml = '<span style="color:var(--text-dim)">（代码执行完毕，无输出）</span>';
+        }
+
+        resultDiv.innerHTML = resultHtml;
+
+    } catch(e) {
+        resultDiv.innerHTML = '<div class="stderr">❌ ' + escapeHtml(e.message || String(e)) + '</div>';
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '▶ 运行';
+    }
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// Ctrl+Enter 运行代码
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    const focused = document.activeElement;
+    if (focused && focused.classList.contains('code-editor')) {
+      const qid = focused.id.replace('editor_', '');
+      runCode(qid);
+    }
+  }
+});
+
+// Tab 键在编辑器中插入空格
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab' && document.activeElement.classList.contains('code-editor')) {
+    e.preventDefault();
+    document.execCommand('insertText', false, '    ');
+  }
+});
+
+// 将 quiz 数据存入全局变量供选择题使用
+window.__quizData__ = {"date": "2026-12-04", "title": "每日算法 AI 出题 · 第 36 期", "subtitle": "算法 2 道 + AI 2 道 · Z 函数 / 背包遍历方向 / 混合精度 loss scaling / YaRN 长上下文", "questions": [{"id": 1, "type": "algorithm_code", "type_label": "算法编程", "difficulty": 2, "title": "遥测帧的最小重复单元：Z 函数求最短循环节", "description": "一条遥测帧由某个\"最小重复单元\"重复若干次拼接而成（允许只重复 1 次，即整串本身不是周期串）。\n\n给定帧字符串 `s`，请返回其**最短循环节长度** $p$：要求 $p \\mid n$，且 `s` 恰好等于长度为 $p$ 的前缀重复 $n/p$ 次。若不存在更短的循环节，返回 $n$。\n\n要求时间复杂度 $O(n)$，提示：使用 **Z 函数**，`z[i]` 表示 `s` 与 `s[i:]` 的最长公共前缀长度。", "input_format": "一行，一个仅含小写英文字母的字符串 s。", "output_format": "一个整数，表示最短循环节长度 p。", "examples": [{"input": "ababab", "output": "2", "explanation": "最小重复单元是 `ab`，重复 3 次。"}, {"input": "abcab", "output": "5", "explanation": "长度为 2、3、4 的前缀都不能整除 5；整串只能看作自身重复 1 次，故返回 5。"}], "constraints": "1 ≤ |s| ≤ 10^6；字符集为小写英文字母 a–z。", "solution": {"approach": "**核心是 Z 函数**：`z[i]` 表示后缀 `s[i:]` 与整个串 `s` 的最长公共前缀长度（LCP）。它可以在 $O(n)$ 内求出。\n\n1. 若长度 $p$ 是一个周期，则必须满足 $s[i]=s[i-p]$（对所有 $i\\ge p$），等价于后缀 `s[p:]` 与 `s` 的前缀完全匹配，即 `z[p] >= n-p`。\n2. 题目还要求\"由前缀重复整数次构成\"，因此额外要求 $p \\mid n$。\n3. 从 $p=1$ 开始从小到大检查，第一个满足 $n\\%p=0$ 且 `z[p] >= n-p` 的 $p$ 就是最短循环节；都不满足则返回 $n$（整个串只重复一次）。\n\n**Z 数组的线性构造**：维护当前最靠右的 Z-box $[l,r)$。若 $i<r$，利用镜像位置 $i-l$ 先取 `z[i]=min(r-i, z[i-l])`，再暴力向右扩展；每个字符最多被扩展一次，因此总复杂度 $O(n)$。", "code": "def shortest_period(s: str) -> int:\n    n = len(s)\n    if n == 0:\n        return 0\n\n    # z[i] = LCP(s, s[i:])\n    z = [0] * n\n    z[0] = n\n    l, r = 0, 0\n    for i in range(1, n):\n        if i < r:\n            z[i] = min(r - i, z[i - l])\n        while i + z[i] < n and s[z[i]] == s[i + z[i]]:\n            z[i] += 1\n        if i + z[i] > r:\n            l, r = i, i + z[i]\n\n    for p in range(1, n):\n        if n % p == 0 and z[p] >= n - p:\n            return p\n    return n\n\n\nif __name__ == \"__main__\":\n    print(shortest_period(\"ababab\"))       # 2\n    print(shortest_period(\"abcabcabc\"))    # 3\n    print(shortest_period(\"abcab\"))        # 5\n", "starter_code": "def shortest_period(s: str) -> int:\n    n = len(s)\n    # TODO:\n    # 1) 线性构造 Z 数组，z[i] = LCP(s, s[i:])\n    # 2) 从小到大找最小的 p，满足 n % p == 0 且 z[p] >= n - p\n    # 3) 找不到则返回 n\n    return n\n", "code_language": "python", "complexity_time": "O(n)", "complexity_space": "O(n)（Z 数组）", "key_points": "Z 函数的线性构造与「周期 ⇔ 后缀与前缀匹配」的等价转化；整除条件不可漏；这是 KMP next 数组之外的另一种周期检测视角（`z[p] >= n-p` 与 `next[n-p]` 的判断等价）。", "test_cases": [["ababab"], ["abcabcabc"], ["abcab"], ["a"], ["aaaa"], ["abcd"], ["ababa"], ["abcabcab"], ["aaaaabaaaaab"], ["xyzxyzxyzxyz"], ["aabaab"], ["abcdefghij"], ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], ["abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab"], ["abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcab"], ["abacaba"], ["abab"], ["mississippi"], ["abcabcabcabcabcabc"], ["abaabaaba"], ["abcdabcdabcd"], ["aaabaaab"], ["abababa"]], "expected_outputs": [2, 3, 5, 1, 1, 4, 5, 8, 6, 3, 3, 10, 1, 2, 3002, 7, 2, 11, 3, 3, 4, 4, 7]}}, {"id": 2, "type": "algorithm_concept", "type_label": "算法概念", "difficulty": 2, "title": "一维滚动数组：0-1 背包与完全背包的遍历方向", "description": "把二维背包 DP 压缩成一维数组 `dp[j]` 后，0-1 背包与完全背包的内层容量循环方向恰好相反。下列关于**遍历方向与正确性**的解释，哪一项是正确的？", "options": ["0-1 背包的内层容量应从小到大遍历，因为 `dp[j]` 只依赖上一行，从小到大可以提前复用已算好的状态。", "0-1 背包的内层容量必须从大到小遍历，保证 `dp[j-w]` 仍是「尚未选当前物品」的旧值；完全背包从小到大遍历，使 `dp[j-w]` 可以包含当前物品，从而允许同一物品被重复选取。", "两类背包的内层容量都必须从大到小遍历，否则同一物品会被重复选取。", "遍历方向不影响结果，只要外层枚举物品、内层枚举容量，先更新哪个容量都一样。"], "correct_answer": "B", "solution": {"approach": "回到二维定义最清楚：\n\n- 0-1 背包：`dp[i][j] = max(dp[i-1][j], dp[i-1][j-w] + v)`，第二项来自**上一行** `i-1`。\n- 完全背包：`dp[i][j] = max(dp[i-1][j], dp[i][j-w] + v)`，第二项来自**本行** `i`（当前物品可再选）。\n\n压缩成一维后，数组会被原地覆盖。0-1 背包若从小到大遍历，`dp[j-w]` 已经是本物品更新后的值，等于偷偷把物品选了多次，退化成完全背包；因此必须从大到小，让 `dp[j-w]` 保持上一轮（即上一物品）的旧值。完全背包正相反，需要 `dp[j-w]` 是本轮已更新的值，所以从小到大。", "option_analysis": ["A 错：`dp[j]` 在一维写法中不再区分「行」，原地更新会覆盖旧值；从小到大恰好让 `dp[j-w]` 变成已选当前物品的新值，这不是 0-1 背包要的「上一行」。", "B 对：从大到小保证 `dp[j-w]` 尚未被当前物品更新（旧行），完全背包从小到大则主动利用已更新的值实现无限次选取。", "C 错：完全背包必须从小到大；若从大到小，每种物品最多用一次，就退化成了 0-1 背包。", "D 错：反例：`w=1, v=1, cap=3`，初始 `dp=[0,0,0,0]`。从小到大得到 3（同一物品用了 3 次），从大到小得到 1，结果显然不同。"], "key_points": "二维状态转移方程的记忆 + 一维压缩时「依赖上一行还是本行」的判断；进一步要能区分「恰好装满」（除 dp[0]=0 外初始化为 -∞）与「容量不超过」（全部初始化为 0）。"}}, {"id": 3, "type": "ai_derivation", "type_label": "AI公式推导", "difficulty": 3, "title": "混合精度训练：loss scaling 的梯度等价性与 FP16 下溢边界", "description": "混合精度训练中，前向与反向用 FP16 计算，而参数主副本和优化器状态用 FP32。由于部分梯度可小到 $10^{-8}$ 量级，直接在 FP16 中反传会下溢为 0。\n\n请完成以下推导：\n\n1. 证明把损失乘以常数 $S$ 后反传，每个参数梯度恰好是原梯度的 $S$ 倍，因此「更新前除以 $S$」与不缩放数学等价；\n2. 由 FP16 的位宽给出梯度下溢/上溢边界，并说明如何选取 $S$；\n3. 写出动态 loss scale 的溢出回退与增长规则；\n4. 解释为什么 BF16 通常不需要 loss scaling。", "solution": {"derivation": "**符号约定**：参数为 $\\theta$，损失为 $L(\\theta)$；混合精度训练中前向/反向的中间张量用 FP16，参数主副本（master weights）与优化器状态用 FP32。缩放后的损失记为\n\n$$L_S(\\theta) = S \\cdot L(\\theta), \\qquad S>0 .$$\n\n### 1. 损失缩放不改变梯度方向：$\\nabla_\\theta L_S = S\\nabla_\\theta L$\n\n对任意参数 $\\theta_k$，由常数倍求导法则直接有\n\n$$\\frac{\\partial L_S}{\\partial \\theta_k} = S\\,\\frac{\\partial L}{\\partial \\theta_k}.$$\n\n更严格地，对计算图中的任一中间变量 $u$，设其伴随量为 $\\delta_u = \\partial L/\\partial u$。反向传播的每一步都是「上游伴随量 × 本地雅可比」：\n\n$$\\delta_{u}^{(S)} = \\sum_{v \\in \\mathrm{child}(u)} \\delta_{v}^{(S)} \\cdot \\frac{\\partial v}{\\partial u}.$$\n\n对计算图做归纳：若所有直接依赖 $L_S$ 的输出伴随量都乘了 $S$，那么每一层线性组合后仍乘 $S$，故对全部中间变量与参数都有\n\n$$\\delta_u^{(S)} = S\\,\\delta_u, \\qquad \\nabla_\\theta L_S = S\\,\\nabla_\\theta L .$$\n\n因此缩放只是把所有梯度整体放大 $S$ 倍，**方向完全不变**。\n\n### 2. 反缩放后与普通更新等价\n\n设学习率 $\\eta$，用缩放梯度更新并在更新前除以 $S$：\n\n$$\\theta_{t+1} = \\theta_t - \\eta\\,\\frac{1}{S}\\nabla_\\theta L_S(\\theta_t)\n= \\theta_t - \\eta\\,\\frac{1}{S}\\cdot S\\nabla_\\theta L(\\theta_t)\n= \\theta_t - \\eta\\,\\nabla_\\theta L(\\theta_t).$$\n\n实数运算下与不做缩放**逐位等价**；浮点下只差一次除法带来的舍入，且除法在 FP32 中完成，误差可忽略。\n\n### 3. 为什么需要缩放：FP16 的下溢边界\n\nFP16 为 1 位符号、5 位指数、10 位尾数。规格化数的最小正值与最大值分别为\n\n$$x_{\\min}^{\\text{normal}} = 2^{-14} \\approx 6.10\\times 10^{-5},\\qquad\nx_{\\max} = (2-2^{-10})\\cdot 2^{15} = 65504 .$$\n\n最小次正规数为 $2^{-24}\\approx 5.96\\times 10^{-8}$。若某个梯度 $|g| < 2^{-24}$，在 FP16 中直接舍入为 0；即使落在 $[2^{-24}, 2^{-14})$，也只有极少的有效位，梯度方向会被严重污染。缩放后存储的是 $\\hat g = S g$，只要\n\n$$2^{-14} \\lesssim S\\,|g|_{\\text{typical}}, \\qquad S\\,|g|_{\\max} < 65504,$$\n\n就能同时避开下溢与上溢。于是 $S$ 的可行区间为\n\n$$\\frac{2^{-14}}{|g|_{\\text{typical}}} \\lesssim S \\lesssim \\frac{65504}{|g|_{\\max}}.$$\n\n**数值例子**：若典型小梯度 $|g|_{\\text{typical}}\\sim 10^{-8}$、最大梯度 $|g|_{\\max}\\sim 1$，则 $S\\gtrsim 6.1\\times10^{3}$ 且 $S<6.55\\times10^{4}$，取 $S=2^{13}=8192$：小梯度变为 $8.2\\times10^{-5}$（规格化），最大梯度为 $8192$，安全。\n\n### 4. 动态 loss scale 的更新规则\n\n梯度幅值会随训练阶段变化，固定 $S$ 要么下溢要么溢出，故采用动态缩放。设第 $t$ 步缩放因子为 $S_t$，反缩放后梯度为 $g_t=\\hat g_t/S_t$：\n\n$$\nS_{t+1}=\n\\begin{cases}\nS_t / 2, & \\text{若 } g_t \\text{ 出现 Inf/NaN（本步跳过参数更新）},\\\\[4pt]\n\\min(2S_t,\\,S_{\\max}), & \\text{若连续 } N \\text{ 步无溢出（如 } N=2000\\text{）},\\\\[4pt]\nS_t, & \\text{其他情况}.\n\\end{cases}\n$$\n\n溢出时**必须跳过该步**（否则 FP32 主副本会被 Inf 污染），同时把增长计数器清零；稳定若干步后再试探性放大。这样 $S_t$ 会自动贴在「刚好不溢出」的量级附近。\n\n### 5. 为什么 BF16 通常不需要 loss scaling\n\nBF16 为 1 位符号、**8 位指数**、7 位尾数。它的指数位宽与 FP32 相同，因此动态范围几乎与 FP32 一致：\n\n$$x_{\\min}^{\\text{normal, BF16}} = 2^{-126}\\approx 1.18\\times10^{-38},\\qquad\nx_{\\max}\\approx 3.39\\times10^{38}.$$\n\n正常训练中的梯度很难小到 $10^{-38}$，所以**下溢不是主要矛盾**，不需要 loss scaling。代价是尾数只有 7 位，相对舍入误差约\n\n$$\\varepsilon_{\\text{BF16}}\\approx 2^{-8}\\approx 3.9\\times10^{-3},$$\n\n明显大于 FP16 的 $2^{-11}\\approx 4.9\\times10^{-4}$。因此 BF16 训练仍要保留 FP32 主副本、用 FP32 做梯度累加与归约，必要时配合随机舍入；它省的是「缩放与溢出处理」的工程复杂度，而不是精度。\n\n### 6. 一句话结论\n\n$$\\boxed{\\ \\nabla_\\theta (S L)=S\\,\\nabla_\\theta L,\\quad\n\\theta\\leftarrow\\theta-\\eta\\,\\frac{\\nabla_\\theta (SL)}{S}=\\theta-\\eta\\nabla_\\theta L\\ }$$\n\nloss scaling 只是把梯度的「小数点」整体右移，避开 FP16 的下溢区间；BF16 因指数范围与 FP32 相同，通常无需这一操作。", "intuition": "loss scaling 等价于把整条反向链路上的梯度统一乘一个常数，方向不变、只改数量级；它把容易掉进 FP16「数值地板」的小梯度抬到可表示区间，更新前再除回去即可。BF16 的指数范围与 FP32 相同，地板本来就极低，所以不需要这层保护。", "key_points": "梯度对损失的整体缩放是 1 次齐次的（$\\nabla(SL)=S\\nabla L$）；FP16 最小规格化数 $2^{-14}$、最小次正规数 $2^{-24}$、最大值 65504；FP32 主副本存在的必要性（$w+\\eta g$ 的增量常低于 FP16 在 $w$ 附近的表示间隔）；动态缩放的「溢出跳步 + 稳定后倍增」；BF16 8 位指数 vs FP16 5 位指数。"}}, {"id": 4, "type": "ai_interview", "type_label": "AI面试问答", "difficulty": 2, "title": "长上下文外推：位置插值 PI、NTK-aware 与 YaRN 如何取舍？", "description": "面试官问：一个只在 4K 长度上训练过的 RoPE 模型，如何把可用上下文扩展到 32K？请比较 Position Interpolation（PI）、NTK-aware 缩放和 YaRN 三种方案，并说明各自的原理、代价与适用场景。", "solution": {"answer_points": ["**先说清问题本质**：RoPE 让注意力分数只依赖相对位移 $m-n$，但训练时只见过 $|m-n|\\le L_{\\text{train}}$ 的相位组合。直接外推到更长距离时，低频维度（长波长）转过的角度进入未见区间，高频维度出现相位混叠，注意力 logits 分布变平、熵增大，模型无法区分远近，困惑度迅速恶化。", "**PI（Position Interpolation）**：把真实位置 $m$ 线性压缩为 $m'=m\\cdot L_{\\text{train}}/L_{\\text{target}}$，相当于把所有位置的旋转角整体缩小 $s=L_{\\text{target}}/L_{\\text{train}}$ 倍，使 32K 内的相对位移都落在训练见过的范围内。优点是实现最简单、短文本行为可控；缺点是所有频率被同等压缩，高频（局部词序）分辨率下降，通常需要继续预训练几千步来适应。", "**NTK-aware**：不改位置索引，而改 RoPE 的底数。取\n$$\\text{base}'=\\text{base}\\cdot s^{\\frac{d}{d-2}},\\qquad s=\\frac{L_{\\text{target}}}{L_{\\text{train}}},$$\n使最低频维度的波长拉伸约 $s$ 倍，而高频维度几乎不变——长程关系被展宽、局部顺序仍保留。它常被称为「免训练」方案，但频率分配是启发式的，且没有校正注意力熵，直接使用往往仍有明显困惑度退化。", "**YaRN**：在 NTK-aware 基础上做两件事。① **NTK-by-parts**：按每个维度波长 $\\lambda_i$ 与训练长度的比值 $r=L_{\\text{train}}/\\lambda_i$ 分段——$r$ 小（高频）保持外推、$r$ 大（低频）做插值，中间用线性 ramp 平滑过渡；② **注意力温度校正**：把 logits 除以 $t=0.1\\ln s+1$，抵消长上下文下 softmax 熵增大导致的「注意力发散」。YaRN 通常只需约 400–1000 步、约 2.5% 的训练 token 即可获得约 10× 外推，质量最好，但实现最复杂。", "**工程取舍**：追求简单、可接受微调成本选 PI；想快速免训扩张、扩展倍数不大可选 NTK-aware（或 Dynamic NTK：按当前序列长度实时计算 base）；追求长文质量且能承担少量微调选 YaRN。三者可以组合，例如 vLLM 中同时提供 dynamic NTK 与 YaRN scaling。评估不能只看「大海捞针」，还要看长文检索、多跳推理、困惑度以及短文本能力是否回退。"], "bonus": ["**温度项不是玄学**：序列越长，参与 softmax 的 key 越多，logits 的方差随长度增大，softmax 趋于平坦、注意力接近均匀。除以 $t>1$ 相当于降低温度、重新锐化分布；YaRN 取 $t=0.1\\ln s+1$ 是经验拟合。", "**NTK-aware 公式的来源**：第 $i$ 维波长为 $\\lambda_i\\propto \\text{base}^{2i/d}$。令底数变为 $\\text{base}\\cdot s^{d/(d-2)}$，则 $\\lambda_i'=\\lambda_i\\cdot s^{2i/(d-2)}$：$i$ 越小（高频）拉伸越少，$i\\to d/2$ 时拉伸趋近 $s$，正好实现「长程展宽、局部保真」。", "**外推失败不只怪位置编码**：训练数据缺少长文档、注意力 $O(L^2)$ 与 KV Cache 显存、分布式序列并行、长文本的检索与推理能力，都会限制有效上下文。位置编码只是「让模型能看见」，并不等于「看得懂」。", "**其他路线**：ALiBi 用固定斜率偏置实现长度外推、实现极简但长文检索偏弱；LongRoPE 通过非均匀位置重标定做到 200 万级；稀疏/滑窗注意力从复杂度侧解决长文，二者可与 RoPE 缩放叠加。"], "followup_predictions": ["**追问：为什么直接把位置索引外推到训练长度之外会崩？** 答：RoPE 的相位随位置增长，超出训练范围后相对位移对应的旋转角进入模型从未见过的组合；低频维度尤其明显，注意力无法保持「距离越远分数越低」的归纳偏置，同时高频维度出现周期混叠。", "**追问：PI 和 NTK-aware 哪个更好？** 答：没有绝对优劣。PI 所有频率等比例压缩，简单但损失局部分辨率、需要微调；NTK-aware 保留高频、拉伸低频，免训可用，但缺少温度校正、扩展倍数大时退化。扩展倍数小选 NTK-aware，追求质量且能微调选 PI+微调或 YaRN。", "**追问：YaRN 的 ramp 为什么按维度而不是整层统一？** 答：不同维度的波长差异巨大，高频负责局部词序、低频负责长程位置。统一缩放会牺牲局部精度；按 $r=L_{\\text{train}}/\\lambda_i$ 分段，才能让低频插值、高频外推，兼顾长程与局部。", "**追问：除了位置编码还要改什么？** 答：训练数据要混入长文档并调整长度分布；推理要处理 KV Cache 显存与 prefill 吞吐（PagedAttention、FlashAttention、序列并行）；评估要覆盖检索、多跳推理、摘要与短文本回归，避免只测单一 needle 任务。"]}}]};
+</script>
+</body>
+</html>
