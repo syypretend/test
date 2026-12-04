@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日算法讲解 · 2026年12月04日</title>
+<!-- MathJax for LaTeX math formula rendering -->
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\(', '\)']],
+      displayMath: [['$$', '$$'], ['\[', '\]']],
+      processEscapes: true
+    },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+<style>
+:root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --bg: #0f172a;
+  --card-bg: #1e293b;
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --accent: #818cf8;
+  --border: #334155;
+  --code-bg: #0d1117;
+  --code-text: #e6edf3;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.container { max-width: 1400px; margin: 0 auto; padding: 24px 32px; }
+.header {
+  text-align: center;
+  padding: 40px 0 30px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+.header h1 {
+  font-size: 28px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.header h1 .date { color: var(--accent); }
+.header .subtitle { color: var(--text-dim); font-size: 15px; }
+.repo-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 16px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+.repo-link:hover { background: var(--primary-dark); }
+.history-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 32px;
+  padding: 16px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.history-nav a {
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+  text-decoration: none;
+  background: rgba(99,102,241,0.08);
+  transition: all 0.2s;
+}
+.history-nav a:hover { color: var(--text); background: rgba(99,102,241,0.2); }
+.history-nav a.active { color: #fff; background: var(--primary); }
+.history-nav a.back-index { color: var(--accent); font-weight: 600; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); }
+.history-nav a.back-index:hover { color: #fff; background: var(--primary); border-color: var(--primary); }
+.content { margin-bottom: 40px; max-width: 1100px; }
+.content h2 {
+  font-size: 24px;
+  color: var(--accent);
+  margin: 40px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--primary);
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.content h2:first-child { border-top: none; padding-top: 0; }
+.content h3 {
+  font-size: 18px;
+  color: var(--text);
+  margin: 24px 0 12px;
+}
+.content h4 {
+  font-size: 16px;
+  color: var(--accent);
+  margin: 20px 0 10px;
+}
+.content h5 {
+  font-size: 15px;
+  color: #a5b4fc;
+  font-weight: 600;
+  margin: 18px 0 8px;
+}
+.content p { margin-bottom: 12px; color: var(--text); }
+.content ul { margin: 8px 0 16px 20px; }
+.content li { margin-bottom: 6px; }
+.content strong { color: var(--accent); }
+.content blockquote {
+  border-left: 4px solid var(--primary);
+  padding: 12px 16px;
+  margin: 16px 0;
+  background: rgba(99,102,241,0.08);
+  border-radius: 0 8px 8px 0;
+}
+.content blockquote p { color: var(--text-dim); margin: 4px 0; }
+.content hr {
+  border: none;
+  height: 1px;
+  background: var(--border);
+  margin: 32px 0;
+}
+.code-block {
+  background: var(--code-bg);
+  border-radius: 10px;
+  padding: 18px 24px;
+  overflow-x: auto;
+  margin: 16px 0;
+  border: 1px solid var(--border);
+  max-width: 100%;
+}
+.code-block code {
+  font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+  font-size: 14px;
+  color: var(--code-text);
+  line-height: 1.6;
+  white-space: pre;
+}
+.inline-code {
+  background: rgba(99,102,241,0.15);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: "Consolas", monospace;
+  font-size: 0.9em;
+  color: var(--accent);
+}
+/* Math formula block */
+.content .math-block {
+  background: rgba(99,102,241,0.06);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 24px;
+  margin: 16px 0;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.content .math-label {
+  font-size: 13px; color: var(--text-dim); margin-bottom: 6px; }
+.content .math-vars {
+  margin: 8px 0 16px 20px; }
+.content .math-vars li { margin-bottom: 4px; color: var(--text-dim); }
+.footer {
+  text-align: center;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  background: rgba(99,102,241,0.15);
+  color: var(--accent);
+  margin-left: 8px;
+}
+.content .ref-link {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(99,102,241,0.4);
+  transition: all 0.2s;
+  word-break: break-all;
+}
+.content .ref-link:hover {
+  color: #fff;
+  border-bottom-color: var(--primary);
+}
+.content li {
+  word-break: break-all;
+}
+/* Table */
+.table-wrapper {
+  overflow-x: auto;
+  margin: 16px 0;
+  max-width: 100%;
+}
+.algo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--card-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.algo-table thead {
+  background: rgba(99,102,241,0.15);
+}
+.algo-table th {
+  padding: 10px 16px;
+  text-align: left;
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom: 2px solid var(--primary);
+  white-space: nowrap;
+}
+.algo-table td {
+  padding: 8px 16px;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  word-break: break-all;
+}
+.algo-table tr:last-child td {
+  border-bottom: none;
+}
+.algo-table tr:hover td {
+  background: rgba(99,102,241,0.06);
+}
+/* Algorithm architecture image */
+.algo-image {
+  margin: 20px 0;
+  text-align: center;
+}
+.algo-image img {
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.algo-image .image-caption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.algo-image svg {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* ======== 移动端响应式适配 ======== */
+@media (max-width: 768px) {
+  .container { max-width: 100%; padding: 16px 14px; }
+  .header { padding: 24px 0 20px; margin-bottom: 20px; }
+  .header h1 { font-size: 20px; margin-bottom: 4px; }
+  .header .subtitle { font-size: 13px; }
+  .repo-link { margin-top: 10px; padding: 5px 14px; font-size: 12px; }
+  .history-nav { gap: 6px; padding: 10px 12px; margin-bottom: 20px; }
+  .history-nav a { padding: 3px 10px; font-size: 12px; }
+  .content { max-width: 100%; margin-bottom: 28px; }
+  .content h2 { font-size: 20px; margin: 28px 0 12px; }
+  .content h3 { font-size: 17px; margin: 20px 0 10px; }
+  .content h4 { font-size: 15px; margin: 16px 0 8px; }
+  .content h5 { font-size: 14px; margin: 14px 0 6px; }
+  .content p { font-size: 14px; margin-bottom: 10px; }
+  .content ul { margin: 6px 0 12px 16px; }
+  .content li { font-size: 14px; margin-bottom: 5px; }
+  .content blockquote { padding: 10px 12px; margin: 12px 0; }
+  .content blockquote p { font-size: 13px; }
+  .content .math-block { padding: 10px 14px; margin: 12px 0; }
+  .code-block { padding: 12px 14px; margin: 12px 0; }
+  .code-block code { font-size: 12px; line-height: 1.5; }
+  .inline-code { font-size: 0.88em; padding: 1px 5px; }
+  .algo-table { font-size: 12px; }
+  .algo-table th { padding: 6px 10px; }
+  .algo-table td { padding: 6px 10px; }
+  .algo-image { margin: 14px 0; }
+  .algo-image svg { max-width: 100%; height: auto; }
+  .footer { padding: 18px 0; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>每日算法讲解 · <span class="date">2026年12月04日</span></h1>
+    <p class="subtitle">每天 1 个基础算法 + 2 个 AI/机器学习算法，持续精进</p>
+    <a href="https://syypretend.github.io/test/daily-algorithm" target="_blank" class="repo-link">GitHub 仓库</a>
+  </div>
+  <div class="history-nav"><a href="index.html" class="back-index">← 历史索引</a>
+<a href="2026-12-04.html" class="active">12月04日</a>
+<a href="2026-12-03.html">12月03日</a>
+<a href="2026-12-01.html">12月01日</a>
+<a href="2026-11-27.html">11月27日</a>
+<a href="2026-11-26.html">11月26日</a>
+<a href="2026-11-12.html">11月12日</a>
+<a href="2026-11-11.html">11月11日</a>
+<a href="2026-11-10.html">11月10日</a>
+<a href="2026-11-09.html">11月09日</a>
+<a href="2026-11-06.html">11月06日</a>
+<a href="2026-11-05.html">11月05日</a>
+<a href="2026-11-04.html">11月04日</a>
+<a href="2026-10-28.html">10月28日</a>
+<a href="2026-10-26.html">10月26日</a>
+<a href="2026-10-19.html">10月19日</a>
+<a href="2026-10-16.html">10月16日</a>
+<a href="2026-10-14.html">10月14日</a>
+<a href="2026-10-13.html">10月13日</a>
+<a href="2026-10-12.html">10月12日</a>
+<a href="2026-10-10.html">10月10日</a>
+<a href="2026-10-09.html">10月09日</a>
+<a href="2026-10-08.html">10月08日</a>
+<a href="2026-09-30.html">09月30日</a>
+<a href="2026-09-29.html">09月29日</a>
+<a href="2026-09-28.html">09月28日</a>
+<a href="2026-09-24.html">09月24日</a>
+<a href="2026-09-17.html">09月17日</a>
+<a href="2026-09-15.html">09月15日</a>
+<a href="2026-09-14.html">09月14日</a>
+<a href="2026-09-11.html">09月11日</a>
+<a href="2026-09-10.html">09月10日</a>
+<a href="2026-09-09.html">09月09日</a>
+<a href="2026-09-08.html">09月08日</a>
+<a href="2026-09-07.html">09月07日</a>
+</div>
+  <div class="content">
+  <h2>每日算法讲解 · 2026-12-04</h2>
+
+<blockquote>
+<p>今日内容：1 个基础算法 + 2 个 AI/机器学习算法 | 逐参数详解</p>
+</blockquote>
+
+<hr>
+
+<h3>动态规划：背包问题</h3>
+
+<p><strong>类别</strong>：动态规划 | <strong>难度</strong>：中等</p>
+
+<h4>算法简介</h4>
+
+<p>背包问题（Knapsack Problem）是动态规划最经典的教学模型：给定 $ n $ 件物品，第 $ i $ 件物品重量为 $ w_i $、价值为 $ v_i $，背包总承重为 $ W $，在总重量不超过 $ W $ 的前提下选择若干物品，使总价值最大。它的价值不在于“背一个包”，而在于把“每个决策只有选或不选、且决策相互影响”的一大类资源分配问题，抽象成了一个可复用、可证明最优性的状态转移骨架。</p>
+
+<p>按选取规则可分为四类。<strong>0-1 背包</strong>：每件物品最多取 1 次，决策是二元 0/1；<strong>完全背包</strong>：每件物品可取无限次，对应“可重复投入的资源”；<strong>多重背包</strong>：第 $ i $ 件物品有 $ c_i $ 件上限，介于前两者之间；<strong>分组背包</strong>：物品被分成若干组，每组至多选一件，对应“互斥方案里挑一个”。此外还有二维费用背包（同时限制重量与体积）、依赖背包（选 A 才能选 B）等变体，但核心都是“阶段—状态—决策”的三层结构。</p>
+
+<p>动态规划的合法性来自<strong>最优子结构</strong>与<strong>无后效性</strong>：把“前 $ i $ 件物品、容量 $ j $”作为一个阶段，之后的选择只依赖当前剩余容量，不关心此前具体拿了哪些物品，因此可以用一张表把子问题答案存下来复用。0-1 背包的二维状态转移为 $ dp[i][j]=\max(dp[i-1][j],\,dp[i-1][j-w_i]+v_i) $，含义是“不拿第 $ i $ 件”与“拿第 $ i $ 件”二选一。由于容量维度可滚动压缩，空间可从 $ O(nW) $ 降到 $ O(W) $；此时 0-1 背包的容量必须<strong>逆序</strong>枚举，完全背包则<strong>正序</strong>枚举，这一处方向差异是面试与工程中最常见的错误来源。</p>
+
+<p>从计算理论看，背包问题是 <strong>NP-hard</strong> 的（0-1 背包的判定版本是 Karp 1972 年列出的 21 个 NP 完全问题之一），但上述 DP 的复杂度是 $ O(nW) $，看起来是多项式——关键在于 $ W $ 以数值而非比特数计入输入长度，因此它属于<strong>伪多项式时间</strong>算法。当 $ W $ 很大（例如 $ 10^{12} $）时该 DP 不可行，需要换用按价值维度的 DP、分支限界、FPTAS 近似或 meet-in-the-middle。理解这一点，才能判断“什么时候该用背包 DP、什么时候必须近似”。</p>
+
+<h4>原理示意图</h4>
+
+<p><div class="algo-image"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 900 520" font-family="sans-serif">
+  <defs>
+    <marker id="kpArrow" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#6366f1"/>
+    </marker>
+    <marker id="kpGreen" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#22c55e"/>
+    </marker>
+  </defs>
+  <rect width="900" height="520" fill="#1e293b" rx="12"/>
+  <text x="450" y="30" text-anchor="middle" fill="#818cf8" font-size="16" font-weight="600">0-1 背包：dp[i][j] = max(不选, 选) 的填表过程</text>
+
+  <text x="40" y="66" fill="#94a3b8" font-size="12">物品清单（重量 w / 价值 v）</text>
+  <rect x="40" y="78" width="150" height="34" rx="5" fill="#0f172a" stroke="#334155"/>
+  <text x="52" y="100" fill="#e2e8f0" font-size="12">物品1  w=2  v=3</text>
+  <rect x="40" y="116" width="150" height="34" rx="5" fill="#0f172a" stroke="#334155"/>
+  <text x="52" y="138" fill="#e2e8f0" font-size="12">物品2  w=3  v=4</text>
+  <rect x="40" y="154" width="150" height="34" rx="5" fill="#0f172a" stroke="#334155"/>
+  <text x="52" y="176" fill="#e2e8f0" font-size="12">物品3  w=4  v=5</text>
+  <text x="40" y="212" fill="#64748b" font-size="11">背包容量 W = 5</text>
+
+  <text x="232" y="66" fill="#94a3b8" font-size="12">DP 表（行=前 i 件，列=容量 j）</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="232" y="78" width="60" height="30" fill="#0f172a" stroke="#334155"/><text x="262" y="98" fill="#94a3b8">i\j</text>
+    <rect x="292" y="78" width="60" height="30" fill="#0f172a" stroke="#334155"/><text x="322" y="98" fill="#94a3b8">0</text>
+    <rect x="352" y="78" width="60" height="30" fill="#0f172a" stroke="#334155"/><text x="382" y="98" fill="#94a3b8">1</text>
+    <rect x="412" y="78" width="60" height="30" fill="#0f172a" stroke="#334155"/><text x="442" y="98" fill="#94a3b8">2</text>
+    <rect x="472" y="78" width="60" height="30" fill="#0f172a" stroke="#334155"/><text x="502" y="98" fill="#94a3b8">3</text>
+    <rect x="532" y="78" width="60" height="30" fill="#0f172a" stroke="#334155"/><text x="562" y="98" fill="#94a3b8">4</text>
+    <rect x="592" y="78" width="60" height="30" fill="#0f172a" stroke="#334155"/><text x="622" y="98" fill="#f97316">5</text>
+
+    <rect x="232" y="108" width="60" height="30" fill="#0f172a" stroke="#334155"/><text x="262" y="128" fill="#94a3b8">0</text>
+    <rect x="292" y="108" width="60" height="30" fill="#14532d" stroke="#22c55e"/><text x="322" y="128" fill="#e2e8f0">0</text>
+    <rect x="352" y="108" width="60" height="30" fill="#14532d" stroke="#22c55e"/><text x="382" y="128" fill="#e2e8f0">0</text>
+    <rect x="412" y="108" width="60" height="30" fill="#14532d" stroke="#22c55e"/><text x="442" y="128" fill="#e2e8f0">0</text>
+    <rect x="472" y="108" width="60" height="30" fill="#14532d" stroke="#22c55e"/><text x="502" y="128" fill="#e2e8f0">0</text>
+    <rect x="532" y="108" width="60" height="30" fill="#14532d" stroke="#22c55e"/><text x="562" y="128" fill="#e2e8f0">0</text>
+    <rect x="592" y="108" width="60" height="30" fill="#14532d" stroke="#22c55e"/><text x="622" y="128" fill="#e2e8f0">0</text>
+
+    <rect x="232" y="138" width="60" height="30" fill="#0f172a" stroke="#334155"/><text x="262" y="158" fill="#94a3b8">1</text>
+    <rect x="292" y="138" width="60" height="30" fill="#14532d" stroke="#22c55e"/><text x="322" y="158" fill="#e2e8f0">0</text>
+    <rect x="352" y="138" width="60" height="30" fill="#14532d" stroke="#22c55e"/><text x="382" y="158" fill="#e2e8f0">0</text>
+    <rect x="412" y="138" width="60" height="30" fill="#1e3a8a" stroke="#6366f1"/><text x="442" y="158" fill="#e2e8f0">3</text>
+    <rect x="472" y="138" width="60" height="30" fill="#1e3a8a" stroke="#6366f1"/><text x="502" y="158" fill="#e2e8f0">3</text>
+    <rect x="532" y="138" width="60" height="30" fill="#1e3a8a" stroke="#6366f1"/><text x="562" y="158" fill="#e2e8f0">3</text>
+    <rect x="592" y="138" width="60" height="30" fill="#1e3a8a" stroke="#6366f1"/><text x="622" y="158" fill="#e2e8f0">3</text>
+
+    <rect x="232" y="168" width="60" height="30" fill="#0f172a" stroke="#334155"/><text x="262" y="188" fill="#94a3b8">2</text>
+    <rect x="292" y="168" width="60" height="30" fill="#14532d" stroke="#22c55e"/><text x="322" y="188" fill="#e2e8f0">0</text>
+    <rect x="352" y="168" width="60" height="30" fill="#14532d" stroke="#22c55e"/><text x="382" y="188" fill="#e2e8f0">0</text>
+    <rect x="412" y="168" width="60" height="30" fill="#1e3a8a" stroke="#6366f1"/><text x="442" y="188" fill="#e2e8f0">3</text>
+    <rect x="472" y="168" width="60" height="30" fill="#1e3a8a" stroke="#6366f1"/><text x="502" y="188" fill="#e2e8f0">4</text>
+    <rect x="532" y="168" width="60" height="30" fill="#1e3a8a" stroke="#6366f1"/><text x="562" y="188" fill="#e2e8f0">4</text>
+    <rect x="592" y="168" width="60" height="30" fill="#fef3c7" stroke="#f97316" stroke-width="2"/><text x="622" y="188" fill="#7c2d12" font-weight="700">7</text>
+
+    <rect x="232" y="198" width="60" height="30" fill="#0f172a" stroke="#334155"/><text x="262" y="218" fill="#94a3b8">3</text>
+    <rect x="292" y="198" width="60" height="30" fill="#14532d" stroke="#22c55e"/><text x="322" y="218" fill="#e2e8f0">0</text>
+    <rect x="352" y="198" width="60" height="30" fill="#14532d" stroke="#22c55e"/><text x="382" y="218" fill="#e2e8f0">0</text>
+    <rect x="412" y="198" width="60" height="30" fill="#1e3a8a" stroke="#6366f1"/><text x="442" y="218" fill="#e2e8f0">3</text>
+    <rect x="472" y="198" width="60" height="30" fill="#1e3a8a" stroke="#6366f1"/><text x="502" y="218" fill="#e2e8f0">4</text>
+    <rect x="532" y="198" width="60" height="30" fill="#1e3a8a" stroke="#6366f1"/><text x="562" y="218" fill="#e2e8f0">5</text>
+    <rect x="592" y="198" width="60" height="30" fill="#fef3c7" stroke="#f97316" stroke-width="2"/><text x="622" y="218" fill="#7c2d12" font-weight="700">7</text>
+  </g>
+
+  <rect x="414" y="140" width="56" height="26" fill="none" stroke="#f97316" stroke-width="2" stroke-dasharray="4 3" rx="3"/>
+  <rect x="594" y="170" width="56" height="26" fill="none" stroke="#f97316" stroke-width="2" stroke-dasharray="4 3" rx="3"/>
+  <text x="232" y="244" fill="#fdba74" font-size="11">橙色虚线：选物品2 时由上一行 j=2 转移而来（5 − w2 = 2），3 + 4 = 7</text>
+
+  <text x="668" y="172" fill="#86efac" font-size="12" font-weight="600">答案 = dp[3][5] = 7</text>
+  <text x="668" y="194" fill="#cbd5e1" font-size="11">选物品1 + 物品2</text>
+  <text x="668" y="214" fill="#94a3b8" font-size="11">价值 3 + 4 = 7</text>
+  <text x="668" y="234" fill="#64748b" font-size="10">物品3 装不下，最终仍为 7</text>
+
+  <rect x="40" y="248" width="820" height="112" rx="10" fill="#0f172a" stroke="#334155"/>
+  <text x="56" y="274" fill="#c7d2fe" font-size="12" font-weight="600">状态转移（二维写法）</text>
+  <text x="56" y="300" fill="#e2e8f0" font-size="13">dp[i][j] = dp[i-1][j]                                   当 w[i] &gt; j（装不下）</text>
+  <text x="56" y="324" fill="#e2e8f0" font-size="13">dp[i][j] = max( dp[i-1][j] , dp[i-1][j-w[i]] + v[i] )   当 w[i] &lt;= j</text>
+  <text x="56" y="348" fill="#94a3b8" font-size="11">含义：第 i 件“不选”沿用上一行；“选”则回到上一行、容量减去 w[i]，价值加 v[i]</text>
+
+  <rect x="40" y="378" width="820" height="118" rx="10" fill="#0f172a" stroke="#334155"/>
+  <text x="56" y="404" fill="#c7d2fe" font-size="12" font-weight="600">一维滚动数组的方向差异（最容易写错的地方）</text>
+  <rect x="56" y="418" width="380" height="64" rx="7" fill="#14532d" stroke="#22c55e"/>
+  <text x="70" y="440" fill="#86efac" font-size="12">0-1 背包：j 从 W 逆序到 w[i]</text>
+  <text x="70" y="462" fill="#cbd5e1" font-size="11">dp[j] = max(dp[j], dp[j-w]+v)</text>
+  <text x="70" y="476" fill="#bbf7d0" font-size="10">逆序保证 dp[j-w] 仍是“上一件”的旧值</text>
+  <rect x="464" y="418" width="380" height="64" rx="7" fill="#7c2d12" stroke="#f97316"/>
+  <text x="478" y="440" fill="#fdba74" font-size="12">完全背包：j 从 w[i] 正序到 W</text>
+  <text x="478" y="462" fill="#cbd5e1" font-size="11">dp[j] = max(dp[j], dp[j-w]+v)</text>
+  <text x="478" y="476" fill="#fed7aa" font-size="10">正序使 dp[j-w] 已含本件，可无限复用</text>
+</svg></div></p>
+
+<h4>数学公式</h4>
+
+<p><strong>1. 0-1 背包的目标与约束</strong></p>
+
+<div class="math-block">$$ \max \sum_{i=1}^{n} v_i x_i \quad \text{s.t.} \quad \sum_{i=1}^{n} w_i x_i \le W, \quad x_i \in \{0,1\} $$</div>
+
+<ul>
+<li>$ n $：物品数量，决定 DP 的阶段数</li>
+<li>$ v_i $：第 $ i $ 件物品的价值，可为整数或实数</li>
+<li>$ w_i $：第 $ i $ 件物品的重量（费用），要求非负</li>
+<li>$ W $：背包总容量上限</li>
+<li>$ x_i $：决策变量，1 表示选入，0 表示不选</li>
+<li>$ \sum v_i x_i $：总价值，即最大化目标</li>
+<li>$ \sum w_i x_i \le W $：容量约束，保证方案可行</li>
+</ul>
+
+<p><strong>2. 0-1 背包的状态转移方程</strong></p>
+
+<div class="math-block">$$ dp[i][j] = \begin{cases} dp[i-1][j], & w_i > j \\ \max\big(dp[i-1][j],\; dp[i-1][j-w_i] + v_i\big), & w_i \le j \end{cases} $$</div>
+
+<ul>
+<li>$ dp[i][j] $：只考虑前 $ i $ 件物品、容量恰为上限 $ j $ 时能获得的最大价值</li>
+<li>$ dp[i-1][j] $：不选第 $ i $ 件，答案继承前 $ i-1 $ 件</li>
+<li>$ dp[i-1][j-w_i]+v_i $：选第 $ i $ 件，先给它腾出 $ w_i $ 的容量，再加价值</li>
+<li>$ \max(\cdot) $：在两种互斥决策中取更优，体现最优子结构</li>
+<li>边界 $ dp[0][j]=0 $：没有物品时任何容量都只能得 0 价值</li>
+</ul>
+
+<p><strong>3. 一维滚动数组（空间优化）</strong></p>
+
+<div class="math-block">$$ dp[j] \leftarrow \max\big(dp[j],\; dp[j-w_i] + v_i\big), \quad j = W, W-1, \dots, w_i $$</div>
+
+<ul>
+<li>$ dp[j] $：容量上限为 $ j $ 时的最大价值，行维度被就地覆盖</li>
+<li>逆序枚举 $ j $：保证读取的 $ dp[j-w_i] $ 尚未被第 $ i $ 件更新，仍是“前 $ i-1 $ 件”的旧值</li>
+<li>若改为正序，同一件物品会被重复选入，退化成完全背包</li>
+</ul>
+
+<p><strong>4. 完全背包与多重背包</strong></p>
+
+<div class="math-block">$$ dp[j] \leftarrow \max\big(dp[j],\; dp[j-w_i] + v_i\big), \quad j = w_i, w_i+1, \dots, W $$</div>
+
+<div class="math-block">$$ \text{多重背包：将 } c_i \text{ 件拆成 } 1,2,4,\dots,2^k,\; c_i-(2^{k+1}-1) \text{ 个二进制组} $$</div>
+
+<ul>
+<li>完全背包正序枚举，使 $ dp[j-w_i] $ 已包含第 $ i $ 件，从而允许无限次选取</li>
+<li>$ c_i $：第 $ i $ 种物品的可用件数上限</li>
+<li>二进制拆分把 $ O(c_i) $ 的枚举降到 $ O(\log c_i) $ 个 0-1 物品，正确性来自任何不超过 $ c_i $ 的整数都可由这些 2 的幂次与余数组合表示</li>
+</ul>
+
+<p><strong>5. 复杂度</strong></p>
+
+<div class="math-block">$$ T(n,W) = O(nW), \qquad S(n,W) = O(W) \;(\text{滚动数组}) $$</div>
+
+<ul>
+<li>$ T $：时间开销，两层循环分别枚举 $ n $ 件物品与 $ W+1 $ 个容量</li>
+<li>$ S $：空间开销，只需一行长度为 $ W+1 $ 的数组</li>
+<li>伪多项式：$ W $ 以数值大小进入复杂度，$ W $ 的二进制位数为 $ \log_2 W $，因此不是强多项式算法</li>
+</ul>
+
+<h4>核心要点</h4>
+
+<ul>
+<li><strong>状态定义决定一切</strong>：$ dp[i][j] $ 表示“前 $ i $ 件、容量上限 $ j $ 的最大价值”，阶段与容量缺一不可</li>
+<li><strong>两类决策取最大</strong>：不选继承旧值，选则从 $ j-w_i $ 转移并加 $ v_i $，这是所有背包变体的共同骨架</li>
+<li><strong>逆序与正序是分水岭</strong>：0-1 逆序、完全正序；写反了不会报错，只会悄悄算出另一种问题的答案</li>
+<li><strong>初始化区分“至多”与“恰好”</strong>：求最大价值且容量可剩余时全 0；要求恰好装满时 $ dp[0]=0 $、其余 $ -\infty $</li>
+<li><strong>多重背包用二进制拆分</strong>：把件数上限转成若干 0-1 物品，复杂度从 $ O(ncW) $ 降到 $ O(nW\log c) $</li>
+<li><strong>记录方案要额外信息</strong>：一维数组无法回溯，需保留二维表或用 <code class="inline-code">choice</code> 数组记录每步决策</li>
+<li><strong>规模判断优先</strong>：$ nW $ 可接受才用 DP；$ W $ 达 $ 10^{12} $ 时应改用价值维度 DP、分支限界或近似算法</li>
+</ul>
+
+<h4>技术细节与参数详解</h4>
+
+<p>背包问题没有统一的库函数，实际编码时“参数”体现为问题规模、数组语义、初始化策略与枚举方向。下表先给出全局视图，随后逐个展开。</p>
+
+<div class="table-wrapper"><table class="algo-table"><thead><tr><th>参数</th><th>含义</th><th>典型取值</th><th>对结果的影响</th></tr></thead><tbody><tr><td>n</td><td>物品数量</td><td>1 到 10^4</td><td>决定阶段数与时间线性因子</td></tr><tr><td>W</td><td>背包容量</td><td>0 到 10^5</td><td>决定状态数与空间，伪多项式核心</td></tr><tr><td>weights</td><td>每件物品重量</td><td>正整数数组</td><td>决定转移的列偏移</td></tr><tr><td>values</td><td>每件物品价值</td><td>非负数组</td><td>决定转移的增益</td></tr><tr><td>dp_dim</td><td>状态维度</td><td>2D 或 1D</td><td>2D 可回溯方案，1D 省空间</td></tr><tr><td>init</td><td>初始化基准</td><td>0 或 -inf</td><td>区分“至多”与“恰好装满”</td></tr><tr><td>order</td><td>容量枚举方向</td><td>逆序或正序</td><td>区分 0-1 与完全背包</td></tr><tr><td>counts</td><td>多重背包件数上限</td><td>非负整数</td><td>决定拆分方式与复杂度</td></tr><tr><td>groups</td><td>分组背包组数</td><td>若干互斥组</td><td>每组至多选一件</td></tr><tr><td>dtype</td><td>数值类型</td><td>int64 或 float</td><td>影响溢出与精度</td></tr></tbody></table></div>
+
+<h5>参数 1：n（物品数量）</h5>
+
+<ul>
+<li><strong>含义</strong>：可供选择的物品总件数，也是 DP 的阶段数</li>
+<li><strong>类型</strong>：正整数</li>
+<li><strong>默认值</strong>：无默认，由输入给定</li>
+<li><strong>取值范围</strong>：通常 $ 1 \le n \le 10^4 $；$ n $ 超过 $ 10^5 $ 且 $ W $ 也大时需换算法</li>
+<li><strong>对结果的影响</strong>：不改变最优值语义，只线性放大时间；$ n=0 $ 时答案恒为 0</li>
+<li><strong>推荐设置</strong>：先估算 $ n \times W $，控制在 $ 10^7 $ 到 $ 10^8 $ 次基本操作以内；否则考虑按价值维度或近似</li>
+</ul>
+
+<h5>参数 2：W（背包容量）</h5>
+
+<ul>
+<li><strong>含义</strong>：总承重（或总预算、总时长）上限，是 DP 的列维度</li>
+<li><strong>类型</strong>：非负整数（若为实数需离散化）</li>
+<li><strong>默认值</strong>：无默认，由业务给定</li>
+<li><strong>取值范围</strong>：$ 0 \le W \le 10^5 $ 较稳妥；$ W=0 $ 时只能选零重量物品</li>
+<li><strong>对结果的影响</strong>：$ W $ 越大解空间越细，答案单调不减（容量变大不会变差）；同时空间与时间线性增长</li>
+<li><strong>推荐设置</strong>：优先压缩量纲，例如把“元”改为“百元”、把“克”改为“千克”，在精度允许时把 $ W $ 降一个数量级</li>
+</ul>
+
+<h5>参数 3：weights[i]（物品重量）</h5>
+
+<ul>
+<li><strong>含义</strong>：第 $ i $ 件物品占用的容量，对应转移时的列偏移 $ j-w_i $</li>
+<li><strong>类型</strong>：非负整数数组；若含 0 需单独处理，否则逆序循环会死循环或语义异常</li>
+<li><strong>默认值</strong>：无</li>
+<li><strong>取值范围</strong>：$ 0 \le w_i \le W $；大于 $ W $ 的物品永远装不下，可预剪枝剔除</li>
+<li><strong>对结果的影响</strong>：$ w_i $ 越小单位容量可容纳的件数越多；$ w_i > W $ 时该物品对答案无贡献</li>
+<li><strong>推荐设置</strong>：读入后先过滤 $ w_i > W $ 的物品；对 0 重量正价值物品直接必选并累加价值</li>
+</ul>
+
+<h5>参数 4：values[i]（物品价值）</h5>
+
+<ul>
+<li><strong>含义</strong>：第 $ i $ 件物品带来的收益，转移时加到 $ dp[j-w_i] $ 上</li>
+<li><strong>类型</strong>：非负整数或浮点数组</li>
+<li><strong>默认值</strong>：无</li>
+<li><strong>取值范围</strong>：$ v_i \ge 0 $；若存在负价值，应默认不选，DP 仍成立但需保证初始值足够小</li>
+<li><strong>对结果的影响</strong>：直接决定最优值大小；价值全为 0 时答案为 0；价值相同时算法可能返回任一最优方案</li>
+<li><strong>推荐设置</strong>：价值量级大时用 64 位整数；浮点价值建议统一放大为整数，避免累计误差</li>
+</ul>
+
+<h5>参数 5：dp_dim（状态维度）</h5>
+
+<ul>
+<li><strong>含义</strong>：DP 表用二维还是滚动一维</li>
+<li><strong>类型</strong>：枚举，2D 或 1D</li>
+<li><strong>默认值</strong>：教学与需回溯时用 2D；只求最优值用 1D</li>
+<li><strong>取值范围</strong>：2D 空间 $ O(nW) $，1D 空间 $ O(W) $</li>
+<li><strong>对结果的影响</strong>：最优值完全相同；2D 可反推选了哪些物品，1D 覆盖后无法回溯</li>
+<li><strong>推荐设置</strong>：$ nW \le 10^7 $ 且需要输出方案时用 2D；否则用 1D，另存 <code class="inline-code">choice</code> 位图按需重建</li>
+</ul>
+
+<h5>参数 6：init（初始化基准）</h5>
+
+<ul>
+<li><strong>含义</strong>：DP 数组的初始值，编码“容量是否可以剩余”</li>
+<li><strong>类型</strong>：数值常量，0 或 $ -\infty $</li>
+<li><strong>默认值</strong>：0（求“至多 W”的最大价值）</li>
+<li><strong>取值范围</strong>：0 或足够小的负数（如 -10^18）</li>
+<li><strong>对结果的影响</strong>：全 0 允许背包没装满；$ dp[0]=0 $ 其余 $ -\infty $ 表示“恰好装满”，若最终为负无穷则无可行解</li>
+<li><strong>推荐设置</strong>：题目问“最大价值”用全 0；问“恰好装满的最大价值”或“最少件数”用 $ -\infty $ 哨兵</li>
+</ul>
+
+<h5>参数 7：order（容量枚举方向）</h5>
+
+<ul>
+<li><strong>含义</strong>：一维数组中 $ j $ 的遍历方向</li>
+<li><strong>类型</strong>：枚举，逆序或正序</li>
+<li><strong>默认值</strong>：0-1 背包必须逆序</li>
+<li><strong>取值范围</strong>：逆序 $ j: W \to w_i $；正序 $ j: w_i \to W $</li>
+<li><strong>对结果的影响</strong>：逆序每件至多一次；正序允许无限次重复，等价于完全背包</li>
+<li><strong>推荐设置</strong>：写函数时把方向作为显式参数并在注释中标注，避免复制代码时改错</li>
+</ul>
+
+<h5>参数 8：counts[i]（多重背包件数上限）</h5>
+
+<ul>
+<li><strong>含义</strong>：第 $ i $ 种物品最多可取的件数</li>
+<li><strong>类型</strong>：非负整数数组</li>
+<li><strong>默认值</strong>：1（退化为 0-1 背包）</li>
+<li><strong>取值范围</strong>：$ 0 \le c_i \le 10^9 $</li>
+<li><strong>对结果的影响</strong>：上限越大可选数量越多；$ c_i=0 $ 表示该物品不可用</li>
+<li><strong>推荐设置</strong>：$ c_i $ 较小时直接展开；较大时用二进制拆分；$ c_i $ 极大且 $ W $ 大时用单调队列优化到 $ O(nW) $</li>
+</ul>
+
+<h5>参数 9：groups（分组背包的组结构）</h5>
+
+<ul>
+<li><strong>含义</strong>：把物品划分为互斥组，每组至多选一件</li>
+<li><strong>类型</strong>：列表的列表</li>
+<li><strong>默认值</strong>：无，普通背包可视为每组只有一件</li>
+<li><strong>取值范围</strong>：组数与组内件数任意</li>
+<li><strong>对结果的影响</strong>：组内互斥会降低可行解数量，也可能降低最优值</li>
+<li><strong>推荐设置</strong>：循环顺序必须是“组 → 容量逆序 → 组内物品”，顺序错了会变成组内可多选</li>
+</ul>
+
+<h5>参数 10：dtype（数值类型）</h5>
+
+<ul>
+<li><strong>含义</strong>：DP 值与价值的存储类型</li>
+<li><strong>类型</strong>：int32、int64、float32、float64</li>
+<li><strong>默认值</strong>：Python 的任意精度整数；C++ 常用 long long</li>
+<li><strong>取值范围</strong>：需满足 $ n \times \max v_i $ 不溢出</li>
+<li><strong>对结果的影响</strong>：溢出会得到错误负数或回绕值；浮点会累积舍入误差</li>
+<li><strong>推荐设置</strong>：C++ 用 <code class="inline-code">long long</code>；Java 用 <code class="inline-code">long</code>；金额类先转“分”再算</li>
+</ul>
+
+<h4>代码示例</h4>
+
+<p>以下代码包含 0-1 背包（二维 + 方案回溯）、一维优化、完全背包、多重背包二进制拆分四个版本，可直接运行。</p>
+
+<p><pre class="code-block"><code class="language-python"># 0-1 背包：二维 DP，返回最大价值与所选物品下标
+def knapsack_01_2d(weights, values, capacity):
+    # n 为物品件数，作为 DP 的阶段数
+    n = len(weights)
+    # 创建 (n+1) x (capacity+1) 的表，全部初始化为 0，表示“容量可剩余”
+    dp = [[0] * (capacity + 1) for _ in range(n + 1)]
+    # 外层循环枚举前 i 件物品，i 从 1 开始对应第 i-1 个数组下标
+    for i in range(1, n + 1):
+        # 取出当前物品的重量，减少重复索引
+        wi = weights[i - 1]
+        # 取出当前物品的价值
+        vi = values[i - 1]
+        # 内层循环枚举容量 j，从 0 到 capacity
+        for j in range(capacity + 1):
+            # 先继承“不选第 i 件”的最优值
+            dp[i][j] = dp[i - 1][j]
+            # 若当前容量装得下第 i 件，则尝试“选它”
+            if j &gt;= wi:
+                # 比较不选与选两种决策，取较大者覆盖
+                dp[i][j] = max(dp[i][j], dp[i - 1][j - wi] + vi)
+    # 从满容量开始反推，收集被选中的物品下标
+    chosen = []
+    # 剩余容量从 capacity 开始
+    j = capacity
+    # 从最后一件物品往前回溯
+    for i in range(n, 0, -1):
+        # 若当前格与上一行不同，说明第 i 件被选中
+        if dp[i][j] != dp[i - 1][j]:
+            # 记录物品下标（转回 0 基）
+            chosen.append(i - 1)
+            # 扣除该物品占用的容量
+            j -= weights[i - 1]
+    # 回溯得到的是逆序，翻转后返回
+    chosen.reverse()
+    # 返回最优价值与方案
+    return dp[n][capacity], chosen
+
+# 0-1 背包：一维滚动数组，只求最大价值，空间 O(W)
+def knapsack_01_1d(weights, values, capacity):
+    # 长度为 capacity+1 的一维表，dp[j] 表示容量上限 j 的最大价值
+    dp = [0] * (capacity + 1)
+    # 逐个物品处理
+    for wi, vi in zip(weights, values):
+        # 关键：容量必须逆序，保证 dp[j-wi] 还是上一件的旧值
+        for j in range(capacity, wi - 1, -1):
+            # 状态转移：不选保持 dp[j]，选则为 dp[j-wi]+vi
+            dp[j] = max(dp[j], dp[j - wi] + vi)
+    # 满容量处的值即全局最优
+    return dp[capacity]
+
+# 完全背包：每件物品可取无限次，容量正序枚举
+def knapsack_complete(weights, values, capacity):
+    # 同样是一维表，初值 0 表示容量可剩余
+    dp = [0] * (capacity + 1)
+    # 逐个物品种类处理
+    for wi, vi in zip(weights, values):
+        # 关键：容量正序，dp[j-wi] 可能已包含当前物品，从而可重复选
+        for j in range(wi, capacity + 1):
+            # 状态转移与 0-1 相同，仅方向不同
+            dp[j] = max(dp[j], dp[j - wi] + vi)
+    # 返回容量上限下的最大价值
+    return dp[capacity]
+
+# 多重背包：第 i 种物品最多 counts[i] 件，用二进制拆分转为 0-1 背包
+def knapsack_multiple(weights, values, counts, capacity):
+    # 存放拆分后的 (重量, 价值) 二元组
+    items = []
+    # 遍历每种物品及其件数上限
+    for wi, vi, ci in zip(weights, values, counts):
+        # k 表示当前二进制组的件数，从 1 开始
+        k = 1
+        # 当剩余件数还够分出一个 k 件组时继续
+        while ci &gt;= k:
+            # 把 k 件打包成一个“大物品”，重量与价值同比例放大
+            items.append((wi * k, vi * k))
+            # 从上限中扣除已打包的件数
+            ci -= k
+            # k 翻倍，进入下一个二进制位
+            k &lt;&lt;= 1
+        # 若还有剩余件数，单独打包成最后一组
+        if ci &gt; 0:
+            items.append((wi * ci, vi * ci))
+    # 拆分完成后直接复用 0-1 背包求解
+    return knapsack_01_1d([w for w, _ in items], [v for _, v in items], capacity)
+
+# 自测：物品 (2,3) (3,4) (4,5)，容量 5，最优为选前两件，价值 7
+if __name__ == &quot;__main__&quot;:
+    # 定义重量数组
+    W_LIST = [2, 3, 4]
+    # 定义价值数组
+    V_LIST = [3, 4, 5]
+    # 调用二维版本，验证价值与方案
+    print(knapsack_01_2d(W_LIST, V_LIST, 5))
+    # 调用一维版本，验证价值一致
+    print(knapsack_01_1d(W_LIST, V_LIST, 5))
+    # 完全背包：容量 5 可取两件物品1，价值 6
+    print(knapsack_complete(W_LIST, V_LIST, 5))
+    # 多重背包：每种最多 1 件，应退化为 0-1 背包
+    print(knapsack_multiple(W_LIST, V_LIST, [1, 1, 1], 5))</code></pre></p>
+
+<h4>复杂度分析</h4>
+
+<p><strong>时间复杂度</strong>：二维版本有 $ n $ 个阶段，每阶段枚举 $ W+1 $ 个容量，每次转移是常数次比较与加法，因此</p>
+
+<div class="math-block">$$ T(n,W) = \sum_{i=1}^{n}\sum_{j=0}^{W} O(1) = O(nW) $$</div>
+
+<p>完全背包同样是 $ O(nW) $，只是内层方向相反。多重背包若朴素展开，每个物品枚举 $ c_i $ 次，复杂度 $ O(W\sum c_i) $；二进制拆分后物品数变为 $ \sum \log_2 c_i $，复杂度降为 $ O(W\sum \log c_i) $；单调队列优化可进一步做到 $ O(nW) $。</p>
+
+<p><strong>空间复杂度</strong>：二维表需 $ (n+1)(W+1) $ 个状态，即 $ O(nW) $；滚动数组只保留一行，降为 $ O(W) $。若需回溯方案又不想存整表，可额外用 $ n \times W $ 比特的位图记录“选/不选”，空间为 $ O(nW/8) $。</p>
+
+<p><strong>为什么是伪多项式</strong>：输入中 $ W $ 的编码长度是 $ \log_2 W $ 位，而算法时间与 $ W $ 的数值成正比，属于输入长度的指数级；因此背包问题是弱 NP-hard，当 $ W $ 用一元编码表示时才有多项式算法。</p>
+
+<p><strong>替代方案对比</strong>：按价值维度 DP 的复杂度为 $ O(n\sum v_i) $，适合 $ W $ 巨大而总价值小的场景；meet-in-the-middle 为 $ O(2^{n/2}) $，适合 $ n \le 40 $；FPTAS 可在 $ O(n^3/\epsilon) $ 内得到 $ 1-\epsilon $ 近似解；分支限界在平均情况下常快于 DP，但最坏仍为指数级。</p>
+
+<h4>应用场景</h4>
+
+<ul>
+<li><strong>预算分配</strong>：广告投放、营销费用、研发项目立项，在总预算内选择收益最高的组合</li>
+<li><strong>资源调度</strong>：云主机选型、带宽与存储配额、集装箱装载，在容量约束下最大化吞吐或利润</li>
+<li><strong>投资组合</strong>：有限资金下选择项目，每个项目有投入与预期回报，风险约束可扩展为二维背包</li>
+<li><strong>裁剪与压缩</strong>：模型剪枝、视频码率分配，在质量损失预算内最大化精度或压缩率</li>
+<li><strong>考试与选题</strong>：有限复习时间内选择题目或知识点，使预期得分最高</li>
+<li><strong>密码学与算法教学</strong>：Merkle-Hellman 背包加密（已被破解）是背包问题最著名的跨界应用，也是理解 NP 完全性的标准案例</li>
+<li><strong>推荐系统</strong>：在展示位数量约束下选择商品组合，使总点击期望最大</li>
+</ul>
+
+<h4>参考文档</h4>
+
+<ul>
+<li><a href="https://blog.csdn.net/2302_81155164/article/details/159502847" target="_blank" class="ref-link">动态规划（三）：背包问题——0-1、完全、多重、分组背包全解析</a></li>
+<li><a href="https://blog.csdn.net/2401_88685404/article/details/156266647" target="_blank" class="ref-link">背包问题：动态规划实战指南</a></li>
+<li><a href="http://doi.org/10.54254/2755-2721/5/20230666" target="_blank" class="ref-link">Comparison of dynamic programming and greedy algorithms and the way to solve 0-1 knapsack problem</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Knapsack_problem" target="_blank" class="ref-link">Knapsack Problem - Wikipedia</a></li>
+<li><a href="https://cp-algorithms.com/dynamic_programming/knapsack.html" target="_blank" class="ref-link">Knapsack DP - CP-Algorithms</a></li>
+</ul>
+
+<hr>
+
+<h3>Beam Search 解码</h3>
+
+<p><strong>类别</strong>：NLP 解码 | <strong>难度</strong>：中等</p>
+
+<h4>算法简介</h4>
+
+<p>Beam Search（束搜索）是自回归生成模型最常用的近似解码算法。语言模型在每一步只给出“下一个 token 的条件概率分布”，而一条长度为 $ L $ 的序列共有 $ |V|^L $ 种可能（$ |V| $ 为词表大小），穷举不可行；贪心解码每步只取概率最大的 token，计算最省，却可能因为早期一步选错而错过整条更优路径。Beam Search 在两者之间取折中：每一步保留累计得分最高的 $ K $ 条<strong>部分序列</strong>（称为 beam，$ K $ 即 beam width），下一步从这 $ K $ 条的扩展中再选前 $ K $ 条，直到遇到结束符或达到长度上限。</p>
+
+<p>它的本质是<strong>受限宽度的最佳优先搜索</strong>。若 $ K=1 $，退化为贪心；若 $ K=|V|^L $，退化为穷举。因为每步都丢弃了得分较低的候选，Beam Search 不保证全局最优，但在机器翻译、语音识别、图像描述、OCR 等<strong>输出空间相对收敛、评价指标偏爱高概率序列</strong>的任务上，$ K $ 取 4 到 10 通常能显著提升 BLEU、WER、CIDEr 等指标，而计算量只增加 $ K $ 倍。</p>
+
+<p>工程实现里有两个关键细节。第一是<strong>长度偏置</strong>：对数概率是负数，序列越长累加越负，若直接比较，模型会系统性偏爱短句；因此评分通常除以 $ L^{\alpha} $，$ \alpha $ 即 <code class="inline-code">length_penalty</code>。第二是<strong>停止条件</strong>：当已有 $ K $ 条候选以 EOS 结束时，是否立即停止、还是继续探索可能更优的长序列，由 <code class="inline-code">early_stopping</code> 控制。此外，重复 n-gram 惩罚、重复 token 惩罚、分组多样性等机制，都是在这个骨架上打的补丁。</p>
+
+<p>需要强调的是，Beam Search 优化的是<strong>整句联合对数概率</strong>，这与“人类觉得好”并不等价。开放域对话中，高概率回复往往安全、空泛、保守，因此 ChatGPT 类模型默认使用温度采样、top-k、top-p 而非 Beam Search；Beam Search 更适合答案唯一或评价指标明确的受控生成任务。理解这一边界，比记住参数默认值更重要。</p>
+
+<h4>原理示意图</h4>
+
+<p><div class="algo-image"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 900 500" font-family="sans-serif">
+  <defs>
+    <marker id="bsArrow" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#6366f1"/>
+    </marker>
+  </defs>
+  <rect width="900" height="500" fill="#1e293b" rx="12"/>
+  <text x="450" y="30" text-anchor="middle" fill="#818cf8" font-size="16" font-weight="600">Beam Search（K=2）：每步扩展全部候选，只保留累计得分前 2 条</text>
+
+  <text x="60" y="62" fill="#94a3b8" font-size="11">起始符</text>
+  <circle cx="70" cy="120" r="20" fill="#312e81" stroke="#6366f1" stroke-width="2"/>
+  <text x="70" y="125" text-anchor="middle" fill="#e2e8f0" font-size="12">BOS</text>
+
+  <text x="150" y="52" fill="#94a3b8" font-size="11">第 1 步 · Top-2</text>
+  <line x1="92" y1="114" x2="168" y2="88" stroke="#6366f1" stroke-width="2" marker-end="url(#bsArrow)"/>
+  <line x1="92" y1="126" x2="168" y2="152" stroke="#6366f1" stroke-width="2" marker-end="url(#bsArrow)"/>
+  <circle cx="192" cy="84" r="24" fill="#14532d" stroke="#22c55e" stroke-width="2"/>
+  <text x="192" y="89" text-anchor="middle" fill="#e2e8f0" font-size="13">我</text>
+  <text x="192" y="122" text-anchor="middle" fill="#86efac" font-size="10">-0.51</text>
+  <circle cx="192" cy="156" r="24" fill="#14532d" stroke="#22c55e" stroke-width="2"/>
+  <text x="192" y="161" text-anchor="middle" fill="#e2e8f0" font-size="13">你</text>
+  <text x="192" y="194" text-anchor="middle" fill="#86efac" font-size="10">-0.92</text>
+
+  <text x="352" y="48" fill="#94a3b8" font-size="11">第 2 步 · 4 选 2</text>
+  <line x1="216" y1="84" x2="292" y2="66" stroke="#6366f1" stroke-width="2" marker-end="url(#bsArrow)"/>
+  <line x1="216" y1="90" x2="292" y2="134" stroke="#6366f1" stroke-width="2" marker-end="url(#bsArrow)"/>
+  <line x1="216" y1="150" x2="292" y2="190" stroke="#6366f1" stroke-width="2" marker-end="url(#bsArrow)"/>
+  <line x1="216" y1="162" x2="292" y2="258" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#bsArrow)"/>
+
+  <circle cx="316" cy="62" r="22" fill="#14532d" stroke="#22c55e" stroke-width="2"/>
+  <text x="316" y="67" text-anchor="middle" fill="#e2e8f0" font-size="12">爱</text>
+  <text x="316" y="98" text-anchor="middle" fill="#86efac" font-size="10">-1.20</text>
+
+  <circle cx="316" cy="130" r="22" fill="#14532d" stroke="#22c55e" stroke-width="2"/>
+  <text x="316" y="135" text-anchor="middle" fill="#e2e8f0" font-size="12">想</text>
+  <text x="316" y="166" text-anchor="middle" fill="#86efac" font-size="10">-1.30</text>
+
+  <circle cx="316" cy="198" r="22" fill="#0f172a" stroke="#475569" stroke-width="2" opacity="0.55"/>
+  <text x="316" y="203" text-anchor="middle" fill="#94a3b8" font-size="12">好</text>
+  <text x="316" y="234" text-anchor="middle" fill="#64748b" font-size="10">-1.75 剪枝</text>
+
+  <circle cx="316" cy="266" r="22" fill="#0f172a" stroke="#475569" stroke-width="2" opacity="0.55"/>
+  <text x="316" y="271" text-anchor="middle" fill="#94a3b8" font-size="12">的</text>
+  <text x="316" y="302" text-anchor="middle" fill="#64748b" font-size="10">-2.10 剪枝</text>
+
+  <text x="452" y="52" fill="#94a3b8" font-size="11">第 3 步 · EOS</text>
+  <line x1="338" y1="62" x2="430" y2="84" stroke="#6366f1" stroke-width="2" marker-end="url(#bsArrow)"/>
+  <line x1="338" y1="130" x2="430" y2="152" stroke="#6366f1" stroke-width="2" marker-end="url(#bsArrow)"/>
+
+  <rect x="438" y="64" width="92" height="42" rx="8" fill="#14532d" stroke="#22c55e" stroke-width="2"/>
+  <text x="484" y="82" text-anchor="middle" fill="#e2e8f0" font-size="12">我爱你 EOS</text>
+  <text x="484" y="98" text-anchor="middle" fill="#86efac" font-size="10">sum=-1.71 L=3</text>
+
+  <rect x="438" y="132" width="92" height="42" rx="8" fill="#14532d" stroke="#22c55e" stroke-width="2"/>
+  <text x="484" y="150" text-anchor="middle" fill="#e2e8f0" font-size="12">你想 EOS</text>
+  <text x="484" y="166" text-anchor="middle" fill="#86efac" font-size="10">sum=-2.22 L=3</text>
+
+  <rect x="570" y="196" width="300" height="118" rx="10" fill="#0f172a" stroke="#334155"/>
+  <text x="586" y="220" fill="#c7d2fe" font-size="12" font-weight="600">长度归一化评分</text>
+  <text x="586" y="244" fill="#e2e8f0" font-size="12">score = logP / L^α</text>
+  <text x="586" y="266" fill="#86efac" font-size="11">α=1：“我爱你” = -1.71/3 = -0.57</text>
+  <text x="586" y="286" fill="#fdba74" font-size="11">α=1：“你想”   = -2.22/3 = -0.74</text>
+  <text x="586" y="306" fill="#94a3b8" font-size="10">取较大者，“我爱你”胜出</text>
+
+  <rect x="60" y="330" width="380" height="140" rx="10" fill="#0f172a" stroke="#334155"/>
+  <text x="76" y="356" fill="#c7d2fe" font-size="12" font-weight="600">算法循环（每个时间步）</text>
+  <text x="76" y="380" fill="#e2e8f0" font-size="11">① 对 K 条 beam 各算一次下一 token 分布</text>
+  <text x="76" y="400" fill="#e2e8f0" font-size="11">② 把 K×|V| 个候选按累计对数概率排序</text>
+  <text x="76" y="420" fill="#e2e8f0" font-size="11">③ 取前 K 个，EOS 的移入完成池</text>
+  <text x="76" y="440" fill="#e2e8f0" font-size="11">④ 满足停止条件则结束，否则回到 ①</text>
+  <text x="76" y="460" fill="#64748b" font-size="10">复杂度随 K 线性增长，K 通常取 4～10</text>
+
+  <rect x="470" y="330" width="400" height="140" rx="10" fill="#0f172a" stroke="#334155"/>
+  <text x="486" y="356" fill="#c7d2fe" font-size="12" font-weight="600">三种解码策略对比</text>
+  <rect x="486" y="370" width="110" height="80" rx="6" fill="#7c2d12" stroke="#f97316"/>
+  <text x="541" y="392" text-anchor="middle" fill="#fdba74" font-size="11">贪心 K=1</text>
+  <text x="541" y="412" text-anchor="middle" fill="#cbd5e1" font-size="10">最快</text>
+  <text x="541" y="430" text-anchor="middle" fill="#cbd5e1" font-size="10">易局部最优</text>
+  <rect x="610" y="370" width="110" height="80" rx="6" fill="#14532d" stroke="#22c55e"/>
+  <text x="665" y="392" text-anchor="middle" fill="#86efac" font-size="11">Beam K</text>
+  <text x="665" y="412" text-anchor="middle" fill="#cbd5e1" font-size="10">高概率序列</text>
+  <text x="665" y="430" text-anchor="middle" fill="#cbd5e1" font-size="10">受控生成</text>
+  <rect x="734" y="370" width="120" height="80" rx="6" fill="#1e3a8a" stroke="#6366f1"/>
+  <text x="794" y="392" text-anchor="middle" fill="#c7d2fe" font-size="11">采样 Top-p</text>
+  <text x="794" y="412" text-anchor="middle" fill="#cbd5e1" font-size="10">多样自然</text>
+  <text x="794" y="430" text-anchor="middle" fill="#cbd5e1" font-size="10">开放对话</text>
+</svg></div></p>
+
+<h4>数学公式</h4>
+
+<p><strong>1. 序列概率的链式分解</strong></p>
+
+<div class="math-block">$$ P(y_{1:L}\mid x)=\prod_{t=1}^{L}P\big(y_t \mid y_{<t}, x\big) $$</div>
+
+<ul>
+<li>$ x $：输入（源句、提示词、图像特征等条件）</li>
+<li>$ y_{1:L} $：长度为 $ L $ 的输出 token 序列</li>
+<li>$ y_{<t} $：第 $ t $ 步之前已生成的所有 token</li>
+<li>$ P(y_t\mid y_{<t},x) $：模型在第 $ t $ 步给出的条件概率，由 softmax 得到</li>
+<li>连乘体现自回归假设：整句概率等于每步条件概率之积</li>
+</ul>
+
+<p><strong>2. 束搜索的逐步扩展目标</strong></p>
+
+<div class="math-block">$$ \mathcal{B}_t=\operatorname{TopK}_{k}\Big\{\, s(y_{<t})+\log P(y_t{=}v\mid y_{<t},x)\;\Big|\; y_{<t}\in\mathcal{B}_{t-1},\; v\in\mathcal{V}\Big\} $$</div>
+
+<ul>
+<li>$ \mathcal{B}_t $：第 $ t $ 步保留的 $ K $ 条部分序列集合</li>
+<li>$ s(y_{<t}) $：该前缀的累计对数概率，即历史得分</li>
+<li>$ \mathcal{V} $：词表，大小通常 3 万到 25 万</li>
+<li>$ \operatorname{TopK}_k $：在 $ K\times|\mathcal{V}| $ 个扩展中取得分最高的 $ K $ 个</li>
+<li>$ K $：束宽（<code class="inline-code">num_beams</code>），控制搜索广度与计算量</li>
+</ul>
+
+<p><strong>3. 长度归一化评分</strong></p>
+
+<div class="math-block">$$ \text{score}(y_{1:L})=\frac{\sum_{t=1}^{L}\log P(y_t\mid y_{<t},x)}{L^{\alpha}}=\frac{\log P(y_{1:L}\mid x)}{L^{\alpha}} $$</div>
+
+<ul>
+<li>$ \sum\log P $：对数概率累加，恒为负数，越长越负</li>
+<li>$ L $：生成长度；实现中通常只计新生成 token 数，不含 prompt</li>
+<li>$ \alpha $：长度惩罚指数（<code class="inline-code">length_penalty</code>），$ \alpha=1 $ 中性，$ \alpha>1 $ 鼓励长句，$ \alpha<1 $ 鼓励短句</li>
+<li>分母 $ L^{\alpha} $：抵消长度带来的负分累积，使长短候选可比</li>
+</ul>
+
+<p><strong>4. 重复惩罚（对 logits 的改写）</strong></p>
+
+<div class="math-block">$$ p'_i=\begin{cases} p_i/\rho, & p_i>0 \text{ 且 } i\in \text{已生成集合}\\ p_i\cdot\rho, & p_i\le 0 \text{ 且 } i\in \text{已生成集合}\\ p_i, & \text{其他}\end{cases} $$</div>
+
+<ul>
+<li>$ p_i $：第 $ i $ 个 token 的原始 logit</li>
+<li>$ \rho $：<code class="inline-code">repetition_penalty</code>，大于 1 惩罚已出现 token</li>
+<li>正 logit 除以 $ \rho $ 使其变小，负 logit 乘以 $ \rho $ 使其更负，从而整体降低重复 token 的相对概率</li>
+<li>只作用于上下文已出现的 token，不影响新 token</li>
+</ul>
+
+<p><strong>5. 复杂度</strong></p>
+
+<div class="math-block">$$ T=O\big(B\cdot K\cdot L\cdot (d^2+d\,|\mathcal{V}|)\big),\qquad M=O(B\cdot K\cdot L\cdot d) $$</div>
+
+<ul>
+<li>$ B $：batch size，并行生成的样本数</li>
+<li>$ K $：束宽，每个样本维护的候选数</li>
+<li>$ L $：生成长度，$ d $：模型隐藏维度</li>
+<li>$ d^2 $：每层注意力与 FFN 的矩阵运算；$ d|\mathcal{V}| $：输出投影到词表</li>
+<li>$ M $ 中的 $ B K L d $ 主要是 KV Cache，$ K $ 越大显存占用越高</li>
+</ul>
+
+<h4>核心要点</h4>
+
+<ul>
+<li><strong>每步保留 K 条</strong>：Beam Search 是宽度受限的最佳优先搜索，$ K=1 $ 即贪心</li>
+<li><strong>累加对数概率</strong>：用 log 域求和替代连乘，既避免下溢，也让不同前缀可比</li>
+<li><strong>长度惩罚不可省</strong>：对数概率随长度单调下降，不归一化会系统性偏向短输出</li>
+<li><strong>EOS 处理决定停止时机</strong>：完成候选进入池，未完成候选继续扩展，直到触发 <code class="inline-code">early_stopping</code></li>
+<li><strong>束宽不是越大越好</strong>：$ K $ 增大提升 BLEU 之类指标，但会降低多样性、增加延迟与显存</li>
+<li><strong>重复惩罚是补丁而非根治</strong>：它能压制复读，但可能破坏专有名词、代码与数字</li>
+<li><strong>开放域生成优先采样</strong>：对话、创作类任务用 top-p 或 top-k，Beam Search 适合翻译、ASR、摘要等受控任务</li>
+</ul>
+
+<h4>技术细节与参数详解</h4>
+
+<p>以下参数以 Hugging Face <code class="inline-code">transformers.GenerationConfig</code> 为准，默认值与行为在 4.x 系列保持一致。</p>
+
+<h5>参数 1：num_beams</h5>
+
+<ul>
+<li><strong>含义</strong>：束宽 $ K $，每个时间步保留的候选序列数量</li>
+<li><strong>类型</strong>：整数</li>
+<li><strong>默认值</strong>：1（等价于贪心解码）</li>
+<li><strong>取值范围</strong>：$ 1 \le K \le $ 词表大小；实际常用 2 到 10，机器翻译常用 4 到 5</li>
+<li><strong>对结果的影响</strong>：$ K $ 增大搜索更充分，BLEU、ROUGE 一般先升后饱和；$ K $ 过大易产出“高概率但平庸”的句子，且延迟与显存近似线性增长</li>
+<li><strong>推荐设置</strong>：翻译 4 到 5；摘要 4；图像描述 3 到 5；需要多样候选时配合 <code class="inline-code">num_return_sequences</code></li>
+</ul>
+
+<h5>参数 2：length_penalty</h5>
+
+<ul>
+<li><strong>含义</strong>：长度归一化指数 $ \alpha $，控制评分对序列长度的偏好</li>
+<li><strong>类型</strong>：浮点数</li>
+<li><strong>默认值</strong>：1.0</li>
+<li><strong>取值范围</strong>：通常 $ 0.0 $ 到 $ 2.0 $，可负但少见</li>
+<li><strong>对结果的影响</strong>：$ \alpha<1 $ 缩短输出，$ \alpha=1 $ 中性，$ \alpha>1 $ 鼓励更长输出；中文摘要常因默认值偏短而“八个字就结束”</li>
+<li><strong>推荐设置</strong>：翻译 1.0；摘要 1.0 到 1.2；图像描述 1.0；需要长文时 1.5 到 2.0 并配合 <code class="inline-code">min_length</code></li>
+</ul>
+
+<h5>参数 3：early_stopping</h5>
+
+<ul>
+<li><strong>含义</strong>：何时停止束搜索</li>
+<li><strong>类型</strong>：布尔或字符串</li>
+<li><strong>默认值</strong>：False</li>
+<li><strong>取值范围</strong>：False（启发式）、True（凑满 K 条即停）、“never”（确认无法更优才停）</li>
+<li><strong>对结果的影响</strong>：True 最快但可能错过更优长序列；False 折中；never 质量最好但最慢</li>
+<li><strong>推荐设置</strong>：延迟敏感用 True；质量优先用 False 或 never；生成评测集时用 never 保证可比</li>
+</ul>
+
+<h5>参数 4：no_repeat_ngram_size</h5>
+
+<ul>
+<li><strong>含义</strong>：禁止重复出现的 n-gram 长度</li>
+<li><strong>类型</strong>：整数</li>
+<li><strong>默认值</strong>：0（关闭）</li>
+<li><strong>取值范围</strong>：$ 0 $ 到 $ 8 $，常用 2 到 4</li>
+<li><strong>对结果的影响</strong>：设为 3 时任何 3-gram 只能出现一次，可强压复读；过小会误伤正常重复（如“非常感谢感谢”），过大会限制表达</li>
+<li><strong>推荐设置</strong>：摘要与新闻 3；对话 3 到 4；代码生成建议关闭，避免破坏合法重复结构</li>
+</ul>
+
+<h5>参数 5：repetition_penalty</h5>
+
+<ul>
+<li><strong>含义</strong>：对已生成 token 的 logit 惩罚系数 $ \rho $</li>
+<li><strong>类型</strong>：浮点数</li>
+<li><strong>默认值</strong>：1.0（不惩罚）</li>
+<li><strong>取值范围</strong>：$ 1.0 $ 到 $ 2.0 $，超过 1.5 常出现语义漂移</li>
+<li><strong>对结果的影响</strong>：大于 1 降低重复 token 概率；过大会让模型回避关键词，导致指代不清或答非所问</li>
+<li><strong>推荐设置</strong>：中文生成 1.05 到 1.15；复读严重时 1.2；与 <code class="inline-code">no_repeat_ngram_size</code> 二选一优先，避免叠加过强</li>
+</ul>
+
+<h5>参数 6：max_length 与 max_new_tokens</h5>
+
+<ul>
+<li><strong>含义</strong>：输出长度上限，前者含 prompt，后者只计新生成</li>
+<li><strong>类型</strong>：整数</li>
+<li><strong>默认值</strong>：<code class="inline-code">max_length=20</code>，<code class="inline-code">max_new_tokens=None</code></li>
+<li><strong>取值范围</strong>：1 到模型上下文窗口</li>
+<li><strong>对结果的影响</strong>：上限过小会截断句子，过大则增加延迟；Beam Search 下每条 beam 都要跑到上限附近，成本更高</li>
+<li><strong>推荐设置</strong>：优先用 <code class="inline-code">max_new_tokens</code>，按任务设 64 到 512；摘要 128 到 256；翻译取源句长度 1.5 到 2 倍</li>
+</ul>
+
+<h5>参数 7：min_length</h5>
+
+<ul>
+<li><strong>含义</strong>：输出最短长度，未达到时禁止生成 EOS</li>
+<li><strong>类型</strong>：整数</li>
+<li><strong>默认值</strong>：0</li>
+<li><strong>取值范围</strong>：0 到 <code class="inline-code">max_length</code></li>
+<li><strong>对结果的影响</strong>：可强制模型继续写，缓解“过早结束”；设置过大可能逼出填充性废话</li>
+<li><strong>推荐设置</strong>：摘要 20 到 40；图像描述 10 到 20；翻译 5 到 10</li>
+</ul>
+
+<h5>参数 8：num_return_sequences</h5>
+
+<ul>
+<li><strong>含义</strong>：最终返回的候选序列条数</li>
+<li><strong>类型</strong>：整数</li>
+<li><strong>默认值</strong>：1</li>
+<li><strong>取值范围</strong>：$ 1 \le r \le $ <code class="inline-code">num_beams</code></li>
+<li><strong>对结果的影响</strong>：返回前 $ r $ 条归一化得分最高的序列；用于重排序、候选召回或多答案场景</li>
+<li><strong>推荐设置</strong>：需要 rerank 时设为 3 到 5，并保证 <code class="inline-code">num_beams >= num_return_sequences</code></li>
+</ul>
+
+<h5>参数 9：num_beam_groups 与 diversity_penalty</h5>
+
+<ul>
+<li><strong>含义</strong>：把 beam 分成若干组做多样性束搜索，组间施加相似度惩罚</li>
+<li><strong>类型</strong>：整数与浮点数</li>
+<li><strong>默认值</strong>：<code class="inline-code">num_beam_groups=1</code>，<code class="inline-code">diversity_penalty=0.0</code></li>
+<li><strong>取值范围</strong>：组数需整除 <code class="inline-code">num_beams</code>；惩罚常取 0.1 到 1.0</li>
+<li><strong>对结果的影响</strong>：组内独立搜索、组间去重，能缓解普通 Beam Search 输出雷同的问题</li>
+<li><strong>推荐设置</strong>：需要多候选摘要或改写时，<code class="inline-code">num_beams=6, num_beam_groups=3, diversity_penalty=0.5</code></li>
+</ul>
+
+<h5>参数 10：do_sample、temperature、top_k、top_p</h5>
+
+<ul>
+<li><strong>含义</strong>：是否采样，以及采样的温度、截断方式</li>
+<li><strong>类型</strong>：布尔、浮点、整数</li>
+<li><strong>默认值</strong>：<code class="inline-code">do_sample=False</code>，<code class="inline-code">temperature=1.0</code>，<code class="inline-code">top_k=50</code>，<code class="inline-code">top_p=1.0</code></li>
+<li><strong>取值范围</strong>：温度 0.1 到 2.0；top_k 0 到词表大小；top_p 0 到 1</li>
+<li><strong>对结果的影响</strong>：<code class="inline-code">do_sample=True</code> 时 Beam Search 失效，转为随机采样；温度越低越确定，top_p 越小越保守</li>
+<li><strong>推荐设置</strong>：开放对话 <code class="inline-code">do_sample=True, temperature=0.7, top_p=0.9</code>；受控任务保持 <code class="inline-code">do_sample=False</code> 并用 beam</li>
+</ul>
+
+<h5>参数 11：eos_token_id 与 pad_token_id</h5>
+
+<ul>
+<li><strong>含义</strong>：结束符与填充符的 token id</li>
+<li><strong>类型</strong>：整数或整数列表</li>
+<li><strong>默认值</strong>：从模型 config 读取；部分模型 <code class="inline-code">pad_token_id</code> 为空</li>
+<li><strong>取值范围</strong>：词表内合法 id</li>
+<li><strong>对结果的影响</strong>：EOS 决定候选何时完成；PAD 缺失会触发警告甚至错误，影响 batch 对齐</li>
+<li><strong>推荐设置</strong>：显式传入 <code class="inline-code">pad_token_id=tokenizer.pad_token_id</code> 或 <code class="inline-code">eos_token_id</code>；多 EOS 模型用列表</li>
+</ul>
+
+<h5>参数 12：encoder_no_repeat_ngram_size</h5>
+
+<ul>
+<li><strong>含义</strong>：禁止与编码器输入重复的 n-gram，仅 Encoder-Decoder 模型有效</li>
+<li><strong>类型</strong>：整数</li>
+<li><strong>默认值</strong>：0</li>
+<li><strong>取值范围</strong>：0 到 8</li>
+<li><strong>对结果的影响</strong>：可抑制摘要直接抄原文，但过强会损失关键实体</li>
+<li><strong>推荐设置</strong>：摘要任务设 3 可提升抽象性；抽取式任务保持 0</li>
+</ul>
+
+<h4>代码示例</h4>
+
+<p>先用一个玩具概率表手写 Beam Search，看清每一步的排序与剪枝；再给出 Hugging Face 的生产用法。</p>
+
+<p><pre class="code-block"><code class="language-python"># 从标准库导入堆操作，用于维护 Top-K 候选（此处为演示，K 很小时也可直接排序）
+import heapq
+
+# 玩具语言模型：给定前缀，返回 {下一个 token: 概率}
+def toy_lm(prefix):
+    # 预定义一棵小概率树，键为前缀元组
+    table = {
+        (): {&quot;我&quot;: 0.6, &quot;你&quot;: 0.4},                 # 第 1 步的两个候选
+        (&quot;我&quot;,): {&quot;爱&quot;: 0.5, &quot;想&quot;: 0.3, &quot;的&quot;: 0.2},   # 跟在“我”后面
+        (&quot;你&quot;,): {&quot;好&quot;: 0.7, &quot;的&quot;: 0.3},             # 跟在“你”后面
+        (&quot;我&quot;, &quot;爱&quot;): {&quot;你&quot;: 0.9, &quot;&lt;/s&gt;&quot;: 0.1},      # “我爱”之后
+        (&quot;我&quot;, &quot;想&quot;): {&quot;你&quot;: 0.6, &quot;&lt;/s&gt;&quot;: 0.4},      # “我想”之后
+        (&quot;你&quot;, &quot;好&quot;): {&quot;&lt;/s&gt;&quot;: 0.8, &quot;啊&quot;: 0.2},      # “你好”之后
+    }
+    # 未定义的前缀返回空分布，表示只能结束
+    return table.get(prefix, {&quot;&lt;/s&gt;&quot;: 1.0})
+
+# 束搜索主函数：输入起始前缀、束宽与最大步数
+def beam_search(lm, start=(), beam_width=2, max_steps=5):
+    # 每个 beam 是 (累计对数概率, token 元组)，初始只有空前缀，得分 0
+    beams = [(0.0, start)]
+    # 存放已经遇到 EOS 的完成序列
+    finished = []
+    # 最多扩展 max_steps 步
+    for step in range(max_steps):
+        # 收集本步所有扩展候选
+        candidates = []
+        # 遍历当前每条 beam
+        for score, seq in beams:
+            # 查询该前缀下的下一个 token 分布
+            for token, prob in lm(seq).items():
+                # 跳过概率为 0 的非法分支
+                if prob &lt;= 0:
+                    continue
+                # 在 log 域累加，避免连乘下溢
+                new_score = score + __import__(&quot;math&quot;).log(prob)
+                # 记录候选得分与扩展后的序列
+                candidates.append((new_score, seq + (token,)))
+        # 若没有候选则提前结束
+        if not candidates:
+            break
+        # 按得分从高到低排序
+        candidates.sort(key=lambda x: x[0], reverse=True)
+        # 新的 beam 列表
+        next_beams = []
+        # 依次取候选，直到凑够 beam_width 条未完成序列
+        for score, seq in candidates:
+            # 已完成的序列放入完成池，不占 beam 名额
+            if seq[-1] == &quot;&lt;/s&gt;&quot;:
+                finished.append((score, seq))
+            else:
+                next_beams.append((score, seq))
+            # 未完成序列达到束宽即停止本步取数
+            if len(next_beams) &gt;= beam_width:
+                break
+        # 用新 beam 进入下一步
+        beams = next_beams
+        # 提前停止：已有足够完成序列且没有活跃 beam
+        if not beams and finished:
+            break
+    # 把仍在进行的 beam 也视为完成候选
+    finished.extend(beams)
+    # 定义长度归一化函数，alpha 为长度惩罚
+    def norm(item, alpha=1.0):
+        # 拆出得分与序列
+        score, seq = item
+        # 生成长度按 token 数计，至少为 1 防止除零
+        length = max(len(seq) - len(start), 1)
+        # 对数概率除以长度的 alpha 次方
+        return score / (length ** alpha)
+    # 按归一化得分排序
+    finished.sort(key=norm, reverse=True)
+    # 返回最优序列及全部候选
+    return finished[0], finished
+
+# 运行玩具示例
+if __name__ == &quot;__main__&quot;:
+    # 调用束搜索，束宽 2
+    best, all_candidates = beam_search(toy_lm, beam_width=2)
+    # 打印最优序列与得分
+    print(&quot;best:&quot;, best)
+    # 打印全部完成候选，便于观察长度惩罚的影响
+    print(&quot;all:&quot;, all_candidates)</code></pre></p>
+
+<p>生产环境直接用 <code class="inline-code">transformers</code>，注意 <code class="inline-code">num_beams > 1</code> 会自动关闭采样：</p>
+
+<p><pre class="code-block"><code class="language-python"># 导入 PyTorch，用于指定设备与数据类型
+import torch
+# 导入分词器与 seq2seq 模型类
+from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+
+# 模型名，可替换为任意支持 generate 的模型
+MODEL_NAME = &quot;facebook/bart-base&quot;
+# 加载分词器，use_fast 启用 Rust 实现加速
+tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, use_fast=True)
+# 加载模型并转为半精度，减少显存占用
+model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_NAME, torch_dtype=torch.float16)
+# 切换到推理模式，关闭 dropout
+model.eval()
+# 有 GPU 则搬到 GPU，否则留在 CPU
+device = &quot;cuda&quot; if torch.cuda.is_available() else &quot;cpu&quot;
+# 把模型移动到目标设备
+model.to(device)
+
+# 输入文本
+text = &quot;The quick brown fox jumps over the lazy dog.&quot;
+# 分词并转为张量，截断到模型最大长度
+inputs = tokenizer(text, return_tensors=&quot;pt&quot;, truncation=True, max_length=512).to(device)
+
+# 禁用梯度计算，节省显存
+with torch.no_grad():
+    # 调用 generate 执行束搜索
+    output_ids = model.generate(
+        **inputs,                       # 输入张量
+        num_beams=4,                    # 束宽 K=4
+        length_penalty=1.0,             # 长度归一化中性
+        early_stopping=True,            # 凑满 4 条即停，降低延迟
+        no_repeat_ngram_size=3,         # 禁止 3-gram 重复，压制复读
+        repetition_penalty=1.1,         # 轻度惩罚已出现 token
+        max_new_tokens=64,              # 最多生成 64 个新 token
+        min_length=8,                   # 至少生成 8 个 token
+        num_return_sequences=1,         # 只返回最优一条
+    )
+# 把 token id 解码为文本，跳过特殊符号
+result = tokenizer.batch_decode(output_ids, skip_special_tokens=True)
+# 打印结果
+print(result[0])</code></pre></p>
+
+<h4>复杂度分析</h4>
+
+<p>设 batch 为 $ B $、束宽为 $ K $、生成长度为 $ L $、隐藏维度为 $ d $、词表大小为 $ |\mathcal{V}| $。</p>
+
+<p><strong>时间</strong>：每个时间步需要对 $ B\times K $ 条序列做一次前向。单条序列每层注意力的计算量约 $ O(Ld^2) $（有 KV Cache 时每步新增 $ O(d^2) $），输出投影为 $ O(d|\mathcal{V}|) $，因此单步约 $ O(BK(d^2+d|\mathcal{V}|)) $，总计</p>
+
+<div class="math-block">$$ T=O\big(B\cdot K\cdot L\cdot(d^2+d|\mathcal{V}|)\big) $$</div>
+
+<p>与贪心（$ K=1 $）相比，时间近似乘以 $ K $。$ L $ 越长、$ K $ 越大，代价越高；当 $ |\mathcal{V}| $ 为 25 万、$ d=4096 $ 时，输出投影往往比注意力更贵。</p>
+
+<p><strong>空间</strong>：KV Cache 需要保存每条 beam 每层每步的 Key/Value，规模为 $ O(B\cdot K\cdot L\cdot d\cdot 2\cdot n_{\text{layer}}) $，工程上常用 $ O(BK L d) $ 表示。$ K $ 从 1 增到 8，显存约增 8 倍，这是长文本生成不能盲目加大束宽的根本原因。</p>
+
+<p><strong>最优性</strong>：Beam Search 是贪心的逐层剪枝，不保证找到全局概率最大的序列；只有当 $ K $ 足够大、且最优序列的每个前缀都未跌出前 $ K $ 时，才与穷举结果一致。</p>
+
+<p><strong>与采样的对比</strong>：采样每步只做一次前向，复杂度与 $ K=1 $ 相同，但结果随机；Beam Search 用 $ K $ 倍计算换取更稳定的高概率输出，二者适用任务不同。</p>
+
+<h4>应用场景</h4>
+
+<ul>
+<li><strong>机器翻译</strong>：seq2seq 模型的标准解码方式，BLEU 对高概率序列敏感，常用 <code class="inline-code">num_beams=4~5</code></li>
+<li><strong>语音识别</strong>：CTC 前缀束搜索与注意力解码器结合，是工业 ASR 的主流方案</li>
+<li><strong>图像描述与 OCR</strong>：BLIP、GIT 等模型默认 <code class="inline-code">num_beams=3~5</code> 生成 caption</li>
+<li><strong>文本摘要</strong>：BART、T5 摘要常用 beam + 长度惩罚 + 禁止重复 n-gram</li>
+<li><strong>代码生成与结构化输出</strong>：需要确定性、可解析的结果时用低温度或束搜索，配合语法约束</li>
+<li><strong>多候选召回</strong>：<code class="inline-code">num_return_sequences>1</code> 生成多条候选，再用 rerank 模型精排</li>
+<li><strong>不适用场景</strong>：开放域对话、故事创作、头脑风暴，应改用 top-p / top-k 采样以避免平庸与复读</li>
+</ul>
+
+<h4>参考文档</h4>
+
+<ul>
+<li><a href="https://www.renrendaima.com/article/41315.html" target="_blank" class="ref-link">开了 beam search 输出反而更啰嗦还复读：num_beams 和长度惩罚的联动</a></li>
+<li><a href="https://www.renrendaima.com/wap/article/43536.html" target="_blank" class="ref-link">beam search 生成的摘要总是八个字就结束</a></li>
+<li><a href="https://blog.csdn.net/zhangfeng1133/article/details/171435022" target="_blank" class="ref-link">贪心之后：Beam Search 与 Top-p 采样，大模型解码策略一文讲透</a></li>
+<li><a href="https://blog.csdn.net/weixin_30694389/article/details/171459111" target="_blank" class="ref-link">约束 Beam Search：让大模型生成安全可控的实战指南</a></li>
+<li><a href="https://huggingface.co/docs/transformers/main_classes/text_generation" target="_blank" class="ref-link">Hugging Face GenerationConfig 文档</a></li>
+<li><a href="https://arxiv.org/abs/1610.02424" target="_blank" class="ref-link">Diverse Beam Search 论文</a></li>
+</ul>
+
+<hr>
+
+<h3>BLIP-2 图文理解</h3>
+
+<p><strong>类别</strong>：多模态 | <strong>难度</strong>：困难</p>
+
+<h4>算法简介</h4>
+
+<p>BLIP-2 是 Salesforce 在 2023 年提出的视觉-语言预训练框架，全称是 Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models。它要解决的问题很直接：视觉编码器（ViT）和大语言模型（LLM）各自都已经在单模态上训练得很好，但参数量都以十亿计，若把两者拼起来端到端联合训练，成本高到大多数团队无法承受；而简单地把图像特征拼到文本 token 前面，又因为模态鸿沟导致 LLM 读不懂视觉信息。BLIP-2 的答案是：<strong>把两端都冻结，只在中间训练一座轻量的“桥”</strong>。</p>
+
+<p>这座桥叫 Q-Former（Querying Transformer），只有约 1.88 亿参数。它维护 32 个可学习的 query token，通过自注意力让 query 之间交换信息，再通过交叉注意力从冻结 ViT 输出的 257 个 patch 特征中“按需取货”，把变长的视觉特征压缩成固定 32 个 token 的表示。这样无论图像分辨率如何，送给 LLM 的视觉前缀长度都恒定，既控制了计算量，也避免了视觉 token 挤占文本上下文。</p>
+
+<p>训练分两阶段。<strong>第一阶段</strong>是视觉-语言表示学习：Q-Former 与一个 BERT 文本编码器共享自注意力，同时优化三个目标——图文对比学习 ITC（拉近匹配图文、推远不匹配对）、图文匹配 ITM（二分类判断是否配对）、基于图像的文本生成 ITG（以 query 为条件生成描述）。<strong>第二阶段</strong>是视觉到语言的生成学习：把 Q-Former 输出的 32 个向量经全连接层投影到 LLM 的词嵌入维度，作为“软视觉提示”拼在文本嵌入前面，冻结 LLM，只训练 Q-Former 与投影层，用语言建模损失让 LLM 学会“看着图说话”。</p>
+
+<p>效果上，BLIP-2 用 ViT-g 加 FlanT5-XXL 的组合，在零样本 VQAv2 上达到 65.0% 准确率，论文称超过参数量大一个数量级的 Flamingo-80B；图像描述在 NoCaps 上 CIDEr 约 80，也处于同期领先水平。它的意义不只是刷榜，而是确立了“冻结骨干 + 轻量适配器”的多模态范式，后续 InstructBLIP、MiniGPT-4、LLaVA 系列都在不同程度上延续了这一思路。</p>
+
+<h4>原理示意图</h4>
+
+<p><div class="algo-image"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 900 580" font-family="sans-serif">
+  <defs>
+    <marker id="b2Arrow" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#6366f1"/>
+    </marker>
+    <marker id="b2Green" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#22c55e"/>
+    </marker>
+  </defs>
+  <rect width="900" height="580" fill="#1e293b" rx="12"/>
+  <text x="450" y="30" text-anchor="middle" fill="#818cf8" font-size="16" font-weight="600">BLIP-2：冻结 ViT 与 LLM，只训练 Q-Former 与投影层</text>
+
+  <rect x="28" y="70" width="120" height="86" rx="8" fill="#0f172a" stroke="#334155"/>
+  <text x="88" y="100" text-anchor="middle" fill="#e2e8f0" font-size="12">输入图像</text>
+  <text x="88" y="122" text-anchor="middle" fill="#94a3b8" font-size="10">224×224×3</text>
+  <text x="88" y="142" text-anchor="middle" fill="#64748b" font-size="10">切成 16×16 个 patch</text>
+
+  <line x1="150" y1="113" x2="196" y2="113" stroke="#6366f1" stroke-width="2" marker-end="url(#b2Arrow)"/>
+
+  <rect x="200" y="62" width="128" height="102" rx="8" fill="#1e3a8a" stroke="#6366f1" stroke-width="2"/>
+  <text x="264" y="86" text-anchor="middle" fill="#c7d2fe" font-size="12" font-weight="600">ViT-g/14（冻结）</text>
+  <text x="264" y="108" text-anchor="middle" fill="#cbd5e1" font-size="10">1.1B 参数</text>
+  <text x="264" y="126" text-anchor="middle" fill="#cbd5e1" font-size="10">输出 257×1408</text>
+  <text x="264" y="146" text-anchor="middle" fill="#64748b" font-size="9">256 patch + 1 CLS</text>
+
+  <line x1="330" y1="113" x2="376" y2="113" stroke="#6366f1" stroke-width="2" marker-end="url(#b2Arrow)"/>
+
+  <rect x="380" y="54" width="214" height="130" rx="10" fill="#14532d" stroke="#22c55e" stroke-width="2"/>
+  <text x="487" y="78" text-anchor="middle" fill="#86efac" font-size="12" font-weight="600">Q-Former（可训练，188M）</text>
+  <rect x="396" y="90" width="86" height="34" rx="5" fill="#0f172a" stroke="#334155"/>
+  <text x="439" y="112" text-anchor="middle" fill="#e2e8f0" font-size="10">32 个 query</text>
+  <rect x="492" y="90" width="86" height="34" rx="5" fill="#0f172a" stroke="#334155"/>
+  <text x="535" y="112" text-anchor="middle" fill="#e2e8f0" font-size="10">自注意力</text>
+  <rect x="396" y="132" width="182" height="34" rx="5" fill="#0f172a" stroke="#f97316"/>
+  <text x="487" y="154" text-anchor="middle" fill="#fdba74" font-size="9.5">交叉注意力：32 query × 257 patch</text>
+
+  <rect x="404" y="214" width="166" height="56" rx="7" fill="#0f172a" stroke="#334155"/>
+  <text x="487" y="236" text-anchor="middle" fill="#c7d2fe" font-size="11">文本编码器 BERT-base</text>
+  <text x="487" y="256" text-anchor="middle" fill="#64748b" font-size="10">仅第一阶段使用</text>
+  <line x1="487" y1="210" x2="487" y2="190" stroke="#6366f1" stroke-width="1.6" marker-end="url(#b2Arrow)"/>
+  <text x="496" y="204" fill="#64748b" font-size="9">文本特征输入</text>
+
+  <text x="487" y="292" text-anchor="middle" fill="#94a3b8" font-size="10">第一阶段：视觉-语言表示学习（250k steps）</text>
+  <rect x="366" y="302" width="76" height="30" rx="5" fill="#1e3a8a" stroke="#6366f1"/>
+  <text x="404" y="322" text-anchor="middle" fill="#c7d2fe" font-size="10">ITC</text>
+  <rect x="450" y="302" width="76" height="30" rx="5" fill="#1e3a8a" stroke="#6366f1"/>
+  <text x="488" y="322" text-anchor="middle" fill="#c7d2fe" font-size="10">ITM</text>
+  <rect x="534" y="302" width="76" height="30" rx="5" fill="#1e3a8a" stroke="#6366f1"/>
+  <text x="572" y="322" text-anchor="middle" fill="#c7d2fe" font-size="10">ITG</text>
+
+  <line x1="594" y1="120" x2="650" y2="120" stroke="#22c55e" stroke-width="2" marker-end="url(#b2Green)"/>
+  <rect x="654" y="74" width="90" height="76" rx="8" fill="#7c2d12" stroke="#f97316" stroke-width="2"/>
+  <text x="699" y="100" text-anchor="middle" fill="#fdba74" font-size="11">FC 投影</text>
+  <text x="699" y="120" text-anchor="middle" fill="#cbd5e1" font-size="9">768 → d_LLM</text>
+  <text x="699" y="138" text-anchor="middle" fill="#64748b" font-size="9">可训练</text>
+
+  <line x1="746" y1="112" x2="792" y2="112" stroke="#22c55e" stroke-width="2" marker-end="url(#b2Green)"/>
+  <rect x="796" y="62" width="76" height="102" rx="8" fill="#1e3a8a" stroke="#6366f1" stroke-width="2"/>
+  <text x="834" y="88" text-anchor="middle" fill="#c7d2fe" font-size="11">LLM</text>
+  <text x="834" y="108" text-anchor="middle" fill="#cbd5e1" font-size="9">OPT /</text>
+  <text x="834" y="124" text-anchor="middle" fill="#cbd5e1" font-size="9">FlanT5</text>
+  <text x="834" y="144" text-anchor="middle" fill="#f97316" font-size="9">冻结</text>
+
+  <text x="450" y="362" text-anchor="middle" fill="#94a3b8" font-size="10">第二阶段：视觉到语言生成学习（80k steps）</text>
+  <rect x="330" y="374" width="300" height="46" rx="7" fill="#0f172a" stroke="#334155"/>
+  <text x="480" y="394" text-anchor="middle" fill="#e2e8f0" font-size="11">32 个视觉 token 作为软提示，拼在文本 embedding 之前</text>
+  <text x="480" y="412" text-anchor="middle" fill="#64748b" font-size="9">只计算文本部分的语言建模损失</text>
+
+  <rect x="40" y="448" width="820" height="104" rx="9" fill="#0f172a" stroke="#334155"/>
+  <text x="58" y="472" fill="#c7d2fe" font-size="11" font-weight="600">三个阶段的关键设计</text>
+  <text x="58" y="494" fill="#e2e8f0" font-size="10">① 冻结 ViT：保住视觉先验，省掉 1.1B 参数的反向传播与优化器状态</text>
+  <text x="58" y="516" fill="#e2e8f0" font-size="10">② 32 个 query：把 257 个变长 patch 压成固定长度，信息瓶颈迫使 query 只提取有用信息</text>
+  <text x="58" y="540" fill="#94a3b8" font-size="9">③ 冻结 LLM：只训练 188M 适配器，使 2.7B～13B 的 LLM 都能低成本接入视觉能力</text>
+</svg></div></p>
+
+<h4>数学公式</h4>
+
+<p><strong>1. 交叉注意力：query 从视觉特征中取信息</strong></p>
+
+<div class="math-block">$$ \operatorname{Attn}(Q,K,V)=\operatorname{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_k}}+M\right)V $$</div>
+
+<div class="math-block">$$ Q=Z W_Q,\qquad K=X W_K,\qquad V=X W_V $$</div>
+
+<ul>
+<li>$ Z\in\mathbb{R}^{32\times 768} $：32 个 query token 的隐藏状态</li>
+<li>$ X\in\mathbb{R}^{257\times 1408} $：冻结 ViT 输出的 patch 特征</li>
+<li>$ W_Q,W_K,W_V $：可训练投影矩阵，把两侧维度对齐到注意力空间</li>
+<li>$ d_k $：每个注意力头的维度，缩放因子 $ \sqrt{d_k} $ 防止点积过大导致 softmax 饱和</li>
+<li>$ M $：注意力掩码，用于屏蔽 padding 或实现因果约束</li>
+<li>$ \operatorname{softmax} $：对 257 个视觉位置归一化，得到每个 query 的读取权重</li>
+</ul>
+
+<p><strong>2. 图文对比损失 ITC</strong></p>
+
+<div class="math-block">$$ s(I,T)=\frac{f_I(I)^{\top}f_T(T)}{\lVert f_I(I)\rVert\,\lVert f_T(T)\rVert\,/\tau},\qquad \mathcal{L}_{\text{ITC}}=\frac{1}{2}\Big(\mathcal{L}_{\text{CE}}^{\text{row}}+\mathcal{L}_{\text{CE}}^{\text{col}}\Big) $$</div>
+
+<ul>
+<li>$ f_I(I) $：图像经 Q-Former 取 CLS 输出后的归一化表示</li>
+<li>$ f_T(T) $：文本经 Q-Former 文本分支取 CLS 后的归一化表示</li>
+<li>$ \tau $：可学习温度，初始 0.07，控制相似度分布的尖锐程度</li>
+<li>$ s(I,T) $：批次内的余弦相似度矩阵元素</li>
+<li>$ \mathcal{L}_{\text{CE}}^{\text{row}} $：按行做交叉熵，把匹配文本视为正类</li>
+<li>$ \mathcal{L}_{\text{CE}}^{\text{col}} $：按列做交叉熵，把匹配图像视为正类</li>
+<li>对称设计保证“图找文”和“文找图”都被优化</li>
+</ul>
+
+<p><strong>3. 图文匹配损失 ITM</strong></p>
+
+<div class="math-block">$$ \mathcal{L}_{\text{ITM}}=-\frac{1}{N}\sum_{i=1}^{N}\Big[y_i\log \hat{p}_i+(1-y_i)\log(1-\hat{p}_i)\Big] $$</div>
+
+<ul>
+<li>$ N $：一个批次中的图文对数量</li>
+<li>$ y_i\in\{0,1\} $：第 $ i $ 对是否真正匹配</li>
+<li>$ \hat{p}_i $：Q-Former 的 ITM 头输出的匹配概率</li>
+<li>训练时对每个样本采样一个难负例（hard negative），即相似度高但实际不配对的样本，提升判别难度</li>
+</ul>
+
+<p><strong>4. 基于图像的文本生成损失 ITG</strong></p>
+
+<div class="math-block">$$ \mathcal{L}_{\text{ITG}}=-\sum_{t=1}^{L}\log P\big(y_t\mid y_{<t}, Z\big) $$</div>
+
+<ul>
+<li>$ L $：描述文本的长度</li>
+<li>$ y_t $：第 $ t $ 个目标 token</li>
+<li>$ y_{<t} $：此前已生成的 token</li>
+<li>$ Z $：32 个 query 的表示，作为生成时的视觉上下文</li>
+<li>使用因果掩码，保证第 $ t $ 步只能看到前 $ t-1 $ 个 token</li>
+</ul>
+
+<p><strong>5. 第二阶段的语言建模损失</strong></p>
+
+<div class="math-block">$$ \mathcal{L}_{\text{LM}}=-\sum_{t=1}^{L}\log P_{\theta_{\text{LLM}}}\big(y_t\mid [\,W Z;\; E(y_{<t})\,]\big) $$</div>
+
+<ul>
+<li>$ W $：全连接投影矩阵，把 query 的 768 维映射到 LLM 的嵌入维度</li>
+<li>$ WZ\in\mathbb{R}^{32\times d_{\text{LLM}}} $：32 个“软视觉 token”</li>
+<li>$ E(y_{<t}) $：已生成文本的词嵌入</li>
+<li>$ [\,\cdot\,;\cdot\,] $：沿序列维度拼接，视觉 token 在前、文本 token 在后</li>
+<li>$ \theta_{\text{LLM}} $：冻结的 LLM 参数，不参与梯度更新，只做前向</li>
+</ul>
+
+<p><strong>6. 可训练参数与复杂度</strong></p>
+
+<div class="math-block">$$ N_{\text{trainable}}\approx 12\times\big(4d^2+4d^2+8d^2\big)+32d\approx 1.88\times 10^{8} $$</div>
+
+<div class="math-block">$$ T_{\text{QFormer}}=O\big(N_q\cdot N_v\cdot d\big)=O(32\times 257\times 768)\approx 6.3\times 10^{6} $$</div>
+
+<ul>
+<li>$ d=768 $：Q-Former 隐藏维度</li>
+<li>$ 4d^2 $：自注意力与交叉注意力的 QKV 加输出投影；$ 8d^2 $：前馈网络</li>
+<li>$ N_q=32 $：query 数量；$ N_v=257 $：视觉 token 数</li>
+<li>每个交叉注意力层约 630 万次乘加，训练开销远小于冻结的 ViT 与 LLM</li>
+</ul>
+
+<h4>核心要点</h4>
+
+<ul>
+<li><strong>两端冻结、中间训练</strong>：ViT 与 LLM 都不更新，只训练 Q-Former 与投影层，可训练参数约 188M</li>
+<li><strong>32 个 query 是信息瓶颈</strong>：把 257 个 patch 压成固定 32 个 token，迫使模型只保留与语言相关的视觉信息</li>
+<li><strong>交叉注意力隔层插入</strong>：Q-Former 每两个 Transformer block 插一个 cross-attention，兼顾效率与对齐能力</li>
+<li><strong>两阶段目标不同</strong>：第一阶段学表示（ITC/ITM/ITG），第二阶段学生成（软提示 + 语言建模）</li>
+<li><strong>软提示而非硬 token</strong>：视觉向量直接进入 LLM 的 embedding 空间，不占用词表，也不需要改 LLM 结构</li>
+<li><strong>零样本迁移强</strong>：在未微调的任务上即可完成描述、问答、检索，适合快速验证与冷启动</li>
+<li><strong>局限</strong>：固定 32 token 会丢失细节（小字、密集文本、精细空间关系），计数与 OCR 类任务偏弱</li>
+</ul>
+
+<h4>技术细节与参数详解</h4>
+
+<p>BLIP-2 的“参数”分为三类：Q-Former 结构参数、两阶段训练超参数、推理生成参数。下表给出全局视图，随后逐个展开。</p>
+
+<div class="table-wrapper"><table class="algo-table"><thead><tr><th>参数</th><th>含义</th><th>典型值</th><th>影响</th></tr></thead><tbody><tr><td>num_query_tokens</td><td>可学习 query 数量</td><td>32</td><td>视觉信息容量与计算量</td></tr><tr><td>vision_encoder</td><td>冻结视觉骨干</td><td>ViT-g/14</td><td>视觉特征质量与维度</td></tr><tr><td>image_size</td><td>输入分辨率</td><td>224</td><td>patch 数与细节保留</td></tr><tr><td>cross_attention_frequency</td><td>交叉注意力插入频率</td><td>2</td><td>对齐能力与参数量</td></tr><tr><td>hidden_size</td><td>Q-Former 隐藏维度</td><td>768</td><td>表示容量</td></tr><tr><td>num_hidden_layers</td><td>Q-Former 层数</td><td>12</td><td>深度与训练成本</td></tr><tr><td>freeze_vision_encoder</td><td>是否冻结 ViT</td><td>True</td><td>显存、训练成本、先验保持</td></tr><tr><td>freeze_llm</td><td>是否冻结 LLM</td><td>True</td><td>同上</td></tr><tr><td>projection_dim</td><td>投影到 LLM 的维度</td><td>d_LLM</td><td>软提示兼容性</td></tr><tr><td>queue_size</td><td>ITC 负例队列长度</td><td>57600</td><td>对比学习难度</td></tr><tr><td>momentum</td><td>动量编码器系数</td><td>0.995</td><td>负例表示稳定性</td></tr><tr><td>temperature</td><td>ITC 初始温度</td><td>0.07</td><td>相似度分布锐度</td></tr><tr><td>stage1_steps</td><td>第一阶段步数</td><td>250k</td><td>表示学习充分度</td></tr><tr><td>stage2_steps</td><td>第二阶段步数</td><td>80k</td><td>生成能力收敛</td></tr><tr><td>learning_rate</td><td>学习率</td><td>1e-4</td><td>收敛速度与稳定性</td></tr><tr><td>weight_decay</td><td>权重衰减</td><td>0.05</td><td>正则化强度</td></tr><tr><td>warmup_steps</td><td>预热步数</td><td>2000</td><td>初期稳定性</td></tr><tr><td>num_beams</td><td>描述生成束宽</td><td>5</td><td>生成质量与延迟</td></tr><tr><td>max_length</td><td>生成最大长度</td><td>30</td><td>描述完整度</td></tr><tr><td>min_length</td><td>生成最小长度</td><td>20</td><td>防止过短</td></tr></tbody></table></div>
+
+<h5>参数 1：num_query_tokens</h5>
+
+<ul>
+<li><strong>含义</strong>：Q-Former 中可学习 query 的数量，也是送给 LLM 的视觉 token 数</li>
+<li><strong>类型</strong>：整数</li>
+<li><strong>默认值</strong>：32（官方 BLIP-2 全部变体一致）</li>
+<li><strong>取值范围</strong>：8 到 64 常见；论文做过 16/32/64 的消融</li>
+<li><strong>对结果的影响</strong>：太少会丢失细节，太多则计算量与提示长度上升，且可能引入冗余；32 是效果与成本的平衡点</li>
+<li><strong>推荐设置</strong>：通用图文理解保持 32；需要读小字或密集场景时可增至 64，并相应增加第二阶段训练</li>
+</ul>
+
+<h5>参数 2：vision_encoder（冻结视觉骨干）</h5>
+
+<ul>
+<li><strong>含义</strong>：提取图像 patch 特征的 ViT，训练全程冻结</li>
+<li><strong>类型</strong>：模型标识，如 <code class="inline-code">eva-clip-vit-g-14</code>、<code class="inline-code">vit-base</code></li>
+<li><strong>默认值</strong>：ViT-g/14（EVA-CLIP 预训练，1.1B 参数）</li>
+<li><strong>取值范围</strong>：ViT-B/16、ViT-L/14、ViT-g/14 等</li>
+<li><strong>对结果的影响</strong>：骨干越强，零样本描述与问答越好；ViT-g 输出 1408 维、257 个 token，ViT-B 为 768 维</li>
+<li><strong>推荐设置</strong>：追求效果用 ViT-g/14；显存受限用 ViT-B/16 并接受指标下降；不要把 ViT 解冻，否则失去 BLIP-2 的核心优势</li>
+</ul>
+
+<h5>参数 3：image_size 与 patch_size</h5>
+
+<ul>
+<li><strong>含义</strong>：输入图像边长与 ViT 的切块大小</li>
+<li><strong>类型</strong>：整数</li>
+<li><strong>默认值</strong>：<code class="inline-code">image_size=224</code>，<code class="inline-code">patch_size=14</code></li>
+<li><strong>取值范围</strong>：224、384、448；patch 14 或 16</li>
+<li><strong>对结果的影响</strong>：224/14 得到 16×16=256 个 patch 加 1 个 CLS，共 257；分辨率翻倍则 patch 数变 4 倍，Q-Former 交叉注意力成本线性上升</li>
+<li><strong>推荐设置</strong>：训练与推理保持一致；需要细节时用 384 并重新训练 Q-Former，不能只改推理分辨率</li>
+</ul>
+
+<h5>参数 4：cross_attention_frequency</h5>
+
+<ul>
+<li><strong>含义</strong>：每隔多少个 Transformer block 插入一次视觉交叉注意力</li>
+<li><strong>类型</strong>：整数</li>
+<li><strong>默认值</strong>：2（12 层中共 6 层有交叉注意力）</li>
+<li><strong>取值范围</strong>：1 到 12</li>
+<li><strong>对结果的影响</strong>：频率越高，query 读取视觉信息越充分，参数量与计算量越大；全层插入约增加一倍交叉注意力开销</li>
+<li><strong>推荐设置</strong>：默认 2 已够用；视觉推理密集型任务可试 1，但需重新预训练</li>
+</ul>
+
+<h5>参数 5：hidden_size</h5>
+
+<ul>
+<li><strong>含义</strong>：Q-Former 的隐藏维度，也是 query 与文本分支共享的维度</li>
+<li><strong>类型</strong>：整数</li>
+<li><strong>默认值</strong>：768</li>
+<li><strong>取值范围</strong>：256 到 1024</li>
+<li><strong>对结果的影响</strong>：维度越大表示能力越强，但参数量按平方增长；768 与 BERT-base 对齐，便于共享文本编码器</li>
+<li><strong>推荐设置</strong>：保持 768；若要与更大 LLM 对接，通过投影层升维，而不是改 Q-Former 维度</li>
+</ul>
+
+<h5>参数 6：num_hidden_layers 与 num_attention_heads</h5>
+
+<ul>
+<li><strong>含义</strong>：Q-Former 的层数与注意力头数</li>
+<li><strong>类型</strong>：整数</li>
+<li><strong>默认值</strong>：12 层、12 头，每头 64 维</li>
+<li><strong>取值范围</strong>：6 到 24 层；头数需整除隐藏维度</li>
+<li><strong>对结果的影响</strong>：层数决定跨模态交互深度；头数影响多子空间建模能力</li>
+<li><strong>推荐设置</strong>：沿用 12/12；缩小版可用 6 层、8 头做端侧实验，但需重训</li>
+</ul>
+
+<h5>参数 7：freeze_vision_encoder</h5>
+
+<ul>
+<li><strong>含义</strong>：是否冻结视觉编码器</li>
+<li><strong>类型</strong>：布尔</li>
+<li><strong>默认值</strong>：True</li>
+<li><strong>取值范围</strong>：True / False</li>
+<li><strong>对结果的影响</strong>：True 省显存、保留视觉先验、避免小数据过拟合；False 可做领域适配（如医学影像），但需大量数据且易灾难性遗忘</li>
+<li><strong>推荐设置</strong>：通用场景 True；垂直领域可在第二阶段小学习率解冻最后几层</li>
+</ul>
+
+<h5>参数 8：freeze_llm</h5>
+
+<ul>
+<li><strong>含义</strong>：是否冻结大语言模型</li>
+<li><strong>类型</strong>：布尔</li>
+<li><strong>默认值</strong>：True</li>
+<li><strong>取值范围</strong>：True / False，或仅解冻部分层</li>
+<li><strong>对结果的影响</strong>：True 时只训练 188M 适配器，显存主要花在前向激活；False 全量微调需数十张 A100</li>
+<li><strong>推荐设置</strong>：资源有限保持 True；需要领域生成风格时用 LoRA 解冻少量参数，而非全量</li>
+</ul>
+
+<h5>参数 9：projection_dim</h5>
+
+<ul>
+<li><strong>含义</strong>：Q-Former 输出投影到 LLM 词嵌入空间的维度</li>
+<li><strong>类型</strong>：整数</li>
+<li><strong>默认值</strong>：等于所用 LLM 的 <code class="inline-code">hidden_size</code>，如 OPT-2.7B 为 2560、OPT-6.7B 为 4096、FlanT5-XXL 为 4096</li>
+<li><strong>取值范围</strong>：1024 到 8192</li>
+<li><strong>对结果的影响</strong>：维度必须与 LLM 嵌入严格一致，否则无法拼接；投影层是唯一连接两侧的可训练线性层</li>
+<li><strong>推荐设置</strong>：由 LLM 决定，不能手调；换 LLM 必须重训投影层与第二阶段</li>
+</ul>
+
+<h5>参数 10：queue_size</h5>
+
+<ul>
+<li><strong>含义</strong>：ITC 对比学习中负例队列的长度</li>
+<li><strong>类型</strong>：整数</li>
+<li><strong>默认值</strong>：57600</li>
+<li><strong>取值范围</strong>：0 到 10 万以上</li>
+<li><strong>对结果的影响</strong>：队列越长，负例越多，对比任务越难、表示越判别；但队列中的旧表示会滞后，需要动量编码器维持一致性</li>
+<li><strong>推荐设置</strong>：沿用 57600；小数据集可降至 1 万到 2 万，避免负例过于陈旧</li>
+</ul>
+
+<h5>参数 11：momentum</h5>
+
+<ul>
+<li><strong>含义</strong>：动量编码器更新系数，用于生成队列中的稳定特征</li>
+<li><strong>类型</strong>：浮点数</li>
+<li><strong>默认值</strong>：0.995</li>
+<li><strong>取值范围</strong>：0.9 到 0.9999</li>
+<li><strong>对结果的影响</strong>：越大越稳定但更新越慢；越小特征越新但队列内不一致</li>
+<li><strong>推荐设置</strong>：0.995；训练步数很短时可降到 0.99</li>
+</ul>
+
+<h5>参数 12：temperature</h5>
+
+<ul>
+<li><strong>含义</strong>：ITC 相似度的可学习温度</li>
+<li><strong>类型</strong>：浮点数</li>
+<li><strong>默认值</strong>：0.07（初始值，训练中可学习并截断在 0.001 以上）</li>
+<li><strong>取值范围</strong>：0.01 到 0.5</li>
+<li><strong>对结果的影响</strong>：越小分布越尖锐，正例被更强地拉近，但训练不稳定；越大梯度越平滑</li>
+<li><strong>推荐设置</strong>：0.07 起步；若对比损失震荡，提高到 0.1</li>
+</ul>
+
+<h5>参数 13：stage1_steps 与 stage2_steps</h5>
+
+<ul>
+<li><strong>含义</strong>：两阶段的训练步数</li>
+<li><strong>类型</strong>：整数</li>
+<li><strong>默认值</strong>：第一阶段 250k，第二阶段 80k</li>
+<li><strong>取值范围</strong>：数万到数十万</li>
+<li><strong>对结果的影响</strong>：第一阶段不足会导致视觉表示对齐差，第二阶段不足会导致生成不流畅；过长则过拟合</li>
+<li><strong>推荐设置</strong>：复现用官方设置；自有数据按 epoch 与验证集早停，通常 10k 到 50k 即可</li>
+</ul>
+
+<h5>参数 14：learning_rate、weight_decay、warmup_steps</h5>
+
+<ul>
+<li><strong>含义</strong>：优化器学习率、权重衰减与预热步数</li>
+<li><strong>类型</strong>：浮点数与整数</li>
+<li><strong>默认值</strong>：<code class="inline-code">1e-4</code>、<code class="inline-code">0.05</code>、<code class="inline-code">2000</code></li>
+<li><strong>取值范围</strong>：学习率 1e-5 到 5e-4；衰减 0.01 到 0.1；预热 500 到 5000</li>
+<li><strong>对结果的影响</strong>：学习率过大导致表示崩塌，过小收敛慢；权重衰减抑制过拟合；预热避免初期梯度爆炸</li>
+<li><strong>推荐设置</strong>：Q-Former 用 1e-4 + 余弦退火 + 2k 预热；解冻部分骨干时对其用 1e-5</li>
+</ul>
+
+<h5>参数 15：num_beams、max_length、min_length</h5>
+
+<ul>
+<li><strong>含义</strong>：描述生成时的束宽与长度约束</li>
+<li><strong>类型</strong>：整数</li>
+<li><strong>默认值</strong>：官方推理脚本常用 <code class="inline-code">num_beams=5</code>、<code class="inline-code">max_length=30</code>、<code class="inline-code">min_length=20</code></li>
+<li><strong>取值范围</strong>：束宽 1 到 10；长度 10 到 64</li>
+<li><strong>对结果的影响</strong>：束宽提升描述质量但增加延迟；<code class="inline-code">min_length</code> 防止过短，<code class="inline-code">max_length</code> 防止啰嗦</li>
+<li><strong>推荐设置</strong>：通用描述 5/30/20；短标签任务 3/16/5；长描述 5/64/30</li>
+</ul>
+
+<h5>参数 16：torch_dtype 与 device_map</h5>
+
+<ul>
+<li><strong>含义</strong>：模型加载精度与设备分配策略</li>
+<li><strong>类型</strong>：<code class="inline-code">torch.dtype</code> 与字符串/字典</li>
+<li><strong>默认值</strong>：float32；不自动分片</li>
+<li><strong>取值范围</strong>：float32、float16、bfloat16；<code class="inline-code">auto</code>、<code class="inline-code">balanced</code> 等</li>
+<li><strong>对结果的影响</strong>：半精度省一半显存，bfloat16 数值更稳；分片可把 8.7B 模型放到多卡或 CPU+GPU</li>
+<li><strong>推荐设置</strong>：推理用 <code class="inline-code">bfloat16</code> 或 <code class="inline-code">float16</code>；单卡不足时 <code class="inline-code">device_map="auto"</code>，并注意输入也要搬到对应设备</li>
+</ul>
+
+<h4>代码示例</h4>
+
+<p>先给出 Hugging Face 的零样本图文问答与描述生成，再给出一个最小 Q-Former 结构，帮助理解 query 与交叉注意力如何工作。</p>
+
+<p><pre class="code-block"><code class="language-python"># 导入 PyTorch，用于张量运算与精度控制
+import torch
+# 导入处理器与 BLIP-2 条件生成模型
+from transformers import Blip2Processor, Blip2ForConditionalGeneration
+# 导入 PIL 图像库，用于读取本地图片
+from PIL import Image
+
+# 指定模型，这里用 2.7B 版本，显存不足可换 base 或改用 8-bit
+MODEL_ID = &quot;Salesforce/blip2-opt-2.7b&quot;
+# 加载处理器，负责图像缩放归一化与文本分词
+processor = Blip2Processor.from_pretrained(MODEL_ID)
+# 加载模型，使用半精度减少显存占用
+model = Blip2ForConditionalGeneration.from_pretrained(
+    MODEL_ID,                      # 模型标识
+    torch_dtype=torch.float16,     # 半精度权重
+    device_map=&quot;auto&quot;,             # 自动分配到可用设备
+)
+# 切换到推理模式，关闭 dropout
+model.eval()
+
+# 读取一张本地图片并转为 RGB，避免灰度或 RGBA 通道不匹配
+image = Image.open(&quot;example.jpg&quot;).convert(&quot;RGB&quot;)
+
+# 场景一：开放式图像描述，不提供文本提示
+inputs = processor(images=image, return_tensors=&quot;pt&quot;).to(model.device, torch.float16)
+# 禁用梯度，减少显存
+with torch.no_grad():
+    # 调用 generate，使用 5 条 beam
+    generated_ids = model.generate(
+        **inputs,                  # 像素值张量
+        num_beams=5,               # 束宽 5，提升描述质量
+        max_length=30,             # 最多 30 个 token
+        min_length=20,             # 至少 20 个 token，防止过短
+        length_penalty=1.0,        # 长度归一化中性
+        repetition_penalty=1.0,    # 不额外惩罚重复
+    )
+# 解码为文本并跳过特殊符号
+caption = processor.batch_decode(generated_ids, skip_special_tokens=True)[0].strip()
+# 打印描述
+print(&quot;caption:&quot;, caption)
+
+# 场景二：视觉问答，把问题作为文本提示传入
+question = &quot;What color is the car in the image?&quot;
+# 处理器同时编码图像与问题
+vqa_inputs = processor(images=image, text=question, return_tensors=&quot;pt&quot;).to(model.device, torch.float16)
+# 禁用梯度
+with torch.no_grad():
+    # 生成答案，短答案用较小 max_length
+    answer_ids = model.generate(
+        **vqa_inputs,              # 图像与问题
+        num_beams=3,               # 束宽 3 足够
+        max_length=10,             # 答案通常很短
+        min_length=1,              # 至少 1 个 token
+    )
+# 解码答案
+answer = processor.batch_decode(answer_ids, skip_special_tokens=True)[0].strip()
+# 打印答案
+print(&quot;answer:&quot;, answer)</code></pre></p>
+
+<p>下面的最小 Q-Former 只保留核心结构：32 个 query、自注意力、隔层交叉注意力与投影层。</p>
+
+<p><pre class="code-block"><code class="language-python"># 导入 PyTorch 神经网络模块
+import torch
+# 导入 nn 命名空间，便于书写层定义
+import torch.nn as nn
+
+# 最小 Q-Former：输入视觉特征，输出固定数量的 query 表示
+class MiniQFormer(nn.Module):
+    # 构造函数：指定 query 数、隐藏维度、层数与视觉特征维度
+    def __init__(self, num_queries=32, hidden=768, layers=12, vision_dim=1408, cross_every=2):
+        # 调用父类构造函数
+        super().__init__()
+        # 32 个可学习 query，形状为 1×32×768，batch 维广播
+        self.query_tokens = nn.Parameter(torch.randn(1, num_queries, hidden) * 0.02)
+        # 把视觉特征从 1408 维投影到 768 维，供交叉注意力使用
+        self.vision_proj = nn.Linear(vision_dim, hidden)
+        # 用 ModuleList 堆叠 12 个 Transformer block
+        self.blocks = nn.ModuleList([
+            # 每个 block 包含自注意力与交叉注意力
+            nn.ModuleDict({
+                # query 之间的自注意力，batch_first 让输入为 B×N×D
+                &quot;self_attn&quot;: nn.MultiheadAttention(hidden, 12, batch_first=True),
+                # 第一层归一化
+                &quot;norm1&quot;: nn.LayerNorm(hidden),
+                # 交叉注意力：query 作 Q，视觉特征作 K/V
+                &quot;cross_attn&quot;: nn.MultiheadAttention(hidden, 12, batch_first=True, kdim=hidden, vdim=hidden),
+                # 第二层归一化
+                &quot;norm2&quot;: nn.LayerNorm(hidden),
+                # 前馈网络，中间维度放大 4 倍
+                &quot;ffn&quot;: nn.Sequential(
+                    nn.Linear(hidden, hidden * 4),  # 升维
+                    nn.GELU(),                      # 非线性激活
+                    nn.Linear(hidden * 4, hidden),  # 降回原维度
+                ),
+                # 第三层归一化
+                &quot;norm3&quot;: nn.LayerNorm(hidden),
+            })
+            # 循环创建指定层数
+            for _ in range(layers)
+        ])
+        # 记录交叉注意力的插入频率
+        self.cross_every = cross_every
+        # 投影到 LLM 嵌入维度，这里演示 4096
+        self.to_llm = nn.Linear(hidden, 4096)
+
+    # 前向传播：vision_feats 形状为 B×257×1408
+    def forward(self, vision_feats):
+        # 取出 batch 大小
+        batch = vision_feats.size(0)
+        # 把视觉特征投影到隐藏维度
+        vision_feats = self.vision_proj(vision_feats)
+        # 复制 query 到每个样本，形状变为 B×32×768
+        queries = self.query_tokens.expand(batch, -1, -1)
+        # 逐层处理
+        for idx, block in enumerate(self.blocks):
+            # 自注意力：query 之间交换信息
+            attn_out, _ = block[&quot;self_attn&quot;](queries, queries, queries, need_weights=False)
+            # 残差连接加归一化
+            queries = block[&quot;norm1&quot;](queries + attn_out)
+            # 每隔 cross_every 层插入一次视觉交叉注意力
+            if idx % self.cross_every == 0:
+                # query 读取视觉特征
+                cross_out, _ = block[&quot;cross_attn&quot;](queries, vision_feats, vision_feats, need_weights=False)
+                # 残差连接加归一化
+                queries = block[&quot;norm2&quot;](queries + cross_out)
+            # 前馈网络
+            ffn_out = block[&quot;ffn&quot;](queries)
+            # 残差连接加归一化
+            queries = block[&quot;norm3&quot;](queries + ffn_out)
+        # 投影到 LLM 的嵌入维度，得到 32 个软视觉 token
+        return self.to_llm(queries)
+
+# 构造一个随机视觉特征，模拟 ViT 输出 B=2、257 个 patch、1408 维
+feats = torch.randn(2, 257, 1408)
+# 实例化 Q-Former
+qformer = MiniQFormer()
+# 前向计算，输出形状应为 2×32×4096
+out = qformer(feats)
+# 打印输出形状验证维度
+print(out.shape)</code></pre></p>
+
+<h4>复杂度分析</h4>
+
+<p><strong>Q-Former 参数量</strong>：每个 block 含自注意力 $ 4d^2 $、交叉注意力 $ 4d^2 $、前馈 $ 8d^2 $，共约 $ 16d^2 $。取 $ d=768 $、12 层，得 $ 12\times16\times768^2\approx1.13\times10^{8} $；加上 query 嵌入、LayerNorm、视觉投影与 ITM/ITC 头，官方报告可训练参数约 <strong>1.88 亿</strong>。</p>
+
+<p><strong>交叉注意力计算量</strong>：每个交叉层为 $ O(N_q N_v d) $，即 $ 32\times257\times768\approx6.3\times10^{6} $ 次乘加；6 个交叉层约 3800 万次，相比 ViT-g 的十亿级前向可以忽略。这正是“轻量桥”的含义：训练成本主要来自冻结骨干的前向激活。</p>
+
+<p><strong>两阶段总成本</strong>：第一阶段 250k 步，需同时前向 ViT 与 BERT 文本编码器；第二阶段 80k 步，需前向 ViT 与 LLM。论文用 16 张 A100 训练 ViT-g + OPT-6.7B 版本，batch size 约 1.7k 到 2.3k（随骨干规模调整）。推理时单张 24GB 显卡可用半精度跑 2.7B 版本；6.7B 与 FlanT5-XXL 需要 40GB 以上或量化为 8-bit。</p>
+
+<p><strong>推理复杂度</strong>：视觉编码 $ O(N_v^2 d_v) $（ViT 自注意力，$ N_v=257 $），Q-Former $ O(N_q^2 d + N_q N_v d) $，LLM 生成 $ O(L\cdot d_{\text{LLM}}^2) $。瓶颈在 LLM 自回归解码，因此描述长度与束宽对延迟的影响远大于 Q-Former。</p>
+
+<p><strong>空间复杂度</strong>：冻结参数的显存占用为 ViT 1.1B + LLM 2.7B/6.7B 的权重；训练时因不保存二者梯度与优化器状态，显存主要花在激活值上。Q-Former 自身 188M 参数，用 Adam 训练约需额外 3 倍参数量的显存。</p>
+
+<h4>应用场景</h4>
+
+<ul>
+<li><strong>零样本图像描述</strong>：电商商品图、新闻配图、相册自动归档，无需任务微调即可生成自然语言描述</li>
+<li><strong>视觉问答</strong>：工业质检中的“这个部件有无划痕”、医疗影像的初筛问答、教育场景的看图答题</li>
+<li><strong>图文检索</strong>：以图搜文、以文搜图，ITC 学到的对齐表示可直接做双塔召回</li>
+<li><strong>多模态助手</strong>：作为 InstructBLIP、MiniGPT-4 等对话式多模态模型的基础架构</li>
+<li><strong>无障碍服务</strong>：为视障用户朗读图片内容，配合 TTS 形成完整的图像理解链路</li>
+<li><strong>内容审核</strong>：图文一致性校验，判断配图与文案是否匹配，辅助识别标题党与虚假信息</li>
+<li><strong>不适用场景</strong>：需要读取密集小字、精确计数、精细空间定位的任务，32 个 token 的信息瓶颈会明显丢细节，应改用高分辨率切图或专用 OCR/检测模型</li>
+</ul>
+
+<h4>参考文档</h4>
+
+<ul>
+<li><a href="https://arxiv.org/abs/2301.12597" target="_blank" class="ref-link">BLIP-2 论文（arXiv:2301.12597）</a></li>
+<li><a href="https://github.com/salesforce/LAVIS/tree/main/projects/blip2" target="_blank" class="ref-link">BLIP-2 官方代码仓库</a></li>
+<li><a href="https://huggingface.co/docs/transformers/model_doc/blip-2" target="_blank" class="ref-link">Hugging Face BLIP-2 模型文档</a></li>
+<li><a href="https://blog.csdn.net/weixin_30439067/article/details/99485526" target="_blank" class="ref-link">BLIP-2 多模态架构解析：冻结 ViT 与 Q-Former 如何实现高效视觉语言对齐</a></li>
+<li><a href="https://blog.csdn.net/m0_60827485/article/details/160442520" target="_blank" class="ref-link">BLIP-2 解读</a></li>
+<li><a href="https://baike.baidu.com/item/BLIP-2/69959314" target="_blank" class="ref-link">BLIP-2 百度百科</a></li>
+<li><a href="https://arxiv.org/abs/2305.06500" target="_blank" class="ref-link">InstructBLIP 论文（arXiv:2305.06500）</a></li>
+</ul>
+
+  </div>
+  <div class="footer">
+    <p>由 TeleAgent · 每日算法推送 技能自动生成 | 2026-12-04 09:43</p>
+  </div>
+</div>
+</body>
+</html>
