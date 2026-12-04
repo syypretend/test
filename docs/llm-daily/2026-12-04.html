@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>大模型技术速递 — 2026年12月04日</title>
+<style>
+:root{
+  --bg:#0b0e14; --card:#141926; --card2:#1a2133;
+  --text:#e8ecf5; --dim:#96a0b5; --accent:#5b8cff; --accent2:#8b5cf6;
+  --green:#2dd4a7; --star:#ffb84d; --border:rgba(255,255,255,.07);
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:linear-gradient(170deg,#0a0d14 0%,#0d1424 45%,#0b111d 100%);
+  color:var(--text);line-height:1.8;font-size:15px;
+  -webkit-font-smoothing:antialiased;min-height:100vh;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 48px}
+
+/* 头部 */
+header.hero{
+  text-align:center;padding:36px 16px 26px;
+  background:radial-gradient(120% 140% at 50% 0%,rgba(91,140,255,.18) 0%,rgba(124,92,246,.08) 45%,transparent 75%);
+  border-bottom:1px solid var(--border);
+}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(91,140,255,.14);
+  border:1px solid rgba(91,140,255,.32);padding:5px 14px;border-radius:999px;
+  font-size:12px;font-weight:600;letter-spacing:1px;color:#9dc2ff;margin-bottom:16px}
+h1.title{font-size:clamp(20px,5vw,27px);font-weight:800;letter-spacing:.5px;
+  background:linear-gradient(120deg,#fff,#a8c8ff);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;margin-bottom:6px}
+.date{color:#96a9c0;font-size:14px;margin-bottom:20px}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.stat{flex:1;max-width:130px;background:rgba(255,255,255,.04);border:1px solid var(--border);
+  border-radius:12px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:22px;font-weight:800;color:var(--accent)}
+.stat.imp b{color:var(--star)} .stat.nor b{color:var(--green)}
+.stat span{font-size:11px;color:var(--dim)}
+
+/* 正文 */
+.content{padding:20px 6px 0}
+.update-intro{background:linear-gradient(135deg,rgba(91,140,255,.1),rgba(124,92,246,.07));
+  border:1px solid rgba(91,140,255,.22);border-left:3px solid var(--accent);
+  border-radius:10px;padding:10px 14px;font-size:13px;color:var(--dim);margin-bottom:24px}
+.update-intro p{margin:0}
+
+/* 章节标题 */
+.section-title{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:800;
+  margin:34px 0 16px;padding-bottom:9px;border-bottom:2px solid rgba(91,140,255,.28)}
+.sec-icon{font-size:17px}
+
+/* 重要动态条目 */
+.imp-item{background:var(--card2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:16px 16px 14px;margin-bottom:16px;
+  box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.imp-item h3{font-size:15.5px;font-weight:700;line-height:1.5;margin-bottom:8px;color:#f0f4ff}
+.imp-item p{color:var(--text);font-size:14px;margin:7px 0}
+.imp-item strong{color:#cfe0ff;font-weight:600}
+.imp-item ul,.imp-item ol{padding-left:20px;margin:6px 0}
+.imp-item li{margin:4px 0;font-size:13.8px;color:var(--text)}
+.imp-item li::marker{color:var(--accent)}
+
+/* 常规动态卡片 */
+.cat-title{font-size:14.5px;font-weight:700;color:#b9c8e8;margin:22px 0 10px;
+  padding-left:10px;border-left:3px solid var(--accent2)}
+.norm-item{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:11px 13px;margin-bottom:9px;font-size:13.8px;color:var(--dim);
+  transition:transform .15s,border-color .15s}
+.norm-item:hover{transform:translateX(3px);border-color:rgba(91,140,255,.4)}
+.norm-item strong{color:var(--text);font-weight:600}
+.norm-item a{color:var(--accent);text-decoration:none;font-size:12.8px;word-break:break-all}
+.norm-item a:hover{text-decoration:underline}
+.norm-item p{margin:0}
+
+/* 表格 */
+.data-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;border-radius:10px;overflow:hidden}
+.data-table th{background:rgba(91,140,255,.16);padding:9px 10px;text-align:left;font-weight:600;color:#d3e2ff}
+.data-table td{padding:8px 10px;border-top:1px solid var(--border);background:rgba(255,255,255,.03)}
+.data-table tr:hover td{background:rgba(91,140,255,.06)}
+
+/* 引用/链接块 */
+.toc{border-left:3px solid var(--accent2);border-radius:0 10px 10px 0;
+  padding:10px 14px;margin:12px 0;background:rgba(255,255,255,.03);color:var(--dim);font-size:13.5px}
+.toc p{margin:0}
+.toc a{color:var(--accent);word-break:break-all}
+
+/* 代码 */
+pre{background:#0d1119;border:1px solid var(--border);border-radius:10px;padding:13px;overflow-x:auto;font-size:12.5px;margin:10px 0}
+code{font-family:"SF Mono",Consolas,"Courier New",monospace;font-size:12.5px}
+h4{font-size:14px;margin:14px 0 6px;color:#cfdbef}
+p{margin:8px 0}
+hr{border:none;border-top:1px solid var(--border);margin:24px 0}
+strong{color:#dbe6ff}
+ul,ol{padding-left:20px;margin:6px 0}
+
+/* 页脚 */
+footer{text-align:center;margin-top:36px;padding:22px 10px 6px;border-top:1px solid var(--border);
+  color:var(--dim);font-size:12.5px}
+footer p{margin:3px 0}
+
+@media(max-width:480px){
+  body{font-size:14px}
+  header.hero{padding:26px 14px 20px}
+  .stats{gap:8px}
+  .stat{max-width:110px}
+  .section-title{font-size:17px}
+  .imp-item{padding:13px 12px 11px}
+  .data-table{font-size:12px}
+  .data-table th,.data-table td{padding:7px 8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <header class="hero">
+      <div class="badge">🤖 LLM TECH DAILY</div>
+      <h1 class="title">大模型技术速递</h1>
+      <p class="date">2026年12月04日</p>
+      <div class="stats">
+        <div class="stat"><b>25</b><span>收录动态</span></div>
+        <div class="stat imp"><b>7</b><span>★ 重要</span></div>
+        <div class="stat nor"><b>18</b><span>· 常规</span></div>
+      </div>
+    </header>
+    
+<div class="content">
+<h1>🤖 大模型技术速递 — 2026年12月04日</h1>
+<div class="update-intro">
+<p>今日共收录 25 条动态，其中 ★重要 7 条，·常规 18 条。
+覆盖窗口：2026-11-27 至 2026-12-04。本周最清晰的一条主线是「让智能更便宜地生产出来」：亚马逊用自研推理芯片把万亿参数模型的输出推到 2200 Token/s，英伟达把开源模型拆成「贵、中、廉」三档并单配一个 8B 决策模型，上海创智学院则用 Agent 校验全部 4000 多个预训练数据集、把 266B 基模的训练压到两个月。学术侧同样围绕「效率」做文章：Recurloop 把层间循环与跨 token 循环统一进一个 Transformer，GC-LLM 用大模型替代网页抽取与过滤，DR Tulu 2 用本地仿真环境把深度研究 Agent 的 rollout 等待时间砍到 1/233。</p>
+</div>
+<hr>
+<div class="section-title"><span class="sec-icon">★</span> 重要动态</div>
+
+<div class="imp-item">
+<h3>1. 亚马逊发布首个开源前沿模型 Ergo：1.1 万亿参数，靠一颗 SRAM 芯片把输出推到 2200 Token/s</h3>
+<p><strong>一句话概要：</strong> 12 月 2 日 re:Invent 2026 上，亚马逊云科技发布开放权重模型 <strong>Amazon Ergo</strong>，以 1.1 万亿总参数 / 550 亿激活参数的 MoE 架构切入编程与 Agent 任务，并配合新芯片 Trainium3SR 把 Turbo 模式输出速度做到 2200 Token/s。</p>
+<p><strong>技术要点：</strong></p>
+<ul>
+<li><strong>参数与窗口</strong>：Ergo 采用 MoE，总参数 1.1 万亿、单 Token 激活 550 亿，上下文窗口 100 万 Token，最大输出 128K。这组配置在开放权重模型里属于第一梯队，明显是冲着「长程 Agent 任务」设计的——上下文足够装下整个代码仓库或多轮工具调用记录。</li>
+<li><strong>软硬协同的推理路径</strong>：Turbo 模式的加速来自 Trainium3SR 的分工设计。Prefill 阶段是并行计算、吃算力，交给 Trainium3；Decode 阶段逐 Token 生成、频繁读权重、吃内存带宽，交给一颗基于 SRAM 的专用芯片。两颗芯片通过高速网络连接、由同一套软件栈调度。这等于承认了「单一芯片架构同时优化两阶段」已接近极限，转而用异构拆分换吞吐。</li>
+<li><strong>成本结构</strong>：标准模式输入/输出分别为每百万 Token 1 美元 / 3 美元，缓存输入 0.03 美元。在这个价位上给出万亿参数级能力，对需要反复调用模型的 Agent 工作负载是直接的降本信号。</li>
+</ul>
+<p><strong>关键数据：</strong></p>
+<table class="data-table">
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总参数 / 激活参数</td>
+<td>1.1 万亿 / 550 亿</td>
+<td>MoE</td>
+</tr>
+<tr>
+<td>上下文 / 最大输出</td>
+<td>1M / 128K Token</td>
+<td>—</td>
+</tr>
+<tr>
+<td>标准模式速度</td>
+<td>&gt;400 Token/s</td>
+<td>Amazon Bedrock</td>
+</tr>
+<tr>
+<td>Turbo 模式速度</td>
+<td>最高 2200 Token/s</td>
+<td>Trainium3SR</td>
+</tr>
+<tr>
+<td>DeepSWE / AutomationBench-AA</td>
+<td>参评第二</td>
+<td>仅次于 Kimi K3.1 Pro，高于 Claude Opus 5.5 与 GPT-6 Astra</td>
+</tr>
+<tr>
+<td>编程能力</td>
+<td>7 项测试美国开放权重第一</td>
+<td>官方口径</td>
+</tr>
+<tr>
+<td>内部软件工程任务</td>
+<td>14.3 分钟 / 1.41 美元</td>
+<td>比 Kimi K3.1 Pro 快约 50%、便宜约 10%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>实验结果：</strong> 官方公布的榜单集中在编程与 Agent 自动化两类。DeepSWE 与 AutomationBench-AA 两项均列第二，七项编程测试在「美国开放权重模型」分组中全部第一。需要注意的是，这些成绩由厂商在现场公布，完整评测配置与提示词尚未随权重一并披露，横向对比时应保留余地。</p>
+<p><strong>影响分析：</strong></p>
+<p>第一，云厂商的角色正在从「卖算力」变成「卖模型 + 卖推理经济性」。Ergo 的卖点不是绝对能力第一，而是「接近第一的能力 + 数倍的速度 + 明确的分档价格」。当 Agent 类负载占据 Token 消耗的绝大多数时，速度就是成本，成本就是渗透率。</p>
+<p>第二，与 Ergo 同场发布的还有 Bedrock Gateway 与 Smart Routing：前者可以给不同团队、应用设置 AI 预算并在请求到达模型前拦截，后者在同一模型家族内按任务难度动态选型，官方称在质量相近时成本最多降低 50%。这两项加上 Ergo，构成了一套「让企业敢把 Agent 上线并算得清账」的组合拳——恰好对应许多企业「Agent 做得出来但不敢上线」的真实卡点。</p>
+<p>第三，权重已在 Hugging Face 开放，支持 SGLang、vLLM 部署与微调，说明「开放权重 + 托管服务」的双轨策略正在成为云厂商标配。对国内团队而言，真正值得借鉴的是异构推理拆分与预算治理这两件事，而不是参数规模本身。</p>
+<p><strong>局限与待验证点：</strong> 榜单成绩缺少第三方复现；Turbo 模式强依赖 Trainium3SR，离开 AWS 硬件后 2200 Token/s 无法平移；1.1 万亿参数的本地部署门槛极高，开放权重的实际受益者仍是具备多卡集群的团队。</p>
+<blockquote class="toc">
+<p>来源：<a href="https://www.qbitai.com/2026/12/514404.html" target="_blank" rel="noopener">量子位·亚马逊首个开源前沿模型 Ergo</a></p>
+</blockquote>
+</div>
+<div class="imp-item">
+<h3>2. 英伟达 Nemotron 4 三档齐发，另配一个 8B「决策模型」专管别想太多</h3>
+<p><strong>一句话概要：</strong> 12 月 1 日 GTC 华盛顿站，英伟达发布新一代开源模型家族 Nemotron 4（Ultra / Super / Lightning），并首次推出专门做决策的 8B 模型 Nemotron 3.5 Decision，把「哪个任务该用哪个模型、该不该动用昂贵推理」也变成一个可优化的问题。</p>
+<p><strong>技术要点：</strong></p>
+<ul>
+<li><strong>家族分工</strong>：Ultra 能力最强、成本最高，面向复杂推理与高级任务规划；Super 主攻 Coding、企业知识工作与长程 Agent，兼顾能力与推理效率，将率先于明年初推出；Lightning 成本最低，面向大批量高频常规任务。三档对应的是同一业务里不同难度请求的分层路由。</li>
+<li><strong>架构方向</strong>：官方称 Nemotron 4 采用全新架构，重点是「上下文越积越长时仍保持较高推理效率」——这正是长程 Agent 的核心痛点。上一代的三个技术铺垫可以作为参照：LatentMoE 把特征映射到低维空间以降低专家计算开销，MTP 一次预测多个 Token 提升生成效率，原生 NVFP4 从预训练阶段引入低精度计算提高算力利用率。</li>
+<li><strong>决策模型</strong>：Nemotron 3.5 Decision 只有 8B，擅长从给定选项中快速选择：判断工单类别、挑选工具、检查动作是否越界，遇到超纲问题再移交给更强模型或人类。它把「路由」从工程规则变成了一个可后训练的小模型。</li>
+</ul>
+<p><strong>关键数据：</strong></p>
+<table class="data-table">
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nemotron 4 Super 吞吐</td>
+<td>最高 5 倍</td>
+<td>编程、数学、多语言基准，对比同类模型</td>
+</tr>
+<tr>
+<td>Nemotron 3.5 Decision</td>
+<td>8B</td>
+<td>本月中旬开源</td>
+</tr>
+<tr>
+<td>GR00T 2 组装成功率</td>
+<td>≥97%</td>
+<td>引入任务拆解/进度检查/失败恢复 Agent 后，此前 71%–84%</td>
+</tr>
+<tr>
+<td>CodonFM</td>
+<td>5B</td>
+<td>与 Arc Institute 联合开发，1B 版本升级</td>
+</tr>
+<tr>
+<td>Kyber Galaxy</td>
+<td>72 颗 Rubin GPU</td>
+<td>计划 2027 年由 SpaceX 发射</td>
+</tr>
+</tbody>
+</table>
+<p><strong>实验结果：</strong> Nemotron 4 的完整参数规模、架构细节与评测结果尚未公布，目前只有「最高 5 倍吞吐」这一相对值。相对可核查的是生态侧数据：英伟达称 Nemotron 已是 OpenRouter 上使用最广泛的美国开源模型，过去一年 OpenRouter 周 Token 消耗增长 35 倍、近三个月增长 3.5 倍，其中 Agent 类负载贡献约 80%；自 5 月以来 Token 价格下降近 60%，而 GPU 租赁价格反升。</p>
+<p><strong>影响分析：</strong></p>
+<p>第一，「模型家族 + 路由器」正在取代「一个巨模型打天下」。当 Agent 一次任务要调用几十次模型，最贵的模型被用于「判断这是退款还是物流」这类简单分类，是巨大的浪费。把决策下沉到 8B 小模型，本质是把 Token 预算花在真正需要推理的环节。</p>
+<p>第二，英伟达做开源模型的动机很清楚：开源模型越繁荣，企业自建微调与私有化部署的需求越强，而这些都是它的生意。它一边卖 GPU、一边卖「怎么把 GPU 用得更省」的方法论，两者互为放大器。</p>
+<p>第三，Token 变便宜而算力变贵，这个剪刀差说明单位成本下降不等于总支出下降。对做企业 Agent 的团队，真正的 KPI 应该从「每百万 Token 单价」转向「每个成功任务的成本」，而这需要路由、预算与评测三件套配套。</p>
+<p><strong>局限与待验证点：</strong> 5 倍吞吐是与哪一档基线、在何种精度与批大小下测得，尚未说明；决策模型在分布外任务上的误路由率没有公开；Kyber Galaxy 属于远期基础设施叙事，与本代模型能力无直接关系。</p>
+<blockquote class="toc">
+<p>来源：<a href="https://www.qbitai.com/2026/12/514331.html" target="_blank" rel="noopener">量子位·英伟达 GTC 开源模型更新</a></p>
+</blockquote>
+</div>
+<div class="imp-item">
+<h3>3. 上海创智学院 Nex N3-266B：学生团队两个月训出 266B 基模，4000 多个数据集逐个验证</h3>
+<p><strong>一句话概要：</strong> 12 月 2 日，上海创智学院发布从零预训练的基座模型 <strong>Nex N3-266B-Base</strong>（总参数 2660 亿、激活 130 亿、15.8 万亿 Token、100 万上下文），核心贡献不只是模型，而是一套「人定标准、Agent 校验全量语料」的递归自我改进（RSI）预训练流水线。</p>
+<p><strong>技术要点：</strong></p>
+<ul>
+<li><strong>架构基线</strong>：以 DeepSeek-V4 的设计为基础，采用带学习式索引器的稀疏注意力与 MoE，只做两处改动——前三层改为稠密前馈网络、以恒等超连接替代流形约束超连接。这两处改动都很「保守」，说明团队把创新预算放在了数据与训练流程上，而不是结构炫技。</li>
+<li><strong>RSI 数据管线</strong>：人不再逐条标注，而是为每类数据写下判定标准（答案必须能从推理推出、代码必须能通过测试、改写不能丢事实），由 Agent 按标准把全部数据跑一遍、查一遍、修一遍。最终 4000 多个预训练数据集全部经过验证，累计 264 次验证实验、2675 次评测；团队称这是已公开披露的千亿级预训练工作中，第一个做到「每个数据集都验证过」的。</li>
+<li><strong>代码仓库任务的例子</strong>：为训练模型从零重建代码仓库，管线合成约 11.7 万个任务、3500 多万个测试用例；Agent 先构建再审查，再用「盲答」模型只看题面解题，把每次失败追溯到「模型错、环境坏、题面不清」三类原因。结果在 10.5 万个经过求解检验的任务里，88.8% 的题面被查出缺陷并修正，最终交付 9.7 万个测试全通过的任务。</li>
+</ul>
+<p><strong>关键数据：</strong></p>
+<table class="data-table">
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总参数 / 激活参数</td>
+<td>2660 亿 / 130 亿</td>
+<td>MoE</td>
+</tr>
+<tr>
+<td>预训练 / 退火 Token</td>
+<td>15.4 万亿 / 4000 亿</td>
+<td>合计 15.8 万亿</td>
+</tr>
+<tr>
+<td>上下文</td>
+<td>1M Token</td>
+<td>—</td>
+</tr>
+<tr>
+<td>训练周期</td>
+<td>约 2 个月（266B）；上一代 30B 为 3 个月</td>
+<td>规模放大近 9 倍</td>
+</tr>
+<tr>
+<td>形式化定理证明通过率</td>
+<td>Putnam、FATE-H 均 &gt;90%</td>
+<td>仅轻量 SFT 后</td>
+</tr>
+<tr>
+<td>数据管线验证规模</td>
+<td>4000+ 数据集、264 次验证、2675 次评测</td>
+<td>全量覆盖</td>
+</tr>
+</tbody>
+</table>
+<p><strong>实验结果：</strong></p>
+<p>基座评测采用「同一套 Tiny-SFT、只做监督微调不做强化学习」的方式，把基座本身的贡献单独拎出来，结论是同尺寸开源基座中具备竞争力、各领域分布均衡无明显短板。Agent 能力上，在职业任务、网络安全、自动化任务、代码仓库生成、GPU 内核优化与软件工程 6 项 agentic benchmark 中，仅经轻量 SFT 就表现突出，KernelBench 上生成的内核相对 PyTorch 参考实现取得可观加速。</p>
+<p>更值得关注的是「数据墙」对照实验：从 30B 模型训练到 6.8 万亿 Token 的 checkpoint 继续训练 3000 亿 Token，两组原始网页文本与 Token 预算相同，唯一区别是是否用管线改写。用原版文本，MMLU-Pro 比起点还低 0.8 分；用改写文本，最终比起点高 2.3 分、比原版高 3.1 分。另一个实验里，负责写训练数据的「老师」模型闭卷作答 SimpleQA 只有 35.6%，学生模型从 56.1% 提升到 84.0%——学生学到的不是老师的知识，而是迭代后的管线。</p>
+<p><strong>影响分析：</strong></p>
+<p>第一，它把「预训练是无监督学习」这个默认前提撬开了一条缝。当人的监督从「逐样本标注」上移到「定义数据合格标准」，监督就能覆盖全部语料，而且随迭代越来越细。这对数据预算有限、又想做基模的团队，是一条比「买更多数据」更现实的路径。</p>
+<p>第二，它给出的一个反直觉结论是：同一条数据改写，在不同起点模型上可能 -6.6 分、也可能 +6.6 分；优化器的一个小设置，在 400 亿参数上要多花约 10% 数据补回来，到 2660 亿要多花 30% 以上。也就是说，小模型上验证过的数据决策不能直接平移到旗舰模型，每个规模都得重测。</p>
+<p>第三，对一线做行业模型的团队，最可复用的是「评测器本身也要被验证」这条经验：文中提到一次提交在评测里得 0 分（0/171），追查发现是评测器把不同任务日志混在一起，修好后同一提交变成 152/171。</p>
+<p><strong>局限与待验证点：</strong> 团队自己承认，3000 亿 Token、几个 checkpoint 的窗口太短，拟合不出新的 scaling 指数，因此不能宣称打破了 Scaling Law；最复杂的环境合成层仍需要研究者深度参与，Agent 还设计不出那样的管线；开源将分批进行，当前可复现性有限。</p>
+<blockquote class="toc">
+<p>来源：<a href="https://www.qbitai.com/2026/12/514531.html" target="_blank" rel="noopener">量子位·上海创智学院 Nex N3-266B</a>、<a href="https://github.com/sii-nex/Nex-N3-266B-Base" target="_blank" rel="noopener">GitHub</a></p>
+</blockquote>
+</div>
+<div class="imp-item">
+<h3>4. Recurloop Transformer：把「层间循环」和「跨 token 循环」统一，同算力下最高 2.39 倍 FLOP 效率</h3>
+<p><strong>一句话概要：</strong> 一篇 12 月 2 日的 arXiv 论文提出 Recurloop Transformer，在固定参数量的前提下，通过「垂直方向复用层 + 水平方向把上一位置终态传给下一 token」的叠加式循环，在 113M–1.3B 全尺度上超过标准 Transformer 与朴素 Looped 基线。</p>
+<p><strong>技术要点：</strong></p>
+<ul>
+<li><strong>两条正交的循环轴</strong>：垂直深度循环指同一组共享层在一个 token 内反复迭代；水平跨 token 循环指把每个位置的最终状态传递到下一个 token。两者理论上可以复利叠加，但作者发现「朴素单流组合」会在「当前 token 的身份」与「携带的历史」之间产生表征冲突，同算力下反而不如普通 Looped 基线。</li>
+<li><strong>三个关键设计</strong>：门控的 RMS 重缩放反馈（gated RMS-rescaled feedback）稳定循环中的数值尺度；非对称双流复用（asymmetric two-stream multiplexing）把 token 身份流与历史流分开；周期性多遍调度（periodic multi-pass schedule）按节奏安排循环次数。核心是保留一条不受扰动的 token 通路，让「当前输入」与「携带历史」融合得更干净。</li>
+<li><strong>推理对齐训练</strong>：采用全前缀解码（full-prefix decoding）与 Parallel KV 缓存，使推理阶段的计算图与训练一致，避免训练/推理不匹配带来的掉点。</li>
+</ul>
+<p><strong>关键数据：</strong></p>
+<table class="data-table">
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证规模</td>
+<td>113M / 1.3B 等，逐尺度对比</td>
+</tr>
+<tr>
+<td>FLOP 效率</td>
+<td>最高 2.39×（不复用数据时 2.0×）</td>
+</tr>
+<tr>
+<td>H100 墙钟训练加速</td>
+<td>1.64×–1.85×</td>
+</tr>
+<tr>
+<td>全前缀解码增益</td>
+<td>+7.6 分（1.3B），保留 87%–93% 单遍解码速度</td>
+</tr>
+<tr>
+<td>对比基线</td>
+<td>标准 Transformer、Looped 基线、Qwen3.5-2B-Base</td>
+</tr>
+</tbody>
+</table>
+<p><strong>实验结果：</strong> 在匹配 Token 数与 FLOPs 的条件下，Recurloop 在每个尺度上都优于标准与 Looped 基线；1.3B 规模上实体跟踪与「无草稿纸代码执行」明显更强，十任务均值与四项数学/编程基准全部超过 Qwen3.5-2B-Base。作者开源了全部模型、数据与代码。</p>
+<p><strong>影响分析：</strong> 循环/复用权重是「在数据与算力之外找第三条效率曲线」的主流思路之一，但此前多数工作报告的是小规模收益或需要额外数据重复。Recurloop 的价值在于把「为什么朴素组合会退化」讲清楚，并给出可操作的三个补丁；对显存与参数受限、又想提升推理深度的场景（端侧、私有化部署）有直接参考价值。需要注意，1.3B 上的结论能否外推到 30B 以上仍未验证。</p>
+<blockquote class="toc">
+<p>来源：<a href="https://arxiv.org/abs/2612.03907" target="_blank" rel="noopener">arXiv:2612.03907</a></p>
+</blockquote>
+</div>
+<div class="imp-item">
+<h3>5. GC-LLM：用大模型替代网页抽取与过滤，同一天 web 数据多榨出 13.5 倍训练 Token</h3>
+<p><strong>一句话概要：</strong> 斯坦福与 CMU 团队（Percy Liang、Yejin Choi、Diyi Yang 等）提出 Generative Curation with LLMs，把预训练语料生产中最廉价的两步——从 HTML 抽正文、按规则过滤——整体交给一个按自然语言规范工作的大模型，在固定 Common Crawl 池上把可用 Token 数提升到 DCLM 的 13.5 倍。</p>
+<p><strong>技术要点：</strong></p>
+<ul>
+<li><strong>把「规范」写进数据管线</strong>：研究者用自然语言描述「什么是有用的训练数据」，LLM 据此把原始 HTML 转成训练文本，或直接丢弃不合格文档。这相当于把过去散落在启发式规则与分类器里的判断，集中到一个可读、可改的规范里。</li>
+<li><strong>规模化的两段式</strong>：直接用大模型跑全网成本不可接受，于是蒸馏成级联——FastText + 26M 参数 Transformer + 68M 参数 BERT，合称 GC-Cascade。级联与「大模型审核员」在 94.6% 的过滤决策上一致。</li>
+<li><strong>产出数据集</strong>：用该级联构建了 17.1 万亿 Token 的 Atlantic-CC，并开源代码与模型以复现数据。</li>
+</ul>
+<p><strong>关键数据：</strong></p>
+<table class="data-table">
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同等原始池的 Token 产出</td>
+<td>13.5× DCLM；1.3× Nemotron-CC</td>
+<td>固定 Common Crawl 池</td>
+</tr>
+<tr>
+<td>bpb 降幅</td>
+<td>最高 12.9%</td>
+<td>157M / 1B / 2.9B 三个规模，两套评测</td>
+</tr>
+<tr>
+<td>级联一致率</td>
+<td>94.6%</td>
+<td>与 LLM 审核员对比</td>
+</tr>
+<tr>
+<td>级联额外收益</td>
+<td>1B/2.9B 上再降 5.3%–9.1% bpb</td>
+<td>相对仅用 LLM 产出</td>
+</tr>
+</tbody>
+</table>
+<p><strong>实验结果：</strong> 在 157M、1B、2.9B 三个规模、两套语言模型评测上，用 GC-LLM 产出的 Token 预训练的模型 bits per byte 都低于两个基线，最高降 12.9%；换用 GC-Cascade 产出的数据后，1B 与 2.9B 上 bpb 进一步下降 5.3%–9.1%。</p>
+<p><strong>影响分析：</strong> 「数据墙」的第一性问题是「同样一份网页，能榨出多少干净训练文本」。这条路线把抽取与过滤从「工程启发式」升级为「可迭代的生成式规范」，并且用级联解决了成本，工程上可落地性较强。它与本周上海创智学院「全量数据集验证」的思路殊途同归：都认为数据的价值不是固定的，而是由管线决定的。对做中文语料的团队，值得直接迁移的是「先写规范、再蒸馏成小模型级联」这套流程。</p>
+<blockquote class="toc">
+<p>来源：<a href="https://arxiv.org/abs/2612.02061" target="_blank" rel="noopener">arXiv:2612.02061</a></p>
+</blockquote>
+</div>
+<div class="imp-item">
+<h3>6. DR Tulu 2：把深度研究 Agent 的训练环境搬进本地，rollout 等待时间降到 1/233</h3>
+<p><strong>一句话概要：</strong> Ai2 团队（Luke Zettlemoyer、Noah Smith、Pang Wei Koh、Akari Asai 等）提出 DR-Anything，用文档集合与少量种子自动合成研究任务、验证器与本地搜索语料，使长程 RL 训练不再依赖实时搜索 API；4B 的 DR-Tulu2-4B 在 10 项基准中的 9 项刷新开源深度研究 Agent 的 SOTA。</p>
+<p><strong>技术要点：</strong></p>
+<ul>
+<li><strong>任务与环境的协同设计</strong>：给定一个文档集合和少量种子，用一个深度研究 Agent 合成「有据可查」的问题与验证器，同时把 Agent 可能发起的查询对应的网页扩充进本地语料。这样训练环境与任务分布是一起长出来的，而不是先有任务再找环境。</li>
+<li><strong>本地检索替代实时 API</strong>：每次 rollout 的搜索等待时间降低 233 倍，且没有按查询计费的 API 成本，训练吞吐因此大幅提升。这是把「环境工程」当成 scaling 手段，而非单纯的工程优化。</li>
+<li><strong>sim-to-real 对齐</strong>：作者在通用网页搜索、金融、科学三个域上观察不到仿真到真实的性能差距——只在仿真里训练的 Agent，与用实时搜索训练的 Agent 表现相当。</li>
+</ul>
+<p><strong>关键数据：</strong></p>
+<table class="data-table">
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rollout 搜索等待时间</td>
+<td>降至 1/233</td>
+</tr>
+<tr>
+<td>模型规模</td>
+<td>4B（DR-Tulu2-4B）</td>
+</tr>
+<tr>
+<td>基准表现</td>
+<td>10 项中 9 项开源深度研究 Agent SOTA</td>
+</tr>
+<tr>
+<td>对比</td>
+<td>超过近 10 倍规模的专用 Agent，与近 100 倍规模的通用模型持平</td>
+</tr>
+</tbody>
+</table>
+<p><strong>实验结果：</strong> 完全在仿真环境中训练的 DR-Tulu2-4B，在 10 个多样化基准上 9 个取得开源深度研究 Agent 最好成绩，超过接近其 10 倍参数量的专用 Agent，并与接近 100 倍参数量的通用模型相当。</p>
+<p><strong>影响分析：</strong> 长程 Agent 的瓶颈往往不在模型，而在「环境太慢、太贵、太难合成任务」。DR-Anything 证明环境可以像代码 Agent 的沙箱一样被自动构建，而且不会引入明显的 sim-to-real 差距。对国内做研究型/分析型 Agent 的团队，这套「文档集合 → 任务 + 验证器 + 本地语料」的闭环，比直接堆在线搜索更可控，也更容易做可复现的评测。</p>
+<blockquote class="toc">
+<p>来源：<a href="https://arxiv.org/abs/2612.02821" target="_blank" rel="noopener">arXiv:2612.02821</a></p>
+</blockquote>
+</div>
+<div class="imp-item">
+<h3>7. Claude 构造出希尔伯特空间不变子空间问题的反例，5 页论文通过 Lean 4 形式化验证</h3>
+<p><strong>一句话概要：</strong> Anthropic 称其内部 Claude 研究模型在 ℓ² 空间构造出首个「没有任何非平凡闭不变子空间」的有界线性算子，从而对困扰数学界数十年的希尔伯特空间不变子空间问题给出否定回答；论文仅 5 页、由 Claude 单独署名，并通过 Lean 4 + Mathlib 形式化验证。</p>
+<p><strong>技术要点：</strong></p>
+<ul>
+<li><strong>问题本身</strong>：在可分无限维复希尔伯特空间中，是否每个有界线性算子都存在一个非平凡闭不变子空间？有限维里几乎显然成立，一般巴拿赫空间在 1970—80 年代已有反例，唯独结构最「温良」的希尔伯特空间长期无人给出反例。</li>
+<li><strong>构造思路</strong>：不是引入全新工具，而是组合与极限——把一系列有限维幂零算子块通过正交直和拼起来，再用微小扰动把各块耦合，最后在 ℓ² 中取极限得到算子 T。对这样的 T，从任意非零向量出发反复作用并取线性组合的极限，可以逼近 ℓ² 中任意向量，因此任何包含非零向量的闭不变子空间都只能等于全空间。</li>
+<li><strong>可机器检验</strong>：官方称证明已在 Lean 4 中完成形式化，主结果无 sorry 占位符、无额外公理，并通过两款外部内核检查器独立验证；研究者同时做了人工核实与文本润色。</li>
+</ul>
+<p><strong>影响分析：</strong></p>
+<p>第一，最有价值的不是「AI 又解了一道难题」，而是「验证方式变了」。当证明以 Lean 代码形式交付，核验从「等审稿人花几个月」变成「跑一遍内核」。这会让「AI 产出大量候选证明」从无法消化变成可批量筛查——陶哲轩此前关于「AI 批量吐证明像发电厂排核废料」的担忧，对应的正是这套筛选基础设施。</p>
+<p>第二，报道提到 Claude 在攻关时参考了 OpenAI 近期关于超不变子空间的构造，把原本用于超不变子空间的「投影分离机制」改写成适用于不变子空间的「微扰耦合机制」。模型跨实验室吸收并改造他人构造，这个信号比单个结论更值得注意。</p>
+<p>第三，对数学之外的启示是「形式化验证 + 人工复核」的双轨质检范式：机器负责逻辑完备性，人负责判断问题 selection 与表述。这套范式可以直接迁移到需要强正确性保证的代码生成、协议验证等场景。</p>
+<p><strong>局限与待验证点：</strong> 结论属于极小众的泛函分析前沿，短期无工程外溢；Lean 验证保证的是「证明与命题一致」，不保证「命题值得证」；此外，此前 2023 年曾有研究者以预印本宣称肯定答案，学术共识仍需时间沉淀，媒体报道口径应以论文与仓库为准。</p>
+<blockquote class="toc">
+<p>来源：<a href="https://www.qbitai.com/2026/12/514860.html" target="_blank" rel="noopener">量子位·Claude 攻克希尔伯特空间不变子空间问题</a>、<a href="https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.pdf" target="_blank" rel="noopener">论文与 Lean 代码</a></p>
+</blockquote>
+</div><div class="section-title"><span class="sec-icon">📋</span> 常规动态</div>
+<div class="cat-title">模型发布</div>
+<div class="norm-item"><strong>腾讯混元 Hunyuan Video 上线即开源，130 亿参数成当前最大视频开源模型</strong> — 12 月 3 日腾讯正式上线并开源文生视频模型，采用 DiT 架构并适配新一代文本编码器以提升语义遵循，支持中英文双语输入、多种尺寸与清晰度，单次生成约 5 秒、当前 720P，具备原生转场与切镜能力。130 亿参数量使其成为目前参数规模最大的开源视频生成模型。<a href="http://mp.weixin.qq.com/s?__biz=MzA4NTI5MzgzNQ==&amp;mid=2247483870&amp;idx=1&amp;sn=fe0e5d31164f9e06f3e0d5844c85ccdc" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>百度开源文心 Unlimited SVG：约 0.5B 激活参数，把图片重绘成可编辑矢量稿</strong> — 模型以 SVG 代码作为语言与视觉的中间表示，借助 DeepEncoder 把 2048×2048 图片压成 1024 个视觉 Token，输出上万 Token 的 SVG；MoE 架构下每 Token 仅激活约 0.5B 参数，可本地实时生成。能处理梗图、论文架构图乃至机械 CAD 工程图，生成的元素可逐个拆开编辑，已在 Hugging Face 与 GitHub 开源。<a href="https://www.qbitai.com/2026/12/514133.html" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>小鹏发布 X-World 1.6 与 WorldGPT：用世界模型搭「可反复复现」的虚拟城市</strong> — X-World 1.6 把静态场景重建（点云/3DGS/单参考图）与动态生成（DiT 视频扩散）拆开，红绿灯位置颜色、车道标线均纳入控制接口，平均轨迹终点误差较 1.0 下降 20.9%；配合 Connected Self Forcing 与 X-Cache，总吞吐达基线 2.05 倍，七路视角可持续 12 帧/秒、首帧中位延迟 426 毫秒。跨本体模型 WorldGPT 在四项公开驾驶评测均列第一，50 种单臂操作任务平均成功率 95.2%。<a href="https://www.qbitai.com/2026/12/514773.html" target="_blank" rel="noopener">来源</a></div>
+<div class="cat-title">学术论文</div>
+<div class="norm-item"><strong>LEAN：用目标对齐强化学习做 RAG 上下文压缩，AAAI 2027</strong> — 把「保留证据、显著压缩、低延迟」三个互相拉扯的目标统一进一个奖励函数：先监督热身建立证据感知策略，再用答案质量与压缩率作为联合反馈做 RL，并以文档级推理降低时延。检索深度越大收益越明显，能区分支撑证据与干扰项，代码与模型已开源。<a href="https://arxiv.org/abs/2612.03679" target="_blank" rel="noopener">arXiv:2612.03679</a></div>
+<div class="norm-item"><strong>UnCommit：把「过度承诺」当作可遗忘的行为倾向，AAAI 2027</strong> — 作者指出即使训练数据无错、也给了明确「不知道」示例，模型仍倾向生成看似合理但无支撑的续写，称之为 overcommitment。方法先估计一个低维子空间，使过度承诺与正常作答、指令遵循可分，再训练轻量 LoRA 把前者的表征导向「拒答」。在稠密与 MoE 模型上，虚假承诺率较最强基线降低 9.6 个百分点，并迁移到未见事实基准。<a href="https://arxiv.org/abs/2612.03002" target="_blank" rel="noopener">arXiv:2612.03002</a></div>
+<div class="norm-item"><strong>FreeLong：长上下文投机解码的瓶颈是「距离」而非「长度」</strong> — 作者发现草稿模型接受率骤降主要因为所需文本落在其有效范围（训练中见过且能注意的最远距离）之外，并据此提出放置原则：把关键文本移进草稿模型的有效范围。FreeLong 无需训练，由目标模型用自身注意力挑出所需句子，草稿模型只读这些句子与最近 Token（2K 工作集）；十款草稿模型在 32K/128K 上接受率提升到 1.8–2.6 倍，SGLang 中端到端解码快 1.6–6.6 倍。<a href="https://arxiv.org/abs/2612.03576" target="_blank" rel="noopener">arXiv:2612.03576</a></div>
+<div class="norm-item"><strong>StratEdit：只改 0.3% 权重、不用 RL 就能缓解「过度思考」</strong> — 论文针对推理模型在简单题上仍长篇思考的问题，提出分层编辑策略，以极小比例的权重修改替代强化学习调参，目标是压缩无效推理长度同时保持准确率。若结论可复现，将大幅降低「治过度思考」的工程成本。<a href="https://arxiv.org/abs/2612.04220" target="_blank" rel="noopener">arXiv:2612.04220</a></div>
+<div class="norm-item"><strong>SkillVec：在权重空间里提取可组合技能向量</strong> — 尝试把模型的「技能」显式抽取为可组合的向量表示，从而支持技能的叠加、替换与迁移，而不必为每个技能单独微调一个适配器。对多任务部署与模型能力编排有潜在价值。<a href="https://arxiv.org/abs/2612.02295" target="_blank" rel="noopener">arXiv:2612.02295</a></div>
+<div class="norm-item"><strong>Generative Curriculum Learning：用生成模型自动出「难度合适」的训练课</strong> — DatologyAI 与多所机构合作，把课程学习从人工排课改为生成式构造，让训练样本的难度分布随模型能力动态变化。作者同时发布了技术博客与实验设置。<a href="https://arxiv.org/abs/2612.04319" target="_blank" rel="noopener">arXiv:2612.04319</a></div>
+<div class="norm-item"><strong>When Budget Forcing Fails：强制「再想想」的增益主要来自 Token 上限与随机波动</strong> — 论文系统检验了预算强制（budget forcing）类方法，发现强制延长「Wait」在超出 Token 上限后收益很小，且与多次运行间的噪声难以区分，提醒评测需控制随机性。<a href="https://arxiv.org/abs/2612.02436" target="_blank" rel="noopener">arXiv:2612.02436</a></div>
+<div class="norm-item"><strong>RLVR Makes Old Answers More Common on MATH-Perturb but Not on New Problems</strong> — 研究可验证奖励强化学习（RLVR）是否让模型更倾向复用旧答案：在 MATH-Perturb 这类「改数字不改结构」的变体上旧答案更常见，但在全新问题上并未出现同样的退化。对判断 RLVR 是「真推理」还是「模式匹配」提供了细分证据。<a href="https://arxiv.org/abs/2612.03956" target="_blank" rel="noopener">arXiv:2612.03956</a></div>
+<div class="cat-title">技术突破</div>
+<div class="norm-item"><strong>Claude 内部模型连发 4 篇论文，385 个定理全部通过 Lean 验证</strong> — 12 月 1 日 Anthropic 公布一批由内部模型完成的数学/密码学成果，所有定理均以 Lean 形式化交付并通过机器验证，是「AI 产出可机器检验证明」这一范式迄今规模最大的一次集中展示。<a href="https://www.qbitai.com/2026/12/514115.html" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>陶哲轩下场验证黎曼猜想相关证明，提出「AI 批量产证明」的消化难题</strong> — 面对 AI 生成的证明数量激增，陶哲轩的实践是把验证流程工程化，并公开讨论「产出速度远超人类审阅速度」的结构性矛盾。这与本周 Claude 用 Lean 交付证明形成呼应：形式化验证正在从可选变成必需。<a href="https://www.qbitai.com/2026/11/513075.html" target="_blank" rel="noopener">来源</a></div>
+<div class="cat-title">行业新闻</div>
+<div class="norm-item"><strong>OceanBase 完成超 40 亿元首轮融资，刷新国内数据库单轮纪录</strong> — 投后总估值有望超 240 亿元，君联资本、鼎晖投资、深创投领投，中电信人工智能基金等 20 余家机构参投，蚂蚁集团继续跟投。公司称 AI 相关业务收入已过亿元，近五年总营收复合增长率超 60%；客户案例包括平安寿险取数交付从 2–5 天压缩到约 15 分钟、厦门航空财务分析从七个环节变为一次对话。<a href="https://www.qbitai.com/2026/12/514561.html" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>腾讯被曝全公司推广混元 Hy4：非技术岗外部模型额度降至 10%</strong> — 据媒体报道，自 12 月 1 日起腾讯在大范围推广混元 Hy4，非技术岗位使用外部大模型的额度下调至总额度的 10%，其余 90% 须调用内部混元模型；自 2027 年 1 月 1 日起全体员工默认使用混元，调用外部模型需额外申请。该消息尚待官方确认，但反映了头部厂商「自研模型优先」的成本与数据闭环逻辑。<a href="https://weibo.com/1812031854/Ru4S4Cbq4" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>DeepSeek 首次披露开源模型三级风险分级</strong> — 据腾讯研究院速递，DeepSeek 发布系统性风险管理政策摘要，将开源模型分为 L1–L3 三级，风险越高、开源前需满足的条件越严格；若评估认为剩余风险不可接受则不推进发布，同时坚持开源权重路线，每次发布附模型卡，并已设立不少于 7 人的 AI 科技伦理相关机制。<a href="http://mp.weixin.qq.com/s?__biz=MjM5OTE0ODA2MQ==&amp;mid=2650999925&amp;idx=1&amp;sn=f05039f19eaf69156d4cac4c70e1984a" target="_blank" rel="noopener">来源</a></div>
+<div class="cat-title">开源项目</div>
+<div class="norm-item"><strong>Unwrite：不重放历史即可从线性注意力记忆中删除记录</strong> — 针对线性注意力「记忆」难以精确删除的问题，作者提出无需 replay 的删除方法，可直接从记忆状态中移除指定记录，并开源代码与项目页。对合规删除、隐私撤回类需求有直接意义。<a href="https://arxiv.org/abs/2612.04321" target="_blank" rel="noopener">arXiv:2612.04321</a>、<a href="https://github.com/yihao-qiao/Unwrite" target="_blank" rel="noopener">代码</a></div>
+<div class="norm-item"><strong>生数科技开源 Motubrain 2.0 物理世界通用模型系统</strong> — 开放 20B 主模型多类权重、推理与执行代码，以及首批 288.02 小时真机数据，采用 CC BY-NC-SA 4.0（非商业）许可。是本周具身/物理 AI 方向开放程度较高的一次发布。<a href="http://mp.weixin.qq.com/s?__biz=MjM5NTEyMjg0MA==&amp;mid=2650842402&amp;idx=1&amp;sn=5b1b391d138d5b971b14b1877f9d135c" target="_blank" rel="noopener">来源</a></div>
+<hr>
+<p><em>本速递由星辰超级智能体自动生成 | 数据截至 2026-12-04 09:30</em></p>
+<blockquote class="toc">
+<p>AI生成</p>
+</blockquote>
+</div>
+
+    <footer>
+      <p>本速递由星辰超级智能体自动生成</p>
+      <p>数据截至 2026-12-04 09:30</p>
+      <p>信息来源：arXiv · 机器之心 · 量子位 · IT之家 · 36Kr 等</p>
+    </footer>
+    
+</div>
+</body>
+</html>
