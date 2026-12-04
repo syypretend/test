@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-04",
+    "filename": "quiz-2026-12-04.html",
+    "url": "https://syypretend.github.io/test/daily-quiz/quiz-2026-12-04.html",
+    "title": "每日算法 AI 出题 · 第 36 期",
+    "subtitle": "算法 2 道 + AI 2 道 · Z 函数 / 背包遍历方向 / 混合精度 loss scaling / YaRN 长上下文",
+    "questions": [
+      {
+        "id": 1,
+        "type": "algorithm_code",
+        "type_label": "算法编程",
+        "title": "遥测帧的最小重复单元：Z 函数求最短循环节",
+        "difficulty": 2
+      },
+      {
+        "id": 2,
+        "type": "algorithm_concept",
+        "type_label": "算法概念",
+        "title": "一维滚动数组：0-1 背包与完全背包的遍历方向",
+        "difficulty": 2
+      },
+      {
+        "id": 3,
+        "type": "ai_derivation",
+        "type_label": "AI公式推导",
+        "title": "混合精度训练：loss scaling 的梯度等价性与 FP16 下溢边界",
+        "difficulty": 3
+      },
+      {
+        "id": 4,
+        "type": "ai_interview",
+        "type_label": "AI面试问答",
+        "title": "长上下文外推：位置插值 PI、NTK-aware 与 YaRN 如何取舍？",
+        "difficulty": 2
+      }
+    ]
+  },
+  {
     "date": "2026-12-03",
     "filename": "quiz-2026-12-03.html",
     "url": "https://syypretend.github.io/test/daily-quiz/quiz-2026-12-03.html",
