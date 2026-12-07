@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日算法讲解 · 2026年12月07日</title>
+<!-- MathJax for LaTeX math formula rendering -->
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\(', '\)']],
+      displayMath: [['$$', '$$'], ['\[', '\]']],
+      processEscapes: true
+    },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+<style>
+:root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --bg: #0f172a;
+  --card-bg: #1e293b;
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --accent: #818cf8;
+  --border: #334155;
+  --code-bg: #0d1117;
+  --code-text: #e6edf3;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.container { max-width: 1400px; margin: 0 auto; padding: 24px 32px; }
+.header {
+  text-align: center;
+  padding: 40px 0 30px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+.header h1 {
+  font-size: 28px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.header h1 .date { color: var(--accent); }
+.header .subtitle { color: var(--text-dim); font-size: 15px; }
+.repo-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 16px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+.repo-link:hover { background: var(--primary-dark); }
+.history-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 32px;
+  padding: 16px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.history-nav a {
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+  text-decoration: none;
+  background: rgba(99,102,241,0.08);
+  transition: all 0.2s;
+}
+.history-nav a:hover { color: var(--text); background: rgba(99,102,241,0.2); }
+.history-nav a.active { color: #fff; background: var(--primary); }
+.history-nav a.back-index { color: var(--accent); font-weight: 600; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); }
+.history-nav a.back-index:hover { color: #fff; background: var(--primary); border-color: var(--primary); }
+.content { margin-bottom: 40px; max-width: 1100px; }
+.content h2 {
+  font-size: 24px;
+  color: var(--accent);
+  margin: 40px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--primary);
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.content h2:first-child { border-top: none; padding-top: 0; }
+.content h3 {
+  font-size: 18px;
+  color: var(--text);
+  margin: 24px 0 12px;
+}
+.content h4 {
+  font-size: 16px;
+  color: var(--accent);
+  margin: 20px 0 10px;
+}
+.content h5 {
+  font-size: 15px;
+  color: #a5b4fc;
+  font-weight: 600;
+  margin: 18px 0 8px;
+}
+.content p { margin-bottom: 12px; color: var(--text); }
+.content ul { margin: 8px 0 16px 20px; }
+.content li { margin-bottom: 6px; }
+.content strong { color: var(--accent); }
+.content blockquote {
+  border-left: 4px solid var(--primary);
+  padding: 12px 16px;
+  margin: 16px 0;
+  background: rgba(99,102,241,0.08);
+  border-radius: 0 8px 8px 0;
+}
+.content blockquote p { color: var(--text-dim); margin: 4px 0; }
+.content hr {
+  border: none;
+  height: 1px;
+  background: var(--border);
+  margin: 32px 0;
+}
+.code-block {
+  background: var(--code-bg);
+  border-radius: 10px;
+  padding: 18px 24px;
+  overflow-x: auto;
+  margin: 16px 0;
+  border: 1px solid var(--border);
+  max-width: 100%;
+}
+.code-block code {
+  font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+  font-size: 14px;
+  color: var(--code-text);
+  line-height: 1.6;
+  white-space: pre;
+}
+.inline-code {
+  background: rgba(99,102,241,0.15);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: "Consolas", monospace;
+  font-size: 0.9em;
+  color: var(--accent);
+}
+/* Math formula block */
+.content .math-block {
+  background: rgba(99,102,241,0.06);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 24px;
+  margin: 16px 0;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.content .math-label {
+  font-size: 13px; color: var(--text-dim); margin-bottom: 6px; }
+.content .math-vars {
+  margin: 8px 0 16px 20px; }
+.content .math-vars li { margin-bottom: 4px; color: var(--text-dim); }
+.footer {
+  text-align: center;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  background: rgba(99,102,241,0.15);
+  color: var(--accent);
+  margin-left: 8px;
+}
+.content .ref-link {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(99,102,241,0.4);
+  transition: all 0.2s;
+  word-break: break-all;
+}
+.content .ref-link:hover {
+  color: #fff;
+  border-bottom-color: var(--primary);
+}
+.content li {
+  word-break: break-all;
+}
+/* Table */
+.table-wrapper {
+  overflow-x: auto;
+  margin: 16px 0;
+  max-width: 100%;
+}
+.algo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--card-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.algo-table thead {
+  background: rgba(99,102,241,0.15);
+}
+.algo-table th {
+  padding: 10px 16px;
+  text-align: left;
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom: 2px solid var(--primary);
+  white-space: nowrap;
+}
+.algo-table td {
+  padding: 8px 16px;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  word-break: break-all;
+}
+.algo-table tr:last-child td {
+  border-bottom: none;
+}
+.algo-table tr:hover td {
+  background: rgba(99,102,241,0.06);
+}
+/* Algorithm architecture image */
+.algo-image {
+  margin: 20px 0;
+  text-align: center;
+}
+.algo-image img {
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.algo-image .image-caption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.algo-image svg {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* ======== 移动端响应式适配 ======== */
+@media (max-width: 768px) {
+  .container { max-width: 100%; padding: 16px 14px; }
+  .header { padding: 24px 0 20px; margin-bottom: 20px; }
+  .header h1 { font-size: 20px; margin-bottom: 4px; }
+  .header .subtitle { font-size: 13px; }
+  .repo-link { margin-top: 10px; padding: 5px 14px; font-size: 12px; }
+  .history-nav { gap: 6px; padding: 10px 12px; margin-bottom: 20px; }
+  .history-nav a { padding: 3px 10px; font-size: 12px; }
+  .content { max-width: 100%; margin-bottom: 28px; }
+  .content h2 { font-size: 20px; margin: 28px 0 12px; }
+  .content h3 { font-size: 17px; margin: 20px 0 10px; }
+  .content h4 { font-size: 15px; margin: 16px 0 8px; }
+  .content h5 { font-size: 14px; margin: 14px 0 6px; }
+  .content p { font-size: 14px; margin-bottom: 10px; }
+  .content ul { margin: 6px 0 12px 16px; }
+  .content li { font-size: 14px; margin-bottom: 5px; }
+  .content blockquote { padding: 10px 12px; margin: 12px 0; }
+  .content blockquote p { font-size: 13px; }
+  .content .math-block { padding: 10px 14px; margin: 12px 0; }
+  .code-block { padding: 12px 14px; margin: 12px 0; }
+  .code-block code { font-size: 12px; line-height: 1.5; }
+  .inline-code { font-size: 0.88em; padding: 1px 5px; }
+  .algo-table { font-size: 12px; }
+  .algo-table th { padding: 6px 10px; }
+  .algo-table td { padding: 6px 10px; }
+  .algo-image { margin: 14px 0; }
+  .algo-image svg { max-width: 100%; height: auto; }
+  .footer { padding: 18px 0; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>每日算法讲解 · <span class="date">2026年12月07日</span></h1>
+    <p class="subtitle">每天 1 个基础算法 + 2 个 AI/机器学习算法，持续精进</p>
+    <a href="https://syypretend.github.io/test/daily-algorithm" target="_blank" class="repo-link">GitHub 仓库</a>
+  </div>
+  <div class="history-nav"><a href="index.html" class="back-index">← 历史索引</a>
+<a href="2026-12-07.html" class="active">12月07日</a>
+<a href="2026-12-04.html">12月04日</a>
+<a href="2026-12-03.html">12月03日</a>
+<a href="2026-12-01.html">12月01日</a>
+<a href="2026-11-27.html">11月27日</a>
+<a href="2026-11-26.html">11月26日</a>
+<a href="2026-11-12.html">11月12日</a>
+<a href="2026-11-11.html">11月11日</a>
+<a href="2026-11-10.html">11月10日</a>
+<a href="2026-11-09.html">11月09日</a>
+<a href="2026-11-06.html">11月06日</a>
+<a href="2026-11-05.html">11月05日</a>
+<a href="2026-11-04.html">11月04日</a>
+<a href="2026-10-28.html">10月28日</a>
+<a href="2026-10-26.html">10月26日</a>
+<a href="2026-10-19.html">10月19日</a>
+<a href="2026-10-16.html">10月16日</a>
+<a href="2026-10-14.html">10月14日</a>
+<a href="2026-10-13.html">10月13日</a>
+<a href="2026-10-12.html">10月12日</a>
+<a href="2026-10-10.html">10月10日</a>
+<a href="2026-10-09.html">10月09日</a>
+<a href="2026-10-08.html">10月08日</a>
+<a href="2026-09-30.html">09月30日</a>
+<a href="2026-09-29.html">09月29日</a>
+<a href="2026-09-28.html">09月28日</a>
+<a href="2026-09-24.html">09月24日</a>
+<a href="2026-09-17.html">09月17日</a>
+<a href="2026-09-15.html">09月15日</a>
+<a href="2026-09-14.html">09月14日</a>
+<a href="2026-09-11.html">09月11日</a>
+<a href="2026-09-10.html">09月10日</a>
+<a href="2026-09-09.html">09月09日</a>
+<a href="2026-09-08.html">09月08日</a>
+<a href="2026-09-07.html">09月07日</a>
+</div>
+  <div class="content">
+  <h2>每日算法讲解 · 2026-12-07</h2>
+
+<blockquote>
+<p>今日内容：1 个基础算法 + 2 个 AI/机器学习算法 | 逐参数详解</p>
+</blockquote>
+
+<hr>
+
+<h3>动态规划：最长递增子序列（LIS）</h3>
+
+<p><strong>类别</strong>：动态规划 / 二分查找 | <strong>难度</strong>：中等</p>
+
+<h4>算法简介</h4>
+
+<p>最长递增子序列（Longest Increasing Subsequence，LIS）要求在给定序列中挑出一个子序列（不要求连续，但必须保持原有先后顺序），使其元素严格单调递增，并且长度最大。例如序列 <code class="inline-code">[10, 9, 2, 5, 3, 7, 101, 18]</code> 的 LIS 是 <code class="inline-code">[2, 3, 7, 101]</code> 或 <code class="inline-code">[2, 3, 7, 18]</code>，长度为 4。</p>
+
+<p>它的核心难点在于“子序列”不连续，因此不能像最长递增子串那样用一次扫描解决。经典解法是动态规划：定义 <code class="inline-code">dp[i]</code> 为“以第 i 个元素结尾的最长递增子序列长度”，转移时枚举所有前驱 <code class="inline-code">j < i</code> 且 <code class="inline-code">nums[j] < nums[i]</code>，取 <code class="inline-code">dp[j] + 1</code> 的最大值，时间复杂度 $ O(n^2) $。</p>
+
+<p>更优雅的解法是“耐心排序（patience sorting）”思想维护一个 <code class="inline-code">tails</code> 数组：<code class="inline-code">tails[l]</code> 表示“长度为 l+1 的所有递增子序列中，结尾元素的最小值”。这个数组天然单调不减，于是可以用二分查找把每个元素的插入位置定位到 $ O(\log n) $，整体降到 $ O(n\log n) $。该数组的长度就是 LIS 长度——注意 <code class="inline-code">tails</code> 本身并不是某个真实的 LIS，它只是“最优结尾”的压缩表示。</p>
+
+<p>LIS 是动态规划“状态设计 + 单调性优化”的教科书案例，也是面试高频题（LeetCode 300），并且是二维偏序问题（俄罗斯套娃信封、最长数对链、导弹拦截）的标准转化目标。</p>
+
+<h4>原理示意图</h4>
+
+<p><div class="algo-image"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 900 430" font-family="sans-serif">
+  <rect width="900" height="430" fill="#1e293b" rx="12"/>
+  <text x="450" y="32" text-anchor="middle" fill="#818cf8" font-size="16" font-weight="600">LIS 耐心排序：tails 数组的维护过程</text>
+  <text x="450" y="56" text-anchor="middle" fill="#94a3b8" font-size="12">每个元素用二分找到第一个不小于它的位置并替换；找不到则追加</text>
+
+  <text x="40" y="92" fill="#94a3b8" font-size="12">输入序列</text>
+  <g font-size="13" text-anchor="middle">
+    <rect x="120" y="72" width="60" height="32" rx="5" fill="#334155" stroke="#6366f1"/><text x="150" y="93" fill="#e2e8f0">10</text>
+    <rect x="190" y="72" width="60" height="32" rx="5" fill="#334155" stroke="#6366f1"/><text x="220" y="93" fill="#e2e8f0">9</text>
+    <rect x="260" y="72" width="60" height="32" rx="5" fill="#334155" stroke="#6366f1"/><text x="290" y="93" fill="#e2e8f0">2</text>
+    <rect x="330" y="72" width="60" height="32" rx="5" fill="#334155" stroke="#6366f1"/><text x="360" y="93" fill="#e2e8f0">5</text>
+    <rect x="400" y="72" width="60" height="32" rx="5" fill="#334155" stroke="#6366f1"/><text x="430" y="93" fill="#e2e8f0">3</text>
+    <rect x="470" y="72" width="60" height="32" rx="5" fill="#334155" stroke="#6366f1"/><text x="500" y="93" fill="#e2e8f0">7</text>
+    <rect x="540" y="72" width="60" height="32" rx="5" fill="#334155" stroke="#6366f1"/><text x="570" y="93" fill="#e2e8f0">101</text>
+    <rect x="610" y="72" width="60" height="32" rx="5" fill="#334155" stroke="#6366f1"/><text x="640" y="93" fill="#e2e8f0">18</text>
+  </g>
+
+  <text x="40" y="140" fill="#94a3b8" font-size="12">处理 10</text>
+  <rect x="120" y="122" width="70" height="28" rx="4" fill="#1e3a8a" stroke="#22c55e"/><text x="155" y="141" text-anchor="middle" fill="#e2e8f0" font-size="12">10</text>
+
+  <text x="40" y="182" fill="#94a3b8" font-size="12">处理 9</text>
+  <rect x="120" y="164" width="70" height="28" rx="4" fill="#7c2d12" stroke="#f97316"/><text x="155" y="183" text-anchor="middle" fill="#e2e8f0" font-size="12">9</text>
+  <text x="205" y="183" fill="#f97316" font-size="11">9 小于 10，替换槽位 1</text>
+
+  <text x="40" y="224" fill="#94a3b8" font-size="12">处理 2</text>
+  <rect x="120" y="206" width="70" height="28" rx="4" fill="#7c2d12" stroke="#f97316"/><text x="155" y="225" text-anchor="middle" fill="#e2e8f0" font-size="12">2</text>
+  <text x="205" y="225" fill="#f97316" font-size="11">2 小于 9，替换槽位 1</text>
+
+  <text x="40" y="266" fill="#94a3b8" font-size="12">处理 5</text>
+  <rect x="120" y="248" width="70" height="28" rx="4" fill="#7c2d12" stroke="#f97316"/><text x="155" y="267" text-anchor="middle" fill="#e2e8f0" font-size="12">2</text>
+  <rect x="198" y="248" width="70" height="28" rx="4" fill="#14532d" stroke="#22c55e"/><text x="233" y="267" text-anchor="middle" fill="#e2e8f0" font-size="12">5</text>
+  <text x="283" y="267" fill="#22c55e" font-size="11">5 大于末尾，追加，长度等于 2</text>
+
+  <text x="40" y="308" fill="#94a3b8" font-size="12">处理 3</text>
+  <rect x="120" y="290" width="70" height="28" rx="4" fill="#1e3a8a" stroke="#6366f1"/><text x="155" y="309" text-anchor="middle" fill="#e2e8f0" font-size="12">2</text>
+  <rect x="198" y="290" width="70" height="28" rx="4" fill="#7c2d12" stroke="#f97316"/><text x="233" y="309" text-anchor="middle" fill="#e2e8f0" font-size="12">3</text>
+  <text x="283" y="309" fill="#f97316" font-size="11">3 替换 5，末尾更小更优</text>
+
+  <text x="40" y="350" fill="#94a3b8" font-size="12">处理 7</text>
+  <rect x="120" y="332" width="70" height="28" rx="4" fill="#1e3a8a" stroke="#6366f1"/><text x="155" y="351" text-anchor="middle" fill="#e2e8f0" font-size="12">2</text>
+  <rect x="198" y="332" width="70" height="28" rx="4" fill="#1e3a8a" stroke="#6366f1"/><text x="233" y="351" text-anchor="middle" fill="#e2e8f0" font-size="12">3</text>
+  <rect x="276" y="332" width="70" height="28" rx="4" fill="#14532d" stroke="#22c55e"/><text x="311" y="351" text-anchor="middle" fill="#e2e8f0" font-size="12">7</text>
+  <text x="361" y="351" fill="#22c55e" font-size="11">追加，长度等于 3</text>
+
+  <text x="40" y="392" fill="#94a3b8" font-size="12">最终 tails</text>
+  <rect x="120" y="374" width="70" height="28" rx="4" fill="#1e3a8a" stroke="#6366f1"/><text x="155" y="393" text-anchor="middle" fill="#e2e8f0" font-size="12">2</text>
+  <rect x="198" y="374" width="70" height="28" rx="4" fill="#1e3a8a" stroke="#6366f1"/><text x="233" y="393" text-anchor="middle" fill="#e2e8f0" font-size="12">3</text>
+  <rect x="276" y="374" width="70" height="28" rx="4" fill="#1e3a8a" stroke="#6366f1"/><text x="311" y="393" text-anchor="middle" fill="#e2e8f0" font-size="12">7</text>
+  <rect x="354" y="374" width="80" height="28" rx="4" fill="#14532d" stroke="#22c55e"/><text x="394" y="393" text-anchor="middle" fill="#e2e8f0" font-size="12">18</text>
+  <text x="450" y="393" fill="#22c55e" font-size="12">长度 4 即答案</text>
+
+  <text x="620" y="140" fill="#818cf8" font-size="12">关键不变量</text>
+  <text x="620" y="162" fill="#e2e8f0" font-size="11">tails 严格单调递增</text>
+  <text x="620" y="184" fill="#e2e8f0" font-size="11">tails[k] 为长度 k+1 的最小结尾</text>
+  <text x="620" y="206" fill="#e2e8f0" font-size="11">因此可用二分定位</text>
+  <text x="620" y="228" fill="#e2e8f0" font-size="11">替换不会破坏可行性</text>
+  <text x="620" y="250" fill="#e2e8f0" font-size="11">但 tails 不是真实答案</text>
+  <text x="620" y="272" fill="#f97316" font-size="11">求方案需额外 parent 数组</text>
+</svg></div></p>
+
+<h4>数学公式</h4>
+
+<p><strong>（1）$ O(n^2) $ 动态规划状态转移</strong></p>
+
+<div class="math-block">$$ dp[i] = 1 + \max\{\,dp[j] \;|\; 0 \le j < i,\; nums[j] < nums[i]\,\} $$</div>
+
+<div class="math-block">$$ LIS = \max_{0 \le i < n} dp[i] $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ n $：序列长度</li>
+<li>$ i $：当前考察元素下标（此处 0-based）</li>
+<li>$ j $：所有位于 $ i $ 之前的前驱下标</li>
+<li>$ nums[i] $：第 $ i $ 个元素的值</li>
+<li>$ dp[i] $：以第 $ i $ 个元素结尾的最长严格递增子序列长度，至少为 1（自身）</li>
+<li>$ \max\{\cdot\} $：若集合为空（前面没有更小的元素），约定取值为 0</li>
+</ul>
+
+<p><strong>（2）二分优化中的单调不变量</strong></p>
+
+<div class="math-block">$$ \forall\, 0 \le a < b < |tails|:\quad tails[a] < tails[b] $$</div>
+
+<div class="math-block">$$ pos_i = \min\{\, k \;\big|\; tails[k] \ge nums[i] \,\} $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ tails $：辅助数组，$ tails[k] $ 表示长度为 $ k+1 $ 的递增子序列中最小可能的结尾值</li>
+<li>$ |tails| $：当前已知的 LIS 长度</li>
+<li>$ pos_i $：第 $ i $ 个元素应替换（或追加）的位置，即“第一个不小于 $ nums[i] $ 的下标”</li>
+<li>该式成立的原因：更长的子序列必然能在其前缀中构造出更短的子序列，且结尾不会更小</li>
+</ul>
+
+<p><strong>（3）严格递增与非递减的差别</strong></p>
+
+<div class="math-block">$$ \text{严格递增}: \ pos = \text{lower\_bound}(tails, x) \qquad \text{非递减}: \ pos = \text{upper\_bound}(tails, x) $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ \text{lower\_bound} $：第一个 $ \ge x $ 的位置（Python <code class="inline-code">bisect_left</code>）</li>
+<li>$ \text{upper\_bound} $：第一个 $ > x $ 的位置（Python <code class="inline-code">bisect_right</code>）</li>
+<li>严格递增用 <code class="inline-code">lower_bound</code>，相等元素替换同一位置，长度不增加；非递减必须用 <code class="inline-code">upper_bound</code>，否则 <code class="inline-code">[2,2,2]</code> 会算成长度 1 而非 3</li>
+</ul>
+
+<p><strong>（4）复杂度递推</strong></p>
+
+<div class="math-block">$$ T_{dp}(n) = \sum_{i=1}^{n} i = \frac{n(n+1)}{2} = O(n^2), \qquad T_{bs}(n) = \sum_{i=1}^{n}\log_2 |tails_i| \le n\log_2 n = O(n\log n) $$</div>
+
+<h4>核心要点</h4>
+
+<ul>
+<li>子序列不连续，必须显式记录“以谁结尾”，否则无法转移</li>
+<li><code class="inline-code">dp[i]</code> 的状态定义必须锚定结尾，不能定义成“前 i 个里的最优”，否则无法拼接</li>
+<li>二分优化的本质是贪心：同样长度下，结尾越小，后续可接的元素越多，因此只保留最小结尾</li>
+<li><code class="inline-code">tails</code> 的长度是答案，但 <code class="inline-code">tails</code> 的内容不是答案，直接返回 <code class="inline-code">tails</code> 会出错</li>
+<li>需要输出具体方案时，必须额外维护 <code class="inline-code">parent</code>（或 <code class="inline-code">pos</code> 历史）数组回溯</li>
+<li>二维偏序（信封、数对链）先排序再对第二维求 LIS；排序时第二维要降序，才能保证同宽的不被重复选中</li>
+<li>求“最长递增子序列的个数”是另一道题，状态要同时维护长度与计数，且注意去重</li>
+</ul>
+
+<h4>技术细节与参数详解</h4>
+
+<p>LIS 没有库函数参数，这里把“设计参数”逐一讲清——这些选择直接决定正确性与复杂度，是面试最容易被追问的部分。</p>
+
+<h5>参数 1：状态定义方式（dp[i] 与 tails[k]）</h5>
+
+<ul>
+<li><strong>含义</strong>：<code class="inline-code">dp[i]</code> 按“结尾下标”组织状态；<code class="inline-code">tails[k]</code> 按“子序列长度”组织状态</li>
+<li><strong>类型</strong>：建模选择，枚举值 <code class="inline-code">by_end_index</code> / <code class="inline-code">by_length</code></li>
+<li><strong>默认值</strong>：教学首选 <code class="inline-code">by_end_index</code>，性能首选 <code class="inline-code">by_length</code></li>
+<li><strong>取值范围</strong>：二选一，二者可同时使用</li>
+<li><strong>对结果的影响</strong>：<code class="inline-code">by_end_index</code> 答案需再取 max，但能直接回溯方案；<code class="inline-code">by_length</code> 答案就是数组长度，但丢失了具体路径</li>
+<li><strong>推荐设置</strong>：先写 <code class="inline-code">by_end_index</code> 保证正确，再换 <code class="inline-code">by_length</code> 优化；需要方案时两者结合</li>
+</ul>
+
+<h5>参数 2：比较方式（严格 / 非严格）</h5>
+
+<ul>
+<li><strong>含义</strong>：判定“递增”时是否允许相等元素</li>
+<li><strong>类型</strong>：枚举，<code class="inline-code">strict</code>（<code class="inline-code">nums[j] < nums[i]</code>）/ <code class="inline-code">non_decreasing</code>（<code class="inline-code">nums[j] <= nums[i]</code>）</li>
+<li><strong>默认值</strong>：<code class="inline-code">strict</code></li>
+<li><strong>取值范围</strong>：二选一，取决于题意</li>
+<li><strong>对结果的影响</strong>：<code class="inline-code">[2,2,2]</code> 在严格模式下答案是 1，非严格模式下答案是 3；搞反会直接 WA</li>
+<li><strong>推荐设置</strong>：读题确认“递增 / 不下降 / 非递减”措辞，严格用 <code class="inline-code"><</code> 加 <code class="inline-code">bisect_left</code>，非严格用 <code class="inline-code"><=</code> 加 <code class="inline-code">bisect_right</code></li>
+</ul>
+
+<h5>参数 3：二分插入位置（lower_bound / upper_bound）</h5>
+
+<ul>
+<li><strong>含义</strong>：<code class="inline-code">tails</code> 中替换位置的选取规则</li>
+<li><strong>类型</strong>：枚举，<code class="inline-code">lower_bound</code>（<code class="inline-code">bisect_left</code>）/ <code class="inline-code">upper_bound</code>（<code class="inline-code">bisect_right</code>）</li>
+<li><strong>默认值</strong>：<code class="inline-code">lower_bound</code>（配严格递增）</li>
+<li><strong>取值范围</strong>：二选一，必须与参数 2 配对</li>
+<li><strong>对结果的影响</strong>：严格递增却用 <code class="inline-code">upper_bound</code>，重复元素会被追加导致长度虚高；非递减却用 <code class="inline-code">lower_bound</code>，重复元素被吞掉导致长度偏小</li>
+<li><strong>推荐设置</strong>：严格用 <code class="inline-code">bisect_left</code>；非递减用 <code class="inline-code">bisect_right</code>。这是本题最高频的 1 行错误</li>
+</ul>
+
+<h5>参数 4：tails 初始化方式</h5>
+
+<ul>
+<li><strong>含义</strong>：辅助数组的初始状态</li>
+<li><strong>类型</strong>：列表/数组</li>
+<li><strong>默认值</strong>：空列表 <code class="inline-code">[]</code></li>
+<li><strong>取值范围</strong>：空列表，或预分配长度 n 的数组加计数变量 <code class="inline-code">size</code></li>
+<li><strong>对结果的影响</strong>：空列表写法要用 <code class="inline-code">append</code> 分支，代码简洁；预分配写法避免动态扩容，缓存友好但需维护 <code class="inline-code">size</code></li>
+<li><strong>推荐设置</strong>：Python 用空列表加 <code class="inline-code">if pos == len(tails): append</code>；C++/Go 用预分配数组减少内存抖动</li>
+</ul>
+
+<h5>参数 5：是否重建方案（parent / pos 历史）</h5>
+
+<ul>
+<li><strong>含义</strong>：额外记录每个元素被放入的位置，用于回溯出真实子序列</li>
+<li><strong>类型</strong>：布尔开关</li>
+<li><strong>默认值</strong>：<code class="inline-code">False</code></li>
+<li><strong>取值范围</strong>：<code class="inline-code">True</code> / <code class="inline-code">False</code></li>
+<li><strong>对结果的影响</strong>：开启后空间从 $ O(n) $ 变为两个长度 n 的数组，时间不变；不开则只能得到长度</li>
+<li><strong>推荐设置</strong>：题目只要长度时关闭；要求“输出任意一个 LIS”时开启，用 <code class="inline-code">pos</code> 数组加逆序回溯</li>
+</ul>
+
+<h5>参数 6：输入规模与数据范围</h5>
+
+<ul>
+<li><strong>含义</strong>：决定选 $ O(n^2) $ 还是 $ O(n\log n) $</li>
+<li><strong>类型</strong>：整数，元素个数 $ n $</li>
+<li><strong>默认值</strong>：无</li>
+<li><strong>取值范围</strong>：常见 $ 1 \le n \le 2500 $（$ O(n^2) $ 可过）或 $ n \le 10^5 \sim 10^6 $（必须 $ O(n\log n) $）</li>
+<li><strong>对结果的影响</strong>：$ n=10^5 $ 时 $ O(n^2) $ 需要约 $ 5\times10^9 $ 次比较，必然超时</li>
+<li><strong>推荐设置</strong>：$ n \le 5000 $ 可用 $ O(n^2) $ 演示；否则一律二分版</li>
+</ul>
+
+<h5>参数 7：空输入与单元素边界</h5>
+
+<ul>
+<li><strong>含义</strong>：$ n=0 $ 或 $ n=1 $ 的返回值</li>
+<li><strong>类型</strong>：边界条件</li>
+<li><strong>默认值</strong>：应返回 0 与 1</li>
+<li><strong>取值范围</strong>：0 到 n</li>
+<li><strong>对结果的影响</strong>：空数组若不特判，<code class="inline-code">max()</code> 空序列会抛异常</li>
+<li><strong>推荐设置</strong>：函数开头 <code class="inline-code">if not nums: return 0</code>；或统一用二分版（空数组自然返回 0）</li>
+</ul>
+
+<h5>参数 8：二维偏序的排序策略</h5>
+
+<ul>
+<li><strong>含义</strong>：俄罗斯套娃信封等问题中，第一维升序时第二维的排序方向</li>
+<li><strong>类型</strong>：枚举，<code class="inline-code">h_asc</code> / <code class="inline-code">h_desc</code></li>
+<li><strong>默认值</strong>：<code class="inline-code">h_desc</code>（针对严格递增）</li>
+<li><strong>取值范围</strong>：二选一</li>
+<li><strong>对结果的影响</strong>：同宽信封若按高度升序排列，会被误判为可嵌套（宽度相等不合法），答案偏大；降序可保证同宽只取一个</li>
+<li><strong>推荐设置</strong>：严格递增即宽度升序加高度降序加 <code class="inline-code">bisect_left</code>；非严格即宽度升序加高度升序加 <code class="inline-code">bisect_right</code></li>
+</ul>
+
+<h4>代码示例</h4>
+
+<p><pre class="code-block"><code class="language-python">from bisect import bisect_left, bisect_right  # 导入二分查找工具，left 对应 lower_bound
+
+
+def lis_n2(nums):
+    &quot;&quot;&quot;O(n^2) 动态规划版本：状态锚定结尾下标&quot;&quot;&quot;
+    if not nums:                                # 空数组直接返回 0，避免 max() 报错
+        return 0                                # 边界：无元素则长度为 0
+    n = len(nums)                               # 记录序列长度
+    dp = [1] * n                                # dp[i] 初值为 1，即只包含自身
+    for i in range(n):                          # 外层枚举每个结尾位置 i
+        for j in range(i):                      # 内层枚举所有前驱 j 小于 i
+            if nums[j] &lt; nums[i]:               # 只有严格更小才能接在后面
+                dp[i] = max(dp[i], dp[j] + 1)   # 用前驱最优值加一更新当前状态
+    return max(dp)                              # 答案是以任意位置结尾的最大值
+
+
+def lis_nlogn(nums):
+    &quot;&quot;&quot;O(n log n) 耐心排序版本：只求长度&quot;&quot;&quot;
+    tails = []                                  # tails[k] 表示长度 k+1 的子序列的最小结尾
+    for x in nums:                              # 依次处理每个元素
+        pos = bisect_left(tails, x)             # 找到第一个大于等于 x 的位置，保证严格递增
+        if pos == len(tails):                   # 位置等于长度，说明 x 比所有结尾都大
+            tails.append(x)                     # 直接追加，LIS 长度加一
+        else:                                   # 否则说明可以替换掉一个更大的结尾
+            tails[pos] = x                      # 用更小的结尾替换，为后续留出更多空间
+    return len(tails)                           # 数组长度就是 LIS 长度
+
+
+def lis_path(nums):
+    &quot;&quot;&quot;O(n log n) 并重建一个具体的 LIS&quot;&quot;&quot;
+    if not nums:                                # 空数组边界
+        return []
+    tails = []                                  # 维护最小结尾值
+    tail_idx = []                               # 记录每个位置当前对应的原始下标
+    pos = [0] * len(nums)                       # pos[i] 记录 nums[i] 被插入到第几个槽位
+    for i, x in enumerate(nums):                # 遍历元素及其下标
+        p = bisect_left(tails, x)               # 二分定位插入槽位
+        if p == len(tails):                     # 需要追加新槽位
+            tails.append(x)                     # 扩展 tails
+            tail_idx.append(i)                  # 同步记录下标
+        else:                                   # 需要替换已有槽位
+            tails[p] = x                        # 替换为更小的结尾
+            tail_idx[p] = i                     # 同步更新该槽位的下标
+        pos[i] = p                              # 记住当前元素落在哪个槽位
+    res = []                                    # 用于存放回溯结果
+    cur = len(tails) - 1                        # 从最长长度的最后一个槽位开始
+    for i in range(len(nums) - 1, -1, -1):      # 逆序扫描原始序列
+        if pos[i] == cur:                       # 该元素正好占据当前槽位
+            res.append(nums[i])                 # 收集该元素
+            cur -= 1                            # 槽位前移一位
+            if cur &lt; 0:                         # 所有槽位都填满
+                break                           # 提前结束
+    return res[::-1]                            # 逆序收集，需翻转回正序
+
+
+def max_envelopes(envelopes):
+    &quot;&quot;&quot;俄罗斯套娃信封：二维偏序转一维 LIS&quot;&quot;&quot;
+    envelopes.sort(key=lambda e: (e[0], -e[1]))  # 宽升序、同宽时高降序，避免同宽被嵌套
+    tails = []                                   # 对高度序列求严格 LIS
+    for _, h in envelopes:                       # 只需要高度这一维
+        p = bisect_left(tails, h)                # 严格递增用 lower_bound
+        if p == len(tails):                      # 比所有结尾都大则追加
+            tails.append(h)                      # 长度加一
+        else:                                    # 否则替换更差的结尾
+            tails[p] = h                         # 保持尾部尽可能小
+    return len(tails)                            # 返回可嵌套层数
+
+
+def count_lis(nums):
+    &quot;&quot;&quot;统计最长递增子序列的个数（LeetCode 673）&quot;&quot;&quot;
+    if not nums:                                 # 空数组边界
+        return 0
+    n = len(nums)                                # 序列长度
+    length = [1] * n                             # length[i] 为以 i 结尾的 LIS 长度
+    cnt = [1] * n                                # cnt[i] 为以 i 结尾的 LIS 方案数
+    for i in range(n):                           # 枚举结尾
+        for j in range(i):                       # 枚举前驱
+            if nums[j] &lt; nums[i]:                # 可转移条件
+                if length[j] + 1 &gt; length[i]:    # 找到更长方案
+                    length[i] = length[j] + 1    # 更新长度
+                    cnt[i] = cnt[j]              # 方案数继承前驱
+                elif length[j] + 1 == length[i]: # 找到等长方案
+                    cnt[i] += cnt[j]             # 方案数累加
+    best = max(length)                           # 最长长度
+    return sum(c for l, c in zip(length, cnt) if l == best)  # 汇总所有最长者的方案数
+
+
+if __name__ == &quot;__main__&quot;:                       # 自测入口
+    arr = [10, 9, 2, 5, 3, 7, 101, 18]           # 官方示例
+    print(lis_n2(arr))                           # 输出 4
+    print(lis_nlogn(arr))                        # 输出 4
+    print(lis_path(arr))                         # 输出如 [2, 3, 7, 101]
+    print(max_envelopes([[5, 4], [6, 4], [6, 7], [2, 3]]))  # 输出 3
+    print(count_lis([1, 3, 5, 4, 7]))            # 输出 2</code></pre></p>
+
+<h4>复杂度分析</h4>
+
+<p><strong>时间复杂度</strong></p>
+
+<ul>
+<li>$ O(n^2) $ 版本：外层循环 $ n $ 次，第 $ i $ 次内层循环 $ i $ 次，总比较次数为</li>
+</ul>
+<div class="math-block">$$ T(n)=\sum_{i=0}^{n-1} i=\frac{n(n-1)}{2}=\Theta(n^2) $$</div>
+<p>每次比较是 $ O(1) $，故整体 $ \Theta(n^2) $。</p>
+
+<ul>
+<li>$ O(n\log n) $ 版本：每个元素做一次二分，二分区间长度不超过当前 LIS 长度 $ L \le n $，单次代价约 $ \log_2 (L+1) $，总代价</li>
+</ul>
+<div class="math-block">$$ T(n) = \sum_{i=1}^{n} O(\log \min(i, L)) \le O(n\log n) $$</div>
+<p>追加与替换都是 $ O(1) $，因此总时间 $ O(n\log n) $，下界为 $ \Omega(n) $（必须读入全部元素）。</p>
+
+<ul>
+<li>重建方案：多一次 $ O(n) $ 逆序回溯，不改变量级。</li>
+</ul>
+
+<p><strong>空间复杂度</strong></p>
+
+<ul>
+<li>$ O(n^2) $ 版本：仅 <code class="inline-code">dp</code> 数组，$ O(n) $。</li>
+<li>$ O(n\log n) $ 版本：<code class="inline-code">tails</code> 最长为 $ n $，$ O(n) $；若开启方案重建，<code class="inline-code">pos</code> 与 <code class="inline-code">tail_idx</code> 各 $ O(n) $，仍是 $ O(n) $。</li>
+<li>若用“排序加二维数组”的朴素 LCS 转化法，空间会退化到 $ O(n^2) $，不推荐。</li>
+</ul>
+
+<p><strong>下界说明</strong>：在比较模型下，LIS 有 $ \Omega(n\log n) $ 的下界（可归约到元素唯一性判定），因此二分版已是渐进最优。</p>
+
+<h4>应用场景</h4>
+
+<ul>
+<li>面试与算法训练：LeetCode 300（LIS）、354（俄罗斯套娃信封）、673（LIS 个数）、646（最长数对链）</li>
+<li>版本管理：求最长可兼容的版本升级链、依赖版本的最大兼容序</li>
+<li>信号与数据处理：最长单调趋势段检测、股票最长上涨阶段、传感器序列的单调片段切分</li>
+<li>生物信息学：最长公共子序列的加速子过程、序列比对中的单调匹配</li>
+<li>调度与资源分配：把二维约束（时间加资源）的候选任务转成一维 LIS 求最大可选集合</li>
+<li>前端与工程：最长可复用配置链、增量更新中的最大保序子集（配合 diff 算法减少重排）</li>
+</ul>
+
+<h4>参考文档</h4>
+
+<ul>
+<li><a href="https://leetcode.cn/problems/longest-increasing-subsequence/" target="_blank" class="ref-link">LeetCode 300. Longest Increasing Subsequence</a></li>
+<li><a href="https://leetcode.cn/problems/russian-doll-envelopes/" target="_blank" class="ref-link">LeetCode 354. Russian Doll Envelopes</a></li>
+<li><a href="https://leetcode.cn/problems/number-of-longest-increasing-subsequence/" target="_blank" class="ref-link">LeetCode 673. Number of Longest Increasing Subsequence</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Patience_sorting" target="_blank" class="ref-link">Patience sorting - Wikipedia</a></li>
+<li><a href="https://www.cnblogs.com/mengxm-lincf/archive/2011/07/12/2104745.html" target="_blank" class="ref-link">最长上升子序列 nlogn 算法（耐心排序推导）</a></li>
+<li><a href="https://docs.python.org/3/library/bisect.html" target="_blank" class="ref-link">Python bisect 官方文档</a></li>
+</ul>
+
+<hr>
+
+<h3>Vision Transformer（ViT）</h3>
+
+<p><strong>类别</strong>：计算机视觉 / Transformer 架构 | <strong>难度</strong>：困难</p>
+
+<h4>算法简介</h4>
+
+<p>Vision Transformer（ViT）由 Google Research 于 2020 年提出（论文《An Image is Worth 16x16 Words》），核心主张是：<strong>把图像当成一句话来处理，不需要卷积</strong>。具体做法是把 $ H\times W $ 的图像切成 $ P\times P $ 的不重叠图像块（patch），每个 patch 展平成 $ P^2\cdot C $ 维向量后经一个线性层投影到 $ d $ 维，得到 $ N=(H/P)(W/P) $ 个“视觉词”（token）；再在序列最前面拼一个可学习的分类 token（<code class="inline-code">[CLS]</code>），加上可学习的位置编码，送入标准 Transformer 编码器堆叠 $ L $ 层；最后取 <code class="inline-code">[CLS]</code> 位置的输出接一个 MLP 头做分类。</p>
+
+<p>ViT 的关键洞见是：Transformer 的自注意力天然是全局的，每一层都能让任意两个 patch 直接交互，而 CNN 需要堆叠很多层才能扩大感受野。代价是丢掉了卷积的归纳偏置（局部性、平移等变性），因此在中小数据集（ImageNet-1k 从头训练）上不如 ResNet；但一旦在 ImageNet-21k 或 JFT-300M 这类大规模数据上预训练，ViT 就能反超，且规模越大优势越明显。</p>
+
+<p>工程上，ViT 的三大要素是：<strong>patch embedding（分词）</strong>、<strong>位置编码（补回顺序信息）</strong>、<strong>Pre-LN 残差编码器（稳定深训练）</strong>。理解这三者及 <code class="inline-code">patch_size</code>、<code class="inline-code">embed_dim</code>、<code class="inline-code">num_heads</code>、<code class="inline-code">mlp_ratio</code>、<code class="inline-code">drop_path</code> 等参数如何联动，是落地 ViT 的关键。</p>
+
+<h4>原理示意图</h4>
+
+<p><div class="algo-image"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 900 480" font-family="sans-serif">
+  <rect width="900" height="480" fill="#1e293b" rx="12"/>
+  <text x="450" y="30" text-anchor="middle" fill="#818cf8" font-size="16" font-weight="600">ViT 前向流程：图像 → patch 序列 → Transformer 编码器 → 分类</text>
+
+  <rect x="30" y="55" width="120" height="120" rx="8" fill="#334155" stroke="#6366f1"/>
+  <text x="90" y="75" text-anchor="middle" fill="#94a3b8" font-size="11">输入图像 224×224×3</text>
+  <g stroke="#475569">
+    <line x1="70" y1="85" x2="70" y2="165"/><line x1="110" y1="85" x2="110" y2="165"/>
+    <line x1="40" y1="105" x2="140" y2="105"/><line x1="40" y1="125" x2="140" y2="125"/><line x1="40" y1="145" x2="140" y2="145"/>
+  </g>
+  <text x="90" y="192" text-anchor="middle" fill="#94a3b8" font-size="11">切分为 14×14 个 16×16 patch</text>
+
+  <line x1="152" y1="115" x2="196" y2="115" stroke="#6366f1" stroke-width="2" marker-end="url(#a1)"/>
+
+  <rect x="200" y="70" width="110" height="90" rx="8" fill="#1e3a8a" stroke="#60a5fa"/>
+  <text x="255" y="95" text-anchor="middle" fill="#e2e8f0" font-size="11">Patch Embedding</text>
+  <text x="255" y="115" text-anchor="middle" fill="#94a3b8" font-size="10">Conv2d(k=16,s=16)</text>
+  <text x="255" y="135" text-anchor="middle" fill="#94a3b8" font-size="10">→ 196 × d</text>
+
+  <line x1="312" y1="115" x2="356" y2="115" stroke="#6366f1" stroke-width="2" marker-end="url(#a1)"/>
+
+  <rect x="360" y="70" width="130" height="90" rx="8" fill="#14532d" stroke="#22c55e"/>
+  <text x="425" y="93" text-anchor="middle" fill="#e2e8f0" font-size="11">加 CLS token</text>
+  <text x="425" y="113" text-anchor="middle" fill="#e2e8f0" font-size="11">加 Pos Embed</text>
+  <text x="425" y="133" text-anchor="middle" fill="#94a3b8" font-size="10">197 × d（可学习）</text>
+
+  <line x1="492" y1="115" x2="536" y2="115" stroke="#6366f1" stroke-width="2" marker-end="url(#a1)"/>
+
+  <rect x="540" y="55" width="190" height="120" rx="8" fill="#334155" stroke="#818cf8"/>
+  <text x="635" y="75" text-anchor="middle" fill="#818cf8" font-size="11" font-weight="600">Transformer Encoder × L</text>
+  <rect x="556" y="86" width="158" height="34" rx="5" fill="#3b2f5e" stroke="#a78bfa"/>
+  <text x="635" y="108" text-anchor="middle" fill="#e2e8f0" font-size="10">LN → MHSA → 残差</text>
+  <rect x="556" y="128" width="158" height="34" rx="5" fill="#3b2f5e" stroke="#a78bfa"/>
+  <text x="635" y="150" text-anchor="middle" fill="#e2e8f0" font-size="10">LN → MLP(×4) → 残差</text>
+
+  <line x1="732" y1="115" x2="776" y2="115" stroke="#6366f1" stroke-width="2" marker-end="url(#a1)"/>
+
+  <rect x="780" y="75" width="95" height="80" rx="8" fill="#7c2d12" stroke="#f97316"/>
+  <text x="827" y="98" text-anchor="middle" fill="#e2e8f0" font-size="11">取 CLS</text>
+  <text x="827" y="118" text-anchor="middle" fill="#e2e8f0" font-size="11">MLP Head</text>
+  <text x="827" y="138" text-anchor="middle" fill="#94a3b8" font-size="10">→ 类别 logits</text>
+
+  <text x="40" y="225" fill="#818cf8" font-size="13" font-weight="600">单个 Encoder Block 内部结构</text>
+
+  <rect x="60" y="245" width="80" height="34" rx="5" fill="#1e3a8a" stroke="#60a5fa"/>
+  <text x="100" y="267" text-anchor="middle" fill="#e2e8f0" font-size="11">x (输入)</text>
+
+  <line x1="142" y1="262" x2="176" y2="262" stroke="#6366f1" stroke-width="2" marker-end="url(#a1)"/>
+  <rect x="180" y="245" width="70" height="34" rx="5" fill="#334155" stroke="#818cf8"/>
+  <text x="215" y="267" text-anchor="middle" fill="#e2e8f0" font-size="11">LayerNorm</text>
+
+  <line x1="252" y1="262" x2="286" y2="262" stroke="#6366f1" stroke-width="2" marker-end="url(#a1)"/>
+  <rect x="290" y="245" width="110" height="34" rx="5" fill="#3b2f5e" stroke="#a78bfa"/>
+  <text x="345" y="267" text-anchor="middle" fill="#e2e8f0" font-size="11">Multi-Head SA</text>
+
+  <line x1="402" y1="262" x2="436" y2="262" stroke="#6366f1" stroke-width="2" marker-end="url(#a1)"/>
+  <circle cx="452" cy="262" r="14" fill="#14532d" stroke="#22c55e"/>
+  <text x="452" y="267" text-anchor="middle" fill="#e2e8f0" font-size="13">+</text>
+
+  <line x1="468" y1="262" x2="502" y2="262" stroke="#6366f1" stroke-width="2" marker-end="url(#a1)"/>
+  <rect x="506" y="245" width="70" height="34" rx="5" fill="#334155" stroke="#818cf8"/>
+  <text x="541" y="267" text-anchor="middle" fill="#e2e8f0" font-size="11">LayerNorm</text>
+
+  <line x1="578" y1="262" x2="612" y2="262" stroke="#6366f1" stroke-width="2" marker-end="url(#a1)"/>
+  <rect x="616" y="245" width="130" height="34" rx="5" fill="#3b2f5e" stroke="#a78bfa"/>
+  <text x="681" y="267" text-anchor="middle" fill="#e2e8f0" font-size="11">MLP (GELU, ×mlp_ratio)</text>
+
+  <line x1="748" y1="262" x2="782" y2="262" stroke="#6366f1" stroke-width="2" marker-end="url(#a1)"/>
+  <circle cx="798" cy="262" r="14" fill="#14532d" stroke="#22c55e"/>
+  <text x="798" y="267" text-anchor="middle" fill="#e2e8f0" font-size="13">+</text>
+
+  <path d="M452 248 L452 218 L100 218 L100 245" fill="none" stroke="#22c55e" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="250" y="212" fill="#22c55e" font-size="10">残差直连（Pre-LN 结构）</text>
+  <path d="M798 248 L798 200 L452 200" fill="none" stroke="#22c55e" stroke-width="1.6" stroke-dasharray="4 3"/>
+
+  <text x="60" y="320" fill="#818cf8" font-size="13" font-weight="600">三者作用对比</text>
+  <rect x="60" y="336" width="250" height="50" rx="6" fill="#334155" stroke="#6366f1"/>
+  <text x="70" y="356" fill="#e2e8f0" font-size="11">Patch Embedding：把像素变成 token</text>
+  <text x="70" y="374" fill="#94a3b8" font-size="10">等价于 stride 等于 patch_size 的卷积</text>
+
+  <rect x="325" y="336" width="250" height="50" rx="6" fill="#334155" stroke="#6366f1"/>
+  <text x="335" y="356" fill="#e2e8f0" font-size="11">Position Embedding：补回空间顺序</text>
+  <text x="335" y="374" fill="#94a3b8" font-size="10">可学习参数，分辨率变化需插值</text>
+
+  <rect x="590" y="336" width="280" height="50" rx="6" fill="#334155" stroke="#6366f1"/>
+  <text x="600" y="356" fill="#e2e8f0" font-size="11">Encoder：全局两两交互</text>
+  <text x="600" y="374" fill="#94a3b8" font-size="10">代价 O(N²d)，N=196 时约 3.8 万对</text>
+
+  <text x="60" y="420" fill="#f97316" font-size="11">注意：ViT 去掉了卷积的局部性与平移等变，必须靠大数据预训练或强数据增强补回归纳偏置</text>
+  <text x="60" y="442" fill="#94a3b8" font-size="11">典型配置 ViT-B/16：d=768，L=12，heads=12，mlp_ratio=4，参数量约 86M，输入 224 时 N=197</text>
+
+  <defs>
+    <marker id="a1" markerWidth="8" markerHeight="6" refX="4" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#6366f1"/>
+    </marker>
+  </defs>
+</svg></div></p>
+
+<h4>数学公式</h4>
+
+<p><strong>（1）Patch 序列化与线性投影</strong></p>
+
+<div class="math-block">$$ x_p^{(i)} = \text{flatten}\big(I[\,ph:(p+1)h,\; pw:(p+1)w,\; :\,]\big),\qquad z_0^{(i)} = x_p^{(i)} E,\quad E \in \mathbb{R}^{(P^2 C)\times d} $$</div>
+
+<div class="math-block">$$ N = \frac{H}{P}\cdot\frac{W}{P},\qquad z_0 = [\,x_{\text{cls}};\, z_0^{(1)}; \dots; z_0^{(N)}\,] + E_{\text{pos}} $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ I \in \mathbb{R}^{H\times W\times C} $：输入图像，$ H,W $ 为高宽，$ C $ 为通道数</li>
+<li>$ P $：patch 边长（<code class="inline-code">patch_size</code>），$ p $ 为 patch 的行列索引</li>
+<li>$ x_p^{(i)} \in \mathbb{R}^{P^2C} $：第 $ i $ 个 patch 展平后的向量</li>
+<li>$ E $：可学习的线性投影矩阵，形状 $ P^2C \times d $</li>
+<li>$ d $：隐层维度（<code class="inline-code">embed_dim</code>），即每个 token 的向量长度</li>
+<li>$ N $：patch 数量，224/16 时 $ N=196 $</li>
+<li>$ x_{\text{cls}} $：可学习的分类 token，维度 $ d $</li>
+<li>$ E_{\text{pos}} \in \mathbb{R}^{(N+1)\times d} $：可学习位置编码</li>
+</ul>
+
+<p><strong>（2）多头自注意力</strong></p>
+
+<div class="math-block">$$ \text{Attn}(Q,K,V)=\text{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_h}}\right)V,\qquad \text{MHSA}(X)=\text{Concat}(\text{head}_1,\dots,\text{head}_h)W^{O} $$</div>
+
+<div class="math-block">$$ Q = XW^{Q},\quad K = XW^{K},\quad V = XW^{V},\quad d_h = \frac{d}{h} $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ X \in \mathbb{R}^{(N+1)\times d} $：当前层的输入序列</li>
+<li>$ W^Q,W^K,W^V \in \mathbb{R}^{d\times d} $：三个投影矩阵</li>
+<li>$ h $：注意力头数（<code class="inline-code">num_heads</code>），$ d_h $ 为每头维度，必须满足 $ h $ 整除 $ d $</li>
+<li>$ \sqrt{d_h} $：缩放因子，防止点积随维度增大而方差爆炸</li>
+<li>$ \text{softmax} $：沿 key 维度归一化，得到每行和为 1 的注意力权重</li>
+<li>$ W^O \in \mathbb{R}^{d\times d} $：输出投影，把多头结果融合</li>
+</ul>
+
+<p><strong>（3）Pre-LN 编码器块</strong></p>
+
+<div class="math-block">$$ u = x + \text{MHSA}(\text{LN}(x)),\qquad y = u + \text{MLP}(\text{LN}(u)) $$</div>
+
+<div class="math-block">$$ \text{MLP}(z) = W_2\,\text{GELU}(W_1 z + b_1) + b_2,\quad W_1\in\mathbb{R}^{r d\times d},\; W_2\in\mathbb{R}^{d\times r d} $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ x $：块输入，$ y $：块输出，$ u $：中间量</li>
+<li>$ \text{LN} $：LayerNorm，对每个 token 的 $ d $ 维做归一化</li>
+<li>$ r $：<code class="inline-code">mlp_ratio</code>，隐藏层扩张倍数，ViT 默认 4</li>
+<li>$ W_1,W_2 $：两层全连接权重；GELU 为平滑版 ReLU</li>
+<li>Pre-LN（归一化放在子层之前、残差直连主干）是 ViT 能稳定训练深层的关键，无需 warmup 也能收敛</li>
+</ul>
+
+<p><strong>（4）分类头与损失</strong></p>
+
+<div class="math-block">$$ \hat{y} = \text{softmax}\big(\text{LN}(z_L^{(0)})W_{\text{head}}\big),\qquad \mathcal{L} = -\frac{1}{B}\sum_{b=1}^{B}\log \hat{y}_{b,\,c_b} $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ z_L^{(0)} $：第 $ L $ 层（最后一层）第 0 个位置即 <code class="inline-code">[CLS]</code> 的输出</li>
+<li>$ W_{\text{head}} \in \mathbb{R}^{d\times K} $：分类头权重，$ K $ 为类别数</li>
+<li>$ B $：batch 大小，$ c_b $：第 $ b $ 个样本的真实类别</li>
+<li>$ \hat{y}_{b,c_b} $：模型给正确类别的预测概率</li>
+</ul>
+
+<p><strong>（5）位置编码插值（分辨率迁移）</strong></p>
+
+<div class="math-block">$$ E'_{\text{pos}} = \text{Resize}_{\,g\times g \to g'\times g'}\!\big(E_{\text{pos}}\big),\qquad g=\sqrt{N},\; g'=\sqrt{N'} $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ g $：预训练时的 patch 网格边长（224/16 得 14）</li>
+<li>$ g' $：微调时的网格边长（如 384/16 得 24）</li>
+<li>$ \text{Resize} $：双线性或双三次插值，把 $ g\times g $ 的位置网格重采样到 $ g'\times g' $</li>
+<li>位置编码是唯一与分辨率绑定的参数，换分辨率必须插值，<code class="inline-code">[CLS]</code> 那一行保持不变</li>
+</ul>
+
+<h4>核心要点</h4>
+
+<ul>
+<li>图像分块加线性投影等于“视觉分词”，等价于 <code class="inline-code">kernel</code> 与 <code class="inline-code">stride</code> 都等于 <code class="inline-code">patch_size</code> 的卷积</li>
+<li><code class="inline-code">[CLS]</code> token 是全局信息汇聚点，替代 CNN 的全局平均池化；也可用 GAP 头</li>
+<li>位置编码必须可学习或可插值，否则模型对 patch 顺序完全无感（自注意力是置换等变的）</li>
+<li>Pre-LN 加残差是深训练的稳定器；Post-LN 在小 batch 下极易发散</li>
+<li>ViT 缺归纳偏置，小数据从头训必败；务必用大规模预训练权重加微调，或强增强（RandAugment、Mixup、CutMix）</li>
+<li><code class="inline-code">drop_path</code>（随机深度）是 ViT 最有效的正则，比 dropout 更关键</li>
+<li>高分辨率微调时位置编码插值加全局注意力二次增长，显存会暴涨，需梯度检查点</li>
+<li>注意力复杂度 $ O(N^2 d) $，$ N $ 随分辨率平方增长，这是 ViT 做检测/分割必须用窗口或金字塔的根本原因</li>
+</ul>
+
+<h4>技术细节与参数详解</h4>
+
+<p>以下以 <code class="inline-code">torchvision.models.vit_b_16</code> 与 <code class="inline-code">timm</code> 的实现口径为准，逐一讲解每个参数。</p>
+
+<h5>参数 1：<code class="inline-code">image_size</code></h5>
+
+<ul>
+<li><strong>含义</strong>：输入图像边长（正方形），决定 patch 网格大小</li>
+<li><strong>类型</strong>：int 或 tuple</li>
+<li><strong>默认值</strong>：224（ViT-B/16 预训练口径）</li>
+<li><strong>取值范围</strong>：通常 128 到 1024，必须是 <code class="inline-code">patch_size</code> 的整数倍</li>
+<li><strong>对结果的影响</strong>：$ N=(H/P)^2 $，224 得 196 token，384 得 576 token，注意力计算量随 $ N^2 $ 增长约 8.6 倍；不是 patch_size 整数倍时需补齐或裁剪</li>
+<li><strong>推荐设置</strong>：分类预训练 224；细粒度或检测 384 到 768 微调；务必与预训练权重的分辨率同量级，跨度过大要插值位置编码</li>
+</ul>
+
+<h5>参数 2：<code class="inline-code">patch_size</code></h5>
+
+<ul>
+<li><strong>含义</strong>：每个图像块的边长 $ P $</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：16</li>
+<li><strong>取值范围</strong>：常见 8、14、16、32</li>
+<li><strong>对结果的影响</strong>：$ P $ 越小，token 越多、分辨率越细、计算越贵（$ N $ 正比于 $ 1/P^2 $，注意力正比于 $ 1/P^4 $）；$ P=8 $ 的 token 数是 $ P=16 $ 的 4 倍，注意力成本 16 倍。$ P $ 越大参数越省但细节丢失</li>
+<li><strong>推荐设置</strong>：通用分类 16；高精度或密集预测 8 或 14（ViT-B/14 常见于 CLIP）；移动端 32</li>
+</ul>
+
+<h5>参数 3：<code class="inline-code">embed_dim</code>（$ d $）</h5>
+
+<ul>
+<li><strong>含义</strong>：token 向量维度，全网络的主干宽度</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：ViT-B 为 768，ViT-L 为 1024，ViT-H 为 1280</li>
+<li><strong>取值范围</strong>：192 到 1536，必须是 <code class="inline-code">num_heads</code> 的整数倍</li>
+<li><strong>对结果的影响</strong>：决定容量与算力，注意力与 MLP 参数约正比于 $ d^2 $；$ d $ 太小学不动细粒度特征，太大显存吃紧且易过拟合</li>
+<li><strong>推荐设置</strong>：小数据微调用 384 到 768；大数据预训练 768 起步；端侧 192 到 384</li>
+</ul>
+
+<h5>参数 4：<code class="inline-code">num_heads</code>（$ h $）</h5>
+
+<ul>
+<li><strong>含义</strong>：多头注意力的头数，每头维度 $ d_h=d/h $</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：12（对应 d=768，$ d_h=64 $）</li>
+<li><strong>取值范围</strong>：4 到 16，必须整除 <code class="inline-code">embed_dim</code></li>
+<li><strong>对结果的影响</strong>：头多则每头维度小，关注更细的子空间模式；头太少表达能力受限；$ d_h $ 过小（低于 32）会显著掉点</li>
+<li><strong>推荐设置</strong>：保持 $ d_h=64 $ 的经验比例，即 $ h=d/64 $；不要为了“多角度”盲目加头</li>
+</ul>
+
+<h5>参数 5：<code class="inline-code">mlp_ratio</code>（$ r $）</h5>
+
+<ul>
+<li><strong>含义</strong>：编码器中 MLP 隐藏层相对 <code class="inline-code">embed_dim</code> 的扩张倍数</li>
+<li><strong>类型</strong>：float</li>
+<li><strong>默认值</strong>：4.0</li>
+<li><strong>取值范围</strong>：2.0 到 8.0</li>
+<li><strong>对结果的影响</strong>：MLP 参数约占整层的 $ 2r d^2 $，$ r=4 $ 时 MLP 参数是注意力的 2 倍；$ r $ 太小容量不足，太大显存与过拟合风险上升</li>
+<li><strong>推荐设置</strong>：分类任务 4.0；小数据微调可降到 2.0 到 3.0 抑制过拟合；SwiGLU 结构常用 8/3 约 2.67</li>
+</ul>
+
+<h5>参数 6：<code class="inline-code">depth</code>（$ L $）</h5>
+
+<ul>
+<li><strong>含义</strong>：编码器堆叠层数</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：12（ViT-B）</li>
+<li><strong>取值范围</strong>：6 到 32</li>
+<li><strong>对结果的影响</strong>：层数决定感受野的“迭代深度”与容量；加深收益递减但显存线性增长。ViT 对深度较敏感，浅层（6 层）在小数据上反而更稳</li>
+<li><strong>推荐设置</strong>：B/12、L/24、H/32 为标准配比；小数据微调可只解冻后 6 层</li>
+</ul>
+
+<h5>参数 7：<code class="inline-code">qkv_bias</code></h5>
+
+<ul>
+<li><strong>含义</strong>：Q/K/V 线性投影是否带偏置</li>
+<li><strong>类型</strong>：bool</li>
+<li><strong>默认值</strong>：True（原始 ViT）；部分现代实现（LLaMA 风格）为 False</li>
+<li><strong>取值范围</strong>：True / False</li>
+<li><strong>对结果的影响</strong>：影响极小（参数量仅 $ 3d $），但 False 在配合 RMSNorm 时更常见，且对量化部署更友好</li>
+<li><strong>推荐设置</strong>：沿用预训练权重设定，微调时不要改，否则权重加载报错</li>
+</ul>
+
+<h5>参数 8：<code class="inline-code">dropout</code> 与 <code class="inline-code">attention_dropout</code>（<code class="inline-code">attn_drop</code>）</h5>
+
+<ul>
+<li><strong>含义</strong>：MLP 与注意力权重上的 dropout 概率</li>
+<li><strong>类型</strong>：float</li>
+<li><strong>默认值</strong>：0.0（ViT 官方）；ViT-B/16 分类头常用 0.1</li>
+<li><strong>取值范围</strong>：0.0 到 0.5</li>
+<li><strong>对结果的影响</strong>：ViT 在大数据预训练时几乎不用 dropout；小数据微调时 0.1 可缓解过拟合。注意注意力 dropout 作用在 softmax 权重上，过大会破坏注意力结构</li>
+<li><strong>推荐设置</strong>：预训练 0.0；小数据微调 0.05 到 0.1；不要与 <code class="inline-code">drop_path</code> 同时开大</li>
+</ul>
+
+<h5>参数 9：<code class="inline-code">drop_path_rate</code>（随机深度）</h5>
+
+<ul>
+<li><strong>含义</strong>：Stochastic Depth 的最大丢弃概率，按层线性递增</li>
+<li><strong>类型</strong>：float</li>
+<li><strong>默认值</strong>：0.0（官方），ViT-B/16 常用 0.1</li>
+<li><strong>取值范围</strong>：0.0 到 0.5，深层模型可到 0.3</li>
+<li><strong>对结果的影响</strong>：训练时以一定概率整块跳过残差分支，等价于对深度做集成；是 ViT 最有效的正则项，能显著提升小数据微调效果与鲁棒性</li>
+<li><strong>推荐设置</strong>：12 层用 0.1；24 层用 0.2 到 0.3；推理时自动关闭，不增加成本</li>
+</ul>
+
+<h5>参数 10：<code class="inline-code">num_classes</code> 与 <code class="inline-code">representation_size</code></h5>
+
+<ul>
+<li><strong>含义</strong>：分类头输出类别数；<code class="inline-code">representation_size</code> 为 <code class="inline-code">[CLS]</code> 后的可选中间层维度</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：1000（ImageNet），<code class="inline-code">representation_size=None</code></li>
+<li><strong>取值范围</strong>：2 到数万（细粒度）；<code class="inline-code">None</code> 或 1024/4096</li>
+<li><strong>对结果的影响</strong>：<code class="inline-code">representation_size</code> 非空时先过一层 tanh 全连接再分类，可增加非线性但易过拟合；改动 <code class="inline-code">num_classes</code> 会导致分类头权重形状不匹配</li>
+<li><strong>推荐设置</strong>：微调时替换为自定义类别数并重新初始化该层；<code class="inline-code">representation_size</code> 一般保持 <code class="inline-code">None</code></li>
+</ul>
+
+<h5>参数 11：<code class="inline-code">pos_embed</code> 的初始化与插值</h5>
+
+<ul>
+<li><strong>含义</strong>：位置编码的形状 $ (N+1)\times d $ 及初始化方式</li>
+<li><strong>类型</strong>：张量加策略枚举（<code class="inline-code">learnable</code> / <code class="inline-code">sincos</code> / <code class="inline-code">interpolate</code>）</li>
+<li><strong>默认值</strong>：可学习，截断正态 $ \mathcal{N}(0, 0.02) $</li>
+<li><strong>取值范围</strong>：<code class="inline-code">learnable</code>、固定正弦、以及插值开关</li>
+<li><strong>对结果的影响</strong>：可学习位置编码效果最好但绑定分辨率；正弦编码可外推但精度略低；改变分辨率必须插值，否则形状不匹配直接报错</li>
+<li><strong>推荐设置</strong>：分类用可学习；跨分辨率用双线性或双三次插值；<code class="inline-code">[CLS]</code> 行单独保留不插值</li>
+</ul>
+
+<h5>参数 12：<code class="inline-code">norm_layer</code> 与 <code class="inline-code">act_layer</code></h5>
+
+<ul>
+<li><strong>含义</strong>：归一化与激活函数类型</li>
+<li><strong>类型</strong>：枚举，<code class="inline-code">LayerNorm</code> / <code class="inline-code">RMSNorm</code>；<code class="inline-code">GELU</code> / <code class="inline-code">SiLU</code> / <code class="inline-code">SwiGLU</code></li>
+<li><strong>默认值</strong>：<code class="inline-code">LayerNorm</code> 加 <code class="inline-code">GELU</code></li>
+<li><strong>取值范围</strong>：二选一（各自）</li>
+<li><strong>对结果的影响</strong>：RMSNorm 少去均值、更快更省；SwiGLU 在同等参数下略优但要调 <code class="inline-code">mlp_ratio</code>。改动会破坏预训练权重兼容性</li>
+<li><strong>推荐设置</strong>：沿用预训练权重的配置；自研新模型可从 RMSNorm 加 SwiGLU（ratio 约 2.67）起步</li>
+</ul>
+
+<h5>参数 13：优化超参（<code class="inline-code">lr</code>、<code class="inline-code">weight_decay</code>、<code class="inline-code">warmup</code>、<code class="inline-code">layer_decay</code>）</h5>
+
+<ul>
+<li><strong>含义</strong>：微调时的学习率、权重衰减、预热步数、分层学习率衰减</li>
+<li><strong>类型</strong>：float / int</li>
+<li><strong>默认值</strong>：<code class="inline-code">lr=1e-3</code>（从头训练，batch 4096）；微调 <code class="inline-code">lr=1e-5</code> 到 <code class="inline-code">5e-5</code>；<code class="inline-code">weight_decay=0.05</code>（AdamW）；<code class="inline-code">warmup=500</code> 到 <code class="inline-code">10000</code> 步；<code class="inline-code">layer_decay=0.65</code> 到 <code class="inline-code">0.75</code></li>
+<li><strong>取值范围</strong>：<code class="inline-code">lr</code> 1e-6 到 1e-2；<code class="inline-code">wd</code> 0.0 到 0.3；<code class="inline-code">warmup</code> 0 到 20000；<code class="inline-code">layer_decay</code> 0.5 到 1.0</li>
+<li><strong>对结果的影响</strong>：ViT 对学习率极敏感，过大直接 NaN（Pre-LN 缓解但仍需 warmup）；<code class="inline-code">layer_decay</code> 让浅层学习率更小，保护通用特征，是小数据微调的提分关键</li>
+<li><strong>推荐设置</strong>：微调 AdamW，<code class="inline-code">lr=2e-5</code>（head 可 1e-3），<code class="inline-code">wd=0.05</code>，<code class="inline-code">warmup_ratio=0.05</code>，<code class="inline-code">layer_decay=0.75</code>，配合 cosine 衰减</li>
+</ul>
+
+<h5>参数 14：<code class="inline-code">batch_size</code> 与梯度累积</h5>
+
+<ul>
+<li><strong>含义</strong>：单步样本数与累积步数</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：预训练 4096，微调 32 到 128</li>
+<li><strong>取值范围</strong>：8 到 8192（受显存限制）</li>
+<li><strong>对结果的影响</strong>：ViT 的 LayerNorm 与注意力对 batch 不敏感（不像 BN），但小 batch 噪声大会导致收敛慢；梯度累积可等效大 batch</li>
+<li><strong>推荐设置</strong>：微调 32 到 64 加累积到等效 256；配合 <code class="inline-code">lr</code> 线性缩放规则（batch 翻倍 lr 翻倍）</li>
+</ul>
+
+<h5>参数 15：数据增强强度</h5>
+
+<ul>
+<li><strong>含义</strong>：RandAugment、Mixup、CutMix、Random Erasing 等的强度</li>
+<li><strong>类型</strong>：float / int</li>
+<li><strong>默认值</strong>：RandAugment <code class="inline-code">m=9, n=2</code>；Mixup 0.8；CutMix 1.0</li>
+<li><strong>取值范围</strong>：<code class="inline-code">m</code> 0 到 15；Mixup 与 CutMix 的系数取 0 到 1</li>
+<li><strong>对结果的影响</strong>：ViT 缺归纳偏置，强增强几乎是必需品；但增强过强（m 大于 12）会拖慢收敛、损害小目标</li>
+<li><strong>推荐设置</strong>：中大数据 <code class="inline-code">m=9</code>；小数据 <code class="inline-code">m=7</code> 并降低 Mixup 到 0.2 到 0.4；配合 <code class="inline-code">drop_path=0.1</code></li>
+</ul>
+
+<h4>代码示例</h4>
+
+<p><pre class="code-block"><code class="language-python">import torch                                   # 导入 PyTorch 主库
+import torch.nn as nn                          # 导入神经网络模块
+import math                                    # 用于计算网格边长与缩放因子
+
+
+class PatchEmbed(nn.Module):                    # 图像分块加线性投影模块
+    def __init__(self, img_size=224, patch_size=16, in_chans=3, embed_dim=768):
+        super().__init__()                     # 初始化父类
+        self.img_size = img_size               # 保存输入边长，用于校验整除
+        self.patch_size = patch_size           # 保存 patch 边长
+        self.grid = img_size // patch_size     # 网格边长 g 等于 224/16 得 14
+        self.num_patches = self.grid ** 2      # token 数 N 等于 14*14 得 196
+        self.proj = nn.Conv2d(in_chans, embed_dim, kernel_size=patch_size, stride=patch_size)  # 用卷积实现分块投影
+
+    def forward(self, x):                      # 输入形状为 [B, 3, H, W]
+        B, C, H, W = x.shape                   # 取出形状
+        assert H == self.img_size and W == self.img_size, &quot;输入尺寸需与配置一致&quot;  # 校验分辨率
+        x = self.proj(x)                       # [B, d, g, g]，每个位置是一个 patch 的投影
+        x = x.flatten(2)                       # 展平空间维得到 [B, d, N]
+        x = x.transpose(1, 2)                  # 转置为序列 [B, N, d]
+        return x                               # 返回 token 序列
+
+
+class MLP(nn.Module):                          # 编码器中的前馈网络
+    def __init__(self, dim, ratio=4.0, drop=0.0):   # ratio 即 mlp_ratio
+        super().__init__()                     # 初始化父类
+        hidden = int(dim * ratio)              # 隐藏层宽度等于 4d
+        self.fc1 = nn.Linear(dim, hidden)      # 升维投影
+        self.act = nn.GELU()                   # GELU 激活，平滑且梯度友好
+        self.fc2 = nn.Linear(hidden, dim)      # 降维回 d
+        self.drop = nn.Dropout(drop)           # 输出 dropout
+
+    def forward(self, x):                      # 输入形状为 [B, N, d]
+        x = self.fc1(x)                        # 得到 [B, N, 4d]
+        x = self.act(x)                        # 非线性
+        x = self.drop(x)                       # 正则
+        x = self.fc2(x)                        # 得到 [B, N, d]
+        return self.drop(x)                    # 再正则后返回
+
+
+class Block(nn.Module):                        # 单个 Pre-LN 编码器块
+    def __init__(self, dim, heads, ratio=4.0, drop=0.0, attn_drop=0.0, drop_path=0.0):
+        super().__init__()                     # 初始化父类
+        self.norm1 = nn.LayerNorm(dim)         # 注意力前的归一化
+        self.attn = nn.MultiheadAttention(dim, heads, dropout=attn_drop, batch_first=True)  # 多头自注意力
+        self.norm2 = nn.LayerNorm(dim)         # MLP 前的归一化
+        self.mlp = MLP(dim, ratio, drop)       # 前馈网络
+        self.drop_path = drop_path             # 随机深度概率
+
+    def forward(self, x):                      # 输入形状为 [B, N+1, d]
+        h = self.norm1(x)                      # Pre-LN：先归一化
+        a, _ = self.attn(h, h, h, need_weights=False)  # 自注意力，Q 与 K 与 V 相同
+        if self.training and self.drop_path &gt; 0:      # 训练时启用随机深度
+            keep = torch.rand(x.size(0), 1, 1, device=x.device) &gt;= self.drop_path  # 每个样本独立决定是否保留
+            a = a * keep / (1 - self.drop_path)        # 保留时放大补偿期望
+        x = x + a                              # 第一条残差
+        x = x + self.mlp(self.norm2(x))        # 第二条残差（Pre-LN）
+        return x                               # 返回块输出
+
+
+class ViT(nn.Module):                          # 完整 ViT
+    def __init__(self, img_size=224, patch_size=16, in_chans=3, num_classes=1000,
+                 embed_dim=768, depth=12, heads=12, mlp_ratio=4.0,
+                 drop=0.0, attn_drop=0.0, drop_path=0.1):
+        super().__init__()                     # 初始化父类
+        self.patch_embed = PatchEmbed(img_size, patch_size, in_chans, embed_dim)  # 分块投影
+        n = self.patch_embed.num_patches       # token 数 196
+        self.cls_token = nn.Parameter(torch.zeros(1, 1, embed_dim))       # 可学习 CLS token
+        self.pos_embed = nn.Parameter(torch.zeros(1, n + 1, embed_dim))   # 可学习位置编码
+        nn.init.trunc_normal_(self.cls_token, std=0.02)                   # 截断正态初始化
+        nn.init.trunc_normal_(self.pos_embed, std=0.02)                   # 同上
+        dpr = torch.linspace(0, drop_path, depth).tolist()                # 逐层递增的随机深度
+        self.blocks = nn.ModuleList([Block(embed_dim, heads, mlp_ratio, drop, attn_drop, dpr[i])
+                                     for i in range(depth)])              # 堆叠 L 层
+        self.norm = nn.LayerNorm(embed_dim)                               # 末端归一化
+        self.head = nn.Linear(embed_dim, num_classes)                     # 分类头
+
+    def interpolate_pos(self, n_new):          # 位置编码插值，支持换分辨率
+        pe = self.pos_embed                   # 形状为 [1, n+1, d]
+        cls_pe, grid_pe = pe[:, :1], pe[:, 1:]                         # 拆分 CLS 与网格部分
+        g_old = int(math.sqrt(grid_pe.shape[1]))                       # 旧网格边长
+        g_new = int(math.sqrt(n_new))                                  # 新网格边长
+        grid_pe = grid_pe.reshape(1, g_old, g_old, -1).permute(0, 3, 1, 2)  # 变为 [1, d, g, g]
+        grid_pe = nn.functional.interpolate(grid_pe, size=(g_new, g_new),
+                                            mode=&quot;bicubic&quot;, align_corners=False)  # 双三次插值
+        grid_pe = grid_pe.permute(0, 2, 3, 1).reshape(1, g_new * g_new, -1)   # 还原为序列
+        return torch.cat([cls_pe, grid_pe], dim=1)                    # 拼回 CLS
+
+    def forward(self, x):                      # 输入形状为 [B, 3, H, W]
+        x = self.patch_embed(x)                # 得到 [B, N, d]
+        b = x.size(0)                          # batch 大小
+        cls = self.cls_token.expand(b, -1, -1) # 广播 CLS 到 batch
+        x = torch.cat([cls, x], dim=1)         # 得到 [B, N+1, d]
+        if x.size(1) != self.pos_embed.size(1):                       # 分辨率变化时
+            x = x + self.interpolate_pos(x.size(1) - 1)               # 插值位置编码
+        else:                                                         # 常规分辨率
+            x = x + self.pos_embed                                    # 直接相加
+        for blk in self.blocks:                # 逐层前向
+            x = blk(x)                         # 残差加注意力加 MLP
+        x = self.norm(x)                       # 末端归一化
+        return self.head(x[:, 0])              # 只取 CLS 位置做分类
+
+
+if __name__ == &quot;__main__&quot;:                     # 自测入口
+    model = ViT(img_size=224, patch_size=16, num_classes=10)          # 构造小模型
+    dummy = torch.randn(2, 3, 224, 224)        # 构造假输入
+    print(model(dummy).shape)                  # 期望 [2, 10]
+    print(sum(p.numel() for p in model.parameters()) / 1e6, &quot;M&quot;)      # 打印参数量</code></pre></p>
+
+<h4>复杂度分析</h4>
+
+<p><strong>时间复杂度（单层，序列长度 $ N $，维度 $ d $，头数 $ h $）</strong></p>
+
+<ul>
+<li>QKV 投影：$ O(N d^2) $ 的三倍</li>
+<li>注意力打分 $ QK^\top $：$ O(N^2 d) $；softmax 归一化 $ O(N^2) $；加权求和 $ O(N^2 d) $</li>
+<li>输出投影：$ O(N d^2) $</li>
+<li>MLP：两层各 $ O(N d \cdot rd) $，合计 $ O(2rN d^2) $</li>
+</ul>
+
+<p>单层合计 $ O(N^2 d + N d^2) $，$ L $ 层总计</p>
+
+<div class="math-block">$$ T = O\big(L\,(N^2 d + r N d^2)\big) $$</div>
+
+<p>代入 ViT-B/16（$ N=197 $，$ d=768 $，$ L=12 $）：$ N^2 d \approx 2.98\times10^7 $，$ rNd^2 \approx 8.7\times10^8 $。<strong>注意此时 $ d^2 $ 项远大于 $ N^2 $ 项</strong>——在 224 分辨率下 ViT 的主要开销其实在 MLP，而非注意力；但当分辨率升到 1024（$ N=4097 $），$ N^2 d $ 反超，注意力成为瓶颈，这也是高分辨率必须换窗口注意力的原因。</p>
+
+<p><strong>空间复杂度</strong></p>
+
+<ul>
+<li>参数：patch embed 为 $ 3P^2d $，每层 $ 4d^2 $（QKV 与 O）加 $ 2rd^2 $（MLP）加 $ 4d $（LN），位置编码 $ (N+1)d $</li>
+<li>激活：每层需保存 $ O(N d) $，反向传播还需注意力矩阵 $ O(h N^2) $（或用 FlashAttention 避免物化）</li>
+<li>峰值显存约 $ O(L N d + N^2) $，高分辨率下 $ N^2 $ 项是主要压力，需梯度检查点（用时间换显存，重算激活）</li>
+</ul>
+
+<p><strong>参数量估算</strong></p>
+
+<div class="math-block">$$ \#\text{params} \approx \underbrace{3P^2d}_{\text{patch embed}} + L\underbrace{(4d^2 + 2rd^2)}_{\text{block}} + \underbrace{(N+1)d}_{\text{pos}} + \underbrace{dK}_{\text{head}} $$</div>
+
+<p>ViT-B/16：$ 3\cdot256\cdot768 \approx 0.59 $M，每层 $ 4\cdot768^2 + 2\cdot4\cdot768^2 \approx 7.08 $M 乘 12 约 85M，位置编码 0.15M，合计约 86M。</p>
+
+<h4>应用场景</h4>
+
+<ul>
+<li>图像分类：ImageNet、商品与工业质检分类、医学影像分级（需大规模预训练权重）</li>
+<li>目标检测与分割：ViTDet、DINO、Mask2Former 的骨干，需配合窗口注意力与金字塔</li>
+<li>多模态对齐：CLIP 的图像编码器即 ViT，图文检索、零样本分类</li>
+<li>视频理解：TimeSformer、ViViT 把帧 patch 拼成时空 token 序列</li>
+<li>文档与表格理解：LayoutLMv3、Donut 用 patch 序列处理扫描件</li>
+<li>遥感与病理：大幅面图像切 patch 后做全局建模，替代深层 CNN</li>
+<li>生成模型骨干：DiT（Diffusion Transformer）用 ViT 结构做扩散生成，是 Sora 类模型的基础</li>
+</ul>
+
+<h4>参考文档</h4>
+
+<ul>
+<li><a href="https://arxiv.org/abs/2010.11929" target="_blank" class="ref-link">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (arXiv 2010.11929)</a></li>
+<li><a href="https://pytorch.org/vision/main/models/vision_transformer.html" target="_blank" class="ref-link">torchvision VisionTransformer 文档</a></li>
+<li><a href="https://github.com/huggingface/pytorch-image-models" target="_blank" class="ref-link">timm: PyTorch Image Models（ViT 全系列实现）</a></li>
+<li><a href="https://huggingface.co/docs/transformers/model_doc/vit" target="_blank" class="ref-link">Hugging Face ViTModel 文档</a></li>
+<li><a href="https://arxiv.org/abs/2010.04159" target="_blank" class="ref-link">Deformable DETR：高分辨率下的高效注意力</a></li>
+<li><a href="https://developer.baidu.com/article/detail.html?id=5596012" target="_blank" class="ref-link">Vision Transformer 技术原理与代码实现全解析</a></li>
+<li><a href="https://blog.csdn.net/weixin_28235513/article/details/171748665" target="_blank" class="ref-link">从零跑通 ViT：主干网络拆解、训练调参与排错实战</a></li>
+</ul>
+
+<hr>
+
+<h3>STILL 层内混合注意力</h3>
+
+<p><strong>类别</strong>：大模型架构 / 高效注意力 | <strong>难度</strong>：困难</p>
+
+<blockquote>
+<p>说明：STILL（Intra-Layer Hybrid Attention，层内混合注意力）是 2026 年出现的新架构方向，公开论文与代码仍在快速演进。本文以公开技术介绍与同类混合注意力（Hybrid/Linear Attention）的工程实现为基础整理，参数命名沿用主流实现的约定，重点讲清“为什么这样设计”与“每个旋钮怎么调”。</p>
+</blockquote>
+
+<h4>算法简介</h4>
+
+<p>标准 Softmax 注意力让每个 token 与全部 token 两两交互，表达能力最强，但代价是 $ O(N^2) $ 的时间与 KV Cache 的线性膨胀——上下文到 128K 时，注意力几乎吃掉全部显存带宽。线性注意力（Linear Attention）用核函数 $ \phi(\cdot) $ 把 softmax 里的 $ \exp(q\cdot k) $ 解耦成 $ \phi(q)^\top\phi(k) $，通过“先累加 KV 再乘 Q”把复杂度降到 $ O(N) $，但牺牲了 softmax 的尖锐选择能力（“聚焦”变模糊），在需要精确检索的任务上明显掉点。</p>
+
+<p>已有的折中是<strong>层间混合</strong>：奇数层用滑窗注意力、偶数层用全局注意力（如 Mistral、Gemma 的 sliding window 交错）。这种做法的问题是——哪一层需要全局、哪一层只需局部，是由<strong>架构设计者预先固定</strong>的，与输入内容无关；一篇文章里可能只有两三个关键段落需要跨窗口检索，其余 token 完全没必要付全局代价。</p>
+
+<p><strong>STILL 的核心主张是：把混合搬到“层内”，并让混合比例由内容动态决定。</strong> 同一层并行跑两个分支：（1）局部 Softmax 分支，在窗口 $ w $ 内做精确注意力，保住“尖锐定位”；（2）全局线性分支，用核函数做 $ O(N) $ 的全局聚合，负责长程信息汇聚。两者由一个<strong>内容感知门控</strong>逐 token、逐头加权融合。更关键的是，它把位置信息从“静态编码”改成了<strong>动态偏置</strong>：偏置项 $ B_{ij} $ 由 $ q_i $、$ k_j $ 与当前层隐藏状态 $ h $ 联合生成，于是“有效窗口”随内容伸缩——遇到强相关的远距离 token，偏置自动抬高它的权重；遇到无关 token，偏置压低，等效于窗口收缩。</p>
+
+<p>工程上它的卖点是<strong>零侵入</strong>：不改动 Transformer 的接口与张量形状，只在注意力子层内部替换打分与聚合，可对已预训练模型做继续预训练改造，参数增量约 0.3%、FLOPs 增加约 12%，在长文档问答、代码补全、多模态推理上收益明显；但在字符级建模与超长序列（大于 256K）场景增益有限，因为此时线性分支的近似误差会累积。</p>
+
+<h4>原理示意图</h4>
+
+<p><div class="algo-image"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 900 500" font-family="sans-serif">
+  <rect width="900" height="500" fill="#1e293b" rx="12"/>
+  <text x="450" y="30" text-anchor="middle" fill="#818cf8" font-size="16" font-weight="600">STILL：层内双分支加内容感知门控融合</text>
+
+  <rect x="30" y="55" width="150" height="46" rx="6" fill="#1e3a8a" stroke="#60a5fa"/>
+  <text x="105" y="76" text-anchor="middle" fill="#e2e8f0" font-size="12">输入 X [N, d]</text>
+  <text x="105" y="93" text-anchor="middle" fill="#94a3b8" font-size="10">加层内隐藏状态 h</text>
+
+  <line x1="182" y1="78" x2="222" y2="78" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="226" y="55" width="110" height="46" rx="6" fill="#334155" stroke="#818cf8"/>
+  <text x="281" y="76" text-anchor="middle" fill="#e2e8f0" font-size="11">线性投影</text>
+  <text x="281" y="93" text-anchor="middle" fill="#94a3b8" font-size="10">Q K V</text>
+
+  <line x1="338" y1="60" x2="380" y2="60" stroke="#6366f1" stroke-width="2"/>
+  <line x1="380" y1="60" x2="380" y2="170" stroke="#6366f1" stroke-width="2"/>
+  <line x1="380" y1="170" x2="422" y2="170" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="380" y1="90" x2="422" y2="90" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="426" y="55" width="200" height="70" rx="8" fill="#7c2d12" stroke="#f97316"/>
+  <text x="526" y="76" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">局部 Softmax 分支</text>
+  <text x="526" y="95" text-anchor="middle" fill="#94a3b8" font-size="10">窗口 w 内精确注意力</text>
+  <text x="526" y="113" text-anchor="middle" fill="#f97316" font-size="10">O(N·w·d) 尖锐定位</text>
+
+  <rect x="426" y="145" width="200" height="70" rx="8" fill="#14532d" stroke="#22c55e"/>
+  <text x="526" y="166" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">全局线性分支</text>
+  <text x="526" y="185" text-anchor="middle" fill="#94a3b8" font-size="10">φ(Q)(φ(K)ᵀV) 无 softmax</text>
+  <text x="526" y="203" text-anchor="middle" fill="#22c55e" font-size="10">O(N·d²) 长程聚合</text>
+
+  <rect x="640" y="55" width="150" height="70" rx="8" fill="#3b2f5e" stroke="#a78bfa"/>
+  <text x="715" y="76" text-anchor="middle" fill="#e2e8f0" font-size="11">动态位置偏置 B</text>
+  <text x="715" y="94" text-anchor="middle" fill="#94a3b8" font-size="10">B_ij 由 q k h 生成</text>
+  <text x="715" y="112" text-anchor="middle" fill="#a78bfa" font-size="10">低秩分解，参数 0.3%</text>
+
+  <line x1="628" y1="90" x2="636" y2="90" stroke="#a78bfa" stroke-width="2" marker-end="url(#ar2)"/>
+  <path d="M640 110 L620 110 L620 120 L628 120" fill="none" stroke="#a78bfa" stroke-width="1.6"/>
+
+  <line x1="628" y1="180" x2="700" y2="180" stroke="#6366f1" stroke-width="2"/>
+  <line x1="700" y1="180" x2="700" y2="200" stroke="#6366f1" stroke-width="2"/>
+  <line x1="526" y1="217" x2="526" y2="240" stroke="#6366f1" stroke-width="2"/>
+  <line x1="526" y1="240" x2="700" y2="240" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="640" y="215" width="150" height="55" rx="8" fill="#1e293b" stroke="#f472b6"/>
+  <text x="715" y="236" text-anchor="middle" fill="#e2e8f0" font-size="11">内容感知门控 g</text>
+  <text x="715" y="255" text-anchor="middle" fill="#94a3b8" font-size="10">sigmoid 逐头输出</text>
+
+  <circle cx="715" cy="300" r="16" fill="#14532d" stroke="#22c55e"/>
+  <text x="715" y="306" text-anchor="middle" fill="#e2e8f0" font-size="14">⊕</text>
+  <line x1="715" y1="270" x2="715" y2="282" stroke="#22c55e" stroke-width="2" marker-end="url(#ar)"/>
+
+  <text x="455" y="305" fill="#94a3b8" font-size="10">O = g·A_local + (1-g)·A_global</text>
+
+  <line x1="715" y1="318" x2="715" y2="345" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="620" y="350" width="190" height="42" rx="6" fill="#1e3a8a" stroke="#60a5fa"/>
+  <text x="715" y="368" text-anchor="middle" fill="#e2e8f0" font-size="11">输出投影 W_O</text>
+  <text x="715" y="384" text-anchor="middle" fill="#94a3b8" font-size="10">残差加 FFN，形状不变</text>
+
+  <text x="40" y="440" fill="#818cf8" font-size="13" font-weight="600">与层间混合的关键区别</text>
+  <rect x="40" y="452" width="380" height="36" rx="5" fill="#334155" stroke="#6366f1"/>
+  <text x="50" y="475" fill="#e2e8f0" font-size="11">层间混合：第 i 层全局、第 j 层局部，比例固定</text>
+  <rect x="440" y="452" width="420" height="36" rx="5" fill="#334155" stroke="#22c55e"/>
+  <text x="450" y="475" fill="#e2e8f0" font-size="11">STILL：每层内同时拥有两者，比例由 token 内容决定</text>
+
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="6" refX="4" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#6366f1"/>
+    </marker>
+    <marker id="ar2" markerWidth="8" markerHeight="6" refX="4" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+</svg></div></p>
+
+<h4>数学公式</h4>
+
+<p><strong>（1）带动态偏置的局部 Softmax 分支</strong></p>
+
+<div class="math-block">$$ A^{\text{loc}}_{ij}=\frac{\exp\!\left(\dfrac{q_i^{\top}k_j}{\sqrt{d_h}}+B_{ij}+M_{ij}\right)}{\sum_{j'\in \mathcal{W}(i)}\exp\!\left(\dfrac{q_i^{\top}k_{j'}}{\sqrt{d_h}}+B_{ij'}+M_{ij'}\right)},\qquad j\in\mathcal{W}(i) $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ q_i,k_j \in \mathbb{R}^{d_h} $：第 $ i $、$ j $ 个 token 在某个头上的 query 与 key</li>
+<li>$ \mathcal{W}(i) $：以 $ i $ 为中心的局部窗口，大小为 $ w $（含自身）</li>
+<li>$ B_{ij} $：内容感知动态偏置，替代传统的位置编码加和</li>
+<li>$ M_{ij} $：因果掩码，$ j>i $ 时为负无穷，否则为 0</li>
+<li>$ A^{\text{loc}}_{ij} $：局部注意力权重，行和为 1</li>
+</ul>
+
+<p><strong>（2）动态偏置的低秩生成</strong></p>
+
+<div class="math-block">$$ B_{ij}=u^{\top}\tanh\!\big(W_q q_i + W_k k_j + W_h h + b\big),\qquad W_q,W_k\in\mathbb{R}^{r\times d_h},\; u\in\mathbb{R}^{r},\; r\ll d $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ h $：该层输入的池化隐藏状态（如均值池化），携带整层上下文</li>
+<li>$ W_q,W_k,W_h $：把 $ q $、$ k $ 与层状态投影到低秩空间 $ r $ 的矩阵</li>
+<li>$ r $：偏置秩（<code class="inline-code">bias_rank</code>），控制参数量与表达力；取 16 到 32 时新增参数占比低于 0.3%</li>
+<li>$ u $：把低秩表示压成标量的向量</li>
+<li>$ B_{ij} $：最终标量偏置，可正可负，直接加到注意力 logits 上</li>
+<li>$ \tanh $：把偏置限制在 -1 到 1 量级，避免压垮指数函数的数值范围</li>
+</ul>
+
+<p><strong>（3）全局线性分支</strong></p>
+
+<div class="math-block">$$ \phi(x)=\text{ELU}(x)+1,\qquad S=\sum_{j=1}^{N}\phi(k_j)v_j^{\top},\qquad o_i^{\text{glo}}=\frac{\phi(q_i)^{\top}S}{\phi(q_i)^{\top}\sum_{j=1}^{N}\phi(k_j)} $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ \phi $：特征映射（核函数），ELU 加 1 保证非负，避免分母为 0 或负</li>
+<li>$ S \in \mathbb{R}^{d_h\times d_v} $：全局 KV 累积矩阵，只需算一次并可随流式解码增量更新</li>
+<li>$ v_j $：第 $ j $ 个 token 的 value</li>
+<li>$ o_i^{\text{glo}} $：线性注意力的输出，分母做归一化以稳定尺度（等价于对 $ \phi(k) $ 做加权平均）</li>
+<li>复杂度：$ S $ 的构建与 $ o_i $ 的计算各 $ O(N d_h d_v) $，总计 $ O(N d^2) $，与 $ N $ 线性</li>
+</ul>
+
+<p><strong>（4）内容感知门控融合</strong></p>
+
+<div class="math-block">$$ g_i=\sigma\!\big(W_g[h_i;\ \|q_i\|;\ \text{std}(q)]\big),\qquad o_i=g_i\odot o_i^{\text{loc}}+(1-g_i)\odot o_i^{\text{glo}} $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ g_i \in (0,1)^{d_h} $：逐维门控（也可做成逐头标量以省参数）</li>
+<li>$ \sigma $：sigmoid，保证权重在 0 到 1 之间且两分支互补</li>
+<li>$ W_g $：门控投影矩阵，输入为 token 表示与若干统计量的拼接</li>
+<li>$ \odot $：逐元素乘；$ \|q_i\| $ 与 $ \text{std}(q) $ 提供“当前 token 是否异常、是否处于高熵位置”的信号</li>
+<li>门控初始化偏置常设为 -2，使训练初期以局部分支为主（更接近预训练模型行为，避免破坏）</li>
+</ul>
+
+<p><strong>（5）总复杂度对比</strong></p>
+
+<div class="math-block">$$ T_{\text{STILL}}=O\big(N(w\,d_h+d_h d_v+d)\big)\ \ll\ T_{\text{softmax}}=O(N^2 d_h) $$</div>
+
+<div class="math-block">$$ T_{\text{STILL}}\approx O(N d^2)\quad(\text{当 } w \ll N),\qquad \text{KV Cache}:\ O(N d)\ \text{（线性分支为常数状态）} $$</div>
+
+<p><strong>变量解释</strong>：</p>
+<ul>
+<li>$ w $：窗口大小，工程上固定，因此 $ w d_h $ 项与 $ N $ 线性</li>
+<li>线性分支状态 $ S $ 大小恒为 $ d_h\times d_v $，不随 $ N $ 增长，这是长上下文省显存的根本</li>
+<li>二者取小：当 $ N < w $ 时局部窗口已覆盖全长，退化为标准 softmax，此时 STILL 无收益</li>
+</ul>
+
+<h4>核心要点</h4>
+
+<ul>
+<li>混合发生在“层内”而非“层间”，因此每层的混合比例可随 token 内容变化，而不是全局固定</li>
+<li>位置信息从静态编码改为 $ q,k,h $ 联合生成的动态偏置，等效于“内容驱动的可变窗口”</li>
+<li>局部分支保精度（尖锐定位），全局分支保长度（线性复杂度），门控负责在两者间连续插值</li>
+<li>门控初始偏向局部分支，是“零侵入改造预训练模型”能不掉点的关键技巧</li>
+<li>低秩分解把偏置参数量压到 0.3%，否则 $ N\times N $ 的动态偏置会直接吃掉收益</li>
+<li>线性分支的核函数必须非负（ELU 加 1 或 ReLU），否则归一化分母可能为负导致数值失稳</li>
+<li>收益集中在长文档问答、代码补全、多模态推理；字符级建模与超过 256K 的超长序列收益有限</li>
+<li>与 RoPE 共存时要小心：动态偏置与旋转位置编码都在改 logits，需降权或只在一部分头上启用</li>
+</ul>
+
+<h4>技术细节与参数详解</h4>
+
+<p>以下参数按“可直接落地实现”的口径给出，命名与主流混合注意力实现保持一致。</p>
+
+<h5>参数 1：<code class="inline-code">window_size</code>（$ w $）</h5>
+
+<ul>
+<li><strong>含义</strong>：局部 Softmax 分支的窗口半径或宽度，决定精确注意力的覆盖范围</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：512（层内混合常见取值）；代码补全场景常用 1024</li>
+<li><strong>取值范围</strong>：64 到 4096，通常取 2 的幂以便 kernel 对齐</li>
+<li><strong>对结果的影响</strong>：$ w $ 越大精度越高但成本线性上升；$ w $ 过小（低于 128）会让局部分支退化成“只看邻近词”，丢失短语级结构；$ w $ 大于等于 $ N $ 时退化为标准注意力，失去加速意义</li>
+<li><strong>推荐设置</strong>：长文档 512 到 1024；代码 1024（依赖跨度大）；对话 256 到 512；显存紧张时 128 起步再逐步加</li>
+</ul>
+
+<h5>参数 2：<code class="inline-code">local_head_ratio</code>（局部头占比）</h5>
+
+<ul>
+<li><strong>含义</strong>：多头中分配给局部 Softmax 分支的头数比例（其余头走全局线性分支）</li>
+<li><strong>类型</strong>：float</li>
+<li><strong>默认值</strong>：0.5</li>
+<li><strong>取值范围</strong>：0.25 到 0.75</li>
+<li><strong>对结果的影响</strong>：比例高则精确检索强、长程弱；比例低则反之。低于 0.25 时检索类任务（needle-in-a-haystack）明显掉点</li>
+<li><strong>推荐设置</strong>：通用 0.5；检索与 QA 提到 0.625；纯生成或长文摘要可降到 0.375</li>
+</ul>
+
+<h5>参数 3：<code class="inline-code">kernel_fn</code>（核函数 $ \phi $）</h5>
+
+<ul>
+<li><strong>含义</strong>：线性分支的特征映射函数</li>
+<li><strong>类型</strong>：枚举，<code class="inline-code">elu_plus_1</code> / <code class="inline-code">relu</code> / <code class="inline-code">softplus</code> / <code class="inline-code">random_feature</code></li>
+<li><strong>默认值</strong>：<code class="inline-code">elu_plus_1</code></li>
+<li><strong>取值范围</strong>：四种（前三种为非负映射）</li>
+<li><strong>对结果的影响</strong>：ELU 加 1 最平滑、方差最小，是默认首选；ReLU 更稀疏更快但零区梯度死；softplus 近似 ELU 但更贵；随机特征（Performer 式）表达力强但方差大、需更多样本</li>
+<li><strong>推荐设置</strong>：默认 <code class="inline-code">elu_plus_1</code>；追求吞吐用 <code class="inline-code">relu</code> 并配 1e-6 防除零；不要用无界的指数类映射</li>
+</ul>
+
+<h5>参数 4：<code class="inline-code">bias_rank</code>（$ r $，动态偏置秩）</h5>
+
+<ul>
+<li><strong>含义</strong>：动态位置偏置低秩分解的中间维度</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：16</li>
+<li><strong>取值范围</strong>：4 到 64</li>
+<li><strong>对结果的影响</strong>：$ r $ 决定偏置表达力与参数量（约 $ 2rd_h $ 加 $ rd $）；$ r=16 $ 时新增参数约 0.3%，$ r=64 $ 时约 1.2% 且收益递减；$ r $ 过小（低于 8）偏置退化为近似标量，无法区分不同 $ j $</li>
+<li><strong>推荐设置</strong>：d=4096 时用 16 到 32；小模型（d=768）用 8 到 16；先从 16 起，若长程指标不动再加到 32</li>
+</ul>
+
+<h5>参数 5：<code class="inline-code">bias_scale</code>（$ \lambda $）</h5>
+
+<ul>
+<li><strong>含义</strong>：动态偏置加到 logits 前的缩放系数</li>
+<li><strong>类型</strong>：float</li>
+<li><strong>默认值</strong>：1.0</li>
+<li><strong>取值范围</strong>：0.1 到 4.0</li>
+<li><strong>对结果的影响</strong>：过大（大于 2）会压过 $ q^\top k $ 本体，注意力被偏置主导，训练不稳；过小（小于 0.3）等于没加，白付参数成本</li>
+<li><strong>推荐设置</strong>：从 0.5 起，观察注意力熵；若熵过低（过度集中）降到 0.3，若门控一直偏局部则升到 1.5</li>
+</ul>
+
+<h5>参数 6：<code class="inline-code">gate_type</code> 与 <code class="inline-code">gate_init_bias</code></h5>
+
+<ul>
+<li><strong>含义</strong>：门控粒度与初始偏置</li>
+<li><strong>类型</strong>：枚举 <code class="inline-code">per_head</code> / <code class="inline-code">per_token</code> / <code class="inline-code">per_dim</code>；float</li>
+<li><strong>默认值</strong>：<code class="inline-code">per_head</code>，<code class="inline-code">gate_init_bias=-2.0</code></li>
+<li><strong>取值范围</strong>：三种粒度；-4.0 到 0.0</li>
+<li><strong>对结果的影响</strong>：<code class="inline-code">per_dim</code> 最灵活但参数为 $ d $ 倍；<code class="inline-code">per_head</code> 最省且稳定。初始偏置为负使 sigmoid(-2) 约 0.12，即初期 88% 走局部分支，保住预训练行为；偏置为 0 则初期一半一半，容易在改造初期掉点</li>
+<li><strong>推荐设置</strong>：改造预训练模型用 <code class="inline-code">per_head</code> 加 -2.0；从头训练可用 <code class="inline-code">per_token</code> 加 -1.0；<code class="inline-code">per_dim</code> 仅在大模型且数据充足时使用</li>
+</ul>
+
+<h5>参数 7：<code class="inline-code">chunk_size</code>（线性分支分块）</h5>
+
+<ul>
+<li><strong>含义</strong>：线性注意力累加 $ S $ 时的分块大小，用于 IO 与并行</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：64（或 128）</li>
+<li><strong>取值范围</strong>：16 到 512</li>
+<li><strong>对结果的影响</strong>：块太小则 kernel 启动开销占比高；块太大则寄存器与共享内存溢出、occupancy 下降。对精度无影响（只是重排计算顺序），但会影响数值累加误差</li>
+<li><strong>推荐设置</strong>：训练 64，推理 128；配合 FlashAttention 风格的 online 归一化</li>
+</ul>
+
+<h5>参数 8：<code class="inline-code">causal</code> 与窗口对齐</h5>
+
+<ul>
+<li><strong>含义</strong>：是否因果（自回归）掩码，以及窗口是否只向左看</li>
+<li><strong>类型</strong>：bool</li>
+<li><strong>默认值</strong>：True（解码器）</li>
+<li><strong>取值范围</strong>：True / False</li>
+<li><strong>对结果的影响</strong>：因果场景下窗口必须左偏（只看过去 $ w $ 个），否则训练时信息泄漏、推理时分布不一致；编码器场景可双向对称</li>
+<li><strong>推荐设置</strong>：LLM 一律 <code class="inline-code">causal=True</code> 且窗口左偏；ViT 与 BERT 类用 <code class="inline-code">causal=False</code></li>
+</ul>
+
+<h5>参数 9：<code class="inline-code">dropout</code> 与 <code class="inline-code">attention_dropout</code></h5>
+
+<ul>
+<li><strong>含义</strong>：融合后输出与注意力权重上的 dropout</li>
+<li><strong>类型</strong>：float</li>
+<li><strong>默认值</strong>：0.0（预训练改造时）</li>
+<li><strong>取值范围</strong>：0.0 到 0.2</li>
+<li><strong>对结果的影响</strong>：改造阶段开 dropout 会破坏已学到的注意力模式，导致 loss 尖峰；从头训练可用 0.1</li>
+<li><strong>推荐设置</strong>：继续预训练阶段 0.0；下游微调 0.05；不要对门控做 dropout（会让两分支权重和不为 1）</li>
+</ul>
+
+<h5>参数 10：<code class="inline-code">rope_scaling</code> 与偏置的共存策略</h5>
+
+<ul>
+<li><strong>含义</strong>：已有 RoPE 位置编码时，动态偏置如何与之共存</li>
+<li><strong>类型</strong>：枚举，<code class="inline-code">add</code> / <code class="inline-code">replace_on_subset</code> / <code class="inline-code">disable_on_local</code></li>
+<li><strong>默认值</strong>：<code class="inline-code">replace_on_subset</code></li>
+<li><strong>取值范围</strong>：三种</li>
+<li><strong>对结果的影响</strong>：<code class="inline-code">add</code> 会在同一 logits 上叠加两种位置信号，容易过强导致注意力坍缩；<code class="inline-code">replace_on_subset</code> 只在部分头用动态偏置、其余保留 RoPE，最稳</li>
+<li><strong>推荐设置</strong>：改造 RoPE 模型时，前三分之一头保留 RoPE，其余换动态偏置；无 RoPE（如 ALiBi）模型可全量替换</li>
+</ul>
+
+<h5>参数 11：<code class="inline-code">norm_type</code> 与残差位置</h5>
+
+<ul>
+<li><strong>含义</strong>：子层归一化类型与 Pre/Post 位置</li>
+<li><strong>类型</strong>：枚举 <code class="inline-code">rmsnorm</code> / <code class="inline-code">layernorm</code>；<code class="inline-code">pre</code> / <code class="inline-code">post</code></li>
+<li><strong>默认值</strong>：<code class="inline-code">rmsnorm</code> 加 <code class="inline-code">pre</code></li>
+<li><strong>取值范围</strong>：各二选一</li>
+<li><strong>对结果的影响</strong>：改归一化类型会使预训练权重不兼容；Post-LN 在改造初期梯度更易爆。保持与原模型一致是“零侵入”的前提</li>
+<li><strong>推荐设置</strong>：完全沿用原模型的 norm 与残差结构，只替换注意力内部计算</li>
+</ul>
+
+<h5>参数 12：改造训练策略（<code class="inline-code">lr</code>、<code class="inline-code">warmup</code>、冻结层数）</h5>
+
+<ul>
+<li><strong>含义</strong>：对预训练模型做继续预训练时的超参</li>
+<li><strong>类型</strong>：float / int</li>
+<li><strong>默认值</strong>：<code class="inline-code">lr=1e-5</code>，<code class="inline-code">warmup=200</code> 步，冻结前 2 层</li>
+<li><strong>取值范围</strong>：<code class="inline-code">lr</code> 1e-6 到 5e-5；<code class="inline-code">warmup</code> 100 到 2000；冻结 0 到 8 层</li>
+<li><strong>对结果的影响</strong>：新增参数（偏置、门控）是随机初始化的，若用全局大 lr 会把主干带崩；分层 lr（新参数 10 倍）更稳</li>
+<li><strong>推荐设置</strong>：新参数 lr=1e-4，主干 lr=1e-5，warmup 200 步，冻结 embedding 与首层；观察门控均值是否从 0.12 缓慢上升</li>
+</ul>
+
+<h4>代码示例</h4>
+
+<p><pre class="code-block"><code class="language-python">import torch                                  # 导入 PyTorch
+import torch.nn as nn                         # 导入网络模块
+import torch.nn.functional as F               # 导入函数式接口
+
+
+def elu_feature_map(x):                       # 线性注意力的核函数，ELU 加 1
+    return F.elu(x) + 1.0                     # ELU 下界为 -1，加 1 后恒正
+
+
+class DynamicBias(nn.Module):                 # 内容感知动态位置偏置 B_ij
+    def __init__(self, dim, rank=16, state_dim=None):  # dim 为单头维度 d_h，state_dim 为层状态维度
+        super().__init__()                    # 初始化父类
+        self.wq = nn.Linear(dim, rank, bias=False)   # 把 q 投影到低秩空间
+        self.wk = nn.Linear(dim, rank, bias=False)   # 把 k 投影到低秩空间
+        self.wh = nn.Linear(state_dim or dim, rank, bias=False)   # 把层状态 h 投影到低秩空间
+        self.u = nn.Linear(rank, 1, bias=False)      # 低秩表示压成标量偏置
+
+    def forward(self, q, k, h):               # q k 形状 [B,H,N,dh]，h 形状 [B,dh]
+        gq = self.wq(q)                       # 得到 [B,H,N,r]
+        gk = self.wk(k)                       # 得到 [B,H,N,r]
+        gh = self.wh(h).view(h.size(0), 1, 1, 1, -1)  # 得到 [B,1,1,1,r]，广播到所有头与位置对
+        b = torch.tanh(gq.unsqueeze(3) + gk.unsqueeze(2) + gh)   # 外积式组合得到 [B,H,N,N,r]
+        return self.u(b).squeeze(-1)          # 压成标量得到 [B,H,N,N]
+
+
+class LocalSoftmaxBranch(nn.Module):           # 局部窗口内精确注意力
+    def __init__(self, heads, dh, window=512, rank=16, causal=True, state_dim=None):
+        super().__init__()                    # 初始化父类
+        self.heads, self.dh = heads, dh       # 保存头数与单头维度
+        self.window = window                  # 窗口宽度 w
+        self.causal = causal                  # 是否因果
+        self.bias = DynamicBias(dh, rank, state_dim)   # 动态偏置模块，state_dim 对应层状态 h
+        self.scale = dh ** -0.5               # 缩放因子，d_h 的负二分之一次方
+
+    def forward(self, q, k, v, h):            # 输入均为 [B,H,N,dh]
+        B, H, N, D = q.shape                  # 取出形状
+        idx = torch.arange(N, device=q.device)                        # 位置下标
+        dist = (idx[:, None] - idx[None, :]).abs()                    # 两两距离矩阵 [N,N]
+        mask = dist &lt;= self.window                                    # 窗口内为 True
+        if self.causal:                                               # 因果场景
+            mask = mask &amp; (idx[:, None] &gt;= idx[None, :])              # 只允许看过去（含自身）
+        logits = torch.matmul(q, k.transpose(-1, -2)) * self.scale    # 得到 [B,H,N,N]
+        logits = logits + self.bias(q, k, h)                          # 叠加动态偏置
+        logits = logits.masked_fill(~mask, float(&quot;-inf&quot;))             # 窗口外置为负无穷
+        return torch.matmul(torch.softmax(logits, dim=-1), v)         # 加权求和得到 [B,H,N,dh]
+
+
+class GlobalLinearBranch(nn.Module):           # 全局线性注意力分支
+    def __init__(self, chunk=64):             # chunk 为分块累加大小
+        super().__init__()                    # 初始化父类
+        self.chunk = chunk                    # 保存分块大小
+        self.eps = 1e-6                       # 防止分母为零
+
+    def forward(self, q, k, v):               # 输入均为 [B,H,N,dh]
+        q, k = elu_feature_map(q), elu_feature_map(k)                 # 施加核函数
+        out = torch.zeros_like(v)                                     # 输出缓冲
+        S = torch.zeros(q.size(0), q.size(1), q.size(-1), v.size(-1),  # 全局 KV 状态
+                        device=q.device, dtype=q.dtype)               # 形状 [B,H,dh,dv]
+        z = torch.zeros(q.size(0), q.size(1), q.size(-1),             # 归一化分母的累积
+                        device=q.device, dtype=q.dtype)               # 形状 [B,H,dh]
+        for s in range(0, q.size(2), self.chunk):                     # 按块流式处理
+            qc, kc, vc = q[:, :, s:s+self.chunk], k[:, :, s:s+self.chunk], v[:, :, s:s+self.chunk]  # 取当前块
+            S = S + torch.einsum(&quot;bhnd,bhne-&gt;bhde&quot;, kc, vc)           # 累积 φ(k)ᵀv
+            z = z + kc.sum(dim=2)                                     # 累积 φ(k) 的和
+            num = torch.einsum(&quot;bhnd,bhde-&gt;bhne&quot;, qc, S)              # 计算 φ(q) 乘 S
+            den = torch.einsum(&quot;bhnd,bhd-&gt;bhn&quot;, qc, z).unsqueeze(-1)  # 计算 φ(q) 乘 Σφ(k)
+            out[:, :, s:s+self.chunk] = num / (den + self.eps)        # 归一化输出
+        return out                                                    # 返回 [B,H,N,dv]
+
+
+class STILLAttention(nn.Module):              # 层内混合注意力总模块
+    def __init__(self, dim, heads=8, window=512, rank=16,
+                 local_ratio=0.5, gate_init=-2.0, causal=True, dropout=0.0):
+        super().__init__()                    # 初始化父类
+        assert dim % heads == 0, &quot;dim 必须能被 heads 整除&quot;   # 合法性校验
+        self.heads, self.dh = heads, dim // heads             # 每头维度 d_h
+        self.n_local = int(heads * local_ratio)               # 局部头数量
+        self.qkv = nn.Linear(dim, dim * 3, bias=False)        # QKV 联合投影
+        self.proj = nn.Linear(dim, dim)                       # 输出投影 W_O
+        self.local = LocalSoftmaxBranch(self.n_local, self.dh, window, rank, causal, dim)   # 局部分支
+        self.glob = GlobalLinearBranch()                      # 全局分支
+        self.gate = nn.Linear(dim, heads)                     # 门控：每个头一个标量
+        nn.init.constant_(self.gate.bias, gate_init)          # 初始偏置，令初期偏向局部
+        self.drop = nn.Dropout(dropout)                       # 输出 dropout
+
+    def forward(self, x):                     # 输入形状 [B,N,d]
+        B, N, D = x.shape                     # 取出形状
+        q, k, v = self.qkv(x).chunk(3, dim=-1)                        # 拆成 Q K V
+        q = q.view(B, N, self.heads, self.dh).transpose(1, 2)         # 得到 [B,H,N,dh]
+        k = k.view(B, N, self.heads, self.dh).transpose(1, 2)         # 同上
+        v = v.view(B, N, self.heads, self.dh).transpose(1, 2)         # 同上
+        h = x.mean(dim=1)                                             # 层状态：序列均值池化
+
+        nl = self.n_local                                            # 局部头数
+        o_loc = self.local(q[:, :nl], k[:, :nl], v[:, :nl], h)        # 局部分支输出
+        o_glo = self.glob(q[:, nl:], k[:, nl:], v[:, nl:])            # 全局分支输出
+        o = torch.cat([o_loc, o_glo], dim=1)                          # 拼回全部头 [B,H,N,dh]
+
+        g = torch.sigmoid(self.gate(x))                               # 得到 [B,N,H] 逐头门控
+        g = g.transpose(1, 2).unsqueeze(-1)                           # 得到 [B,H,N,1]
+        w = torch.cat([g[:, :nl], 1 - g[:, nl:]], dim=1)              # 两分支权重互补
+        o = o * w                                                     # 融合
+        o = o.transpose(1, 2).reshape(B, N, D)                        # 还原 [B,N,d]
+        return self.drop(self.proj(o))                                # 输出投影加 dropout
+
+
+if __name__ == &quot;__main__&quot;:                    # 自测入口
+    attn = STILLAttention(dim=512, heads=8, window=128, causal=True)   # 构造模块
+    x = torch.randn(2, 256, 512)              # 假输入 [B,N,d]
+    print(attn(x).shape)                      # 期望 [2, 256, 512]
+    print(sum(p.numel() for p in attn.parameters()) / 1e6, &quot;M&quot;)        # 打印参数量</code></pre></p>
+
+<h4>复杂度分析</h4>
+
+<p><strong>时间复杂度</strong></p>
+
+<ul>
+<li>局部分支：每个位置只在窗口 $ w $ 内计算 $ w $ 次点积，每次 $ d_h $，总计</li>
+</ul>
+<div class="math-block">$$ T_{\text{loc}}=O(N\cdot w\cdot d_h) $$</div>
+<ul>
+<li>动态偏置：$ B_{ij} $ 的低秩生成是“$ q $ 投影加外积加压标量”，若只对窗口内计算则 $ O(N w r) $；若全对计算则 $ O(N^2 r) $——实现上必须只在窗口内算，否则复杂度优势全无</li>
+<li>全局分支：$ \phi(k)^\top v $ 为 $ O(N d_h d_v) $，$ \phi(q)\cdot S $ 为 $ O(N d_h d_v) $，归一化 $ O(N d_h) $，合计</li>
+</ul>
+<div class="math-block">$$ T_{\text{glo}}=O(N d_h d_v) $$</div>
+<ul>
+<li>门控与投影：$ O(N d^2) $（投影本身），与序列长度线性</li>
+<li>总计（$ d_h=d_v=d/H $，全部头相加约等于 $ d $）：</li>
+</ul>
+<div class="math-block">$$ T_{\text{STILL}}=O\big(N w d_h + N d_h d_v + N d^2\big)=O\big(N(w d + d^2)\big) $$</div>
+<p>对比标准 softmax 的 $ O(N^2 d) $：当 $ N $ 远大于 $ w $ 且 $ N $ 远大于 $ d $ 时优势显著；当 $ N $ 小于等于 $ w $ 时退化为 $ O(N d^2) $，此时收益主要来自 kernel 效率而非渐进复杂度</p>
+
+<p><strong>空间复杂度</strong></p>
+
+<ul>
+<li>局部分支注意力矩阵：$ O(N w) $（只保留窗口），而非 $ O(N^2) $</li>
+<li>全局分支状态 $ S $：$ O(d_h d_v) $，与 $ N $ 无关——这是长上下文 KV Cache 的根本节省</li>
+<li>总激活：$ O(N d + N w) $；KV Cache 从 $ O(N d) $ 降到 $ O(d^2) $（线性分支常数状态）加 $ O(w d) $（局部窗口滚动缓存）</li>
+<li>显存对比（N=128K，d=4096，bf16）：softmax 的 KV Cache 约 128K 乘 4096 乘 2 字节再乘 2（K 与 V）约 2.1 GB 每层；STILL 的全局状态约 4096 乘 4096 乘 2 字节约 33 MB，加窗口缓存约 4 MB，降低约 50 倍</li>
+</ul>
+
+<p><strong>收益边界</strong></p>
+
+<div class="math-block">$$ \text{加速比}\ \approx\ \frac{N^2 d}{N(w d + d^2)}=\frac{N}{w+d} $$</div>
+<p>当 $ N=128\text{K} $、$ w=512 $、$ d=4096 $ 时理论加速比约 27 倍；实际受 kernel 效率、门控开销、内存带宽限制，公开数据约为 3 到 6 倍吞吐提升，FLOPs 增加约 12%。</p>
+
+<h4>应用场景</h4>
+
+<ul>
+<li>长文档问答与摘要：10 万 token 级合同的条款检索、跨章节指代消解，局部窗口保精度、全局分支保跨度</li>
+<li>代码补全与仓库级理解：函数定义与调用点距离远，动态偏置能把“同名符号”拉近，窗口 1024 更合适</li>
+<li>多模态长上下文：图文交错序列中，图像 token 与远处文本描述的关联需要全局分支</li>
+<li>端侧与边缘推理：KV Cache 从线性降为常数状态，显著降低显存与带宽压力</li>
+<li>已有模型低成本升级：零侵入替换注意力子层加少量继续预训练，适合不想重训的团队</li>
+<li>流式与增量解码：线性分支状态可增量更新，天然适配逐 token 生成与长会话</li>
+<li>不适用场景：字符级建模（局部相关性已足够，动态偏置收益被噪声淹没）、超过 256K 的超长序列（线性近似误差累积明显）</li>
+</ul>
+
+<h4>参考文档</h4>
+
+<ul>
+<li><a href="https://blog.csdn.net/weixin_29045585/article/details/171827435" target="_blank" class="ref-link">内容感知的层内混合注意力：重构 Attention 的位置建模范式（STILL 架构介绍）</a></li>
+<li><a href="https://arxiv.org/abs/2006.16236" target="_blank" class="ref-link">Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention (arXiv 2006.16236)</a></li>
+<li><a href="https://arxiv.org/abs/2205.14135" target="_blank" class="ref-link">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (arXiv 2205.14135)</a></li>
+<li><a href="https://arxiv.org/abs/1812.01243" target="_blank" class="ref-link">Efficient Attention: Attention with Linear Complexities (arXiv 1812.01243)</a></li>
+<li><a href="https://aistudio.baidu.com/projectdetail/7269318" target="_blank" class="ref-link">Agent Attention: On the Integration of Softmax and Linear Attention (ECCV 2024)</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/2109729704890705803" target="_blank" class="ref-link">从大模型到 AI 芯片：从 Transformer 到 Hybrid Attention</a></li>
+<li><a href="https://blog.csdn.net/weixin_29041767/article/details/171914318" target="_blank" class="ref-link">注意力机制演进：从 Softmax 到 Switching Linear Attention 的工程突围</a></li>
+</ul>
+
+<blockquote>
+<p>AI生成</p>
+</blockquote>
+
+  </div>
+  <div class="footer">
+    <p>由 TeleAgent · 每日算法推送 技能自动生成 | 2026-12-07 09:35</p>
+  </div>
+</div>
+</body>
+</html>
