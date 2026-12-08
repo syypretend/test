@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日算法讲解 · 2026年12月08日</title>
+<!-- MathJax for LaTeX math formula rendering -->
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\(', '\)']],
+      displayMath: [['$$', '$$'], ['\[', '\]']],
+      processEscapes: true
+    },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+<style>
+:root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --bg: #0f172a;
+  --card-bg: #1e293b;
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --accent: #818cf8;
+  --border: #334155;
+  --code-bg: #0d1117;
+  --code-text: #e6edf3;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.container { max-width: 1400px; margin: 0 auto; padding: 24px 32px; }
+.header {
+  text-align: center;
+  padding: 40px 0 30px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+.header h1 {
+  font-size: 28px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.header h1 .date { color: var(--accent); }
+.header .subtitle { color: var(--text-dim); font-size: 15px; }
+.repo-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 16px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+.repo-link:hover { background: var(--primary-dark); }
+.history-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 32px;
+  padding: 16px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.history-nav a {
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+  text-decoration: none;
+  background: rgba(99,102,241,0.08);
+  transition: all 0.2s;
+}
+.history-nav a:hover { color: var(--text); background: rgba(99,102,241,0.2); }
+.history-nav a.active { color: #fff; background: var(--primary); }
+.history-nav a.back-index { color: var(--accent); font-weight: 600; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); }
+.history-nav a.back-index:hover { color: #fff; background: var(--primary); border-color: var(--primary); }
+.content { margin-bottom: 40px; max-width: 1100px; }
+.content h2 {
+  font-size: 24px;
+  color: var(--accent);
+  margin: 40px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--primary);
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.content h2:first-child { border-top: none; padding-top: 0; }
+.content h3 {
+  font-size: 18px;
+  color: var(--text);
+  margin: 24px 0 12px;
+}
+.content h4 {
+  font-size: 16px;
+  color: var(--accent);
+  margin: 20px 0 10px;
+}
+.content h5 {
+  font-size: 15px;
+  color: #a5b4fc;
+  font-weight: 600;
+  margin: 18px 0 8px;
+}
+.content p { margin-bottom: 12px; color: var(--text); }
+.content ul { margin: 8px 0 16px 20px; }
+.content li { margin-bottom: 6px; }
+.content strong { color: var(--accent); }
+.content blockquote {
+  border-left: 4px solid var(--primary);
+  padding: 12px 16px;
+  margin: 16px 0;
+  background: rgba(99,102,241,0.08);
+  border-radius: 0 8px 8px 0;
+}
+.content blockquote p { color: var(--text-dim); margin: 4px 0; }
+.content hr {
+  border: none;
+  height: 1px;
+  background: var(--border);
+  margin: 32px 0;
+}
+.code-block {
+  background: var(--code-bg);
+  border-radius: 10px;
+  padding: 18px 24px;
+  overflow-x: auto;
+  margin: 16px 0;
+  border: 1px solid var(--border);
+  max-width: 100%;
+}
+.code-block code {
+  font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+  font-size: 14px;
+  color: var(--code-text);
+  line-height: 1.6;
+  white-space: pre;
+}
+.inline-code {
+  background: rgba(99,102,241,0.15);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: "Consolas", monospace;
+  font-size: 0.9em;
+  color: var(--accent);
+}
+/* Math formula block */
+.content .math-block {
+  background: rgba(99,102,241,0.06);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 24px;
+  margin: 16px 0;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.content .math-label {
+  font-size: 13px; color: var(--text-dim); margin-bottom: 6px; }
+.content .math-vars {
+  margin: 8px 0 16px 20px; }
+.content .math-vars li { margin-bottom: 4px; color: var(--text-dim); }
+.footer {
+  text-align: center;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  background: rgba(99,102,241,0.15);
+  color: var(--accent);
+  margin-left: 8px;
+}
+.content .ref-link {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(99,102,241,0.4);
+  transition: all 0.2s;
+  word-break: break-all;
+}
+.content .ref-link:hover {
+  color: #fff;
+  border-bottom-color: var(--primary);
+}
+.content li {
+  word-break: break-all;
+}
+/* Table */
+.table-wrapper {
+  overflow-x: auto;
+  margin: 16px 0;
+  max-width: 100%;
+}
+.algo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--card-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.algo-table thead {
+  background: rgba(99,102,241,0.15);
+}
+.algo-table th {
+  padding: 10px 16px;
+  text-align: left;
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom: 2px solid var(--primary);
+  white-space: nowrap;
+}
+.algo-table td {
+  padding: 8px 16px;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  word-break: break-all;
+}
+.algo-table tr:last-child td {
+  border-bottom: none;
+}
+.algo-table tr:hover td {
+  background: rgba(99,102,241,0.06);
+}
+/* Algorithm architecture image */
+.algo-image {
+  margin: 20px 0;
+  text-align: center;
+}
+.algo-image img {
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.algo-image .image-caption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.algo-image svg {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* ======== 移动端响应式适配 ======== */
+@media (max-width: 768px) {
+  .container { max-width: 100%; padding: 16px 14px; }
+  .header { padding: 24px 0 20px; margin-bottom: 20px; }
+  .header h1 { font-size: 20px; margin-bottom: 4px; }
+  .header .subtitle { font-size: 13px; }
+  .repo-link { margin-top: 10px; padding: 5px 14px; font-size: 12px; }
+  .history-nav { gap: 6px; padding: 10px 12px; margin-bottom: 20px; }
+  .history-nav a { padding: 3px 10px; font-size: 12px; }
+  .content { max-width: 100%; margin-bottom: 28px; }
+  .content h2 { font-size: 20px; margin: 28px 0 12px; }
+  .content h3 { font-size: 17px; margin: 20px 0 10px; }
+  .content h4 { font-size: 15px; margin: 16px 0 8px; }
+  .content h5 { font-size: 14px; margin: 14px 0 6px; }
+  .content p { font-size: 14px; margin-bottom: 10px; }
+  .content ul { margin: 6px 0 12px 16px; }
+  .content li { font-size: 14px; margin-bottom: 5px; }
+  .content blockquote { padding: 10px 12px; margin: 12px 0; }
+  .content blockquote p { font-size: 13px; }
+  .content .math-block { padding: 10px 14px; margin: 12px 0; }
+  .code-block { padding: 12px 14px; margin: 12px 0; }
+  .code-block code { font-size: 12px; line-height: 1.5; }
+  .inline-code { font-size: 0.88em; padding: 1px 5px; }
+  .algo-table { font-size: 12px; }
+  .algo-table th { padding: 6px 10px; }
+  .algo-table td { padding: 6px 10px; }
+  .algo-image { margin: 14px 0; }
+  .algo-image svg { max-width: 100%; height: auto; }
+  .footer { padding: 18px 0; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>每日算法讲解 · <span class="date">2026年12月08日</span></h1>
+    <p class="subtitle">每天 1 个基础算法 + 2 个 AI/机器学习算法，持续精进</p>
+    <a href="https://syypretend.github.io/test/daily-algorithm" target="_blank" class="repo-link">GitHub 仓库</a>
+  </div>
+  <div class="history-nav"><a href="index.html" class="back-index">← 历史索引</a>
+<a href="2026-12-08.html" class="active">12月08日</a>
+<a href="2026-12-07.html">12月07日</a>
+<a href="2026-12-04.html">12月04日</a>
+<a href="2026-12-03.html">12月03日</a>
+<a href="2026-12-01.html">12月01日</a>
+<a href="2026-11-27.html">11月27日</a>
+<a href="2026-11-26.html">11月26日</a>
+<a href="2026-11-12.html">11月12日</a>
+<a href="2026-11-11.html">11月11日</a>
+<a href="2026-11-10.html">11月10日</a>
+<a href="2026-11-09.html">11月09日</a>
+<a href="2026-11-06.html">11月06日</a>
+<a href="2026-11-05.html">11月05日</a>
+<a href="2026-11-04.html">11月04日</a>
+<a href="2026-10-28.html">10月28日</a>
+<a href="2026-10-26.html">10月26日</a>
+<a href="2026-10-19.html">10月19日</a>
+<a href="2026-10-16.html">10月16日</a>
+<a href="2026-10-14.html">10月14日</a>
+<a href="2026-10-13.html">10月13日</a>
+<a href="2026-10-12.html">10月12日</a>
+<a href="2026-10-10.html">10月10日</a>
+<a href="2026-10-09.html">10月09日</a>
+<a href="2026-10-08.html">10月08日</a>
+<a href="2026-09-30.html">09月30日</a>
+<a href="2026-09-29.html">09月29日</a>
+<a href="2026-09-28.html">09月28日</a>
+<a href="2026-09-24.html">09月24日</a>
+<a href="2026-09-17.html">09月17日</a>
+<a href="2026-09-15.html">09月15日</a>
+<a href="2026-09-14.html">09月14日</a>
+<a href="2026-09-11.html">09月11日</a>
+<a href="2026-09-10.html">09月10日</a>
+<a href="2026-09-09.html">09月09日</a>
+<a href="2026-09-08.html">09月08日</a>
+<a href="2026-09-07.html">09月07日</a>
+</div>
+  <div class="content">
+  <h2>每日算法讲解 · 2026-12-08</h2>
+
+<blockquote>
+<p>今日内容：1 个基础算法 + 2 个 AI/机器学习算法 | 逐参数详解</p>
+</blockquote>
+
+<hr>
+
+<h3>动态规划：矩阵链乘法</h3>
+
+<p><strong>类别</strong>：动态规划 | <strong>难度</strong>：中等</p>
+
+<h4>算法简介</h4>
+
+<p>矩阵链乘法（Matrix Chain Multiplication，MCM）是区间动态规划的教科书级问题：给定 $ n $ 个矩阵 $ A_1, A_2, \dots, A_n $，其中 $ A_i $ 的维度为 $ p_{i-1} \times p_i $，要求确定一个加括号顺序，使得整条矩阵链相乘所需的标量乘法次数最少。</p>
+
+<p>矩阵乘法满足结合律但不满足交换律，因此改变括号位置不改变数学结果，却会剧烈改变计算代价。例如 $ A_1(10\times100) $、$ A_2(100\times5) $、$ A_3(5\times50) $：按 $ (A_1A_2)A_3 $ 计算需 $ 10\times100\times5 + 10\times5\times50 = 5000+2500=7500 $ 次，而按 $ A_1(A_2A_3) $ 计算需 $ 100\times5\times50 + 10\times100\times50 = 25000+50000=75000 $ 次，相差 10 倍。暴力枚举所有括号方案的数量是卡特兰数 $ C_{n-1} $，随 $ n $ 指数增长，$ n=20 $ 时已超过 10 亿，因此必须用动态规划。</p>
+
+<p>MCM 的关键洞察是"最优子结构"：若 $ A_i\cdots A_j $ 的最优方案在 $ k $ 处断开，则左右两段 $ A_i\cdots A_k $ 与 $ A_{k+1}\cdots A_j $ 也必然各自最优，否则替换成更优子方案即可得到整体更优解，矛盾。加上"重叠子问题"（同一区间被多次复用），正好满足动态规划的两大前提。</p>
+
+<h4>原理示意图</h4>
+
+<p><div class="algo-image"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 900 440" font-family="sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#6366f1"/>
+    </marker>
+    <marker id="ar2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#22c55e"/>
+    </marker>
+  </defs>
+  <rect width="900" height="440" fill="#1e293b" rx="12"/>
+  <text x="450" y="30" text-anchor="middle" fill="#818cf8" font-size="16" font-weight="600">矩阵链乘法：括号方案代价对比与 DP 表填充顺序</text>
+
+  <!-- 矩阵链 -->
+  <text x="30" y="72" fill="#e2e8f0" font-size="13">矩阵链 A1(10×100) · A2(100×5) · A3(5×50) · A4(50×20)</text>
+  <rect x="30" y="82" width="110" height="42" rx="6" fill="#334155" stroke="#6366f1"/>
+  <text x="85" y="108" text-anchor="middle" fill="#e2e8f0" font-size="13">A1 10×100</text>
+  <rect x="160" y="82" width="110" height="42" rx="6" fill="#334155" stroke="#6366f1"/>
+  <text x="215" y="108" text-anchor="middle" fill="#e2e8f0" font-size="13">A2 100×5</text>
+  <rect x="290" y="82" width="110" height="42" rx="6" fill="#334155" stroke="#6366f1"/>
+  <text x="345" y="108" text-anchor="middle" fill="#e2e8f0" font-size="13">A3 5×50</text>
+  <rect x="420" y="82" width="110" height="42" rx="6" fill="#334155" stroke="#6366f1"/>
+  <text x="475" y="108" text-anchor="middle" fill="#e2e8f0" font-size="13">A4 50×20</text>
+
+  <!-- 代价对比 -->
+  <text x="560" y="72" fill="#94a3b8" font-size="13">括号方案 → 标量乘法次数</text>
+  <text x="560" y="98" fill="#22c55e" font-size="12">((A1A2)A3)A4 = 8 000  最优</text>
+  <text x="560" y="118" fill="#f97316" font-size="12">(A1(A2A3))A4 = 80 000</text>
+  <text x="560" y="138" fill="#f97316" font-size="12">(A1A2)(A3A4) = 22 500</text>
+  <text x="560" y="158" fill="#f97316" font-size="12">A1((A2A3)A4) = 155 000</text>
+
+  <!-- DP 表 -->
+  <text x="30" y="172" fill="#e2e8f0" font-size="13">DP 表 m[i][j]：只填上三角，按链长 L 递增顺序计算</text>
+  <g>
+    <rect x="30" y="184" width="60" height="34" fill="#0f172a" stroke="#475569"/>
+    <text x="60" y="206" text-anchor="middle" fill="#94a3b8" font-size="12">j→</text>
+    <rect x="90" y="184" width="60" height="34" fill="#0f172a" stroke="#475569"/>
+    <text x="120" y="206" text-anchor="middle" fill="#94a3b8" font-size="12">1</text>
+    <rect x="150" y="184" width="60" height="34" fill="#0f172a" stroke="#475569"/>
+    <text x="180" y="206" text-anchor="middle" fill="#94a3b8" font-size="12">2</text>
+    <rect x="210" y="184" width="60" height="34" fill="#0f172a" stroke="#475569"/>
+    <text x="240" y="206" text-anchor="middle" fill="#94a3b8" font-size="12">3</text>
+    <rect x="270" y="184" width="60" height="34" fill="#0f172a" stroke="#475569"/>
+    <text x="300" y="206" text-anchor="middle" fill="#94a3b8" font-size="12">4</text>
+
+    <rect x="30" y="218" width="60" height="34" fill="#0f172a" stroke="#475569"/>
+    <text x="60" y="240" text-anchor="middle" fill="#94a3b8" font-size="12">i=1</text>
+    <rect x="90" y="218" width="60" height="34" fill="#1e3a2f" stroke="#22c55e"/>
+    <text x="120" y="240" text-anchor="middle" fill="#86efac" font-size="12">0</text>
+    <rect x="150" y="218" width="60" height="34" fill="#1e3a2f" stroke="#22c55e"/>
+    <text x="180" y="240" text-anchor="middle" fill="#86efac" font-size="12">5000</text>
+    <rect x="210" y="218" width="60" height="34" fill="#1e3a2f" stroke="#22c55e"/>
+    <text x="240" y="240" text-anchor="middle" fill="#86efac" font-size="12">7500</text>
+    <rect x="270" y="218" width="60" height="34" fill="#1e3a2f" stroke="#22c55e"/>
+    <text x="300" y="240" text-anchor="middle" fill="#86efac" font-size="12">8000</text>
+
+    <rect x="30" y="252" width="60" height="34" fill="#0f172a" stroke="#475569"/>
+    <text x="60" y="274" text-anchor="middle" fill="#94a3b8" font-size="12">i=2</text>
+    <rect x="90" y="252" width="60" height="34" fill="#1e293b" stroke="#475569"/>
+    <rect x="150" y="252" width="60" height="34" fill="#1e3a2f" stroke="#22c55e"/>
+    <text x="180" y="274" text-anchor="middle" fill="#86efac" font-size="12">0</text>
+    <rect x="210" y="252" width="60" height="34" fill="#1e3a2f" stroke="#22c55e"/>
+    <text x="240" y="274" text-anchor="middle" fill="#86efac" font-size="12">25000</text>
+    <rect x="270" y="252" width="60" height="34" fill="#1e3a2f" stroke="#22c55e"/>
+    <text x="300" y="274" text-anchor="middle" fill="#86efac" font-size="12">32500</text>
+
+    <rect x="30" y="286" width="60" height="34" fill="#0f172a" stroke="#475569"/>
+    <text x="60" y="308" text-anchor="middle" fill="#94a3b8" font-size="12">i=3</text>
+    <rect x="90" y="286" width="60" height="34" fill="#1e293b" stroke="#475569"/>
+    <rect x="150" y="286" width="60" height="34" fill="#1e293b" stroke="#475569"/>
+    <rect x="210" y="286" width="60" height="34" fill="#1e3a2f" stroke="#22c55e"/>
+    <text x="240" y="308" text-anchor="middle" fill="#86efac" font-size="12">0</text>
+    <rect x="270" y="286" width="60" height="34" fill="#1e3a2f" stroke="#22c55e"/>
+    <text x="300" y="308" text-anchor="middle" fill="#86efac" font-size="12">50000</text>
+
+    <rect x="30" y="320" width="60" height="34" fill="#0f172a" stroke="#475569"/>
+    <text x="60" y="342" text-anchor="middle" fill="#94a3b8" font-size="12">i=4</text>
+    <rect x="90" y="320" width="60" height="34" fill="#1e293b" stroke="#475569"/>
+    <rect x="150" y="320" width="60" height="34" fill="#1e293b" stroke="#475569"/>
+    <rect x="210" y="320" width="60" height="34" fill="#1e293b" stroke="#475569"/>
+    <rect x="270" y="320" width="60" height="34" fill="#1e3a2f" stroke="#22c55e"/>
+    <text x="300" y="342" text-anchor="middle" fill="#86efac" font-size="12">0</text>
+  </g>
+
+  <path d="M120 184 L120 168" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="126" y="166" fill="#818cf8" font-size="11">L=1</text>
+  <path d="M180 218 L180 202" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="186" y="200" fill="#818cf8" font-size="11">L=2</text>
+  <path d="M240 252 L240 236" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="246" y="234" fill="#818cf8" font-size="11">L=3</text>
+  <path d="M300 286 L300 270" stroke="#22c55e" stroke-width="2" marker-end="url(#ar2)"/>
+  <text x="306" y="268" fill="#86efac" font-size="11">L=4</text>
+
+  <rect x="380" y="184" width="490" height="120" rx="8" fill="#0f172a" stroke="#6366f1"/>
+  <text x="400" y="210" fill="#818cf8" font-size="13" font-weight="600">状态转移：枚举断点 k</text>
+  <text x="400" y="236" fill="#e2e8f0" font-size="12">m[i][j] = min{ m[i][k] + m[k+1][j] + p[i-1]·p[k]·p[j] }</text>
+  <text x="400" y="258" fill="#94a3b8" font-size="12">左段代价 + 右段代价 + 左右合并成 p[i-1]×p[j] 的代价</text>
+  <text x="400" y="282" fill="#f97316" font-size="12">必须按链长 L=1→n 递增填充，否则子问题未解</text>
+
+  <rect x="380" y="318" width="490" height="72" rx="8" fill="#1e3a2f" stroke="#22c55e"/>
+  <text x="400" y="344" fill="#86efac" font-size="13" font-weight="600">最终答案：m[1][n] = 8000</text>
+  <text x="400" y="368" fill="#94a3b8" font-size="12">由 s 表回溯括号：((A1A2)A3)A4，断点 s[1][4]=3, s[1][3]=2</text>
+</svg></div></p>
+
+<h4>数学公式</h4>
+
+<p><strong>1）单次矩阵乘法的代价</strong></p>
+
+<p>若 $ A $ 为 $ p\times q $、$ B $ 为 $ q\times r $，则 $ AB $ 的每个元素需要 $ q $ 次乘法，共 $ p r $ 个元素：</p>
+
+<div class="math-block">$$ C(A,B)=p\cdot q\cdot r $$</div>
+
+<ul>
+<li>$ p $：结果矩阵的行数，也是左矩阵的行数</li>
+<li>$ q $：公共维（左矩阵列数 = 右矩阵行数），决定每个元素的累加长度</li>
+<li>$ r $：结果矩阵的列数，也是右矩阵的列数</li>
+</ul>
+
+<p><strong>2）状态定义与转移方程</strong></p>
+
+<p>设 $ m[i][j] $ 表示计算子链 $ A_i A_{i+1}\cdots A_j $ 所需的最少标量乘法次数，$ 1\le i\le j\le n $：</p>
+
+<div class="math-block">$$ m[i][j]=\begin{cases}0, & i=j\\ \min_{i\le k<j}\left\{m[i][k]+m[k+1][j]+p_{i-1}p_k p_j\right\}, & i<j\end{cases} $$</div>
+
+<ul>
+<li>$ m[i][j] $：子问题最优值，即区间 $ [i,j] $ 的最小代价</li>
+<li>$ k $：断点，表示最后一次乘法是 $ (A_i\cdots A_k)\times(A_{k+1}\cdots A_j) $</li>
+<li>$ m[i][k] $：左段内部的最优代价</li>
+<li>$ m[k+1][j] $：右段内部的最优代价</li>
+<li>$ p_{i-1}p_k p_j $：左右两段结果矩阵相乘的代价（左结果 $ p_{i-1}\times p_k $，右结果 $ p_k\times p_j $）</li>
+</ul>
+
+<p><strong>3）决策表</strong></p>
+
+<div class="math-block">$$ s[i][j]=\arg\min_{i\le k<j}\left\{m[i][k]+m[k+1][j]+p_{i-1}p_k p_j\right\} $$</div>
+
+<ul>
+<li>$ s[i][j] $：区间 $ [i,j] $ 的最优断点，仅用于回溯输出括号结构，不参与数值计算</li>
+</ul>
+
+<p><strong>4）括号方案总数（卡特兰数）</strong></p>
+
+<div class="math-block">$$ T(n)=C_{n-1}=\frac{1}{n}\binom{2n-2}{n-1}\sim\frac{4^{n-1}}{n^{1.5}\sqrt{\pi}} $$</div>
+
+<ul>
+<li>$ T(n) $：$ n $ 个矩阵所有合法加括号方式的数量</li>
+<li>$ C_{n-1} $：第 $ n-1 $ 个卡特兰数</li>
+<li>该式说明暴力枚举是 $ \Theta(4^n/n^{1.5}) $ 级，指数爆炸，故必须 DP</li>
+</ul>
+
+<p><strong>5）转移次数与时间复杂度</strong></p>
+
+<div class="math-block">$$ \sum_{L=2}^{n}(n-L+1)(L-1)=\binom{n+1}{3}=\frac{n(n-1)(n+1)}{6}=\Theta(n^3) $$</div>
+
+<ul>
+<li>$ L $：当前计算的链长（区间长度）</li>
+<li>$ n-L+1 $：长度为 $ L $ 的区间个数</li>
+<li>$ L-1 $：每个区间的候选断点数</li>
+<li>求和结果恰好等于组合数 $ \binom{n+1}{3} $，故时间复杂度为 $ \Theta(n^3) $</li>
+</ul>
+
+<h4>核心要点</h4>
+
+<ul>
+<li>最优子结构：最优括号方案的子链也必须最优，否则可替换出更优解</li>
+<li>重叠子问题：长度为 $ L $ 的区间只算一次，结果复用，避免指数级重复</li>
+<li>计算顺序必须是"链长递增"，从 $ L=2 $ 递推到 $ L=n $，保证依赖的子问题已就绪</li>
+<li>只填上三角（$ i\le j $），对角线为 0，下三角无意义</li>
+<li>用 $ s[i][j] $ 记录断点，最后递归回溯得到完整括号表达式</li>
+<li>边界细节：$ p $ 数组长度为 $ n+1 $；$ k $ 的范围是 $ [i, j-1] $，不是 $ [i, j] $</li>
+<li>该问题满足四边形不等式，可用 Knuth 优化把复杂度降到 $ O(n^2) $</li>
+<li>大规模场景（如查询优化器、张量网络收缩）一般用启发式而非精确 DP</li>
+</ul>
+
+<h4>技术细节与参数详解</h4>
+
+<h5>参数1：p（维度数组）</h5>
+
+<ul>
+<li><strong>含义</strong>：矩阵链的维度向量 $ p=[p_0,p_1,\dots,p_n] $，第 $ i $ 个矩阵 $ A_i $ 的维度为 $ p_{i-1}\times p_i $</li>
+<li><strong>类型</strong>：一维整型数组（Python <code class="inline-code">list[int]</code> 或 <code class="inline-code">numpy.ndarray[int64]</code>）</li>
+<li><strong>默认值</strong>：无默认值，必须由调用方给出</li>
+<li><strong>取值范围</strong>：$ p_i\ge 1 $；长度为 $ n+1 $，其中 $ n $ 为矩阵个数</li>
+<li><strong>对结果的影响</strong>：直接决定所有代价数值与最优断点。少一个元素会导致越界或错位；$ p $ 中任一元素变化都可能改变最优括号结构</li>
+<li><strong>推荐设置</strong>：构造时先校验 <code class="inline-code">len(p) == n + 1</code> 且全部为正；对超大维度使用 <code class="inline-code">int64</code>，避免 Python int 与 numpy 溢出混用</li>
+</ul>
+
+<h5>参数2：n（矩阵个数）</h5>
+
+<ul>
+<li><strong>含义</strong>：矩阵链长度，等于 <code class="inline-code">len(p) - 1</code></li>
+<li><strong>类型</strong>：整数</li>
+<li><strong>默认值</strong>：由 <code class="inline-code">p</code> 推导</li>
+<li><strong>取值范围</strong>：$ n\ge 1 $；$ n=1 $ 时代价为 0；$ n=0 $ 为退化输入应提前返回</li>
+<li><strong>对结果的影响</strong>：$ n $ 决定 DP 表规模 $ n\times n $ 与时间 $ O(n^3) $。$ n=2000 $ 时 $ n^3=8\times10^9 $，Python 纯循环不可行，需要 $ O(n^2) $ 优化或换语言</li>
+<li><strong>推荐设置</strong>：$ n\le 500 $ 用经典 $ O(n^3) $；$ n $ 更大时改用 Knuth 优化或 Hu-Shing 算法</li>
+</ul>
+
+<h5>参数3：m（DP 值表）</h5>
+
+<ul>
+<li><strong>含义</strong>：二维表，<code class="inline-code">m[i][j]</code> 保存区间 $ [i,j] $ 的最少乘法次数</li>
+<li><strong>类型</strong>：$ n\times n $ 的二维数组，元素为 64 位整数</li>
+<li><strong>默认值</strong>：<code class="inline-code">m[i][i] = 0</code>，其余初始化为 $ +\infty $</li>
+<li><strong>取值范围</strong>：$ [0, +\infty) $，实际最大值约为 $ n\cdot \max(p)^3 $</li>
+<li><strong>对结果的影响</strong>：初始化错误（例如其余填 0）会导致 <code class="inline-code">min</code> 恒取 0，结果必然错误；不填 $ \infty $ 还可能把未计算状态误当可行解</li>
+<li><strong>推荐设置</strong>：用 <code class="inline-code">[[0]*n for _ in range(n)]</code> 建表，循环内只写 <code class="inline-code">i<=j</code> 的位置；若用 <code class="inline-code">float('inf')</code> 注意与整数混算的精度</li>
+</ul>
+
+<h5>参数4：s（决策表）</h5>
+
+<ul>
+<li><strong>含义</strong>：<code class="inline-code">s[i][j]</code> 记录区间 $ [i,j] $ 的最优断点 $ k $</li>
+<li><strong>类型</strong>：$ n\times n $ 的二维整型数组</li>
+<li><strong>默认值</strong>：无意义位置填 <code class="inline-code">-1</code> 或 0</li>
+<li><strong>取值范围</strong>：$ [i, j-1] $；对角线不填</li>
+<li><strong>对结果的影响</strong>：只影响括号输出，不影响最小代价。若只在最后重算断点而不记录，会多一次 $ O(n^3) $ 扫描</li>
+<li><strong>推荐设置</strong>：与 <code class="inline-code">m</code> 同步在 <code class="inline-code">if cand < m[i][j]</code> 分支内更新；回溯函数用 <code class="inline-code">s[i][j]</code> 递归拆分区间</li>
+</ul>
+
+<h5>参数5：区间长度 L（循环变量）</h5>
+
+<ul>
+<li><strong>含义</strong>：当前求解的子链长度，$ L=j-i+1 $</li>
+<li><strong>类型</strong>：整数循环变量</li>
+<li><strong>默认值</strong>：从 2 开始（长度 1 已初始化为 0）</li>
+<li><strong>取值范围</strong>：$ 2\le L\le n $</li>
+<li><strong>对结果的影响</strong>：若按 $ i $ 从小到大、$ j $ 从大到小等错误顺序遍历，会用到尚未计算的子问题，得到错误值或 $ \infty $</li>
+<li><strong>推荐设置</strong>：三层循环固定为 <code class="inline-code">for L in range(2, n+1): for i in range(1, n-L+2): j = i+L-1: for k in range(i, j)</code></li>
+</ul>
+
+<h5>参数6：断点 k（决策变量）</h5>
+
+<ul>
+<li><strong>含义</strong>：最后一次乘法的切分位置</li>
+<li><strong>类型</strong>：整数</li>
+<li><strong>默认值</strong>：无</li>
+<li><strong>取值范围</strong>：$ i\le k\le j-1 $（务必排除 $ k=j $，否则右段为空）</li>
+<li><strong>对结果的影响</strong>：$ k $ 的搜索范围决定能否找到真正最优解；用 Knuth 优化时可把范围收窄到 $ [s[i][j-1], s[i+1][j]] $，不影响正确性</li>
+<li><strong>推荐设置</strong>：普通实现用全范围；追求性能且确认满足四边形不等式时用 Knuth 收窄</li>
+</ul>
+
+<h5>参数7：代价数据类型与溢出控制</h5>
+
+<ul>
+<li><strong>含义</strong>：存放乘法次数的整数位宽</li>
+<li><strong>类型</strong>：<code class="inline-code">int64</code> / Python 任意精度 int</li>
+<li><strong>默认值</strong>：Python 原生 int 无溢出</li>
+<li><strong>取值范围</strong>：最大值约 $ n\cdot p_{\max}^3 $，例如 $ p_{\max}=10^4 $、$ n=10^3 $ 时约 $ 10^{15} $，接近 <code class="inline-code">int64</code> 上限 $ 9.2\times10^{18} $</li>
+<li><strong>对结果的影响</strong>：C++/Java 用 <code class="inline-code">int</code> 在 $ p $ 较大时会溢出成负数，导致 <code class="inline-code">min</code> 选错分支</li>
+<li><strong>推荐设置</strong>：C++ 用 <code class="inline-code">long long</code>，Java 用 <code class="inline-code">long</code>，numpy 用 <code class="inline-code">int64</code>；必要时改用 Python 原生 int</li>
+</ul>
+
+<h5>参数8：算法变体选择（精确 / 近似）</h5>
+
+<ul>
+<li><strong>含义</strong>：决定用精确 DP、Knuth 优化还是启发式</li>
+<li><strong>类型</strong>：枚举策略</li>
+<li><strong>默认值</strong>：精确 $ O(n^3) $ DP</li>
+<li><strong>取值范围</strong>：<code class="inline-code">exact_o3</code>、<code class="inline-code">knuth_o2</code>、<code class="inline-code">hu_shing_onlogn</code>、<code class="inline-code">greedy_heuristic</code></li>
+<li><strong>对结果的影响</strong>：精确算法保证全局最优；Knuth 在满足四边形不等式时仍最优；Hu-Shing 对 MCM 特例可做到 $ O(n\log n) $ 但实现复杂；贪心只保证近似</li>
+<li><strong>推荐设置</strong>：教学与中小规模用 <code class="inline-code">exact_o3</code>；$ n>1000 $ 且只需工程可用解时用启发式，并对结果做代价校验</li>
+</ul>
+
+<h4>代码示例</h4>
+
+<p><pre class="code-block"><code class="language-python"># 矩阵链乘法：自底向上区间 DP + 括号回溯
+# 输入 p = [p0, p1, ..., pn]，第 i 个矩阵（1-indexed）维度为 p[i-1] x p[i]
+
+def matrix_chain_order(p):
+    # n 为矩阵个数，等于维度数组长度减 1
+    n = len(p) - 1
+    # m[i][j] 存区间 [i,j] 的最少标量乘法次数，使用 1-indexed，故开 n+1 大小
+    m = [[0] * (n + 1) for _ in range(n + 1)]
+    # s[i][j] 存区间 [i,j] 的最优断点 k，用于最后回溯括号
+    s = [[0] * (n + 1) for _ in range(n + 1)]
+
+    # 按链长 L 从 2 递增到 n 填充，保证依赖的子区间已经算好
+    for L in range(2, n + 1):
+        # 区间起点 i 的上界为 n-L+1，保证终点 j=i+L-1 不超过 n
+        for i in range(1, n - L + 2):
+            # 由链长和起点推出终点
+            j = i + L - 1
+            # 先置为正无穷，便于后续取 min
+            m[i][j] = float(&#x27;inf&#x27;)
+            # 枚举断点 k：把区间切成 [i,k] 与 [k+1,j]
+            for k in range(i, j):
+                # 候选代价 = 左段最优 + 右段最优 + 合并代价 p[i-1]*p[k]*p[j]
+                cost = m[i][k] + m[k + 1][j] + p[i - 1] * p[k] * p[j]
+                # 若找到更小代价，则更新最优值与断点
+                if cost &lt; m[i][j]:
+                    m[i][j] = cost
+                    s[i][j] = k
+
+    # 返回最优代价表与断点表
+    return m, s
+
+
+def print_optimal_parens(s, i, j):
+    # 递归终点：只有一个矩阵时直接输出其名字，不需要括号
+    if i == j:
+        return f&quot;A{i}&quot;
+    # 取出区间 [i,j] 的最优断点
+    k = s[i][j]
+    # 递归构造左段括号
+    left = print_optimal_parens(s, i, k)
+    # 递归构造右段括号
+    right = print_optimal_parens(s, k + 1, j)
+    # 用一对括号把左右两段包起来，表示先算两边再相乘
+    return f&quot;({left} x {right})&quot;
+
+
+if __name__ == &quot;__main__&quot;:
+    # 维度向量：A1 10x100, A2 100x5, A3 5x50, A4 50x20
+    p = [10, 100, 5, 50, 20]
+    # 求解 DP 表
+    m, s = matrix_chain_order(p)
+    # 打印最少乘法次数
+    print(&quot;最少乘法次数:&quot;, m[1][len(p) - 1])
+    # 打印最优括号方案
+    print(&quot;最优括号方案:&quot;, print_optimal_parens(s, 1, len(p) - 1))
+    # 输出示例：最少乘法次数 8000，最优括号方案 ((A1 x A2) x A3) x A4</code></pre></p>
+
+<h4>复杂度分析</h4>
+
+<p><strong>时间复杂度</strong></p>
+
+<p>区间总数 $ \Theta(n^2) $，每个区间枚举 $ O(n) $ 个断点，故总时间 $ \Theta(n^3) $。精确推导：</p>
+
+<div class="math-block">$$ \sum_{L=2}^{n}(n-L+1)(L-1)=\binom{n+1}{3}=\frac{n(n-1)(n+1)}{6}\sim\frac{n^3}{6} $$</div>
+
+<ul>
+<li>上界：$ n=100 $ 时约 16.7 万次候选计算；$ n=500 $ 时约 2079 万次</li>
+<li>下界：至少需要 $ \Omega(n^2) $ 个单元格，每个单元格至少比较 1 次，故 $ \Omega(n^2) $；实际最优比较次数为 $ \Theta(n^3) $</li>
+<li>优化：Knuth 优化利用四边形不等式把断点范围收窄，总复杂度降为 $ O(n^2) $；Hu-Shing 针对 MCM 特例达到 $ O(n\log n) $</li>
+</ul>
+
+<p><strong>空间复杂度</strong></p>
+
+<p>需要两张 $ n\times n $ 表（<code class="inline-code">m</code> 与 <code class="inline-code">s</code>），故 $ \Theta(n^2) $。若只手算最小代价而不输出括号，可只保留 <code class="inline-code">m</code>，空间仍为 $ O(n^2) $；$ n=10^4 $ 时 <code class="inline-code">int64</code> 的 <code class="inline-code">m</code> 约需 800 MB，因此超大 $ n $ 必须换算法而非硬扩内存。</p>
+
+<h4>应用场景</h4>
+
+<ul>
+<li><strong>数据库查询优化</strong>：多表 Join 的顺序选择本质是矩阵链问题，代价模型换成 I/O 与行数估算</li>
+<li><strong>张量网络收缩（Tensor Network Contraction）</strong>：寻找最优收缩顺序，显著影响计算与内存开销</li>
+<li><strong>编译器表达式优化</strong>：多维数组的 <code class="inline-code">matmul</code> 链自动重排括号，减少浮点运算量</li>
+<li><strong>计算机图形学</strong>：变换矩阵链（平移/旋转/缩放）合并顺序优化</li>
+<li><strong>密码学与编码</strong>：模幂、矩阵幂等结合运算的顺序优化</li>
+<li><strong>教学与面试</strong>：区间 DP 的经典模板题，可迁移到"戳气球""多边形三角剖分""石子合并"</li>
+</ul>
+
+<h4>参考文档</h4>
+
+<ul>
+<li><a href="https://blog.csdn.net/2302_79349465/article/details/139245248" target="_blank" class="ref-link">算法导论 · 矩阵链乘法（CSDN 详解）</a></li>
+<li><a href="https://www.cnblogs.com/un4sure/archive/2012/03/16/2400867.html" target="_blank" class="ref-link">矩阵链乘法 动态规划（博客园）</a></li>
+<li><a href="https://blog.csdn.net/weixin_47225948/article/details/133066827" target="_blank" class="ref-link">数据结构与算法之最优矩阵链乘法</a></li>
+<li><a href="https://blog.csdn.net/weixin_49272172/article/details/119518956" target="_blank" class="ref-link">连续区间分割：矩阵链乘法与戳气球</a></li>
+<li><a href="https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" target="_blank" class="ref-link">Cormen et al., Introduction to Algorithms, 3rd ed., §15.2</a></li>
+</ul>
+
+<hr>
+
+<h3>数据增强</h3>
+
+<p><strong>类别</strong>：训练技巧 | <strong>难度</strong>：入门</p>
+
+<h4>算法简介</h4>
+
+<p>数据增强（Data Augmentation）是在不增加真实标注成本的前提下，对训练样本施加保持语义标签的变换，从而扩大样本多样性、抑制过拟合、提升泛化能力的一类训练技术。它本质上是一种"数据侧的正则化"：模型看到同一语义的多种外观，被迫学习与任务相关的稳定特征，而不是记住训练集的偶然纹理。</p>
+
+<p>按操作对象可分为三大类。第一类是<strong>几何变换</strong>：随机裁剪、水平/垂直翻转、旋转、缩放、平移、剪切、仿射与透视变换，改变空间位置与形状。第二类是<strong>光度变换</strong>：亮度、对比度、饱和度、色调抖动、高斯噪声、模糊、JPEG 压缩伪影，改变成像条件。第三类是<strong>样本混合</strong>：MixUp 在像素与标签上同时做线性插值，CutMix 把一张图的矩形区域粘贴到另一张图并按面积比例混合标签，Random Erasing/Cutout 遮挡局部区域迫使模型关注全局。再往上是<strong>自动增强策略搜索</strong>：AutoAugment 用强化学习搜索策略，RandAugment 用两个超参 $ (N,M) $ 取代搜索，TrivialAugment 每张图随机选一个算子与强度，极大降低了调参成本。</p>
+
+<p>使用时必须遵守"标签保持不变"这一底线：水平翻转对猫狗分类安全，但对区分左右手的任务会破坏标签；颜色抖动对自然图像有益，对医学影像的染色定量分析可能有害；MixUp 制造的"半猫半狗"样本在分类上仍有效，但在目标检测中需要同步混合框坐标与掩码。工程上还应只在训练集增强，验证/测试集保持原始分布，且把归一化放在增强之后。</p>
+
+<h4>原理示意图</h4>
+
+<p><div class="algo-image"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 900 420" font-family="sans-serif">
+  <defs>
+    <marker id="a3" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#6366f1"/>
+    </marker>
+  </defs>
+  <rect width="900" height="420" fill="#1e293b" rx="12"/>
+  <text x="450" y="30" text-anchor="middle" fill="#818cf8" font-size="16" font-weight="600">数据增强流水线：原始样本 → 多路变换 → 混合增强 → 训练批次</text>
+
+  <rect x="30" y="120" width="120" height="90" rx="6" fill="#334155" stroke="#6366f1"/>
+  <circle cx="70" cy="150" r="12" fill="#818cf8"/>
+  <rect x="50" y="170" width="80" height="28" fill="#475569"/>
+  <text x="90" y="228" text-anchor="middle" fill="#e2e8f0" font-size="12">原图 x</text>
+
+  <line x1="150" y1="165" x2="205" y2="90" stroke="#6366f1" stroke-width="2" marker-end="url(#a3)"/>
+  <line x1="150" y1="165" x2="205" y2="165" stroke="#6366f1" stroke-width="2" marker-end="url(#a3)"/>
+  <line x1="150" y1="165" x2="205" y2="240" stroke="#6366f1" stroke-width="2" marker-end="url(#a3)"/>
+
+  <rect x="210" y="55" width="150" height="70" rx="6" fill="#0f172a" stroke="#22c55e"/>
+  <text x="285" y="78" text-anchor="middle" fill="#86efac" font-size="12">几何变换</text>
+  <text x="285" y="98" text-anchor="middle" fill="#94a3b8" font-size="11">crop / flip / rotate</text>
+  <text x="285" y="114" text-anchor="middle" fill="#94a3b8" font-size="11">scale / affine</text>
+
+  <rect x="210" y="130" width="150" height="70" rx="6" fill="#0f172a" stroke="#f97316"/>
+  <text x="285" y="153" text-anchor="middle" fill="#fdba74" font-size="12">光度变换</text>
+  <text x="285" y="173" text-anchor="middle" fill="#94a3b8" font-size="11">brightness / hue</text>
+  <text x="285" y="189" text-anchor="middle" fill="#94a3b8" font-size="11">noise / blur</text>
+
+  <rect x="210" y="205" width="150" height="70" rx="6" fill="#0f172a" stroke="#a855f7"/>
+  <text x="285" y="228" text-anchor="middle" fill="#d8b4fe" font-size="12">遮挡 / 擦除</text>
+  <text x="285" y="248" text-anchor="middle" fill="#94a3b8" font-size="11">cutout / random erase</text>
+  <text x="285" y="264" text-anchor="middle" fill="#94a3b8" font-size="11">p=0.5</text>
+
+  <rect x="420" y="105" width="180" height="120" rx="6" fill="#0f172a" stroke="#6366f1"/>
+  <text x="510" y="128" text-anchor="middle" fill="#818cf8" font-size="12">样本混合 MixUp / CutMix</text>
+  <text x="510" y="152" text-anchor="middle" fill="#e2e8f0" font-size="11">x̃ = λ·x_i + (1-λ)·x_j</text>
+  <text x="510" y="172" text-anchor="middle" fill="#e2e8f0" font-size="11">ỹ = λ·y_i + (1-λ)·y_j</text>
+  <text x="510" y="194" text-anchor="middle" fill="#94a3b8" font-size="11">λ ~ Beta(α, α)</text>
+  <text x="510" y="214" text-anchor="middle" fill="#f97316" font-size="11">标签变软，抑制过度自信</text>
+
+  <line x1="360" y1="90" x2="412" y2="140" stroke="#6366f1" stroke-width="2" marker-end="url(#a3)"/>
+  <line x1="360" y1="165" x2="412" y2="165" stroke="#6366f1" stroke-width="2" marker-end="url(#a3)"/>
+  <line x1="360" y1="240" x2="412" y2="190" stroke="#6366f1" stroke-width="2" marker-end="url(#a3)"/>
+
+  <line x1="600" y1="165" x2="650" y2="165" stroke="#22c55e" stroke-width="2" marker-end="url(#a3)"/>
+  <rect x="655" y="120" width="100" height="90" rx="6" fill="#1e3a2f" stroke="#22c55e"/>
+  <text x="705" y="152" text-anchor="middle" fill="#86efac" font-size="12">增强批次</text>
+  <text x="705" y="174" text-anchor="middle" fill="#94a3b8" font-size="11">每 epoch 不同</text>
+  <text x="705" y="192" text-anchor="middle" fill="#94a3b8" font-size="11">等价数据量 ↑</text>
+
+  <line x1="755" y1="165" x2="800" y2="165" stroke="#22c55e" stroke-width="2" marker-end="url(#a3)"/>
+  <circle cx="840" cy="165" r="38" fill="#334155" stroke="#22c55e"/>
+  <text x="840" y="162" text-anchor="middle" fill="#e2e8f0" font-size="12">Model</text>
+  <text x="840" y="180" text-anchor="middle" fill="#94a3b8" font-size="10">f(x̃)→ỹ</text>
+
+  <rect x="30" y="300" width="840" height="86" rx="8" fill="#0f172a" stroke="#f97316"/>
+  <text x="50" y="326" fill="#fdba74" font-size="13" font-weight="600">三条工程铁律</text>
+  <text x="50" y="350" fill="#e2e8f0" font-size="12">① 只在训练集增强，验证/测试集保持原始分布　② 增强后必须与标签语义一致（左右手分类禁翻转）</text>
+  <text x="50" y="372" fill="#e2e8f0" font-size="12">③ 归一化放在所有像素变换之后；分布式训练时每个 rank 用不同随机种子，避免样本重复</text>
+</svg></div></p>
+
+<h4>数学公式</h4>
+
+<p><strong>1）MixUp 的邻域风险最小化</strong></p>
+
+<p>MixUp 构造虚拟样本 $ (\tilde{x},\tilde{y}) $：</p>
+
+<div class="math-block">$$ \tilde{x}=\lambda x_i+(1-\lambda)x_j,\qquad \tilde{y}=\lambda y_i+(1-\lambda)y_j,\qquad \lambda\sim\mathrm{Beta}(\alpha,\alpha) $$</div>
+
+<ul>
+<li>$ x_i,x_j $：从当前 mini-batch 中随机抽取的两个不同样本</li>
+<li>$ y_i,y_j $：对应的 one-hot 或软标签</li>
+<li>$ \lambda\in[0,1] $：混合系数，控制两张图的融合比例</li>
+<li>$ \alpha $：Beta 分布的形状参数，$ \alpha\to 0 $ 时 $ \lambda $ 趋向 0 或 1（退化为原样本），$ \alpha=1 $ 时 $ \lambda $ 在 $ [0,1] $ 均匀分布</li>
+</ul>
+
+<p>其理论依据是<strong>邻域风险最小化（Vicinal Risk Minimization）</strong>：</p>
+
+<div class="math-block">$$ R_{\mathrm{vic}}(f)=\frac{1}{N}\sum_{i=1}^{N}\frac{1}{M}\sum_{m=1}^{M}\ell\left(f(\tilde{x}_{i,m}),\tilde{y}_{i,m}\right) $$</div>
+
+<ul>
+<li>$ R_{\mathrm{vic}} $：增强后的经验风险</li>
+<li>$ N $：原始样本数</li>
+<li>$ M $：每个样本生成的邻域样本数</li>
+<li>$ \ell $：损失函数（通常为交叉熵）</li>
+<li>$ \tilde{x}_{i,m},\tilde{y}_{i,m} $：第 $ i $ 个样本的第 $ m $ 个邻域样本</li>
+</ul>
+
+<p><strong>2）CutMix 的标签按面积混合</strong></p>
+
+<div class="math-block">$$ M\in\{0,1\}^{H\times W},\qquad \lambda=1-\frac{|M|}{HW},\qquad \tilde{x}=M\odot x_i+(1-M)\odot x_j $$</div>
+
+<ul>
+<li>$ M $：二值掩码，1 表示保留原图 $ x_i $ 的区域</li>
+<li>$ H,W $：图像高宽</li>
+<li>$ |M| $：掩码中 1 的像素数，即粘贴区域面积</li>
+<li>$ \lambda $：原图保留比例，等于"未粘贴面积 / 总面积"</li>
+<li>$ \odot $：逐元素乘积（Hadamard 积）</li>
+<li>标签按同一 $ \lambda $ 加权：$ \tilde{y}=\lambda y_i+(1-\lambda)y_j $</li>
+</ul>
+
+<p><strong>3）Random Erasing 的遮挡参数</strong></p>
+
+<div class="math-block">$$ p_{\mathrm{erase}}=\Pr[\text{应用擦除}],\quad S_e\sim U(s_l,s_h)\cdot HW,\quad r_e\sim U(r_1,r_2) $$</div>
+
+<ul>
+<li>$ p_{\mathrm{erase}} $：每张图触发擦除的概率</li>
+<li>$ S_e $：擦除矩形面积，从面积比例区间 $ [s_l,s_h] $ 均匀采样后乘以图像面积</li>
+<li>$ r_e $：擦除矩形的宽高比，从 $ [r_1,r_2] $ 均匀采样</li>
+<li>被擦除像素通常替换为 0（或像素均值），模拟遮挡与信息缺失</li>
+</ul>
+
+<p><strong>4）增强的期望数据量</strong></p>
+
+<div class="math-block">$$ N_{\mathrm{eff}}\approx N\cdot\prod_{t=1}^{T}K_t $$</div>
+
+<ul>
+<li>$ N_{\mathrm{eff}} $：理论上的等效样本组合数</li>
+<li>$ N $：原始样本数</li>
+<li>$ T $：增强算子个数</li>
+<li>$ K_t $：第 $ t $ 个算子的参数组合离散化数量（如旋转角度取 20 档则 $ K_t=20 $）</li>
+<li>该式说明组合增强可指数级扩张样本空间，但相邻组合高度相关，真实增益远小于理论上限</li>
+</ul>
+
+<h4>核心要点</h4>
+
+<ul>
+<li>增强的价值来自"标签不变的多样性"，不是盲目加扰动</li>
+<li>分类任务优先：RandomResizedCrop + 水平翻转 + 颜色抖动，这是最强基线</li>
+<li>MixUp/CutMix 相当于软标签正则，能抑制过度自信、改善校准</li>
+<li>小数据集收益最大，大数据集收益递减，但通常不会变差（强度别过大）</li>
+<li>强增强会拖慢收敛，需要更长训练轮次或更大模型容量配合</li>
+<li>自动策略（RandAugment/AutoAugment）在 ImageNet 级任务上稳定有效，小任务上有过拟合策略的风险</li>
+<li>检测/分割需要同步变换 bbox、mask、关键点，否则标签错位</li>
+<li>分布式训练要给每个 rank 设不同随机种子，否则所有卡看到相同增强</li>
+</ul>
+
+<h4>技术细节与参数详解</h4>
+
+<h5>参数1：p（算子触发概率）</h5>
+
+<ul>
+<li><strong>含义</strong>：每个变换被应用的概率，未触发时样本原样通过</li>
+<li><strong>类型</strong>：浮点数</li>
+<li><strong>默认值</strong>：torchvision 中各算子多为 <code class="inline-code">p=0.5</code>；<code class="inline-code">RandomHorizontalFlip</code> 默认 0.5</li>
+<li><strong>取值范围</strong>：$ [0,1] $</li>
+<li><strong>对结果的影响</strong>：$ p $ 越大增强越强，过大会破坏语义或拖慢收敛；$ p=0 $ 等于关闭该算子</li>
+<li><strong>推荐设置</strong>：水平翻转 0.5；颜色抖动 0.5～0.8；旋转 0.3～0.5；RandomErasing 0.5（且放在 ToTensor 之后）</li>
+</ul>
+
+<h5>参数2：scale（随机裁剪面积比例）</h5>
+
+<ul>
+<li><strong>含义</strong>：<code class="inline-code">RandomResizedCrop</code> 裁剪区域占原图面积的比例区间</li>
+<li><strong>类型</strong>：二元组 <code class="inline-code">(min, max)</code></li>
+<li><strong>默认值</strong>：<code class="inline-code">(0.08, 1.0)</code></li>
+<li><strong>取值范围</strong>：$ 0<\text{min}\le\text{max}\le 1 $</li>
+<li><strong>对结果的影响</strong>：下限越小，模型越需要识别局部物体，鲁棒性更强但可能裁掉关键信息；上限小于 1 则永远看不到全图</li>
+<li><strong>推荐设置</strong>：ImageNet 分类用 <code class="inline-code">(0.08, 1.0)</code>；细粒度分类用 <code class="inline-code">(0.3, 1.0)</code>；医学影像慎用，建议 <code class="inline-code">(0.8, 1.0)</code></li>
+</ul>
+
+<h5>参数3：ratio（随机裁剪宽高比）</h5>
+
+<ul>
+<li><strong>含义</strong>：裁剪区域的宽高比区间</li>
+<li><strong>类型</strong>：二元组 <code class="inline-code">(min, max)</code></li>
+<li><strong>默认值</strong>：<code class="inline-code">(3/4, 4/3)</code></li>
+<li><strong>取值范围</strong>：正实数，通常 $ [0.5, 2.0] $</li>
+<li><strong>对结果的影响</strong>：范围越宽，形变越强；对细长目标（如行人、车道线）过窄的比例范围会削弱鲁棒性</li>
+<li><strong>推荐设置</strong>：通用 <code class="inline-code">(3/4, 4/3)</code>；长宽比差异大的数据集可放宽到 <code class="inline-code">(1/2, 2)</code></li>
+</ul>
+
+<h5>参数4：degrees（旋转角度范围）</h5>
+
+<ul>
+<li><strong>含义</strong>：随机旋转的角度上限，实际从 $ [-degrees, +degrees] $ 均匀采样</li>
+<li><strong>类型</strong>：浮点数（度）</li>
+<li><strong>默认值</strong>：0（不旋转）</li>
+<li><strong>取值范围</strong>：$ [0, 180] $</li>
+<li><strong>对结果的影响</strong>：小角度增强纹理鲁棒性；大角度会引入大量填充区域并破坏"上北下南"的先验</li>
+<li><strong>推荐设置</strong>：自然图像 10～15；遥感/细胞图像 180（具有旋转不变性）；文字 OCR 不超过 5</li>
+</ul>
+
+<h5>参数5：translate（平移比例）</h5>
+
+<ul>
+<li><strong>含义</strong>：水平/垂直方向的最大平移比例</li>
+<li><strong>类型</strong>：二元组 <code class="inline-code">(max_dx, max_dy)</code>，取值为占图像宽高的比例</li>
+<li><strong>默认值</strong>：<code class="inline-code">(0, 0)</code></li>
+<li><strong>取值范围</strong>：$ [0, 1) $</li>
+<li><strong>对结果的影响</strong>：提升位置鲁棒性，但会使目标移出画面、引入填充</li>
+<li><strong>推荐设置</strong>：<code class="inline-code">(0.1, 0.1)</code>；配合 <code class="inline-code">fill</code> 指定填充色，避免黑边被当成强特征</li>
+</ul>
+
+<h5>参数6：shear（剪切角度）</h5>
+
+<ul>
+<li><strong>含义</strong>：随机剪切（斜切）变换的角度范围</li>
+<li><strong>类型</strong>：浮点数或二元组</li>
+<li><strong>默认值</strong>：0</li>
+<li><strong>取值范围</strong>：$ [-45, 45] $ 度较常见</li>
+<li><strong>对结果的影响</strong>：模拟视角倾斜，过大会让物体形状失真明显</li>
+<li><strong>推荐设置</strong>：0～10 度；文字识别可用 5 度以内</li>
+</ul>
+
+<h5>参数7：brightness / contrast / saturation / hue（颜色抖动）</h5>
+
+<ul>
+<li><strong>含义</strong>：亮度、对比度、饱和度、色调的随机扰动幅度</li>
+<li><strong>类型</strong>：浮点数或 <code class="inline-code">[min,max]</code> 区间；torchvision 中 brightness 等为"因子区间"</li>
+<li><strong>默认值</strong>：<code class="inline-code">ColorJitter</code> 默认全为 0（关闭）</li>
+<li><strong>取值范围</strong>：brightness/contrast/saturation 常用 0.2～0.4；hue 建议 $ \le 0.1 $（色相环比例，0.5 即半圈）</li>
+<li><strong>对结果的影响</strong>：模拟不同光照与相机；hue 过大会把红色物体变绿，破坏颜色语义（如交通灯、火焰检测）</li>
+<li><strong>推荐设置</strong>：<code class="inline-code">ColorJitter(0.4, 0.4, 0.4, 0.1)</code>；颜色本身是判别特征的任务（菜品识别、材质分类）把 hue 设为 0</li>
+</ul>
+
+<h5>参数8：interpolation（插值方式）</h5>
+
+<ul>
+<li><strong>含义</strong>：几何变换重采样时的插值算法</li>
+<li><strong>类型</strong>：枚举，<code class="inline-code">NEAREST</code> / <code class="inline-code">BILINEAR</code> / <code class="inline-code">BICUBIC</code></li>
+<li><strong>默认值</strong>：<code class="inline-code">BILINEAR</code></li>
+<li><strong>取值范围</strong>：三选一</li>
+<li><strong>对结果的影响</strong>：<code class="inline-code">NEAREST</code> 快但产生锯齿，适合分割掩码；<code class="inline-code">BICUBIC</code> 更平滑但计算量略大；对掩码/标签必须用 <code class="inline-code">NEAREST</code> 防止引入非法类别值</li>
+<li><strong>推荐设置</strong>：RGB 图像用 <code class="inline-code">BILINEAR</code>；mask 与 bbox 用 <code class="inline-code">NEAREST</code>；高质量离线增强可用 <code class="inline-code">BICUBIC</code></li>
+</ul>
+
+<h5>参数9：fill / fill_value（填充值）</h5>
+
+<ul>
+<li><strong>含义</strong>：旋转、平移、裁剪后空白区域的填充像素值</li>
+<li><strong>类型</strong>：整数、三元组或字符串</li>
+<li><strong>默认值</strong>：0（黑色）</li>
+<li><strong>取值范围</strong>：0～255 或 RGB 三元组</li>
+<li><strong>对结果的影响</strong>：黑色边框会让模型学到"黑边=某类"的伪特征；用数据集均值填充更自然</li>
+<li><strong>推荐设置</strong>：填 ImageNet 均值 <code class="inline-code">(124,116,103)</code> 或数据集均值；分割掩码用忽略标签值（如 255）</li>
+</ul>
+
+<h5>参数10：alpha（MixUp/CutMix 的 Beta 参数）</h5>
+
+<ul>
+<li><strong>含义</strong>：控制混合系数 $ \lambda $ 分布的集中程度</li>
+<li><strong>类型</strong>：浮点数</li>
+<li><strong>默认值</strong>：MixUp 常用 0.2；CutMix 常用 1.0</li>
+<li><strong>取值范围</strong>：$ (0, +\infty) $，实践 0.1～1.0</li>
+<li><strong>对结果的影响</strong>：$ \alpha $ 越小，$ \lambda $ 越接近 0 或 1，混合越弱；$ \alpha $ 越大，越倾向 0.5 对半混合，样本更"糊"</li>
+<li><strong>推荐设置</strong>：MixUp $ \alpha=0.2 $（分类）、0.4（ViT）；CutMix $ \alpha=1.0 $；两者可各以 0.5 概率交替使用</li>
+</ul>
+
+<h5>参数11：cutmix_prob / num_mix（混合触发与次数）</h5>
+
+<ul>
+<li><strong>含义</strong>：一个 batch 中应用 CutMix 的概率，以及每张图混合的样本数</li>
+<li><strong>类型</strong>：浮点数 / 整数</li>
+<li><strong>默认值</strong>：<code class="inline-code">prob=0.5</code>，<code class="inline-code">num_mix=1</code></li>
+<li><strong>取值范围</strong>：<code class="inline-code">prob∈[0,1]</code>，<code class="inline-code">num_mix∈{1,2,3}</code></li>
+<li><strong>对结果的影响</strong>：概率过高会让所有样本都变"混合样本"，丢失原始分布；<code class="inline-code">num_mix>1</code> 进一步软化标签</li>
+<li><strong>推荐设置</strong>：<code class="inline-code">prob=0.5</code>、<code class="inline-code">num_mix=1</code>；训练后期可线性衰减到 0，让模型在干净数据上收尾</li>
+</ul>
+
+<h5>参数12：RandomErasing 的 scale / ratio / value / inplace</h5>
+
+<ul>
+<li><strong>含义</strong>：擦除区域的面积比例、宽高比、填充值和是否原地修改</li>
+<li><strong>类型</strong>：<code class="inline-code">scale=(min,max)</code>、<code class="inline-code">ratio=(min,max)</code>、<code class="inline-code">value=int/str</code>、<code class="inline-code">inplace=bool</code></li>
+<li><strong>默认值</strong>：<code class="inline-code">scale=(0.02, 0.33)</code>、<code class="inline-code">ratio=(0.3, 3.3)</code>、<code class="inline-code">value=0</code>、<code class="inline-code">inplace=False</code></li>
+<li><strong>取值范围</strong>：scale 上限建议不超过 0.4，否则可能擦掉主体</li>
+<li><strong>对结果的影响</strong>：擦除迫使模型利用全局与上下文；面积过大时标签可能不再成立（如只擦到物体）</li>
+<li><strong>推荐设置</strong>：分类任务 <code class="inline-code">p=0.5, scale=(0.02,0.25)</code>；<code class="inline-code">inplace=True</code> 可省显存但会修改输入张量</li>
+</ul>
+
+<h5>参数13：num_ops / magnitude（RandAugment 的 N 与 M）</h5>
+
+<ul>
+<li><strong>含义</strong>：每张图随机应用的算子个数 $ N $，以及统一强度 $ M $</li>
+<li><strong>类型</strong>：整数</li>
+<li><strong>默认值</strong>：<code class="inline-code">N=2</code>，<code class="inline-code">M=9</code>（取值范围 0～30）</li>
+<li><strong>取值范围</strong>：$ N\in[1,4] $，$ M\in[0,30] $</li>
+<li><strong>对结果的影响</strong>：$ N $ 控制组合复杂度，$ M $ 控制单算子强度。二者共同决定增强强度，是大模型/小数据的关键旋钮</li>
+<li><strong>推荐设置</strong>：ImageNet 用 <code class="inline-code">N=2, M=9</code>；小数据集降到 <code class="inline-code">N=2, M=5～7</code>；ViT 可用 <code class="inline-code">N=2, M=10</code></li>
+</ul>
+
+<h5>参数14：targets / bbox_params / keypoint_params（多目标同步变换）</h5>
+
+<ul>
+<li><strong>含义</strong>：让图像与其 bbox、mask、关键点使用同一组随机参数进行变换</li>
+<li><strong>类型</strong>：配置字典 / 参数对象</li>
+<li><strong>默认值</strong>：不传则只变换图像，标签不变</li>
+<li><strong>取值范围</strong>：bbox 需指定 <code class="inline-code">format</code>（如 <code class="inline-code">pascal_voc</code>、<code class="inline-code">coco</code>、<code class="inline-code">yolo</code>）与最小可见面积 <code class="inline-code">min_area</code>、最小可见比例 <code class="inline-code">min_visibility</code></li>
+<li><strong>对结果的影响</strong>：不同步会导致标签错位，检测/分割指标直接崩掉；<code class="inline-code">min_visibility</code> 过小会保留大量几乎不可见的框</li>
+<li><strong>推荐设置</strong>：Albumentations 中把 <code class="inline-code">bboxes</code>、<code class="inline-code">masks</code> 一并传入 <code class="inline-code">transform(image=..., masks=..., bboxes=...)</code>；<code class="inline-code">min_visibility=0.3</code></li>
+</ul>
+
+<h5>参数15：归一化 mean / std</h5>
+
+<ul>
+<li><strong>含义</strong>：逐通道减均值除标准差，把像素分布对齐到模型预训练假设</li>
+<li><strong>类型</strong>：三元组</li>
+<li><strong>默认值</strong>：ImageNet <code class="inline-code">mean=(0.485,0.456,0.406)</code>、<code class="inline-code">std=(0.229,0.224,0.225)</code></li>
+<li><strong>取值范围</strong>：$ [0,1] $ 内的小数</li>
+<li><strong>对结果的影响</strong>：必须在所有像素级增强之后执行；顺序颠倒会让颜色抖动作用在标准化后的张量上，产生非物理值</li>
+<li><strong>推荐设置</strong>：使用预训练权重时严格沿用其训练时统计量；从零训练时用本数据集统计量</li>
+</ul>
+
+<h4>代码示例</h4>
+
+<p><pre class="code-block"><code class="language-python"># 依赖：torch, torchvision（无需 albumentations）
+import torch                       # 张量计算与随机数
+import torchvision.transforms as T # 常用图像增强算子
+from torch.utils.data import DataLoader # 批次加载
+from torchvision import datasets   # 示例数据集
+import numpy as np                 # 生成 Beta 分布随机数
+
+# 1) 训练集增强流水线：顺序很重要
+train_tf = T.Compose([
+    T.RandomResizedCrop(224, scale=(0.08, 1.0), ratio=(3/4, 4/3)),  # 随机面积/比例裁剪后缩放到 224
+    T.RandomHorizontalFlip(p=0.5),                                  # 以 0.5 概率水平翻转
+    T.ColorJitter(brightness=0.4, contrast=0.4, saturation=0.4, hue=0.1), # 颜色抖动，hue 控制在 0.1
+    T.ToTensor(),                                                   # 转为 [0,1] 的 CHW 张量
+    T.Normalize(mean=(0.485, 0.456, 0.406),                         # 按 ImageNet 均值标准化
+                std=(0.229, 0.224, 0.225)),                         # 按 ImageNet 标准差标准化
+    T.RandomErasing(p=0.5, scale=(0.02, 0.25), ratio=(0.3, 3.3), value=0), # 随机擦除，须在 ToTensor 之后
+])
+
+# 2) 验证集只做确定性的缩放、裁剪与标准化
+val_tf = T.Compose([
+    T.Resize(256),                                                  # 短边缩放到 256
+    T.CenterCrop(224),                                              # 中心裁剪 224
+    T.ToTensor(),                                                   # 转张量
+    T.Normalize(mean=(0.485, 0.456, 0.406),                         # 与训练一致的均值
+                std=(0.229, 0.224, 0.225)),                         # 与训练一致的标准差
+])
+
+# 3) MixUp 实现：在 batch 维度做一次随机置换后线性插值
+def mixup_batch(x, y, alpha=0.2):
+    # 从 Beta(alpha, alpha) 采样一个标量 lambda
+    lam = float(np.random.beta(alpha, alpha)) if alpha &gt; 0 else 1.0
+    # 生成 batch 内的随机置换索引
+    idx = torch.randperm(x.size(0), device=x.device)
+    # 按 lambda 融合两张图：x̃ = λx + (1-λ)x[perm]
+    mixed_x = lam * x + (1.0 - lam) * x[idx]
+    # 返回混合图像、原始标签、置换标签与 lambda，供软标签损失使用
+    return mixed_x, y, y[idx], lam
+
+# 4) CutMix 实现：生成矩形掩码，按面积比例混合图像与标签
+def cutmix_batch(x, y, alpha=1.0):
+    # 采样混合系数 lambda ~ Beta(alpha, alpha)
+    lam = float(np.random.beta(alpha, alpha))
+    # 取图像高宽
+    H, W = x.size(2), x.size(3)
+    # 由面积比例反推粘贴矩形的边长（开方）
+    cut_rat = float(np.sqrt(1.0 - lam))
+    # 计算矩形高宽
+    cut_h, cut_w = int(H * cut_rat), int(W * cut_rat)
+    # 随机选择矩形中心点，避免越界
+    cy = np.random.randint(H)
+    cx = np.random.randint(W)
+    # 计算矩形上下左右边界并裁剪到图像范围内
+    y1, y2 = np.clip([cy - cut_h // 2, cy + cut_h // 2], 0, H)
+    x1, x2 = np.clip([cx - cut_w // 2, cx + cut_w // 2], 0, W)
+    # 复制原 batch 作为底图
+    mixed_x = x.clone()
+    # 随机置换，取&quot;粘贴源&quot;
+    idx = torch.randperm(x.size(0), device=x.device)
+    # 把源图矩形区域粘贴到目标图
+    mixed_x[:, :, y1:y2, x1:x2] = x[idx][:, :, y1:y2, x1:x2]
+    # 用实际粘贴面积重算 lambda，保证标签与像素比例一致
+    lam = 1.0 - ((y2 - y1) * (x2 - x1) / (H * W))
+    # 返回混合结果与两个标签
+    return mixed_x, y, y[idx], lam
+
+# 5) 软标签交叉熵：同时利用两组标签
+def soft_ce(logits, y_a, y_b, lam):
+    # 两组交叉熵按 lambda 加权求和
+    return lam * torch.nn.functional.cross_entropy(logits, y_a) + \
+           (1.0 - lam) * torch.nn.functional.cross_entropy(logits, y_b)
+
+# 6) 训练循环片段
+def train_one_epoch(model, loader, optimizer, device):
+    # 切换训练模式，启用 dropout / BN 的训练行为
+    model.train()
+    # 遍历每个 batch
+    for x, y in loader:
+        # 数据搬到目标设备
+        x, y = x.to(device), y.to(device)
+        # 以 0.5 概率选择 CutMix，否则用 MixUp，形成混合增强
+        if np.random.rand() &lt; 0.5:
+            x, ya, yb, lam = cutmix_batch(x, y, alpha=1.0)
+        else:
+            x, ya, yb, lam = mixup_batch(x, y, alpha=0.2)
+        # 前向计算
+        logits = model(x)
+        # 计算软标签损失
+        loss = soft_ce(logits, ya, yb, lam)
+        # 清空历史梯度
+        optimizer.zero_grad()
+        # 反向传播
+        loss.backward()
+        # 更新参数
+        optimizer.step()
+
+if __name__ == &quot;__main__&quot;:
+    # 用 CIFAR-10 演示数据加载（首次运行会自动下载）
+    ds = datasets.CIFAR10(root=&quot;./data&quot;, train=True, download=True, transform=train_tf)
+    # 构建 DataLoader，多进程加载并按随机顺序打乱
+    loader = DataLoader(ds, batch_size=64, shuffle=True, num_workers=2)
+    # 此处省略模型定义，实际接 ResNet/ViT 即可
+    print(&quot;训练样本数:&quot;, len(ds), &quot;批次数:&quot;, len(loader))</code></pre></p>
+
+<h4>复杂度分析</h4>
+
+<p><strong>时间复杂度</strong></p>
+
+<ul>
+<li>单张图的单个几何/光度算子为 $ O(HW) $（逐像素重采样），$ k $ 个算子串行则 $ O(kHW) $</li>
+<li>随机裁剪 + 缩放：采样 $ O(1) $，重采样 $ O(HW) $</li>
+<li>MixUp：两张图逐元素线性组合，$ O(B\cdot C\cdot H\cdot W) $（$ B $ 为批大小，$ C $ 为通道数）</li>
+<li>CutMix：掩码生成 $ O(1) $，区域拷贝 $ O(\text{area}) $，最坏 $ O(BCHW) $</li>
+<li>总体：每个 batch 的增强开销与一次前向相比通常小 1～2 个数量级，但 CPU 端 DataLoader 可能成为瓶颈，需 <code class="inline-code">num_workers>0</code> 与 <code class="inline-code">pin_memory=True</code></li>
+</ul>
+
+<p><strong>空间复杂度</strong></p>
+
+<ul>
+<li>在线增强：仅需存放一个 batch 的增强结果，$ O(BCHW) $；CutMix 需克隆底图，额外 $ O(BCHW) $</li>
+<li>离线增强：把增强样本落盘，磁盘占用为 $ O(N_{\mathrm{aug}}\cdot CHW) $，$ N_{\mathrm{aug}} $ 可放大数倍到数十倍</li>
+<li>反向传播显存不因增强增加，因为增强在计算图之外</li>
+</ul>
+
+<h4>应用场景</h4>
+
+<ul>
+<li><strong>图像分类</strong>：RandomResizedCrop + Flip + ColorJitter 是通用最强基线</li>
+<li><strong>目标检测与分割</strong>：Mosaic（YOLO 系列）、Copy-Paste、同步 bbox/mask 的几何增强</li>
+<li><strong>医学影像</strong>：弹性形变、随机偏置场、强度扰动，缓解标注昂贵与小样本问题</li>
+<li><strong>语音识别</strong>：SpecAugment（时间/频率掩蔽）、速度扰动、加噪与混响</li>
+<li><strong>自然语言处理</strong>：回译、同义词替换、随机删除/交换（EDA）、对抗增强</li>
+<li><strong>表格与推荐</strong>：SMOTE 类插值、列交换、噪声注入，缓解类别不平衡</li>
+<li><strong>自监督预训练</strong>：SimCLR/MoCo 的双视图增强组合是表征质量的关键</li>
+</ul>
+
+<h4>参考文档</h4>
+
+<ul>
+<li><a href="https://blog.51cto.com/u_16213643/14616530" target="_blank" class="ref-link">全面解析数据增强技术：原理、算法与工程实践</a></li>
+<li><a href="https://cloud.baidu.com/article/3797941" target="_blank" class="ref-link">深度学习训练数据增强：策略、实现与优化指南（百度智能云）</a></li>
+<li><a href="https://blog.csdn.net/weixin_34910922/article/details/119791059" target="_blank" class="ref-link">数据增强常用方法汇总</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/598985864" target="_blank" class="ref-link">一文看尽深度学习中的各种数据增强（知乎）</a></li>
+<li><a href="https://albumentations.ai/docs/" target="_blank" class="ref-link">Albumentations 官方文档</a></li>
+<li><a href="https://arxiv.org/abs/1710.09412" target="_blank" class="ref-link">MixUp: Beyond Empirical Risk Minimization (arXiv:1710.09412)</a></li>
+<li><a href="https://arxiv.org/abs/1905.04899" target="_blank" class="ref-link">CutMix: Regularization Strategy to Train Strong Classifiers (arXiv:1905.04899)</a></li>
+</ul>
+
+<hr>
+
+<h3>Muon 优化器</h3>
+
+<p><strong>类别</strong>：大模型训练 | <strong>难度</strong>：困难</p>
+
+<h4>算法简介</h4>
+
+<p>Muon 全称 <strong>MomentUm Orthogonalized by Newton-Schulz</strong>，是 Keller Jordan 于 2024 年底提出的矩阵感知（matrix-aware）优化器，专为神经网络隐藏层的二维权重矩阵设计。它的出发点很直接：AdamW 对参数做逐元素（element-wise）更新，把权重矩阵当成一堆互不相关的标量；但 Transformer 中绝大多数参数是矩阵，其梯度具有明显的低秩、强各向异性结构，少数"大方向"会主导更新，导致不同奇异方向的步长极不均衡。</p>
+
+<p>Muon 的做法是：先对梯度做带动量（Nesterov）的累积，得到动量矩阵 $ B_t $；再用 Newton-Schulz 迭代把 $ B_t $ 近似正交化为 $ O_t\approx U V^\top $（即极分解中的正交因子）；最后用 $ O_t $ 代替原始动量去更新权重。正交化等价于把所有奇异值"压平"为 1，使更新矩阵的谱范数被约束为 1，每个方向获得均等步长。这可以看作在谱范数约束下求解最速下降方向，几何上更契合"权重是线性算子"的本质。</p>
+
+<p>工程上 Muon 只替换隐藏层的 2D 参数，嵌入层、输出头、LayerNorm、偏置等 1D 参数仍用 AdamW。它在大规模 LLM 预训练中表现出约 1.3～2 倍的样本效率提升，被 Kimi K2（MuonClip）、DeepSeek 等模型采用。代价是每次更新多出约 5 次 Newton-Schulz 迭代的矩阵乘法，以及需要处理低精度数值稳定性与张量并行下的通信问题。</p>
+
+<h4>原理示意图</h4>
+
+<p><div class="algo-image"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 900 440" font-family="sans-serif">
+  <defs>
+    <marker id="a4" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#6366f1"/>
+    </marker>
+  </defs>
+  <rect width="900" height="440" fill="#1e293b" rx="12"/>
+  <text x="450" y="30" text-anchor="middle" fill="#818cf8" font-size="16" font-weight="600">Muon 单步流程：动量累积 → Newton-Schulz 正交化 → 缩放更新</text>
+
+  <rect x="30" y="80" width="120" height="70" rx="8" fill="#334155" stroke="#6366f1"/>
+  <text x="90" y="108" text-anchor="middle" fill="#e2e8f0" font-size="12">梯度 G_t</text>
+  <text x="90" y="130" text-anchor="middle" fill="#94a3b8" font-size="11">m×n 矩阵</text>
+
+  <line x1="150" y1="115" x2="195" y2="115" stroke="#6366f1" stroke-width="2" marker-end="url(#a4)"/>
+
+  <rect x="200" y="72" width="140" height="86" rx="8" fill="#0f172a" stroke="#f97316"/>
+  <text x="270" y="98" text-anchor="middle" fill="#fdba74" font-size="12">动量缓冲 B_t</text>
+  <text x="270" y="120" text-anchor="middle" fill="#e2e8f0" font-size="11">B = μB + G</text>
+  <text x="270" y="140" text-anchor="middle" fill="#94a3b8" font-size="11">Nesterov: G + μB</text>
+
+  <line x1="340" y1="115" x2="385" y2="115" stroke="#6366f1" stroke-width="2" marker-end="url(#a4)"/>
+
+  <rect x="390" y="80" width="120" height="70" rx="8" fill="#0f172a" stroke="#6366f1"/>
+  <text x="450" y="106" text-anchor="middle" fill="#818cf8" font-size="12">Frobenius 归一</text>
+  <text x="450" y="128" text-anchor="middle" fill="#e2e8f0" font-size="11">X = B / (‖B‖_F+ε)</text>
+
+  <line x1="510" y1="115" x2="555" y2="115" stroke="#6366f1" stroke-width="2" marker-end="url(#a4)"/>
+
+  <rect x="560" y="62" width="180" height="106" rx="8" fill="#0f172a" stroke="#22c55e"/>
+  <text x="650" y="86" text-anchor="middle" fill="#86efac" font-size="12">Newton-Schulz × 5</text>
+  <text x="650" y="108" text-anchor="middle" fill="#e2e8f0" font-size="10">X ← aX + bXXᵀX + c(XXᵀ)²X</text>
+  <text x="650" y="128" text-anchor="middle" fill="#94a3b8" font-size="10">a=3.4445 b=-4.7750</text>
+  <text x="650" y="146" text-anchor="middle" fill="#94a3b8" font-size="10">c=2.0315（五次多项式）</text>
+  <text x="650" y="162" text-anchor="middle" fill="#22c55e" font-size="10">输出近似 U Vᵀ</text>
+
+  <line x1="740" y1="115" x2="785" y2="115" stroke="#22c55e" stroke-width="2" marker-end="url(#a4)"/>
+
+  <rect x="790" y="78" width="90" height="74" rx="8" fill="#1e3a2f" stroke="#22c55e"/>
+  <text x="835" y="104" text-anchor="middle" fill="#86efac" font-size="12">更新 W</text>
+  <text x="835" y="126" text-anchor="middle" fill="#e2e8f0" font-size="10">W -= η·O</text>
+  <text x="835" y="142" text-anchor="middle" fill="#94a3b8" font-size="9">η=0.02·√max</text>
+
+  <text x="30" y="215" fill="#e2e8f0" font-size="13">正交化的几何效果：把梯度奇异值谱压平，所有方向步长一致</text>
+
+  <rect x="30" y="230" width="390" height="150" rx="8" fill="#0f172a" stroke="#475569"/>
+  <text x="225" y="254" text-anchor="middle" fill="#94a3b8" font-size="12">正交化前：奇异值差距大（条件数高）</text>
+  <line x1="60" y1="360" x2="390" y2="360" stroke="#475569"/>
+  <line x1="60" y1="270" x2="60" y2="360" stroke="#475569"/>
+  <rect x="80" y="285" width="22" height="75" fill="#f97316"/>
+  <rect x="112" y="318" width="22" height="42" fill="#f97316"/>
+  <rect x="144" y="338" width="22" height="22" fill="#f97316"/>
+  <rect x="176" y="347" width="22" height="13" fill="#f97316"/>
+  <rect x="208" y="351" width="22" height="9" fill="#f97316"/>
+  <rect x="240" y="354" width="22" height="6" fill="#f97316"/>
+  <rect x="272" y="356" width="22" height="4" fill="#f97316"/>
+  <rect x="304" y="357" width="22" height="3" fill="#f97316"/>
+  <text x="225" y="376" text-anchor="middle" fill="#f97316" font-size="10">σ₁ ≫ σ₂ ≫ … ≫ σᵣ，少数方向主导</text>
+
+  <rect x="450" y="230" width="420" height="150" rx="8" fill="#0f172a" stroke="#22c55e"/>
+  <text x="660" y="254" text-anchor="middle" fill="#86efac" font-size="12">正交化后：奇异值全部 ≈ 1（等谱）</text>
+  <line x1="480" y1="360" x2="840" y2="360" stroke="#475569"/>
+  <line x1="480" y1="270" x2="480" y2="360" stroke="#475569"/>
+  <rect x="500" y="281" width="22" height="79" fill="#22c55e"/>
+  <rect x="532" y="281" width="22" height="79" fill="#22c55e"/>
+  <rect x="564" y="281" width="22" height="79" fill="#22c55e"/>
+  <rect x="596" y="281" width="22" height="79" fill="#22c55e"/>
+  <rect x="628" y="281" width="22" height="79" fill="#22c55e"/>
+  <rect x="660" y="281" width="22" height="79" fill="#22c55e"/>
+  <rect x="692" y="281" width="22" height="79" fill="#22c55e"/>
+  <rect x="724" y="281" width="22" height="79" fill="#22c55e"/>
+  <rect x="756" y="281" width="22" height="79" fill="#22c55e"/>
+  <rect x="788" y="281" width="22" height="79" fill="#22c55e"/>
+  <text x="660" y="376" text-anchor="middle" fill="#86efac" font-size="10">O = UVᵀ，‖O‖₂ = 1，条件数 = 1</text>
+
+  <rect x="30" y="396" width="840" height="30" rx="6" fill="#0f172a" stroke="#f97316"/>
+  <text x="450" y="416" text-anchor="middle" fill="#fdba74" font-size="11">参数分组：隐藏层 2D 权重用 Muon；Embedding / LM Head / Norm / Bias 等 1D 参数仍用 AdamW</text>
+</svg></div></p>
+
+<h4>数学公式</h4>
+
+<p><strong>1）谱范数约束下的最速下降</strong></p>
+
+<p>设权重矩阵 $ W\in\mathbb{R}^{m\times n} $，梯度 $ G $。Muon 求解的是"在谱范数球内最大化下降量"的线性化问题：</p>
+
+<div class="math-block">$$ \Delta W^{*}=\arg\min_{\|\Delta W\|_2\le 1}\left\langle G,\ \Delta W\right\rangle $$</div>
+
+<p>若 $ G=U\Sigma V^\top $ 为奇异值分解，则闭式解为</p>
+
+<div class="math-block">$$ \Delta W^{*}=U V^\top $$</div>
+
+<ul>
+<li>$ \Delta W $：权重增量</li>
+<li>$ \|\cdot\|_2 $：谱范数（最大奇异值）</li>
+<li>$ \langle G,\Delta W\rangle=\mathrm{tr}(G^\top\Delta W) $：内积，衡量更新方向与负梯度的对齐程度</li>
+<li>$ U\in\mathbb{R}^{m\times r} $、$ V\in\mathbb{R}^{n\times r} $：左右奇异向量矩阵</li>
+<li>$ \Sigma=\mathrm{diag}(\sigma_1,\dots,\sigma_r) $：奇异值对角阵</li>
+<li>$ r=\mathrm{rank}(G) $：梯度秩</li>
+<li>结论：最优更新只保留方向信息 $ UV^\top $，丢弃全部幅值 $ \Sigma $，因此各方向步长被统一</li>
+</ul>
+
+<p><strong>2）动量与 Nesterov 累积</strong></p>
+
+<div class="math-block">$$ B_t=\mu B_{t-1}+G_t,\qquad \hat{G}_t=G_t+\mu B_t $$</div>
+
+<ul>
+<li>$ B_t $：第 $ t $ 步的动量缓冲（指数滑动平均）</li>
+<li>$ \mu\in[0,1) $：动量系数，控制历史梯度保留比例</li>
+<li>$ G_t $：当前步梯度</li>
+<li>$ \hat{G}_t $：Nesterov 前瞻梯度，比 $ B_t $ 更"超前"，收敛更快</li>
+<li>实践中 Muon 直接对 $ \hat G_t $ 做正交化</li>
+</ul>
+
+<p><strong>3）Newton-Schulz 五次迭代</strong></p>
+
+<p>先做 Frobenius 归一化 $ X_0=\hat G_t/(\|\hat G_t\|_F+\epsilon) $，再迭代：</p>
+
+<div class="math-block">$$ X_{k+1}=aX_k+b\,X_kX_k^\top X_k+c\,(X_kX_k^\top)^2X_k $$</div>
+
+<ul>
+<li>$ X_k $：第 $ k $ 次迭代的矩阵，初值为归一化梯度</li>
+<li>$ a,b,c $：多项式系数，Keller Jordan 实现取 $ (3.4445,\ -4.7750,\ 2.0315) $</li>
+<li>$ X_kX_k^\top $：Gram 矩阵，刻画行空间的相关结构</li>
+<li>$ \epsilon $：数值稳定项，防止除零（常取 $ 10^{-7} $）</li>
+<li>迭代 5 次即可把奇异值推到接近 1，得到 $ X_5\approx UV^\top $</li>
+<li>当 $ m>n $ 时可先转置，用 $ X_k^\top X_k $ 降低计算量</li>
+</ul>
+
+<p><strong>4）带缩放的学习率更新</strong></p>
+
+<div class="math-block">$$ W_t=W_{t-1}-\eta_t\left(0.2\cdot\sqrt{\max(A,B)}\right)O_t-\eta_t\lambda W_{t-1} $$</div>
+
+<ul>
+<li>$ W_t $：更新后的权重</li>
+<li>$ \eta_t $：基础学习率（Muon 常用 0.02）</li>
+<li>$ A,B $：权重矩阵的两个维度（$ A=m $，$ B=n $）</li>
+<li>$ 0.2\sqrt{\max(A,B)} $：维度缩放因子，使不同形状矩阵的更新 RMS 与 AdamW 可比</li>
+<li>$ O_t $：正交化后的更新方向</li>
+<li>$ \lambda $：解耦权重衰减系数</li>
+<li>说明：若采用 <code class="inline-code">match_rms_adamw</code> 模式，该缩放会并入 $ \eta_t $，效果等价</li>
+</ul>
+
+<p><strong>5）RMS 匹配推导（为何是 $ 0.2\sqrt{\max} $）</strong></p>
+
+<p>正交矩阵 $ O\in\mathbb{R}^{m\times n} $ 的元素满足 $ \mathrm{RMS}(O)=1/\sqrt{\max(m,n)} $，故</p>
+
+<div class="math-block">$$ \mathrm{RMS}\left(\eta\cdot 0.2\sqrt{\max(m,n)}\,O\right)\approx 0.2\,\eta $$</div>
+
+<ul>
+<li>$ \mathrm{RMS}(O)=\sqrt{\frac{1}{mn}\sum_{ij}O_{ij}^2}=1/\sqrt{\max(m,n)} $</li>
+<li>乘以缩放因子后，更新量的均方根约为 $ 0.2\eta $，与 AdamW 在 $ \eta $ 量级上的更新幅度对齐</li>
+<li>这就是 Muon 可以直接沿用 AdamW 学习率量级（0.02）的原因</li>
+</ul>
+
+<h4>核心要点</h4>
+
+<ul>
+<li>Muon 只用于 2D 隐藏层权重；Embedding、LM Head、Norm、Bias 等必须用 AdamW</li>
+<li>核心是"正交化动量"，用 Newton-Schulz 近似极分解，避免昂贵的 SVD</li>
+<li>正交化把所有奇异值压平，等价于谱范数约束下的最速下降</li>
+<li>NS 迭代 5 次、系数 $ (3.4445,-4.7750,2.0315) $ 是经验最优折中</li>
+<li>学习率需按维度缩放 $ 0.2\sqrt{\max(A,B)} $，否则不同层更新量级失衡</li>
+<li>用 bf16 计算 NS 时必须先做 Frobenius 归一，否则数值爆炸</li>
+<li>极深网络易出现注意力 logits 爆炸，需 MuonClip / QK-Clip 做 RMS 裁剪</li>
+<li>张量并行下需在 TP 组内复制 NS 计算或做 all-gather，通信是主要开销</li>
+<li>分布式训练各 rank 独立做 NS，与 FSDP 的 shard 维度要对齐</li>
+</ul>
+
+<h4>技术细节与参数详解</h4>
+
+<h5>参数1：lr（学习率）</h5>
+
+<ul>
+<li><strong>含义</strong>：权重更新的基础步长</li>
+<li><strong>类型</strong>：浮点数</li>
+<li><strong>默认值</strong>：Keller Jordan 参考实现 <code class="inline-code">lr=0.02</code></li>
+<li><strong>取值范围</strong>：$ 10^{-4}\sim 0.1 $，LLM 预训练常用 0.02；小模型可低至 0.005</li>
+<li><strong>对结果的影响</strong>：过大导致 loss 尖峰甚至发散（NS 输出范数固定为 1，过大会直接"跨过"极小值）；过小收敛慢、样本效率优势消失</li>
+<li><strong>推荐设置</strong>：从 0.02 起调，配合 warmup（1%～2% steps）与 cosine 衰减；换模型宽度后按 $ \sqrt{\max} $ 自动缩放</li>
+</ul>
+
+<h5>参数2：momentum（动量系数）</h5>
+
+<ul>
+<li><strong>含义</strong>：历史梯度在动量缓冲中的保留比例</li>
+<li><strong>类型</strong>：浮点数</li>
+<li><strong>默认值</strong>：0.95</li>
+<li><strong>取值范围</strong>：$ [0.9, 0.99] $，常用 0.95</li>
+<li><strong>对结果的影响</strong>：越大越平滑、方差越小，但响应变慢；过大（>0.99）在训练后期容易震荡</li>
+<li><strong>推荐设置</strong>：0.95 为稳妥默认；batch 很大或梯度噪声高时用 0.97～0.99</li>
+</ul>
+
+<h5>参数3：nesterov（是否启用 Nesterov 动量）</h5>
+
+<ul>
+<li><strong>含义</strong>：是否使用前瞻式动量 $ \hat G=G+\mu B $</li>
+<li><strong>类型</strong>：布尔</li>
+<li><strong>默认值</strong>：<code class="inline-code">True</code></li>
+<li><strong>取值范围</strong>：<code class="inline-code">True</code> / <code class="inline-code">False</code></li>
+<li><strong>对结果的影响</strong>：开启后收敛略快、最终 loss 略低；关闭则退化为普通重动量</li>
+<li><strong>推荐设置</strong>：保持 <code class="inline-code">True</code>；若训练不稳定可先关闭以排除动量因素</li>
+</ul>
+
+<h5>参数4：ns_steps（Newton-Schulz 迭代次数）</h5>
+
+<ul>
+<li><strong>含义</strong>：正交化迭代的步数</li>
+<li><strong>类型</strong>：整数</li>
+<li><strong>默认值</strong>：5</li>
+<li><strong>取值范围</strong>：3～10</li>
+<li><strong>对结果的影响</strong>：步数越多，正交化越精确（奇异值越接近 1），但计算量线性增长；3 步已能捕获主要方向，5 步是精度/开销的平衡点；超过 6 步收益极小</li>
+<li><strong>推荐设置</strong>：5；显存/算力紧张可降到 4；对收敛极敏感的小模型可试 6</li>
+</ul>
+
+<h5>参数5：eps（数值稳定项）</h5>
+
+<ul>
+<li><strong>含义</strong>：Frobenius 归一化时加在分母上的小数，防止除零与放大噪声</li>
+<li><strong>类型</strong>：浮点数</li>
+<li><strong>默认值</strong>：<code class="inline-code">1e-7</code></li>
+<li><strong>取值范围</strong>：$ 10^{-8}\sim 10^{-5} $</li>
+<li><strong>对结果的影响</strong>：过小在梯度接近 0 时会放大噪声，过大则削弱小梯度层的更新</li>
+<li><strong>推荐设置</strong>：bf16 训练用 <code class="inline-code">1e-7</code>；fp32 可用 <code class="inline-code">1e-8</code>；若出现 NaN 先排查归一化而非盲目加大 eps</li>
+</ul>
+
+<h5>参数6：weight_decay（权重衰减）</h5>
+
+<ul>
+<li><strong>含义</strong>：解耦的 L2 正则强度（AdamW 风格，不进入梯度）</li>
+<li><strong>类型</strong>：浮点数</li>
+<li><strong>默认值</strong>：参考实现 0.0；LLM 预训练常用 0.1</li>
+<li><strong>取值范围</strong>：$ [0, 0.3] $</li>
+<li><strong>对结果的影响</strong>：抑制权重范数增长、改善泛化；过大会压制有效学习信号</li>
+<li><strong>推荐设置</strong>：LLM 预训练 0.1；小数据集 0.01～0.05；Embedding 层通常不加或减半</li>
+</ul>
+
+<h5>参数7：adjust_lr_fn（学习率缩放模式）</h5>
+
+<ul>
+<li><strong>含义</strong>：决定如何把基础 lr 映射到实际更新幅度</li>
+<li><strong>类型</strong>：字符串枚举</li>
+<li><strong>默认值</strong>：<code class="inline-code">"original"</code>（即乘以 $ 0.2\sqrt{\max(A,B)} $）</li>
+<li><strong>取值范围</strong>：<code class="inline-code">"original"</code>、<code class="inline-code">"match_rms_adamw"</code></li>
+<li><strong>对结果的影响</strong>：<code class="inline-code">original</code> 对不同形状矩阵做维度缩放，是 Muon 的原生设定；<code class="inline-code">match_rms_adamw</code> 让更新 RMS 严格对齐 AdamW，便于直接复用已有超参</li>
+<li><strong>推荐设置</strong>：新项目用 <code class="inline-code">original</code>；从 AdamW 迁移且不想重调 lr 时用 <code class="inline-code">match_rms_adamw</code></li>
+</ul>
+
+<h5>参数8：rms_clip / MuonClip 阈值</h5>
+
+<ul>
+<li><strong>含义</strong>：对注意力 QK logits 或更新量做 RMS 上限裁剪，防止数值爆炸</li>
+<li><strong>类型</strong>：浮点数</li>
+<li><strong>默认值</strong>：Kimi K2 中 MuonClip 的阈值约为 100（logits RMS）</li>
+<li><strong>取值范围</strong>：$ [10, 1000] $，视模型规模而定</li>
+<li><strong>对结果的影响</strong>：不裁剪时极深网络（>60 层）易出现 attention logits 爆炸导致 loss spike；裁剪过狠会限制模型表达能力</li>
+<li><strong>推荐设置</strong>：深层模型启用，阈值从 100 起调；监控每层 logits RMS 曲线再定值</li>
+</ul>
+
+<h5>参数9：参数分组（use_muon 掩码）</h5>
+
+<ul>
+<li><strong>含义</strong>：决定哪些参数走 Muon、哪些走 AdamW</li>
+<li><strong>类型</strong>：按参数名/维度过滤</li>
+<li><strong>默认值</strong>：<code class="inline-code">ndim == 2</code> 且非 embedding/head 的权重走 Muon</li>
+<li><strong>取值范围</strong>：2D 隐藏层权重、卷积核（reshape 为 2D）；1D 与标量走 AdamW</li>
+<li><strong>对结果的影响</strong>：把 Embedding 也交给 Muon 会破坏稀疏梯度语义并显著变差；把 Norm 交给 Muon 会因梯度尺度太小而几乎不更新</li>
+<li><strong>推荐设置</strong>：<code class="inline-code">muon_params = [p for n,p in model.named_parameters() if p.ndim==2 and not is_embed_or_head(n)]</code>；其余进 AdamW</li>
+</ul>
+
+<h5>参数10：dtype / bf16 计算精度</h5>
+
+<ul>
+<li><strong>含义</strong>：NS 迭代与动量缓冲的计算精度</li>
+<li><strong>类型</strong>：<code class="inline-code">torch.bfloat16</code> / <code class="inline-code">float32</code></li>
+<li><strong>默认值</strong>：bf16（大模型训练）</li>
+<li><strong>取值范围</strong>：bf16 / fp16 / fp32</li>
+<li><strong>对结果的影响</strong>：bf16 动态范围大、不易溢出，适合大模型；fp16 易在 $ X X^\top $ 累加时溢出；fp32 稳定但显存与带宽开销大</li>
+<li><strong>推荐设置</strong>：NS 迭代用 bf16，动量缓冲用 fp32 更稳；对 loss spike 敏感的模型可把 NS 提到 fp32</li>
+</ul>
+
+<h5>参数11：distributed / tensor-parallel 策略</h5>
+
+<ul>
+<li><strong>含义</strong>：多卡与张量并行下如何执行正交化</li>
+<li><strong>类型</strong>：实现策略</li>
+<li><strong>默认值</strong>：每 rank 对本地分片独立做 NS</li>
+<li><strong>取值范围</strong>：独立 NS / TP 组内 all-gather 后计算 / 复制计算</li>
+<li><strong>对结果的影响</strong>：FSDP 按行/列切分时，独立 NS 只近似全局正交化，效果略降；TP 下若各 rank 只看到部分列，必须 all-gather 才能得到正确极分解</li>
+<li><strong>推荐设置</strong>：FSDP 直接本地 NS 即可；TP 在组内 all-gather 后计算再 scatter，或让每 rank 冗余计算完整矩阵</li>
+</ul>
+
+<h5>参数12：warmup_steps / schedule</h5>
+
+<ul>
+<li><strong>含义</strong>：学习率预热步数与衰减策略</li>
+<li><strong>类型</strong>：整数 + 调度器</li>
+<li><strong>默认值</strong>：warmup 占总步数 1%～2%，cosine 衰减到 10%</li>
+<li><strong>取值范围</strong>：warmup ≥ 100 steps</li>
+<li><strong>对结果的影响</strong>：Muon 更新范数固定，冷启动时大步长易震荡，warmup 必不可少</li>
+<li><strong>推荐设置</strong>：<code class="inline-code">warmup_ratio=0.015</code>，cosine 到 <code class="inline-code">min_lr=0.1*lr</code></li>
+</ul>
+
+<h4>代码示例</h4>
+
+<p><pre class="code-block"><code class="language-python"># Muon 优化器最小实现（参考 Keller Jordan 的 Muon 仓库，含逐行注释）
+import torch                      # 张量运算
+from torch.optim import Optimizer # 继承优化器基类
+
+
+def zeropower_via_newtonschulz5(G, steps: int = 5, eps: float = 1e-7):
+    &quot;&quot;&quot;用五次 Newton-Schulz 迭代近似 G 的极分解正交因子 UV^T。&quot;&quot;&quot;
+    # 断言输入为二维矩阵，Muon 只处理矩阵参数
+    assert G.ndim == 2
+    # 五次多项式系数，经数值优化得到的最优折中
+    a, b, c = (3.4445, -4.7750, 2.0315)
+    # 用 bf16 加速，动态范围大，不易溢出
+    X = G.bfloat16()
+    # 若行数大于列数，转置后计算，最后再转回来，降低 Gram 矩阵规模
+    transposed = False
+    if G.size(0) &gt; G.size(1):
+        X = X.T                     # 转置使行数 ≤ 列数
+        transposed = True
+    # Frobenius 归一化，保证迭代初值谱范数 ≤ 1，避免发散
+    X = X / (X.norm() + eps)
+    # 迭代 steps 次：X ← aX + bXXᵀX + c(XXᵀ)²X
+    for _ in range(steps):
+        A = X @ X.T                 # Gram 矩阵，形状 (m,m)
+        B = b * A + c * (A @ A)     # 组合系数，减少一次大矩阵乘
+        X = a * X + B @ X           # 更新 X
+    # 若之前转置过，这里转回原形状
+    if transposed:
+        X = X.T
+    # 返回与输入同形状的正交化结果
+    return X
+
+
+class Muon(Optimizer):
+    &quot;&quot;&quot;Muon：动量 + Newton-Schulz 正交化的矩阵优化器。&quot;&quot;&quot;
+
+    def __init__(self, params, lr=0.02, weight_decay=0.0,
+                 momentum=0.95, nesterov=True, ns_steps=5, eps=1e-7):
+        # 校验超参合法性，避免负数学习率等明显错误
+        if lr &lt; 0.0:
+            raise ValueError(f&quot;Invalid learning rate: {lr}&quot;)
+        # 把超参打包成 defaults，供 param_group 继承
+        defaults = dict(lr=lr, weight_decay=weight_decay, momentum=momentum,
+                        nesterov=nesterov, ns_steps=ns_steps, eps=eps)
+        # 调用基类构造，注册参数组
+        super().__init__(params, defaults)
+
+    @torch.no_grad()               # 优化器更新不需要梯度图
+    def step(self, closure=None):
+        # 支持带闭包的外部损失计算
+        loss = None
+        if closure is not None:
+            with torch.enable_grad():
+                loss = closure()
+        # 遍历每个参数组
+        for group in self.param_groups:
+            lr = group[&quot;lr&quot;]        # 该组学习率
+            wd = group[&quot;weight_decay&quot;]  # 该组权重衰减
+            mu = group[&quot;momentum&quot;]  # 动量系数
+            nesterov = group[&quot;nesterov&quot;]  # 是否 Nesterov
+            ns_steps = group[&quot;ns_steps&quot;]  # NS 迭代步数
+            eps = group[&quot;eps&quot;]      # 数值稳定项
+            # 遍历组内参数
+            for p in group[&quot;params&quot;]:
+                # 跳过无梯度参数（如冻结层）
+                if p.grad is None:
+                    continue
+                # 取梯度
+                g = p.grad
+                # 状态字典按参数对象惰性初始化
+                state = self.state[p]
+                # 首次访问时创建动量缓冲
+                if len(state) == 0:
+                    state[&quot;momentum_buffer&quot;] = torch.zeros_like(
+                        p, memory_format=torch.preserve_format)
+                buf = state[&quot;momentum_buffer&quot;]
+                # 动量累积：B = μB + G
+                buf.mul_(mu).add_(g)
+                # Nesterov 前瞻：G + μB；否则直接用 B
+                g_eff = g.add(buf, alpha=mu) if nesterov else buf
+                # 更新矩阵必须是二维
+                if g_eff.ndim != 2:
+                    raise RuntimeError(&quot;Muon 仅支持二维参数，1D 参数请用 AdamW&quot;)
+                # 正交化得到近似 UV^T
+                O = zeropower_via_newtonschulz5(g_eff, steps=ns_steps, eps=eps)
+                # 维度缩放：0.2 * sqrt(max(A,B))，使更新 RMS 与 AdamW 可比
+                scale = 0.2 * max(p.size(0), p.size(1)) ** 0.5
+                # 解耦权重衰减：W ← W - lr*wd*W
+                p.mul_(1 - lr * wd)
+                # 主更新：W ← W - lr*scale*O
+                p.add_(O, alpha=-lr * scale)
+        # 返回闭包计算的损失（若有）
+        return loss
+
+
+if __name__ == &quot;__main__&quot;:
+    # 构造一个 3 层 MLP 的参数，隐藏层用 Muon，其余用 AdamW
+    lin1 = torch.nn.Linear(256, 512, bias=False)   # 隐藏层 2D 权重 → Muon
+    lin2 = torch.nn.Linear(512, 10)                # 输出层 → AdamW
+    # 用参数分组把两类参数分开
+    muon_params = [lin1.weight]                    # 仅 2D 隐藏层权重
+    adamw_params = [p for p in lin2.parameters()]  # 输出层及其偏置
+    # 构建两个优化器
+    opt_muon = Muon(muon_params, lr=0.02, weight_decay=0.1)
+    opt_adamw = torch.optim.AdamW(adamw_params, lr=3e-4)
+    # 演示一步训练
+    x = torch.randn(32, 256)                       # 随机输入
+    y = torch.randint(0, 10, (32,))                # 随机标签
+    logits = lin2(torch.relu(lin1(x)))             # 前向
+    loss = torch.nn.functional.cross_entropy(logits, y) # 交叉熵
+    loss.backward()                                # 反向
+    opt_muon.step()                                # Muon 更新隐藏层
+    opt_adamw.step()                               # AdamW 更新输出层
+    opt_muon.zero_grad(); opt_adamw.zero_grad()    # 清梯度
+    print(&quot;loss:&quot;, float(loss))                    # 打印当前损失</code></pre></p>
+
+<h4>复杂度分析</h4>
+
+<p><strong>时间复杂度</strong></p>
+
+<p>设权重矩阵为 $ m\times n $，$ m\le n $，则 $ XX^\top $ 为 $ m\times m $：</p>
+
+<ul>
+<li>每次 NS 迭代：计算 $ A=XX^\top $ 需 $ O(m^2 n) $；$ A X $ 需 $ O(m^2 n) $；$ A(A) $ 与 $ B X $ 合计约 $ O(m^2 n) $。单次迭代约 $ 3m^2 n $</li>
+<li>5 次迭代约 $ 15m^2 n $ 次浮点乘加</li>
+<li>对比前向传播中该层的一次矩阵乘 $ O(mnb) $（$ b $ 为 token 数），当 $ b\gg m $ 时 NS 开销相对可忽略；当 $ b $ 较小时 NS 占比上升</li>
+<li>对比 SVD：复杂度同为 $ O(m^2n) $ 量级，但 SVD 含大量串行分支、GPU 利用率低，NS 全是高并行 matmul，实际快数倍</li>
+<li>总训练开销：Muon 每步比 AdamW 多约 10%～30% 的优化器时间，但可换来 1.3～2 倍样本效率</li>
+</ul>
+
+<p><strong>空间复杂度</strong></p>
+
+<ul>
+<li>动量缓冲：与参数同形，$ O(mn) $ 个元素，bf16 下为 AdamW（含一阶、二阶矩）的一半</li>
+<li>NS 临时变量：$ X $、$ A $（$ m\times m $）、$ B $（$ m\times m $），额外 $ O(m^2+mn) $；在 $ m\le n $ 时可控</li>
+<li>AdamW 对 $ m\times n $ 参数需 $ 2mn $ 状态，Muon 只需 $ mn $，因此大模型下显存反而更省</li>
+<li>分布式下 FSDP 的 shard 与 NS 的 Gram 矩阵需注意通信缓冲，避免每层重复 all-gather</li>
+</ul>
+
+<h4>应用场景</h4>
+
+<ul>
+<li><strong>大语言模型预训练</strong>：Kimi K2（MuonClip）、DeepSeek 系列在万亿级 token 上验证了样本效率优势</li>
+<li><strong>视觉 Transformer / Diffusion</strong>：隐藏层全为 2D 线性层，可直接替换 AdamW</li>
+<li><strong>小模型快速实验</strong>：相同 step 数下 loss 更低，适合算力受限的科研复现</li>
+<li><strong>微调场景</strong>：全参数微调可用；LoRA 的 A/B 矩阵也是 2D，但需注意低秩结构下正交化收益有限</li>
+<li><strong>不适合</strong>：Embedding 稀疏梯度、LayerNorm/Bias 等 1D 参数、强非平稳目标（需配合裁剪）</li>
+</ul>
+
+<h4>参考文档</h4>
+
+<ul>
+<li><a href="https://kellerjordan.github.io/posts/muon/" target="_blank" class="ref-link">Muon: An optimizer for hidden layers in neural networks（Keller Jordan 官方博客）</a></li>
+<li><a href="https://github.com/KellerJordan/Muon" target="_blank" class="ref-link">KellerJordan/Muon 官方实现（GitHub）</a></li>
+<li><a href="https://blog.csdn.net/gitblog_00925/article/details/156899760" target="_blank" class="ref-link">Muon 优化器原理深度解析：Newton-Schulz 迭代与正交化更新机制</a></li>
+<li><a href="https://blog.csdn.net/weixin_33525298/article/details/171830777" target="_blank" class="ref-link">Muon 优化器解析：谱范数约束与 Newton-Schulz 正交化落地</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/2045158600482500832" target="_blank" class="ref-link">【朝花夕拾】Muon 优化器：从谱范数几何到矩阵正交化更新（知乎）</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/26411650552" target="_blank" class="ref-link">关于 Muon 优化器的讨论（知乎）</a></li>
+<li><a href="https://arxiv.org/abs/2507.20534" target="_blank" class="ref-link">Kimi K2: Open Agentic Intelligence (arXiv:2507.20534)</a></li>
+<li><a href="https://arxiv.org/abs/2602.21545" target="_blank" class="ref-link">MUON+: Towards More Effective Muon via One Additional Normalization Step (arXiv:2602.21545)</a></li>
+</ul>
+
+<blockquote>
+<p>AI生成</p>
+</blockquote>
+
+  </div>
+  <div class="footer">
+    <p>由 TeleAgent · 每日算法推送 技能自动生成 | 2026-12-08 09:39</p>
+  </div>
+</div>
+</body>
+</html>
