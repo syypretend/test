@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-08",
+    "filename": "quiz-2026-12-08.html",
+    "url": "https://syypretend.github.io/test/daily-quiz/quiz-2026-12-08.html",
+    "title": "每日算法 AI 出题 · 第 37 期",
+    "subtitle": "算法 2 道 + AI 2 道 · 图论最短路 / 哈夫曼 / RMSNorm / SwiGLU",
+    "questions": [
+      {
+        "id": 1,
+        "type": "algorithm_code",
+        "type_label": "算法编程",
+        "title": "网络延迟时间：小顶堆 Dijkstra 的单源最短路",
+        "difficulty": 3
+      },
+      {
+        "id": 2,
+        "type": "algorithm_concept",
+        "type_label": "算法概念",
+        "title": "哈夫曼编码：贪心为什么能得到最优前缀码？",
+        "difficulty": 2
+      },
+      {
+        "id": 3,
+        "type": "ai_derivation",
+        "type_label": "AI公式推导",
+        "title": "RMSNorm 的前向定义与反向传播：为什么它敢去掉均值中心化？",
+        "difficulty": 3
+      },
+      {
+        "id": 4,
+        "type": "ai_interview",
+        "type_label": "AI面试问答",
+        "title": "SwiGLU 为什么成为大模型 FFN 的标配？参数量对齐时隐藏维度怎么取？",
+        "difficulty": 2
+      }
+    ]
+  },
+  {
     "date": "2026-12-04",
     "filename": "quiz-2026-12-04.html",
     "url": "https://syypretend.github.io/test/daily-quiz/quiz-2026-12-04.html",
