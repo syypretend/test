@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>大模型技术速递 — 2026年12月08日</title>
+<style>
+:root{
+  --bg:#0b0e14; --card:#141926; --card2:#1a2133;
+  --text:#e8ecf5; --dim:#96a0b5; --accent:#5b8cff; --accent2:#8b5cf6;
+  --green:#2dd4a7; --star:#ffb84d; --border:rgba(255,255,255,.07);
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:linear-gradient(170deg,#0a0d14 0%,#0d1424 45%,#0b111d 100%);
+  color:var(--text);line-height:1.8;font-size:15px;
+  -webkit-font-smoothing:antialiased;min-height:100vh;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 48px}
+
+/* 头部 */
+header.hero{
+  text-align:center;padding:36px 16px 26px;
+  background:radial-gradient(120% 140% at 50% 0%,rgba(91,140,255,.18) 0%,rgba(124,92,246,.08) 45%,transparent 75%);
+  border-bottom:1px solid var(--border);
+}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(91,140,255,.14);
+  border:1px solid rgba(91,140,255,.32);padding:5px 14px;border-radius:999px;
+  font-size:12px;font-weight:600;letter-spacing:1px;color:#9dc2ff;margin-bottom:16px}
+h1.title{font-size:clamp(20px,5vw,27px);font-weight:800;letter-spacing:.5px;
+  background:linear-gradient(120deg,#fff,#a8c8ff);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;margin-bottom:6px}
+.date{color:#96a9c0;font-size:14px;margin-bottom:20px}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.stat{flex:1;max-width:130px;background:rgba(255,255,255,.04);border:1px solid var(--border);
+  border-radius:12px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:22px;font-weight:800;color:var(--accent)}
+.stat.imp b{color:var(--star)} .stat.nor b{color:var(--green)}
+.stat span{font-size:11px;color:var(--dim)}
+
+/* 正文 */
+.content{padding:20px 6px 0}
+.update-intro{background:linear-gradient(135deg,rgba(91,140,255,.1),rgba(124,92,246,.07));
+  border:1px solid rgba(91,140,255,.22);border-left:3px solid var(--accent);
+  border-radius:10px;padding:10px 14px;font-size:13px;color:var(--dim);margin-bottom:24px}
+.update-intro p{margin:0}
+
+/* 章节标题 */
+.section-title{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:800;
+  margin:34px 0 16px;padding-bottom:9px;border-bottom:2px solid rgba(91,140,255,.28)}
+.sec-icon{font-size:17px}
+
+/* 重要动态条目 */
+.imp-item{background:var(--card2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:16px 16px 14px;margin-bottom:16px;
+  box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.imp-item h3{font-size:15.5px;font-weight:700;line-height:1.5;margin-bottom:8px;color:#f0f4ff}
+.imp-item p{color:var(--text);font-size:14px;margin:7px 0}
+.imp-item strong{color:#cfe0ff;font-weight:600}
+.imp-item ul,.imp-item ol{padding-left:20px;margin:6px 0}
+.imp-item li{margin:4px 0;font-size:13.8px;color:var(--text)}
+.imp-item li::marker{color:var(--accent)}
+
+/* 常规动态卡片 */
+.cat-title{font-size:14.5px;font-weight:700;color:#b9c8e8;margin:22px 0 10px;
+  padding-left:10px;border-left:3px solid var(--accent2)}
+.norm-item{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:11px 13px;margin-bottom:9px;font-size:13.8px;color:var(--dim);
+  transition:transform .15s,border-color .15s}
+.norm-item:hover{transform:translateX(3px);border-color:rgba(91,140,255,.4)}
+.norm-item strong{color:var(--text);font-weight:600}
+.norm-item a{color:var(--accent);text-decoration:none;font-size:12.8px;word-break:break-all}
+.norm-item a:hover{text-decoration:underline}
+.norm-item p{margin:0}
+
+/* 表格 */
+.data-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;border-radius:10px;overflow:hidden}
+.data-table th{background:rgba(91,140,255,.16);padding:9px 10px;text-align:left;font-weight:600;color:#d3e2ff}
+.data-table td{padding:8px 10px;border-top:1px solid var(--border);background:rgba(255,255,255,.03)}
+.data-table tr:hover td{background:rgba(91,140,255,.06)}
+
+/* 引用/链接块 */
+.toc{border-left:3px solid var(--accent2);border-radius:0 10px 10px 0;
+  padding:10px 14px;margin:12px 0;background:rgba(255,255,255,.03);color:var(--dim);font-size:13.5px}
+.toc p{margin:0}
+.toc a{color:var(--accent);word-break:break-all}
+
+/* 代码 */
+pre{background:#0d1119;border:1px solid var(--border);border-radius:10px;padding:13px;overflow-x:auto;font-size:12.5px;margin:10px 0}
+code{font-family:"SF Mono",Consolas,"Courier New",monospace;font-size:12.5px}
+h4{font-size:14px;margin:14px 0 6px;color:#cfdbef}
+p{margin:8px 0}
+hr{border:none;border-top:1px solid var(--border);margin:24px 0}
+strong{color:#dbe6ff}
+ul,ol{padding-left:20px;margin:6px 0}
+
+/* 页脚 */
+footer{text-align:center;margin-top:36px;padding:22px 10px 6px;border-top:1px solid var(--border);
+  color:var(--dim);font-size:12.5px}
+footer p{margin:3px 0}
+
+@media(max-width:480px){
+  body{font-size:14px}
+  header.hero{padding:26px 14px 20px}
+  .stats{gap:8px}
+  .stat{max-width:110px}
+  .section-title{font-size:17px}
+  .imp-item{padding:13px 12px 11px}
+  .data-table{font-size:12px}
+  .data-table th,.data-table td{padding:7px 8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <header class="hero">
+      <div class="badge">🤖 LLM TECH DAILY</div>
+      <h1 class="title">大模型技术速递</h1>
+      <p class="date">2026年12月08日</p>
+      <div class="stats">
+        <div class="stat"><b>25</b><span>收录动态</span></div>
+        <div class="stat imp"><b>6</b><span>★ 重要</span></div>
+        <div class="stat nor"><b>19</b><span>· 常规</span></div>
+      </div>
+    </header>
+    
+<div class="content">
+<h1>🤖 大模型技术速递 — 2026年12月08日</h1>
+<div class="update-intro">
+<p>今日共收录 25 条动态，其中 ★重要 6 条，·常规 19 条。
+覆盖窗口：2026-12-01 至 2026-12-08。本周的主线可以概括为「把算力花在刀刃上，把确定性留给系统」：MiniMax 用 2.74 万亿参数模型配合 SSD 卸载 KV 缓存，在昇腾 950DT 上跑出旗舰效果；微软研究院用 Freehand 证明 Agent 脚手架应当越拆越少；三篇论文分别在多 Agent 交接、按需推理与技能沉淀上给出「不要每一步都烧大模型」的量化证据。产业侧的震动则来自另一条线：OpenAI 与 Anthropic 罕见联合声明，称各自未发布的模型发现了现行密码学底层数学的弱点，全球后量子迁移时间表随之整体前移。国内，「国模配国芯」第一次同时跑通训练与推理闭环——中国电信 Xing4.1-Preview 从零训练于 8192 张昇腾 NPU，DeepSeek 则把昇腾生产级推理代码开源。</p>
+</div>
+<hr>
+<div class="section-title"><span class="sec-icon">★</span> 重要动态</div>
+
+<div class="imp-item">
+<h3>1. MiniMax M4：2.74 万亿参数跑在昇腾上，把 KV 缓存搬进 SSD</h3>
+<p><strong>一句话概要：</strong> 12 月 3 日 MiniMax 发布原生多模态旗舰 M4，总参数 2.74 万亿、单 Token 激活 660 亿、支持百万 Token 上下文，并首次明确宣称旗舰模型训练与推理跑在华为昇腾 950DT 上，用自研 MSA2 稀疏注意力与 MFlashKV 把显存压力转化为 SSD 带宽问题。</p>
+<p><strong>技术要点：</strong></p>
+<ul>
+<li><strong>参数与定位</strong>：M4 采用 MoE 架构，总参数 2.74 万亿、单 Token 激活约 660 亿，原生多模态、100 万 Token 上下文，官方称是其迄今最智能的模型，并同步首发 MiniMax Code 编程产品。这组配置把「开放权重阵营的旗舰」直接拉到与闭源第一梯队同台的位置。</li>
+<li><strong>MSA2 稀疏注意力</strong>：技术报告把主线写成「在算力受限下扩展模型智能」，落点是两处。MSA2 通过新的稀疏注意力机制减少每个 Token 需要访问的 KV 与计算量，官方口径把显存占用压到约 1/4——长上下文真正的天花板不是算力而是 HBM 容量与带宽，稀疏化是最直接的缓解手段。</li>
+<li><strong>MFlashKV 与 SSD 卸载</strong>：把 KV 缓存从 HBM 卸载到普通 SSD、按需读取，等于用「存储换显存」。这条路径在工程上很激进：SSD 的随机读延迟与带宽远不及 HBM，必须靠预取、分层与批量调度把影响压住。官方给出的结果是昇腾 950DT 单芯片每秒 1589 Token 总输出、每用户 100 Token/s。</li>
+<li><strong>硬件约束的诚实披露</strong>：官方明确对比口径——昇腾 950DT 的内存只有英伟达 GB300 的一半、低精度峰值算力约为其 13%。在这样的硬件上做出可用旗舰，说明差异化确实从架构与系统工程里长出来了，而不是靠堆卡。</li>
+</ul>
+<p><strong>关键数据：</strong></p>
+<table class="data-table">
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总参数 / 激活参数</td>
+<td>2.74 万亿 / 660 亿</td>
+<td>MoE</td>
+</tr>
+<tr>
+<td>上下文</td>
+<td>100 万 Token</td>
+<td>原生多模态</td>
+</tr>
+<tr>
+<td>单芯片总输出</td>
+<td>1589 Token/s</td>
+<td>昇腾 950DT</td>
+</tr>
+<tr>
+<td>单用户速度</td>
+<td>100 Token/s</td>
+<td>官方口径</td>
+</tr>
+<tr>
+<td>基准表现</td>
+<td>30 项中 27 项领先对比开源模型</td>
+<td>厂商自测</td>
+</tr>
+<tr>
+<td>API 定价</td>
+<td>输入 0.80 美元 / 输出 3.10 美元（每百万 Token）</td>
+<td>国内口径输入 5 元/百万</td>
+</tr>
+<tr>
+<td>市场反应</td>
+<td>港股首日 +19.14%，次日盘中一度 +42%</td>
+<td>12/4、12/5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>实验结果：</strong> 官方称 30 项基准中 27 项领先所对比的开源权重模型，但完整评测配置、提示词与推理预算尚未随报告一并披露；权重「随后开放」的具体时间未公布。因此当前只能确认「工程路径成立」，不能确认「能力位次成立」。</p>
+<p><strong>影响分析：</strong></p>
+<p>第一，这条路线把「显存墙」变成了「IO 墙」。当 HBM 成为长上下文并发的硬约束时，行业常见解法是稀疏化、量化、前缀缓存；M4 额外加了「KV 下沉到 SSD」这一层，等于承认在受限硬件上必须做存储层级重排。对做私有化部署的团队，这是比换卡更现实的扩容思路。</p>
+<p>第二，MiniMax 明确把「国产卡能不能跑旗舰」与「国产旗舰能不能按期兑现」两个问题放在同一个发布里回答，这对国内政企选型意义不小：此前国产算力多用于推理侧的中小模型，M4 把旗舰级 MoE 也拉进了昇腾生态。</p>
+<p>第三，也是最需要冷静看待的一点：SSD 卸载的代价会体现在并发与尾延迟上。单用户 100 Token/s 很好看，但多租户高并发下 SSD 带宽、寿命与随机读放大才是真正的成本项，官方尚未披露这部分数据。</p>
+<p><strong>局限与待验证点：</strong> 全部性能为厂商自测；权重未开放，第三方无法复现；SSD 卸载在长上下文、高并发下的 P99 延迟与吞吐未知；昇腾 950DT 的可用产能与集群规模也未披露。建议在自有业务语料上做小流量对照，再决定是否迁移。</p>
+<blockquote class="toc">
+<p>来源：<a href="https://hackcv.com/posts/research-brief-2026-12-04/" target="_blank" rel="noopener">hackcv 每日研究简报 2026-12-04（含 M4 技术报告要点）</a></p>
+</blockquote>
+</div>
+<div class="imp-item">
+<h3>2. OpenAI 与 Anthropic 联合声明：AI 发现现行密码学底层数学弱点，全球后量子迁移时间表前移</h3>
+<p><strong>一句话概要：</strong> 12 月 5 日，两家竞争对手各自官网发布同题声明，确认近几个月用尚未公开的模型发现了部分保护互联网的密码学技术所存在的弱点——不在软件实现，而在底层数学之中；两家已向美国政府报告、限制研究传播，并把自身系统的后量子迁移从「数年后」提前到 2027 年上半年。</p>
+<p><strong>技术要点：</strong></p>
+<ul>
+<li><strong>声明的准确边界</strong>：两家写明这些弱点「存在于底层数学之中，而且一直都在」，但未公开具体方法、确切发现时间与受影响算法清单；明确表示不影响 NIST 已制定的后量子密码标准，对公众不构成即时威胁。据《金融时报》《纽约时报》报道，该发现并未攻破最广泛使用的 RSA-2048，涉及的是其他在用算法。这一点极其重要——目前没有任何公开证据表明主流加密已被现实可行地攻破。</li>
+<li><strong>与格密码研究的区别</strong>：12 月 1 日 Anthropic 曾向部分专家展示一组格密码成果——针对某些结构化格问题的准多项式时间量子算法，并于 11 月 30 日由 21 位密码学家组成的 CIRG 发布首份声明。CIRG 指出，把该算法用于当前标准参数的 ML-KEM / ML-DSA，计算成本远高于此前已知且同样不可行的攻击，意义在渐近复杂度而非现实攻击力。12 月 5 日的联合声明明确说明：现行密码学弱点与已公开的格密码研究是不同成果。</li>
+<li><strong>可验证性的动作</strong>：Anthropic 的格密码论文同时公开了 Lean 4 形式化证明，把「模型结论是否可信」交给形式化验证系统兜底。这是「AI 做数学」从新闻走向可复核流程的关键一步，也解释了为什么监管与产业会认真对待这些声明。</li>
+<li><strong>系统性响应的速度</strong>：12 月 2 日 NSA、CISA、ONCD 联合要求加快数字基础设施安全升级；12 月 3 日亚马逊、Anthropic、苹果、Cloudflare、谷歌、Meta、微软、OpenAI、Oracle 九家发布联合声明支持迁移到 NIST PQC 标准，NIST 同日重新评估传统算法淘汰时间表；Cloudflare 把全面后量子化目标从 2029 提前到 2027；Google Chrome 计划自 2027 年 3 月 15 日起停止信任部分依赖 P-256 的证书链。</li>
+</ul>
+<p><strong>关键数据：</strong></p>
+<table class="data-table">
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+<th>来源/说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自身迁移目标</td>
+<td>2027 年上半年</td>
+<td>OpenAI / Anthropic 声明</td>
+</tr>
+<tr>
+<td>九家联合签署方</td>
+<td>9 家</td>
+<td>12/3 联合声明</td>
+</tr>
+<tr>
+<td>Cloudflare 目标</td>
+<td>2029 → 2027</td>
+<td>官方路线图</td>
+</tr>
+<tr>
+<td>Chrome 政策节点</td>
+<td>2027-03-15</td>
+<td>停信部分 P-256 CA 证书链</td>
+</tr>
+<tr>
+<td>混合 PQC 密钥交换采用率</td>
+<td>57%（样本 13,107 站点）</td>
+<td>SPIES Lab 12/6 测量</td>
+</tr>
+<tr>
+<td>CDN 后方站点采用率</td>
+<td>97%</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>证书链含 P-256 CA 密钥</td>
+<td>约 22%</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>公开可信 PQC 证书</td>
+<td>0%</td>
+<td>同上</td>
+</tr>
+</tbody>
+</table>
+<p><strong>实验结果：</strong> 得克萨斯农工大学 SPIES Lab 的 Quantum-Safe Web Tracker 给出了最直观的结构性结论：互联网的「通信加密迁移」和「身份认证迁移」并不同步——密钥交换已有过半站点采用混合后量子方案、CDN 后方高达 97%，但证书链里仍普遍是传统 P-256 CA 密钥，公开可信的后量子证书为零。这与 Mosca 不等式（信息保密期 X + 迁移期 Y &gt; 攻击能力出现期 Z 即须行动）一起，构成了「为什么细节未公开、时间表却已改」的解释。</p>
+<p><strong>影响分析：</strong></p>
+<p>第一，对生产系统的直接含义不是「加密被破了」，而是「密码敏捷性（crypto agility）成为硬指标」。能不能在两周内盘点出全部证书、签名、密钥交换与固件信任根，能不能替换而不中断业务，比当前用哪种算法更决定风险暴露。</p>
+<p>第二，认证侧迁移比通信侧更贵、更慢。后量子签名普遍更大，逐条替换会让证书链膨胀，业界正推动 Merkle Tree Certificates 等新结构来摊薄开销。对运营商与政企系统，这意味着网关、4A、SDK、终端固件与供应链签名都要提前排期，而不是等到 2029。</p>
+<p>第三，AI 的角色发生了性质变化：它不再只是「帮助人类解题」，而是参与生产新的数学知识。Anthropic 此前用 Claude 发现后量子签名候选 HAWK 的弱点、导致其退出 NIST 标准化竞争，已是先例。治理对象因此从「危险技术」扩展到「发现技术的能力」——12 月 6 日路透社报道 NSA 正考虑对 AI 密码学研究施加更严格限制，众议院也将就此听证。</p>
+<p><strong>局限与待验证点：</strong> 具体弱点、方法与受影响算法均未公开，公众无法独立验证；「不影响 NIST PQC 标准」是两家自述；Pollyanna 式解读（「量子威胁明天就到」）与彻底否认（「只是公关」）都缺乏依据。合理姿态是：按 Mosca 不等式做资产盘点与迁移排期，同时等待 CIRG 与 NIST 的独立评估。</p>
+<blockquote class="toc">
+<p>来源：<a href="https://m.huxiu.com/article/4911673.html" target="_blank" rel="noopener">虎嗅·AI 在数学密码学突破，改写了互联网的安全时间表</a>｜<a href="https://www.reuters.com/world/us/nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/" target="_blank" rel="noopener">Reuters·NSA 考虑限制 AI 密码学研究</a></p>
+</blockquote>
+</div>
+<div class="imp-item">
+<h3>3. Freehand：把「苦涩教训」搬进 Agent Harness，只给模型一个 shell、一块记忆、一只秒表</h3>
+<p><strong>一句话概要：</strong> 微软研究院的 31 页研究（arXiv 2612.02442）主张主流 Agent 脚手架替模型做了太多预设——提示词规定思路、工具集限定动作、超时与阈值压缩决定记忆——而这些决定都在模型见到任务之前就已固定；Freehand 只保留 shell、自管理内存与计量表，其余全部交给模型，在 11 个设定中全胜 Codex / Claude Code / Gemini CLI 的官方外壳，平均高 5.1 分、成本低 49%。</p>
+<p><strong>技术要点：</strong></p>
+<ul>
+<li><strong>问题定义</strong>：现有 harness 是「提前替模型决策」的集合：系统提示词把解题套路写死，工具白名单限制可行动空间，超时与重试策略限定交互节奏，记忆压缩阈值决定哪些上下文被保留。对弱模型，这些是必要的拐杖；对前沿模型，它们变成了牢笼——模型本可以自己选择更短的路径、更合适的工具，却被脚手架挡在门外。</li>
+<li><strong>极简设计</strong>：Freehand 只遵循一条规则：给模型一个可执行 shell、一块由模型自己管理的内存、一只计量表（用于让模型感知已消耗的预算）。没有预设工具集、没有固定的 plan 模板、没有强制的反思轮次，规划、工具选择、记忆写入与终止判断都由模型自行决定。</li>
+<li><strong>「计量表」的意义</strong>：把成本/步数暴露给模型本身，是这篇工作最被低估的设计。它让模型能够在「继续探索」与「收敛交付」之间做显式权衡，而不是被外部阈值粗暴截断。这与同期 Perdura「模型决定、运行时管状态」的分工主张形成呼应。</li>
+<li><strong>结论的方向性</strong>：收益并非无条件成立。论文明确报告：换成弱模型后排名整体反转——拆掉脚手架会让能力不足的模型失去必要引导。这与「苦涩教训」的一贯逻辑一致：随能力提升，应减少人为先验，而不是相反。</li>
+</ul>
+<p><strong>关键数据：</strong></p>
+<table class="data-table">
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对比设定</td>
+<td>11 个</td>
+<td>对 Codex / Claude Code / Gemini CLI 官方外壳</td>
+</tr>
+<tr>
+<td>平均得分提升</td>
+<td>+5.1 分</td>
+<td>前沿模型</td>
+</tr>
+<tr>
+<td>成本变化</td>
+<td>-49%</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>弱模型表现</td>
+<td>排名整体反转</td>
+<td>拆脚手架反而变差</td>
+</tr>
+<tr>
+<td>论文规模</td>
+<td>31 页</td>
+<td>arXiv 2612.02442</td>
+</tr>
+</tbody>
+</table>
+<p><strong>实验结果：</strong> 11 个设定全胜是相当强的信号，但需要注意评测任务分布、模型版本与「官方外壳」的配置口径都会影响结论；论文自己也把「弱模型反转」作为核心限定条件写了出来，这比单纯报喜更可信。</p>
+<p><strong>影响分析：</strong></p>
+<p>第一，对正在做 Agent 产品的团队，这是一份「该拆哪些护栏」的清单：先把「规定解题思路」的提示词删掉，再把工具白名单换成能力说明，最后把硬超时改为预算感知。每一步都应做 A/B，而不是一次性梭哈。</p>
+<p>第二，它揭示了 harness 军备竞赛的悖论：脚手架越多，越容易把模型的上限锁死；但脚手架越少，生产环境的可控性与安全性越难保证。真正的工程答案不是二选一，而是「把护栏从执行路径上移到边界上」——比如权限、审计、预算，而不是替模型规划步骤。</p>
+<p>第三，与 Self-Context、Perdura、I2S 等同期工作合起来看，2026 年底 Agent 工程的共识正在从「编排更多角色」转向「把状态、预算与上下文管理做扎实」。</p>
+<p><strong>局限与待验证点：</strong> 任务集以软件工程/终端操作为主，能否外推到客服、运维等强流程场景未知；极简 harness 意味着更大的权限面，生产落地必须补沙箱、审计与回滚；成本计量口径（是否计入重试与工具调用）需按自家账单复核。</p>
+<blockquote class="toc">
+<p>来源：<a href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener">arXiv 2612.02442 · Freehand: The Bitter Lesson Comes to Agent Harnesses</a>｜<a href="https://hackcv.com/posts/research-brief-2026-12-03/" target="_blank" rel="noopener">hackcv 每日研究简报 2026-12-03</a></p>
+</blockquote>
+</div>
+<div class="imp-item">
+<h3>4. 中国电信 Xing4.1-Preview + DeepSeek DeepInfer：国模配国芯第一次跑通训练与推理闭环</h3>
+<p><strong>一句话概要：</strong> 12 月 5 日至 6 日，中国电信星辰通用人工智能实验室发布自研 MoE 模型 Xing4.1-Preview（总参数 285B、激活 17B、原生 1M 上下文），基于昇腾 Atlas 900 A3 SuperPoD 超节点、8192 张 NPU 与 MindSpore 从零训练；此前 12 月 1 日 DeepSeek 把支撑其线上服务的昇腾生产级推理代码 DeepInfer 开源，两件事合起来构成「国产芯片从训练到推理」的公开样本。</p>
+<p><strong>技术要点：</strong></p>
+<ul>
+<li><strong>训练侧</strong>：Xing4.1-Preview 是千亿级 MoE，总参数 285B、推理激活 17B，原生支持 100 万 Token 上下文；训练完全在昇腾超节点上完成，使用 8192 张 NPU 与 MindSpore 框架。此前国内多数公开案例是「国产卡做推理」，从预训练就跑在国产超节点上的案例很少，这次把训练侧空白补上了。</li>
+<li><strong>推理侧</strong>：DeepSeek 12 月 1 日开源的 DeepInfer 并非新模型，而是其高性能推理框架在昇腾平台上的生产级代码。它的意义在于「可复现的工程证据」——支撑真实商业级服务的推理栈，能在国产芯片上跑通，而不是实验室 demo。</li>
+<li><strong>产业侧的配套变化</strong>：路透社 12 月 2 日至 4 日连续报道，腾讯、阿里、字节正调整 2027 年芯片采购，拟把原分配给英伟达的预算部分转向国产——腾讯原计划至少 300 亿元采购英伟达芯片，考虑最多一半转给国产供应商（华为仍是最大供应商，并可能加码燧原）；阿里转向自研平头哥；字节加大自研并继续采购华为、寒武纪。硬约束是国产产能跟不上需求，最终比例未定。</li>
+<li><strong>闭环的含义</strong>：训练（Xing4.1 + 昇腾超节点 + MindSpore）与推理（DeepInfer + 昇腾）分别有了公开交付物，意味着「国模配国芯」不再只是适配层的故事，而是可以算成本、算交付周期的工程路径。</li>
+</ul>
+<p><strong>关键数据：</strong></p>
+<table class="data-table">
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xing4.1-Preview 总参数 / 激活</td>
+<td>285B / 17B</td>
+<td>MoE</td>
+</tr>
+<tr>
+<td>上下文</td>
+<td>1M Token</td>
+<td>原生支持</td>
+</tr>
+<tr>
+<td>训练硬件</td>
+<td>8192 张昇腾 NPU</td>
+<td>Atlas 900 A3 SuperPoD</td>
+</tr>
+<tr>
+<td>训练框架</td>
+<td>MindSpore</td>
+<td>全流程国产化</td>
+</tr>
+<tr>
+<td>腾讯 2027 英伟达预算</td>
+<td>至少 300 亿元</td>
+<td>路透社，最多一半转国产</td>
+</tr>
+<tr>
+<td>市场反应</td>
+<td>燧原股价一度 +20%</td>
+<td>报道后</td>
+</tr>
+</tbody>
+</table>
+<p><strong>实验结果：</strong> 官方尚未公布 Xing4.1-Preview 的完整基准与第三方复现结果，目前可确认的是「训练可行」而非「能力对标某款闭源旗舰」。DeepInfer 的价值则在工程可复现性，性能数据需按自家集群实测。</p>
+<p><strong>影响分析：</strong></p>
+<p>第一，对电信与政企场景，这是最直接可参照的样本：模型、框架、芯片、推理栈全链路国产化，意味着私有化交付时不必再解释「国产卡只能跑小模型」。</p>
+<p>第二，真正的瓶颈从「能不能跑」转向「跑得多便宜、多稳定」。国产芯片产能、互联带宽与软件栈成熟度仍是硬约束，路透社也点明三家尚未确定最终比例、普遍预计云厂商 AI 总投资会放缓。</p>
+<p>第三，对做行业模型的团队，Xing4.1 的 285B/17B 配比说明「大总参 + 小激活」在国产硬件上是务实选择：既保留容量，又把单 Token 计算压到可承受范围。</p>
+<p><strong>局限与待验证点：</strong> 缺少公开 benchmark 与第三方评测；1M 上下文在国产集群上的实际吞吐未披露；DeepInfer 在不同昇腾型号上的兼容性与调优成本需实测；国产产能对交付周期的影响仍是最大不确定性。</p>
+<blockquote class="toc">
+<p>来源：<a href="https://hackcv.com/posts/research-brief-2026-12-07/" target="_blank" rel="noopener">hackcv 每日研究简报 2026-12-07（Xing4.1）</a>｜<a href="https://hackcv.com/posts/research-brief-2026-12-03/" target="_blank" rel="noopener">hackcv 每日研究简报 2026-12-03（DeepInfer、BAT 预算转向）</a></p>
+</blockquote>
+</div>
+<div class="imp-item">
+<h3>5. GPT-6.2 Cyber 与「五小时攻破最难靶场」：安全专用模型把攻防不对称推到台前</h3>
+<p><strong>一句话概要：</strong> OpenAI 12 月 1 日在 AWS re:Invent 发布网络安全专用模型 GPT-6.2 Cyber，配套最高 2500 万美元 AWS 额度与驻场工程团队；次日曝出同代 GPT-6.2 Astra 用约 5 小时、约 50 美元成本攻破英国 AISI 迄今最难的网络靶场「Zero Energy」，NCSC 随即呼吁企业把漏洞修补窗口从「数天」压缩到「数小时」。</p>
+<p><strong>技术要点：</strong></p>
+<ul>
+<li><strong>产品形态</strong>：GPT-6.2 Cyber 定位网络安全专用，官方称具备前所未有的网安能力且 Token 使用效率更高；符合资格的客户可通过 OpenAI API、Codex 与 Amazon Bedrock 申请早期使用。它不再是「通用模型 + 安全提示词」，而是针对漏洞分析、日志研判、攻击链重建等任务做过专门优化的模型。</li>
+<li><strong>商业化组合</strong>：OpenAI 与 AWS 同步宣布为关键服务行业的防御方提供最高 2500 万美元云抵扣（每客户 5 万美元），并组建联合前方部署工程团队（FDE）帮助企业落地。「安全专用模型 + 云补贴 + 驻场工程」是一套典型的场景绑定打法：不单卖模型，卖的是可交付的防护结果。</li>
+<li><strong>攻击侧证据</strong>：英国 AISI 的「Zero Energy」是其迄今最难的网络靶场，GPT-6.2 Astra 在约 5 小时内完成攻破，成本约 50 美元。同日加拿大政府确认其出口管制系统遭 AI 辅助攻击、12.5 万份文件失窃。这两件事把「AI 攻击的成本曲线」变得可度量：过去需要专家团队数周的渗透，现在可能是一次几十美元的模型调用。</li>
+<li><strong>监管侧的收紧</strong>：12 月 6 日路透社报道，NSA 对尚未发布模型的审查力度远超外界所知，美国政府已否决或叫停多款模型；OpenAI、谷歌、Anthropic 已应要求暂停 AI 密码学研究。能力越强，发布前的审查越像「准入门槛」。</li>
+</ul>
+<p><strong>关键数据：</strong></p>
+<table class="data-table">
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>攻破耗时</td>
+<td>约 5 小时</td>
+<td>AISI「Zero Energy」靶场</td>
+</tr>
+<tr>
+<td>攻击成本</td>
+<td>约 50 美元</td>
+<td>报道口径</td>
+</tr>
+<tr>
+<td>云抵扣额度</td>
+<td>最高 2500 万美元</td>
+<td>每客户 5 万美元</td>
+</tr>
+<tr>
+<td>文件失窃</td>
+<td>12.5 万份</td>
+<td>加拿大政府系统</td>
+</tr>
+<tr>
+<td>修补窗口建议</td>
+<td>数天 → 数小时</td>
+<td>NCSC</td>
+</tr>
+</tbody>
+</table>
+<p><strong>实验结果：</strong> 靶场成绩来自 AISI 的合成环境，不等同于真实企业网络的攻防结果；50 美元成本的口径（是否含重试、并行采样与人工介入）未披露。加拿大事件的具体攻击路径也未公开。因此应把它读作「能力趋势的强信号」，而非「明天就会被攻破」的定论。</p>
+<p><strong>影响分析：</strong></p>
+<p>第一，安全运营的 SLA 需要重算。当攻击侧的「尝试成本」降到几十美元，防守方靠「每周打补丁」的节奏已经不够，资产暴露面收敛、自动化补丁验证与最小权限会成为必选项。</p>
+<p>第二，防守方也在获得同样的能力：专用模型可以把日志研判、告警降噪、攻击链还原的边际成本压下来。真正的差距不在「有没有模型」，而在「有没有可被模型使用的干净数据与明确流程」。</p>
+<p>第三，模型审查正在成为发布流程的一部分。对使用前沿模型的团队，需要预判「某天上游突然收紧或下架」的供应链风险，保留可切换的备选模型与本地化方案。</p>
+<p><strong>局限与待验证点：</strong> 靶场与真实网络差异大；厂商未公开模型卡与评测细节；「暂停研究」的范围与期限不明确；对普通企业而言，最现实的动作仍是补资产清单、缩短修补窗口、做一次 AI 辅助的攻防演练。</p>
+<blockquote class="toc">
+<p>来源：<a href="https://hackcv.com/posts/research-brief-2026-12-03/" target="_blank" rel="noopener">hackcv 每日研究简报 2026-12-03（GPT-6.2 Cyber）</a>｜<a href="https://hackcv.com/posts/research-brief-2026-12-02/" target="_blank" rel="noopener">hackcv 每日研究简报 2026-12-02（AISI 靶场与加拿大事件）</a>｜<a href="https://www.reuters.com/world/us/nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/" target="_blank" rel="noopener">Reuters·NSA 审查与密码学研究限制</a></p>
+</blockquote>
+</div>
+<div class="imp-item">
+<h3>6. 多 Agent 编排的实证反证：单 Agent 读完整请求，往往比拆分更便宜也更强</h3>
+<p><strong>一句话概要：</strong> 本周三篇独立研究从不同角度指向同一结论——算力不该平均花在每一步：预注册的 8000+ 工作流实验发现没有任何多 Agent 交接设计能跨任务稳定复现收益，单 Agent 读完整请求在每个模型上都不输；生产环境里把「持续推理」换成「异常才唤醒大模型」可降本约 40%、中位延迟减半；把大模型的一次性干预沉淀成小模型技能，token 最多省 63.2%。</p>
+<p><strong>技术要点：</strong></p>
+<ul>
+<li><strong>多 Agent 交接的冷峻结论（arXiv 2612.04274）</strong>：作者用七层预注册方案系统检验「Agent 之间传什么」的九种设计——完整请求可见性、返回摘要还是结构化记录、合并时是否重读原始请求——覆盖超过 8000 笔工作流、九个模型。结论是：没有任何交接设计的效果能跨任务集复现；单一 Agent 直接读完整请求，在每一层、每个模型上都不输并行设计，用 GPT-6.1 时成本不到并行方案的五分之一。</li>
+<li><strong>按需推理（arXiv 2612.06883）</strong>：团队在已上线的程序化广告助手上对比三种策略：每步都调 LLM 的 ReAct、只规划一次的前置规划、以及 Reasoning on Demand（执行前置计划，仅在规则标记运行时异常或重大交接前才调用 LLM）。400 条真实查询、领域专家打分显示：RoD 成本与前置规划相当、质量与持续推理相当，成本比 ReAct 低约 40%、中位延迟减半。分析还发现静态计划的失败多来自「过度完成」而非执行失败。</li>
+<li><strong>干预沉淀为技能（arXiv 2612.05100）</strong>：I2S 把「有执行支撑的大模型干预」转化为可复用技能——定位干预发生的决策点，将其沉淀成小模型后续可直接调用的程序性技能，两个模型都保持冻结。在 ALFWorld、WebShop、ScienceWorld 上任务质量最高提升 27.1 分，加权 token 用量相比 SkillGen 最多减少 63.2%。</li>
+<li><strong>上下文自管理（arXiv 2612.01681）</strong>：Self-Context 在 LLM 与原生 harness 之间加一层可编辑工作图，梳理长程任务的探索脉络与关键发现，支持按需折叠/恢复历史。在 Qwen3.8-27B 上三大基准平均提升 5.7 分（达 69.8%），比 CLM 高 12.1 分，平均交互轮数反降 23.7%。</li>
+</ul>
+<p><strong>关键数据：</strong></p>
+<table class="data-table">
+<thead>
+<tr>
+<th>工作</th>
+<th>核心数字</th>
+<th>场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多 Agent 交接（2612.04274）</td>
+<td>8000+ 工作流 / 9 模型；单 Agent 成本 &lt; 1/5</td>
+<td>预注册实证</td>
+</tr>
+<tr>
+<td>RoD（2612.06883）</td>
+<td>成本 -40%，中位延迟 -50%</td>
+<td>生产广告助手 400 查询</td>
+</tr>
+<tr>
+<td>I2S（2612.05100）</td>
+<td>质量最高 +27.1 分，token -63.2%</td>
+<td>ALFWorld / WebShop / ScienceWorld</td>
+</tr>
+<tr>
+<td>Self-Context（2612.01681）</td>
+<td>平均 +5.7 分，轮数 -23.7%</td>
+<td>Qwen3.8-27B</td>
+</tr>
+</tbody>
+</table>
+<p><strong>实验结果：</strong> 三项工作的方法论价值不同：2612.04274 是预注册的大规模证伪实验，可信度最高；RoD 是在真实生产系统、真实用户查询上的对照，落地参考性最强；I2S 与 Self-Context 则给出了「技能沉淀」与「上下文结构化」两条可复用的工程路径。共同点是都没有靠更强的模型，而是靠改变系统结构拿收益。</p>
+<p><strong>影响分析：</strong></p>
+<p>第一，对正在规划多 Agent 架构的团队，正确顺序应该是：先把单 Agent 的上下文管理、状态保存、预算感知做扎实，再验证「拆分是否真的带来可复现收益」。在没有预注册式对照之前，多 Agent 很可能只是把复杂度换成了账单。</p>
+<p>第二，分层路由的价值被量化了：不是每层都用最贵的模型，而是「便宜模型 + 检查机制」兜底。本周另有一项 Gemini 4 路由实验（单一技术博客、未同行评审）称便宜模型加校验可达 100% 合格率、成本约 1/3，方向一致但需自测。</p>
+<p>第三，对客服、运维这类强流程场景，RoD 的「异常才唤醒」几乎是天然适配：绝大部分请求走确定性流程，只有规则命中异常、或需要跨系统决策时才调用大模型。这与「全流程 Agent」的叙事相反，却更接近可运维的生产系统。</p>
+<p><strong>局限与待验证点：</strong> 任务集差异大，不能直接外推；I2S 的技能表示与调用边界需要工程实现；Self-Context 的工作图维护本身有成本；多 Agent 在「任务可完全并行、子任务高度独立」的场景仍可能占优，不能一概否定。</p>
+<blockquote class="toc">
+<p>来源：<a href="https://arxiv.org/abs/2612.04274" target="_blank" rel="noopener">arXiv 2612.04274</a>｜<a href="https://arxiv.org/abs/2612.06883" target="_blank" rel="noopener">arXiv 2612.06883</a>｜<a href="https://arxiv.org/abs/2612.05100" target="_blank" rel="noopener">arXiv 2612.05100</a>｜<a href="https://arxiv.org/abs/2612.01681" target="_blank" rel="noopener">arXiv 2612.01681</a></p>
+</blockquote>
+</div><div class="section-title"><span class="sec-icon">📋</span> 常规动态</div>
+<div class="cat-title">模型发布</div>
+<div class="norm-item"><strong>阿里开源 Qwen4-35B-A3B：总参 35B、仅激活 3B，量化版单卡可跑</strong> — Apache 2.0 协议，原生多模态与百万上下文，主流推理框架已完成适配，部分能力对标千亿级模型。与 MiniMax M4 的「超大 MoE + SSD 卸 KV」互为镜像，千问走的是「激活更少」路线，两者共同说明竞争焦点已从参数军备转向推理效率与部署成本。 <a href="https://hackcv.com/posts/research-brief-2026-12-04/" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>腾讯混元 Hy4 单日 Token 调用量首破 100 万亿</strong> — 其中 Hy4 flash 单日超 50 万亿；两款模型均已开源并放出 GGUF 量化权重，最小版本约为原版 30%、可在消费级设备本地部署；定价每百万输入 0.5 元、输出 2 元、缓存命中 0.02 元，官方称 flash 单任务成本约为 Hy4 的 1/20。调用量是少数无法靠基准粉饰的硬指标。 <a href="https://hackcv.com/posts/research-brief-2026-12-03/" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>谷歌发布开源医疗模型 MedGemma 2：4B 可离线、26B MoE 进私有云</strong> — 基于 Gemma 4，新增原生医疗工具调用与依据溯源，可接入病历检索、FHIR 查询。4B E4B 版面向手机端完全离线（上下文验证至 128K），26B MoE 版总参 25.2B、激活 3.8B 面向医院本地服务器；模型卡显示 4B 版 MedQA 82.3、PubMedQA 78.6。 <a href="https://hackcv.com/posts/research-brief-2026-12-05/" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>Google DeepMind 发布 Gemini Robotics 2.5：200 余项任务成功率提升 30%–100%</strong> — VLA 模型在灵巧性、可靠性与安全性上升级，演示夹取食物、系蝴蝶结、移液管转移液体等复合技能；原生适配 Apptronik Apollo 2 与 Franka Duo，与奔驰产线试验中 Apollo 2 分拣成功率达 96%；推理引导的安全规避让人/障碍物附近任务完成率分别提升 43%/33%，并开源安全基准 ASIMOV-jailbreak。 <a href="https://hackcv.com/posts/research-brief-2026-12-07/" target="_blank" rel="noopener">来源</a></div>
+<div class="cat-title">学术论文</div>
+<div class="norm-item"><strong>OpenEmbed：全开放的前沿多模态嵌入模型家族</strong> — 0.8B–9B，基于 Qwen3.5 骨干与 122 个数据集（5100 万 curated query-target 对），两阶段训练（对比学习 + 解耦蒸馏）的数据、配方与代码全部开放；2B–9B 档在 MMEB-V2 上持平或逼近闭源旗舰，36 个图像任务 81.1 分，grounding 单项 97.6 创纪录。嵌入模型是 RAG 的隐形地基，这是首个「数据 + 配方 + 代码」全开的前沿级多模态嵌入家族。 <a href="https://arxiv.org/abs/2612.02432" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>PuzzleMixEscape：长程任务里记忆的关键是筛选而非堆量</strong> — 94 个交互式 3D 密室关卡覆盖六项能力、四个难度；六个前沿 MLLM 在复杂谜题叠加大规模探索时逃脱率从 81.8% 骤降至 9.1%，人类玩家全部通关。提出的 CoordMem 把记忆整理与动作选择解耦、只选择性呈现任务相关上下文，逃脱率提升 4.2%，而全量倾倒记忆毫无增益。 <a href="https://arxiv.org/abs/2612.00725" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>SkillVec：在权重空间把多个 LoRA 技能拼起来，还保住 96% 基础能力</strong> — 从独立训练的 LoRA 适配器中抽取可组合技能表征，去除对公共输入方向的敏感性、保留一致习得的输出方向；6 项技能、6 个开放权重模型上，简单加法组合比最强合并基线高 9.2 分，同时保留约 96% 的通用知识与推理能力。对维护多技能 Agent 又不想为每个组合单独训练的团队很有吸引力。 <a href="https://arxiv.org/abs/2612.02295" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>Agentic Geometric Perception：让编码 Agent 现场写程序调用几何工具，精度最高提升 5.8 倍</strong> — NVIDIA 团队让现成编码 Agent 针对单个样本自动编写并执行推理程序，把位姿估计、点跟踪、视图合成等已有方法当作工具调用，无需任务专项训练；12 项几何感知任务中 16 个基准设置里 15 个超过最强专用方法。这说明「通用 Agent + 专用工具库」可能比端到端大模型更划算。 <a href="https://arxiv.org/abs/2612.06322" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>ScreenSpot-Efficiency / H-GATE：GUI Agent 的准确率打平后，延迟才是分水岭</strong> — 以 9160 个任务评测模型对照人类专家完成时间，提出联合度量准确率与延迟的 H-GATE；38 个模型、七种 GPU 的评测发现困难界面上效率差距巨大，延长推理与放大缩放通常降低效率，视觉 token 压缩的效果因模型而异。对客服、运维类 GUI Agent 的上线决策有直接参考价值。 <a href="https://arxiv.org/abs/2611.41659" target="_blank" rel="noopener">来源</a></div>
+<div class="cat-title">技术突破</div>
+<div class="norm-item"><strong>Anthropic 公开 Claude 对希尔伯特空间「不变子空间问题」的解法与 Lean 4 形式化证明</strong> — 论文称构造出该百年未解问题的反例，证明由内部 Claude 研究模型于 11 月 14 日独立完成，并随论文公开 Lean 4 形式化证明代码。与以往「AI 做数学」的新闻不同，这次的关键增量是把结论交给形式化验证系统兜底，成果仍待数学界独立审查。 <a href="https://hackcv.com/posts/research-brief-2026-12-03/" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>OpenAI 内部模型「顺手」证明元素唯一性问题的布尔电路超线性下界</strong> — 该模型原本在研究矩阵乘法复杂度下界，论文发出时团队自己都没意识到这段推导的价值，还是外部学者读论文时挖出来的。它说明 AI 科研能力已能把「副产物」推到学界长期未解的问题上，但也提醒我们：成果发现与成果识别正在分离。 <a href="https://cj.sina.com.cn/articles/view/9150169078/221647ff607201e0ih" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>DeepSeek 首次公开系统性风险管理政策：给开源权重发布设 L1/L2/L3 三级门槛</strong> — 低于最强开源权重模型的 L1 可直接开放；达到或超过全球前沿水平的 L3 须确认具备抵御红线风险的安全冗余后才开放下载；L2 及以上开源须经新设 AI 科技伦理委员会批准。政策把「开源权重」与「网页/API 服务」拆成两条渠道分别评估，并要求在关闭护栏条件下评测。开源旗手主动给开源设门槛，是一个值得关注的治理转向。 <a href="https://hackcv.com/posts/research-brief-2026-12-04/" target="_blank" rel="noopener">来源</a></div>
+<div class="cat-title">行业新闻</div>
+<div class="norm-item"><strong>Jeff Dean 新公司 Discovery Loop 获 12 亿美元种子轮</strong> — 联合 Sanjay Ghemawat、Quoc Le、Oriol Vinyals 创立，Radical Ventures 与 Khosla Ventures 领投，Hinton、LeCun、李飞飞等 200 多位个人投资者参投；公司 8 月成立、43 人，方向是让数千个智能体并行跑数字实验，覆盖芯片设计、药物与材料发现，称已完成 5000 多次自动改进循环，并否认 500 亿美元估值传闻。史上最大种子轮之一押注「AI 自己改进 AI」。 <a href="https://hackcv.com/posts/research-brief-2026-12-03/" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>Cognition 完成超 30 亿美元融资，估值升至 780 亿美元</strong> — 由 Founders Fund、General Catalyst、Lightspeed、Khosla、Avenir 领投；估值在 2026 年 5 月、9 月分别为 260 亿、480 亿美元，86 天内增长 300 亿；公司称年化收入突破 14 亿美元，花旗 1.4 万名工程师已部署 Devin。估值跳升速度远超收入增长，真实续费率比融资新闻更值得关注。 <a href="https://hackcv.com/posts/research-brief-2026-12-07/" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>黄仁勋参议院听证首次承认「芯片遭走私」；路透称 BAT 把部分英伟达预算转向国产</strong> — 黄仁勋否认就芯片流向中国「说谎」，但承认装有英伟达芯片的电脑正被走私，并称已新设首席合规官与董事会层面监督委员会；路透社则报道腾讯 2027 年至少 300 亿元英伟达预算中最多一半拟转国产，阿里转向平头哥、字节加码自研并继续采购华为与寒武纪。供应链的「拉扯定价」会持续影响国产替代节奏。 <a href="https://hackcv.com/posts/research-brief-2026-12-04/" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>顶级算力价格出现分化：台积电 3nm 缺口约 60 万片，B300/GB300 租赁价 11 月首次环比下跌约 10%</strong> — 亚马逊与谷歌被曝洽谈三星 2nm 代工 2027 年下半年量产的 Graviton 6 与 Axion 3；SemiAnalysis 数据显示顶级芯片租赁价首次转跌，马斯克称算力市场已分化——带高速互联的大集群租金仍涨，5000 卡以下小集群降价。算力正从「统一稀缺」变成「分层定价」。 <a href="https://hackcv.com/posts/research-brief-2026-12-07/" target="_blank" rel="noopener">来源</a></div>
+<div class="cat-title">开源项目</div>
+<div class="norm-item"><strong>deepseek-ai/deepseek-harness：把 Agent Harness 全部插件化</strong> — 官方口号「Everything is a Plugin」，把 memory、工具、安全层都做成可替换插件，官方插件生态 dsh-plugin 由此统一收口；约 29 万 stars、单周新增约 6 万。这是研究国产头部 harness 设计的第一手材料，也解释了为什么「插件化」正在取代「全家桶」。 <a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>alibaba/open-code-review：确定性流水线 + LLM Agent 的混合代码审查</strong> — Go 实现，提供精确行级评论，内置多语言规则集（NPE、线程安全、XSS、SQL 注入等），兼容 OpenAI 与 Anthropic 接口；约 5.86 万 stars。把「确定性规则」和「LLM 判断」结合，比纯 LLM 审查更可控，适合在 CI 里落地。 <a href="https://github.com/alibaba/open-code-review" target="_blank" rel="noopener">来源</a></div>
+<div class="norm-item"><strong>jundot/omlx：为 Apple Silicon 做的本地推理服务器，把 KV 缓存分层到内存与 SSD</strong> — OpenAI 兼容 API、可从 macOS 菜单栏管理，配合连续批处理让本地模型在真实对话与编码场景更实用；约 2.49 万 stars。上下文一长 KV 就爆内存是 Mac 跑本地模型的最大痛点，分层 + 批处理是务实解法，可与 M4 的 SSD 卸载思路对照看。 <a href="https://github.com/jundot/omlx" target="_blank" rel="noopener">来源</a></div>
+<hr>
+<p><em>本速递由星辰超级智能体自动生成 | 数据截至 2026-12-08 09:30</em></p>
+<blockquote class="toc">
+<p>AI生成</p>
+</blockquote>
+</div>
+
+    <footer>
+      <p>本速递由星辰超级智能体自动生成</p>
+      <p>数据截至 2026-12-08 09:30</p>
+      <p>信息来源：arXiv · 机器之心 · 量子位 · IT之家 · 36Kr 等</p>
+    </footer>
+    
+</div>
+</body>
+</html>
