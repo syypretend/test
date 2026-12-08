@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>每日算法 AI 出题 · 第 37 期 · 2026-12-08</title>
+  <!-- KaTeX 数学公式渲染 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card-bg: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-dim: #8b949e;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --orange: #d29922;
+      --red: #f85149;
+      --purple: #a855f7;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+      line-height: 1.7;
+      padding: 16px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      padding: 24px 0 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .header h1 {
+      font-size: 1.5em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .header .subtitle {
+      color: var(--text-dim);
+      font-size: 0.9em;
+    }
+    .header .date-tag {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 2px 12px;
+      border-radius: 12px;
+      background: var(--border);
+      font-size: 0.8em;
+      color: var(--text-dim);
+    }
+
+    /* 题目卡片 */
+    .question-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .question-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .type-badge {
+      padding: 2px 10px;
+      border-radius: 10px;
+      font-size: 0.75em;
+      color: white;
+      font-weight: 600;
+    }
+    .difficulty { font-size: 0.85em; }
+    .qid-label { color: var(--text-dim); font-size: 0.8em; margin-left: auto; }
+    .question-title {
+      font-size: 1.25em;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .question-body { margin-bottom: 14px; }
+    .question-body code.inline-code {
+      background: var(--border);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+
+    /* 信息块 */
+    .info-block {
+      background: rgba(88,166,255,0.05);
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      margin: 10px 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .info-label {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85em;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .info-block pre {
+      white-space: pre-wrap;
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-size: 0.85em;
+      color: var(--text);
+    }
+
+    /* 示例 */
+    .example-block {
+      background: rgba(63,185,80,0.05);
+      border: 1px solid rgba(63,185,80,0.2);
+      border-radius: 8px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    .example-title {
+      color: var(--green);
+      font-weight: 600;
+      font-size: 0.85em;
+      margin-bottom: 6px;
+    }
+    .example-io {
+      font-family: monospace;
+      font-size: 0.85em;
+      white-space: pre-wrap;
+      margin: 2px 0;
+    }
+    .io-label { color: var(--text-dim); }
+    .example-explanation {
+      color: var(--text-dim);
+      font-size: 0.85em;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* 选项 */
+    .options-container { margin: 12px 0; }
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 14px;
+      margin: 6px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .option-item:hover { border-color: var(--accent); background: rgba(88,166,255,0.05); }
+    .option-item.correct { border-color: var(--green); background: rgba(63,185,80,0.1); }
+    .option-item.wrong { border-color: var(--red); background: rgba(248,81,73,0.1); }
+    .option-item input[type=radio] { accent-color: var(--accent); margin-top: 4px; }
+    .option-letter {
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 20px;
+    }
+    .option-text { flex: 1; font-size: 0.9em; }
+    .option-feedback {
+      margin: 8px 0;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.85em;
+      display: none;
+    }
+    .option-feedback.show { display: block; }
+    .option-feedback.correct {
+      background: rgba(63,185,80,0.1);
+      color: var(--green);
+    }
+    .option-feedback.wrong { background: rgba(248,81,73,0.1); color: var(--red); }
+
+    /* 代码编辑器 */
+    .code-section {
+      margin: 16px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: rgba(88,166,255,0.08);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85em;
+      color: var(--accent);
+    }
+    .editor-wrap {
+      position: relative;
+    }
+    .code-editor {
+      min-height: 180px;
+      max-height: 400px;
+      overflow: auto;
+      padding: 12px;
+      font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre;
+      color: var(--text);
+      background: #0d1117;
+      outline: none;
+      tabs: 4;
+    }
+    .btn-run {
+      background: var(--green);
+      color: white;
+      border: none;
+      padding: 4px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85em;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-run:hover { opacity: 0.85; }
+    .btn-run:disabled { opacity: 0.5; cursor: not-allowed; }
+    .code-result {
+      padding: 12px;
+      background: #0d1117;
+      border-top: 1px solid var(--border);
+      font-family: monospace;
+      font-size: 0.85em;
+      white-space: pre-wrap;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .code-result .test-pass { color: var(--green); }
+    .code-result .test-fail { color: var(--red); }
+    .code-result .stderr { color: var(--orange); }
+
+    /* 显示解析按钮 */
+    .btn-reveal {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 16px;
+      background: transparent;
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      color: var(--text-dim);
+      font-size: 0.95em;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-reveal:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(88,166,255,0.03);
+    }
+    .btn-reveal.loading {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    /* 解析区域 */
+    .solution-section {
+      margin-top: 16px;
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn { from{opacity:0; transform:translateY(10px) } to{opacity:1; transform:translateY(0) } }
+    .solution-divider {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.8em;
+      margin: 16px 0;
+      letter-spacing: 1px;
+    }
+    .answer-highlight {
+      background: rgba(63,185,80,0.1);
+      border: 1px solid var(--green);
+      border-radius: 8px;
+      padding: 10px 16px;
+      margin: 10px 0;
+      font-size: 1.05em;
+      color: var(--green);
+      font-weight: 600;
+    }
+    .solution-block {
+      margin: 14px 0;
+      padding: 14px;
+      background: rgba(255,255,255,0.02);
+      border-radius: 8px;
+    }
+    .solution-block h4 {
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-size: 0.95em;
+    }
+    .solution-block ul.answer-points {
+      padding-left: 20px;
+    }
+    .solution-block ul.answer-points li {
+      margin: 6px 0;
+      font-size: 0.9em;
+    }
+    .code-block {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-size: 0.85em;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--text);
+    }
+    .complexity-tag {
+      display: inline-block;
+      padding: 2px 10px;
+      margin-right: 8px;
+      border-radius: 6px;
+      background: var(--border);
+      font-size: 0.85em;
+      font-family: monospace;
+    }
+    .derivation-content {
+      font-size: 0.9em;
+      line-height: 1.8;
+    }
+
+    /* 运行中加载动画 */
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--text-dim);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* 底部 */
+    .footer {
+      text-align: center;
+      padding: 24px 0;
+      color: var(--text-dim);
+      font-size: 0.8em;
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 8px; }
+      .question-card { padding: 14px; }
+      .question-title { font-size: 1.1em; }
+      .code-editor { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>每日算法 AI 出题 · 第 37 期</h1>
+  <div class="subtitle">算法 2 道 + AI 2 道 · 图论最短路 / 哈夫曼 / RMSNorm / SwiGLU</div>
+  <div class="date-tag">📅 2026-12-08 ｜ 算法 2 道 · AI 2 道</div>
+</div>
+
+<div class="question-card" data-qid="1">
+
+    <div class="question-header">
+      <span class="type-badge" style="background:#3b82f6">算法编程</span>
+      <span class="difficulty">⭐⭐⭐</span>
+      <span class="qid-label">第 1 题</span>
+    </div>
+<h2 class="question-title">网络延迟时间：小顶堆 Dijkstra 的单源最短路</h2>
+<div class="question-body">某城域网完成割接后，需要验证从网管节点 $k$ 发出的探测报文，最迟多久能覆盖全部 $n$ 个节点。给定 $n$ 个节点（编号 $1\sim n$）和若干<strong>有向</strong>链路 $times[i]=(u_i, v_i, w_i)$，表示信号从 $u_i$ 传到 $v_i$ 需要 $w_i$ 毫秒；同一对节点之间可能有多条链路（取最短的一条），也可能出现自环。求从 $k$ 出发，使所有节点都收到信号所需的<strong>最短时间</strong>；如果有节点始终收不到信号，返回 $-1$。</div>
+<div class="info-block"><span class="info-label">输入</span><pre>第 1 行三个整数 $n, m, k$；随后 $m$ 行，每行三个整数 $u\ v\ w$ 描述一条有向边。函数签名为 `network_delay_time(n, times, k)`，其中 `times` 为二维列表。</pre></div>
+<div class="info-block"><span class="info-label">输出</span><pre>返回一个整数：所有节点都收到信号的最短时间；不可达返回 $-1$。</pre></div>
+<div class="example-block">
+<div class="example-title">示例 1</div>
+<pre class="example-io"><span class="io-label">输入：</span>n = 4, times = [[2,1,1],[2,3,1],[3,4,1]], k = 2</pre>
+<pre class="example-io"><span class="io-label">输出：</span>2</pre>
+<div class="example-explanation">2→1 需 1ms，2→3 需 1ms，3→4 再需 1ms；最远的节点 4 在 2ms 时收到信号。</div>
+</div>
+<div class="example-block">
+<div class="example-title">示例 2</div>
+<pre class="example-io"><span class="io-label">输入：</span>n = 2, times = [[1,2,1]], k = 2</pre>
+<pre class="example-io"><span class="io-label">输出：</span>-1</pre>
+<div class="example-explanation">链路是 1→2 的单向边，从 2 出发无法到达 1，故返回 -1。</div>
+</div>
+<div class="info-block"><span class="info-label">约束</span><div>$1 \le k \le n \le 100$；$0 \le m \le 6000$；$1 \le u, v \le n$；$1 \le w \le 100$。边权均为正，保证 Dijkstra 适用。</div></div>
+
+    <div class="code-section">
+      <div class="code-header">
+        <span>🧑‍💻 在线代码编辑器</span>
+        <button class="btn-run" onclick="runCode(1)" id="run_btn_1">▶ 运行</button>
+      </div>
+      <div class="editor-wrap">
+        <div class="code-editor" id="editor_1" contenteditable="true" spellcheck="false">def network_delay_time(n, times, k):
+    # 在这里编写你的代码
+    # 提示：邻接表 + 小顶堆（heapq）实现 Dijkstra
+    pass
+</div>
+      </div>
+      <div class="code-result" id="result_1" style="display:none;"></div>
+      <input type="hidden" id="func_name_1" value="network_delay_time">
+      <input type="hidden" id="test_cases_1" value='[[4, [[2, 1, 1], [2, 3, 1], [3, 4, 1]], 2], [2, [[1, 2, 1]], 1], [2, [[1, 2, 1]], 2], [1, [], 1], [3, [[1, 2, 1], [2, 3, 2], [1, 3, 4]], 1], [4, [[1, 2, 1], [2, 3, 1]], 1], [3, [[1, 2, 10], [1, 2, 1], [2, 3, 1]], 1], [2, [[1, 1, 5], [1, 2, 3]], 1], [5, [[1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1], [1, 5, 10]], 1], [3, [[1, 2, 2], [2, 3, 2], [1, 3, 1]], 1], [100, [[1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1], [5, 6, 1], [6, 7, 1], [7, 8, 1], [8, 9, 1], [9, 10, 1], [10, 11, 1], [11, 12, 1], [12, 13, 1], [13, 14, 1], [14, 15, 1], [15, 16, 1], [16, 17, 1], [17, 18, 1], [18, 19, 1], [19, 20, 1], [20, 21, 1], [21, 22, 1], [22, 23, 1], [23, 24, 1], [24, 25, 1], [25, 26, 1], [26, 27, 1], [27, 28, 1], [28, 29, 1], [29, 30, 1], [30, 31, 1], [31, 32, 1], [32, 33, 1], [33, 34, 1], [34, 35, 1], [35, 36, 1], [36, 37, 1], [37, 38, 1], [38, 39, 1], [39, 40, 1], [40, 41, 1], [41, 42, 1], [42, 43, 1], [43, 44, 1], [44, 45, 1], [45, 46, 1], [46, 47, 1], [47, 48, 1], [48, 49, 1], [49, 50, 1], [50, 51, 1], [51, 52, 1], [52, 53, 1], [53, 54, 1], [54, 55, 1], [55, 56, 1], [56, 57, 1], [57, 58, 1], [58, 59, 1], [59, 60, 1], [60, 61, 1], [61, 62, 1], [62, 63, 1], [63, 64, 1], [64, 65, 1], [65, 66, 1], [66, 67, 1], [67, 68, 1], [68, 69, 1], [69, 70, 1], [70, 71, 1], [71, 72, 1], [72, 73, 1], [73, 74, 1], [74, 75, 1], [75, 76, 1], [76, 77, 1], [77, 78, 1], [78, 79, 1], [79, 80, 1], [80, 81, 1], [81, 82, 1], [82, 83, 1], [83, 84, 1], [84, 85, 1], [85, 86, 1], [86, 87, 1], [87, 88, 1], [88, 89, 1], [89, 90, 1], [90, 91, 1], [91, 92, 1], [92, 93, 1], [93, 94, 1], [94, 95, 1], [95, 96, 1], [96, 97, 1], [97, 98, 1], [98, 99, 1], [99, 100, 1]], 1], [100, [[1, 2, 100], [2, 3, 100], [3, 4, 100], [4, 5, 100], [5, 6, 100], [6, 7, 100], [7, 8, 100], [8, 9, 100], [9, 10, 100], [10, 11, 100], [11, 12, 100], [12, 13, 100], [13, 14, 100], [14, 15, 100], [15, 16, 100], [16, 17, 100], [17, 18, 100], [18, 19, 100], [19, 20, 100], [20, 21, 100], [21, 22, 100], [22, 23, 100], [23, 24, 100], [24, 25, 100], [25, 26, 100], [26, 27, 100], [27, 28, 100], [28, 29, 100], [29, 30, 100], [30, 31, 100], [31, 32, 100], [32, 33, 100], [33, 34, 100], [34, 35, 100], [35, 36, 100], [36, 37, 100], [37, 38, 100], [38, 39, 100], [39, 40, 100], [40, 41, 100], [41, 42, 100], [42, 43, 100], [43, 44, 100], [44, 45, 100], [45, 46, 100], [46, 47, 100], [47, 48, 100], [48, 49, 100], [49, 50, 100], [50, 51, 100], [51, 52, 100], [52, 53, 100], [53, 54, 100], [54, 55, 100], [55, 56, 100], [56, 57, 100], [57, 58, 100], [58, 59, 100], [59, 60, 100], [60, 61, 100], [61, 62, 100], [62, 63, 100], [63, 64, 100], [64, 65, 100], [65, 66, 100], [66, 67, 100], [67, 68, 100], [68, 69, 100], [69, 70, 100], [70, 71, 100], [71, 72, 100], [72, 73, 100], [73, 74, 100], [74, 75, 100], [75, 76, 100], [76, 77, 100], [77, 78, 100], [78, 79, 100], [79, 80, 100], [80, 81, 100], [81, 82, 100], [82, 83, 100], [83, 84, 100], [84, 85, 100], [85, 86, 100], [86, 87, 100], [87, 88, 100], [88, 89, 100], [89, 90, 100], [90, 91, 100], [91, 92, 100], [92, 93, 100], [93, 94, 100], [94, 95, 100], [95, 96, 100], [96, 97, 100], [97, 98, 100], [98, 99, 100], [99, 100, 100]], 1], [2, [], 1], [6, [[1, 2, 7], [1, 3, 9], [1, 6, 14], [2, 3, 10], [2, 4, 15], [3, 4, 11], [3, 6, 2], [4, 5, 6], [5, 6, 9]], 1], [6, [[1, 2, 7], [1, 3, 9], [1, 6, 14], [2, 3, 10], [2, 4, 15], [3, 4, 11], [3, 6, 2], [4, 5, 6], [5, 6, 9]], 2], [50, [[1, 2, 66], [2, 3, 22], [3, 4, 87], [4, 5, 5], [5, 6, 69], [6, 7, 87], [7, 8, 47], [8, 9, 41], [9, 10, 16], [10, 11, 79], [11, 12, 58], [12, 13, 30], [13, 14, 77], [14, 15, 67], [15, 16, 68], [16, 17, 77], [17, 18, 83], [18, 19, 84], [19, 20, 80], [20, 21, 34], [21, 22, 74], [22, 23, 57], [23, 24, 76], [24, 25, 81], [25, 26, 51], [26, 27, 48], [27, 28, 9], [28, 29, 8], [29, 30, 67], [30, 31, 27], [31, 32, 62], [32, 33, 17], [33, 34, 92], [34, 35, 43], [35, 36, 12], [36, 37, 89], [37, 38, 9], [38, 39, 58], [39, 40, 100], [40, 41, 41], [41, 42, 76], [42, 43, 92], [43, 44, 85], [44, 45, 20], [45, 46, 8], [46, 47, 23], [47, 48, 4], [48, 49, 23], [49, 50, 44], [14, 47, 20], [13, 6, 22], [2, 27, 33], [16, 1, 35], [42, 21, 53], [21, 20, 63], [10, 25, 36], [48, 47, 8], [40, 2, 93], [21, 17, 27], [5, 47, 22], [49, 27, 35], [9, 27, 74], [48, 15, 24], [38, 31, 45], [24, 10, 53], [30, 45, 76], [33, 48, 59], [48, 32, 76], [37, 19, 99], [1, 34, 85], [37, 42, 19], [44, 9, 18], [49, 15, 12], [1, 8, 50], [21, 4, 62], [24, 2, 30], [5, 36, 37], [21, 8, 56], [11, 8, 24], [10, 23, 52], [33, 1, 60], [10, 13, 43], [39, 5, 92], [34, 11, 40], [3, 30, 87], [37, 43, 57], [18, 16, 66], [11, 31, 15], [14, 39, 22], [8, 34, 70], [19, 6, 6], [13, 2, 99], [48, 23, 46], [7, 16, 19], [24, 29, 77], [2, 11, 88], [47, 18, 78], [43, 22, 82], [45, 46, 47], [35, 28, 25], [12, 21, 57], [49, 32, 63], [39, 44, 66], [2, 2, 26], [10, 29, 85], [15, 37, 42], [41, 11, 36], [36, 1, 66], [43, 30, 40], [26, 46, 59], [16, 28, 84], [25, 31, 32], [50, 11, 38], [11, 6, 24], [6, 37, 42], [10, 12, 26], [41, 50, 23], [33, 11, 32], [23, 28, 46], [3, 38, 88], [45, 44, 52], [9, 17, 67], [12, 47, 36], [20, 5, 42], [7, 47, 20], [10, 40, 71], [1, 34, 56], [30, 3, 96], [38, 49, 69], [2, 38, 27], [36, 19, 81], [22, 4, 84], [42, 37, 40], [12, 21, 51], [25, 6, 35], [17, 26, 50], [39, 16, 14], [46, 49, 20], [48, 39, 58], [3, 44, 8], [16, 45, 6], [3, 27, 48], [29, 35, 6], [14, 9, 78], [8, 44, 3], [11, 31, 21], [10, 7, 10], [48, 35, 27], [45, 14, 25], [45, 32, 38], [34, 22, 52], [49, 6, 53], [8, 48, 53], [24, 26, 9], [21, 17, 90], [12, 2, 71], [45, 16, 78], [28, 40, 21], [7, 1, 93], [39, 34, 57], [22, 36, 73], [43, 39, 90], [29, 34, 68], [1, 40, 6], [28, 18, 84], [18, 33, 10], [40, 10, 46], [43, 34, 95], [44, 44, 30], [3, 37, 37], [11, 50, 24], [45, 45, 92], [43, 40, 1], [5, 5, 55], [10, 44, 32], [43, 37, 91], [30, 22, 2], [33, 30, 70], [36, 35, 43], [13, 20, 50], [7, 34, 52], [31, 35, 13], [36, 14, 100], [1, 6, 8], [38, 49, 13], [20, 28, 12], [47, 29, 50], [12, 7, 69], [50, 43, 30], [42, 38, 95], [39, 5, 84], [11, 42, 61], [17, 31, 44], [48, 8, 4], [1, 44, 14], [44, 25, 14], [7, 29, 15], [6, 3, 6], [11, 40, 43], [13, 22, 8], [40, 3, 83], [18, 49, 86], [7, 36, 90], [30, 50, 35], [42, 44, 89], [42, 11, 79], [33, 35, 6], [30, 46, 32], [34, 18, 38], [40, 44, 89], [3, 18, 44], [28, 20, 88], [50, 50, 46], [43, 15, 95], [37, 42, 36], [4, 2, 14], [32, 42, 30], [21, 6, 55], [40, 31, 3], [28, 4, 83], [5, 5, 29], [26, 9, 88], [41, 20, 50], [47, 29, 2], [34, 38, 63], [37, 20, 95], [7, 37, 86], [41, 23, 29], [20, 26, 32], [21, 38, 2], [3, 11, 56], [21, 8, 37], [19, 48, 48], [46, 29, 57], [34, 41, 54], [15, 23, 85], [1, 39, 93], [38, 4, 71], [32, 16, 68], [30, 33, 91], [27, 35, 68], [45, 17, 7], [16, 43, 19], [22, 3, 97], [7, 6, 46], [50, 33, 15], [42, 19, 16], [27, 39, 99], [12, 50, 5], [45, 45, 39], [19, 23, 58], [41, 7, 94], [46, 2, 49], [16, 32, 13], [29, 28, 29], [18, 19, 30], [46, 47, 4], [23, 6, 52], [41, 32, 86], [11, 9, 12], [3, 2, 8], [34, 19, 50], [31, 38, 1], [13, 38, 37], [33, 2, 34], [45, 15, 36], [26, 34, 4], [20, 27, 26], [31, 33, 58], [30, 2, 45], [26, 46, 41], [31, 24, 47], [46, 4, 57], [50, 27, 42], [5, 3, 85], [9, 40, 54], [3, 14, 6], [48, 12, 5], [5, 20, 82], [2, 33, 10], [8, 29, 93], [45, 9, 91], [18, 18, 7], [41, 32, 25], [49, 14, 72], [18, 42, 78], [38, 23, 30], [46, 9, 4], [6, 46, 63], [34, 26, 51], [22, 3, 25], [38, 41, 75], [19, 41, 90], [31, 11, 100], [12, 16, 21], [10, 18, 12], [31, 15, 93], [39, 23, 32], [6, 16, 56]], 1], [50, [[1, 2, 66], [2, 3, 22], [3, 4, 87], [4, 5, 5], [5, 6, 69], [6, 7, 87], [7, 8, 47], [8, 9, 41], [9, 10, 16], [10, 11, 79], [11, 12, 58], [12, 13, 30], [13, 14, 77], [14, 15, 67], [15, 16, 68], [16, 17, 77], [17, 18, 83], [18, 19, 84], [19, 20, 80], [20, 21, 34], [21, 22, 74], [22, 23, 57], [23, 24, 76], [24, 25, 81], [25, 26, 51], [26, 27, 48], [27, 28, 9], [28, 29, 8], [29, 30, 67], [30, 31, 27], [31, 32, 62], [32, 33, 17], [33, 34, 92], [34, 35, 43], [35, 36, 12], [36, 37, 89], [37, 38, 9], [38, 39, 58], [39, 40, 100], [40, 41, 41], [41, 42, 76], [42, 43, 92], [43, 44, 85], [44, 45, 20], [45, 46, 8], [46, 47, 23], [47, 48, 4], [48, 49, 23], [49, 50, 44], [14, 47, 20], [13, 6, 22], [2, 27, 33], [16, 1, 35], [42, 21, 53], [21, 20, 63], [10, 25, 36], [48, 47, 8], [40, 2, 93], [21, 17, 27], [5, 47, 22], [49, 27, 35], [9, 27, 74], [48, 15, 24], [38, 31, 45], [24, 10, 53], [30, 45, 76], [33, 48, 59], [48, 32, 76], [37, 19, 99], [1, 34, 85], [37, 42, 19], [44, 9, 18], [49, 15, 12], [1, 8, 50], [21, 4, 62], [24, 2, 30], [5, 36, 37], [21, 8, 56], [11, 8, 24], [10, 23, 52], [33, 1, 60], [10, 13, 43], [39, 5, 92], [34, 11, 40], [3, 30, 87], [37, 43, 57], [18, 16, 66], [11, 31, 15], [14, 39, 22], [8, 34, 70], [19, 6, 6], [13, 2, 99], [48, 23, 46], [7, 16, 19], [24, 29, 77], [2, 11, 88], [47, 18, 78], [43, 22, 82], [45, 46, 47], [35, 28, 25], [12, 21, 57], [49, 32, 63], [39, 44, 66], [2, 2, 26], [10, 29, 85], [15, 37, 42], [41, 11, 36], [36, 1, 66], [43, 30, 40], [26, 46, 59], [16, 28, 84], [25, 31, 32], [50, 11, 38], [11, 6, 24], [6, 37, 42], [10, 12, 26], [41, 50, 23], [33, 11, 32], [23, 28, 46], [3, 38, 88], [45, 44, 52], [9, 17, 67], [12, 47, 36], [20, 5, 42], [7, 47, 20], [10, 40, 71], [1, 34, 56], [30, 3, 96], [38, 49, 69], [2, 38, 27], [36, 19, 81], [22, 4, 84], [42, 37, 40], [12, 21, 51], [25, 6, 35], [17, 26, 50], [39, 16, 14], [46, 49, 20], [48, 39, 58], [3, 44, 8], [16, 45, 6], [3, 27, 48], [29, 35, 6], [14, 9, 78], [8, 44, 3], [11, 31, 21], [10, 7, 10], [48, 35, 27], [45, 14, 25], [45, 32, 38], [34, 22, 52], [49, 6, 53], [8, 48, 53], [24, 26, 9], [21, 17, 90], [12, 2, 71], [45, 16, 78], [28, 40, 21], [7, 1, 93], [39, 34, 57], [22, 36, 73], [43, 39, 90], [29, 34, 68], [1, 40, 6], [28, 18, 84], [18, 33, 10], [40, 10, 46], [43, 34, 95], [44, 44, 30], [3, 37, 37], [11, 50, 24], [45, 45, 92], [43, 40, 1], [5, 5, 55], [10, 44, 32], [43, 37, 91], [30, 22, 2], [33, 30, 70], [36, 35, 43], [13, 20, 50], [7, 34, 52], [31, 35, 13], [36, 14, 100], [1, 6, 8], [38, 49, 13], [20, 28, 12], [47, 29, 50], [12, 7, 69], [50, 43, 30], [42, 38, 95], [39, 5, 84], [11, 42, 61], [17, 31, 44], [48, 8, 4], [1, 44, 14], [44, 25, 14], [7, 29, 15], [6, 3, 6], [11, 40, 43], [13, 22, 8], [40, 3, 83], [18, 49, 86], [7, 36, 90], [30, 50, 35], [42, 44, 89], [42, 11, 79], [33, 35, 6], [30, 46, 32], [34, 18, 38], [40, 44, 89], [3, 18, 44], [28, 20, 88], [50, 50, 46], [43, 15, 95], [37, 42, 36], [4, 2, 14], [32, 42, 30], [21, 6, 55], [40, 31, 3], [28, 4, 83], [5, 5, 29], [26, 9, 88], [41, 20, 50], [47, 29, 2], [34, 38, 63], [37, 20, 95], [7, 37, 86], [41, 23, 29], [20, 26, 32], [21, 38, 2], [3, 11, 56], [21, 8, 37], [19, 48, 48], [46, 29, 57], [34, 41, 54], [15, 23, 85], [1, 39, 93], [38, 4, 71], [32, 16, 68], [30, 33, 91], [27, 35, 68], [45, 17, 7], [16, 43, 19], [22, 3, 97], [7, 6, 46], [50, 33, 15], [42, 19, 16], [27, 39, 99], [12, 50, 5], [45, 45, 39], [19, 23, 58], [41, 7, 94], [46, 2, 49], [16, 32, 13], [29, 28, 29], [18, 19, 30], [46, 47, 4], [23, 6, 52], [41, 32, 86], [11, 9, 12], [3, 2, 8], [34, 19, 50], [31, 38, 1], [13, 38, 37], [33, 2, 34], [45, 15, 36], [26, 34, 4], [20, 27, 26], [31, 33, 58], [30, 2, 45], [26, 46, 41], [31, 24, 47], [46, 4, 57], [50, 27, 42], [5, 3, 85], [9, 40, 54], [3, 14, 6], [48, 12, 5], [5, 20, 82], [2, 33, 10], [8, 29, 93], [45, 9, 91], [18, 18, 7], [41, 32, 25], [49, 14, 72], [18, 42, 78], [38, 23, 30], [46, 9, 4], [6, 46, 63], [34, 26, 51], [22, 3, 25], [38, 41, 75], [19, 41, 90], [31, 11, 100], [12, 16, 21], [10, 18, 12], [31, 15, 93], [39, 23, 32], [6, 16, 56]], 7]]'>
+      <input type="hidden" id="expected_outputs_1" value='[2, 1, -1, 0, 3, -1, 2, 3, 4, 2, 99, 9900, -1, 26, -1, 101, 109]'>
+    </div>
+
+    <button class="btn-reveal" onclick="revealSolution(1)" id="reveal_btn_1">
+      📖 显示答案与解析
+    </button>
+<div class="solution-section" id="solution_1" style="display:none;">
+<div class="solution-divider">--- 以下为答案与解析 ---</div>
+<div class="solution-block"><h4>💡 解题思路</h4><div><strong>建模</strong>：把节点看成顶点、链路看成带权有向边，问题就是「从源点 $k$ 出发的单源最短路」，答案是所有顶点最短距离的最大值；只要有一个顶点不可达就返回 $-1$。<br>
+<br>
+<strong>为什么用 Dijkstra</strong>：边权全为正，最短路满足最优子结构——若 $k\to v$ 的最短路经过 $u$，则 $k\to u$ 那一段也必是最短路。于是可以像「不断确定当前最近的未确定点」一样向外扩张。<br>
+<br>
+<strong>小顶堆优化</strong>：朴素 Dijkstra 每轮线性扫描找最小距离点，复杂度 $O(n^2)$；用 <code class="inline-code">heapq</code> 维护 $(dist, node)$，每次取出全局最小者，复杂度降到 $O((n+m)\log n)$。注意两个工程细节：①<strong>过期堆项</strong>——同一节点可能多次入堆，弹出时若 <code class="inline-code">d &gt; dist[u]</code> 直接跳过；②<strong>重边与自环</strong>——邻接表里全部保留，松弛时自然取最小，自环因 $d+w&gt;d$ 不会更新，无需特判。<br>
+<br>
+<strong>边界</strong>：$n=1$ 时答案为 0；$m=0$ 且 $n&gt;1$ 时有节点不可达，返回 $-1$。</div></div>
+<div class="solution-block"><h4>📝 参考代码（python）</h4><pre class="code-block">import heapq
+
+
+def network_delay_time(n, times, k):
+    # 邻接表：graph[u] = [(v, w), ...]
+    graph = [[] for _ in range(n + 1)]
+    for u, v, w in times:
+        graph[u].append((v, w))
+
+    INF = float(&quot;inf&quot;)
+    dist = [INF] * (n + 1)
+    dist[k] = 0
+    pq = [(0, k)]  # (当前最短距离, 节点)
+
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d &gt; dist[u]:          # 过期堆项，跳过
+            continue
+        for v, w in graph[u]:
+            nd = d + w
+            if nd &lt; dist[v]:     # 松弛成功才入堆
+                dist[v] = nd
+                heapq.heappush(pq, (nd, v))
+
+    ans = 0
+    for v in range(1, n + 1):
+        if dist[v] == INF:       # 有节点不可达
+            return -1
+        ans = max(ans, dist[v])
+    return ans
+</pre></div>
+<div class="solution-block"><h4>⚡ 复杂度分析</h4><div>
+<span class="complexity-tag">时间 $O((n+m)\log n)$：每条边最多触发一次成功松弛、一次入堆，堆操作 $O(\log n)$。</span>
+<span class="complexity-tag">空间 $O(n+m)$：邻接表存边，`dist` 数组与堆各 $O(n)$（堆中最多 $O(m)$ 个过期项）。</span>
+</div></div>
+<div class="solution-block"><h4>🎯 考点</h4><div>① 单源最短路建模与「最大最短路」的转化；② 小顶堆 Dijkstra 的松弛与过期项剪枝；③ 重边取小、自环无害、不可达返回 -1 三类边界；④ 与 Bellman-Ford（可处理负权、$O(nm)$）、Floyd（全源、$O(n^3)$）的适用场景对比。</div></div>
+</div>
+</div>
+<div class="question-card" data-qid="2">
+
+    <div class="question-header">
+      <span class="type-badge" style="background:#10b981">算法概念</span>
+      <span class="difficulty">⭐⭐</span>
+      <span class="qid-label">第 2 题</span>
+    </div>
+<h2 class="question-title">哈夫曼编码：贪心为什么能得到最优前缀码？</h2>
+<div class="question-body">哈夫曼编码是压缩与通信协议里的经典变长前缀码。关于它的构造与性质，下列说法<strong>正确</strong>的是哪一项？</div>
+<div class="options-container">
+
+            <label class="option-item" data-letter="A">
+              <input type="radio" name="quiz_2" value="A" onchange="checkAnswer(2, 'A')">
+              <span class="option-letter">A</span>
+              <span class="option-text">A. 字符出现频率越高，编码应当越长，因为高频字符需要更细的分支来区分。</span>
+            </label>
+
+            <label class="option-item" data-letter="B">
+              <input type="radio" name="quiz_2" value="B" onchange="checkAnswer(2, 'B')">
+              <span class="option-letter">B</span>
+              <span class="option-text">B. 哈夫曼编码是唯一的：只要字符频率集合确定，最优前缀码的码长分配就唯一确定。</span>
+            </label>
+
+            <label class="option-item" data-letter="C">
+              <input type="radio" name="quiz_2" value="C" onchange="checkAnswer(2, 'C')">
+              <span class="option-letter">C</span>
+              <span class="option-text">C. 对 $n\ge 2$ 个字符，每次合并频率最小的两棵子树、共合并 $n-1$ 次；若两个字符频率相同，互换它们的编码不会改变加权路径长度（WPL）。</span>
+            </label>
+
+            <label class="option-item" data-letter="D">
+              <input type="radio" name="quiz_2" value="D" onchange="checkAnswer(2, 'D')">
+              <span class="option-letter">D</span>
+              <span class="option-text">D. 哈夫曼编码必须让所有字符码长相等，才能保证任何码都不是另一个码的前缀。</span>
+            </label>
+</div>
+<div class="option-feedback" id="feedback_2"></div>
+
+    <button class="btn-reveal" onclick="revealSolution(2)" id="reveal_btn_2">
+      📖 显示答案与解析
+    </button>
+<div class="solution-section" id="solution_2" style="display:none;">
+<div class="solution-divider">--- 以下为答案与解析 ---</div>
+<div class="answer-highlight">✅ 正确答案：C</div>
+<div class="solution-block"><h4>💡 解题思路</h4><div>哈夫曼算法是<strong>贪心</strong>：把每个字符看成一个带权叶子，反复取权值最小的两棵子树合并成新子树，直到只剩一棵树；左分支记 0、右分支记 1，从根到叶的路径就是编码。<br>
+<br>
+正确性来自「贪心选择性质 + 最优子结构」：在最优树中，频率最小的两个字符一定位于最深层且互为兄弟（否则把它们与更深的叶子交换不会增大 WPL），于是可以先合并这两个节点，把问题缩成 $n-1$ 个字符的子问题，归纳即得全局最优。</div></div>
+<div class="solution-block"><h4>🎯 考点</h4><div>① 前缀码与解码无歧义的关系；② 哈夫曼贪心规则与「最小频率两叶子在最优树最深层且为兄弟」的交换论证；③ 最优前缀码不唯一，但最小 WPL 唯一；④ 复杂度：用小顶堆 $O(n\log n)$，WPL 的计算与编码长度上界（最坏 $n-1$，当频率呈斐波那契式增长时可达）。</div></div>
+<div class="solution-block"><h4>🔍 逐项分析</h4><ul class="answer-points">
+<li>A 错误：频率越高，码应越<strong>短</strong>。前缀码的平均码长 $\sum p_i \ell_i$ 要最小，高频字符若编码更长会直接增大期望长度。</li>
+<li>B 错误：最优前缀码<strong>不唯一</strong>。当存在相同频率、或合并时出现并列最小权值时，可产生结构不同的最优树（码长集合可能相同，但具体 0/1 分配与部分码长可不同），因此不能断言码长分配唯一。</li>
+<li>C 正确：正是哈夫曼算法的合并规则（每次取最小两棵、共 $n-1$ 次）。频率相同的两个叶子互换编码，只交换了它们各自的 $p_i\ell_i$ 项，而 $p_i$ 相同，故 WPL 不变。</li>
+<li>D 错误：等长码（如定长编码）确实是前缀码，但不是<strong>最优</strong>的；哈夫曼的精髓就是允许变长，靠「前缀性质」保证可唯一解码，而非等长。</li>
+</ul></div>
+</div>
+</div>
+<div class="question-card" data-qid="3">
+
+    <div class="question-header">
+      <span class="type-badge" style="background:#a855f7">AI公式推导</span>
+      <span class="difficulty">⭐⭐⭐</span>
+      <span class="qid-label">第 3 题</span>
+    </div>
+<h2 class="question-title">RMSNorm 的前向定义与反向传播：为什么它敢去掉均值中心化？</h2>
+<div class="question-body">RMSNorm 是 LLaMA 等主流大模型的标配归一化层，与 LayerNorm 最大的区别是<strong>不减均值</strong>，只用均方根做缩放。设输入向量 $x\in\mathbb{R}^n$、可学习缩放参数 $g\in\mathbb{R}^n$，定义为<br>
+<br>
+$$ r=\mathrm{RMS}(x)=\sqrt{\frac{1}{n}\sum_{k=1}^{n}x_k^2+\epsilon},\qquad y_i=g_i\frac{x_i}{r}. $$<br>
+<br>
+已知上游梯度 $\dfrac{\partial L}{\partial y_i}$，请完整推导 $\dfrac{\partial L}{\partial x_j}$ 与 $\dfrac{\partial L}{\partial g_i}$，写出向量形式，并说明与 LayerNorm 的差异。</div>
+
+    <button class="btn-reveal" onclick="revealSolution(3)" id="reveal_btn_3">
+      📖 显示答案与解析
+    </button>
+<div class="solution-section" id="solution_3" style="display:none;">
+<div class="solution-divider">--- 以下为答案与解析 ---</div>
+<div class="solution-block"><h4>🎯 考点</h4><div>① 复合函数中「分母依赖全部输入」导致的双路径求导；② $\partial r/\partial x_j=x_j/(nr)$ 与 $\delta_{ij}$ 分类讨论；③ 利用 $g_i x_i=r y_i$ 把结果整理成「直接项 + 径向修正项」；④ $\partial L/\partial g$ 的线性性；⑤ RMSNorm 无中心化、只对正缩放不变（$\mathrm{RMS}(\alpha x)=\alpha\,\mathrm{RMS}(x)$，$\alpha&gt;0$），不做平移不变；⑥ $\epsilon$ 位置与 FP16 上溢的工程细节。</div></div>
+<div class="solution-block"><h4>📐 推导过程</h4><div class="derivation-content"><strong>第 1 步：明确依赖关系。</strong> $y_i$ 同时依赖 $x_i$（分子）与 $r$（分母），而 $r$ 又依赖<strong>所有</strong> $x_k$，所以对 $x_j$ 求导必须走两条路径：<br>
+<br>
+$$\frac{\partial L}{\partial x_j}=\sum_{i=1}^{n}\frac{\partial L}{\partial y_i}\frac{\partial y_i}{\partial x_j}.$$<br>
+<br>
+<strong>第 2 步：先求 $r$ 对 $x_j$ 的偏导。</strong> 令 $s=\sum_k x_k^2$，则 $r=(s/n+\epsilon)^{1/2}$：<br>
+<br>
+$$\frac{\partial r}{\partial x_j}=\frac{1}{2}\left(\frac{s}{n}+\epsilon\right)^{-1/2}\cdot\frac{2x_j}{n}=\frac{x_j}{n\,r}.$$<br>
+<br>
+<strong>第 3 步：求 $y_i$ 对 $x_j$ 的偏导（分 $i=j$ 与 $i\ne j$）。</strong> 由 $y_i=g_i x_i r^{-1}$：<br>
+<br>
+- 当 $i=j$：$\dfrac{\partial y_i}{\partial x_i}=\dfrac{g_i}{r}+g_i x_i\cdot\left(-\dfrac{1}{r^2}\right)\dfrac{\partial r}{\partial x_i}=\dfrac{g_i}{r}-\dfrac{g_i x_i^2}{n r^3}$；<br>
+- 当 $i\ne j$：$\dfrac{\partial y_i}{\partial x_j}=-\dfrac{g_i x_i}{r^2}\dfrac{\partial r}{\partial x_j}=-\dfrac{g_i x_i x_j}{n r^3}$。<br>
+<br>
+合并成统一形式（$\delta_{ij}$ 为克罗内克符号）：<br>
+<br>
+$$\frac{\partial y_i}{\partial x_j}=\frac{g_i}{r}\delta_{ij}-\frac{g_i x_i x_j}{n r^3}.$$<br>
+<br>
+<strong>第 4 步：代入链式法则。</strong> 把上式代入第 1 步：<br>
+<br>
+$$\frac{\partial L}{\partial x_j}=\sum_i\frac{\partial L}{\partial y_i}\left(\frac{g_i}{r}\delta_{ij}-\frac{g_i x_i x_j}{n r^3}\right)=\frac{g_j}{r}\frac{\partial L}{\partial y_j}-\frac{x_j}{n r^3}\sum_i g_i x_i\frac{\partial L}{\partial y_i}.$$<br>
+<br>
+<strong>第 5 步：把第二项写成与 $y$ 有关的形式。</strong> 注意 $g_i x_i=r\,y_i$，于是 $\sum_i g_i x_i\frac{\partial L}{\partial y_i}=r\sum_i y_i\frac{\partial L}{\partial y_i}$，代入得：<br>
+<br>
+$$\boxed{\frac{\partial L}{\partial x_j}=\frac{g_j}{r}\frac{\partial L}{\partial y_j}-\frac{x_j}{n r^2}\sum_{i=1}^{n}y_i\frac{\partial L}{\partial y_i}}$$<br>
+<br>
+<strong>第 6 步：写成向量形式。</strong> 记 $\nabla_y L$ 为上游梯度向量、$\odot$ 为逐元素乘，则<br>
+<br>
+$$\nabla_x L=\frac{1}{r}\left(g\odot\nabla_y L\right)-\frac{x}{n r^2}\left\langle y,\ \nabla_y L\right\rangle.$$<br>
+<br>
+第一项是「沿本元素方向的直接缩放」，第二项是「所有元素共享的径向修正」——因为 $r$ 是所有 $x_k$ 的函数，每个元素都要为整体范数变化分摊梯度。<br>
+<br>
+<strong>第 7 步：对 $g$ 求导。</strong> $y_i$ 对 $g_i$ 是线性的（$\partial y_i/\partial g_i=x_i/r$），且 $g_i$ 不出现在其他 $y_k$ 中：<br>
+<br>
+$$\boxed{\frac{\partial L}{\partial g_i}=\frac{x_i}{r}\frac{\partial L}{\partial y_i}}\qquad\Longleftrightarrow\qquad \nabla_g L=\frac{x}{r}\odot\nabla_y L.$$<br>
+<br>
+<strong>第 8 步：与 LayerNorm 对比。</strong> LayerNorm 用 $\mu=\frac1n\sum_k x_k$、$\sigma=\sqrt{\frac1n\sum_k(x_k-\mu)^2+\epsilon}$，输出 $\hat y_i=g_i\frac{x_i-\mu}{\sigma}$，其反向梯度会多出「减均值」带来的投影项，可写成 $\frac{1}{\sigma}\left(I-\frac{\mathbf{1}\mathbf{1}^\top}{n}\right)\left(g\odot\nabla_y L-\hat y\langle\hat y,g\odot\nabla_y L\rangle\right)$ 这类正交投影形式；RMSNorm 相当于把中心化项拿掉，只保留径向（范数）方向的一维修正。<br>
+<br>
+<strong>第 9 步：$\epsilon$ 与数值细节。</strong> 直接对 $s/n+\epsilon$ 求导会得到 $\partial r/\partial x_j=x_j/(n r)$，在 $r\to 0$ 时梯度会爆；实现上常把 $\epsilon$ 放在开方<strong>内</strong>（如上式），并保证 $r\ge\sqrt{\epsilon}$。若用 FP16 计算 $\sum x_k^2$，$x_k$ 较大时容易上溢，实际框架多在 FP32 中累计平方和后再转回。</div></div>
+<div class="solution-block"><h4>🧠 直觉解释</h4><div>$r$ 是一个「整条向量共享」的尺度，所以每个分量的梯度都由两部分组成：自己方向的缩放（第一项）加上所有人共同承担的范数修正（第二项）。RMSNorm 去掉了减均值，只保留尺度归一，因此少了一次均值统计与相应投影，计算更省，同时保留了对输入整体缩放的鲁棒性。</div></div>
+</div>
+</div>
+<div class="question-card" data-qid="4">
+
+    <div class="question-header">
+      <span class="type-badge" style="background:#f59e0b">AI面试问答</span>
+      <span class="difficulty">⭐⭐</span>
+      <span class="qid-label">第 4 题</span>
+    </div>
+<h2 class="question-title">SwiGLU 为什么成为大模型 FFN 的标配？参数量对齐时隐藏维度怎么取？</h2>
+<div class="question-body">面试官问：LLaMA、PaLM、Mistral 等主流大模型的 FFN 普遍用 SwiGLU 取代了 ReLU/GELU 的两层前馈网络。它到底好在哪？如果要求<strong>总参数量与原 4d 维 FFN 对齐</strong>，中间隐藏维度该取多少？工程上有什么代价？</div>
+
+    <button class="btn-reveal" onclick="revealSolution(4)" id="reveal_btn_4">
+      📖 显示答案与解析
+    </button>
+<div class="solution-section" id="solution_4" style="display:none;">
+<div class="solution-divider">--- 以下为答案与解析 ---</div>
+<div class="solution-block"><h4>📌 回答要点</h4><ul class="answer-points">
+<li><strong>结构</strong>：标准 FFN 是 $\mathrm{FFN}(x)=\mathrm{GELU}(xW_1)W_2$，两个矩阵；SwiGLU 是三分支门控：$\mathrm{SwiGLU}(x)=\left(\mathrm{SiLU}(xW_{\text{gate}})\odot xW_{\text{up}}\right)W_{\text{down}}$，其中 $\mathrm{SiLU}(z)=z\,\sigma(z)$（也叫 Swish，$\beta=1$），$\odot$ 为逐元素乘。</li>
+<li><strong>为什么更强</strong>：门控分支 $\mathrm{SiLU}(xW_g)$ 对另一分支做<strong>乘性调制</strong>，相当于让网络按输入内容动态决定每个隐藏单元放行多少，表达能力优于单一非线性；SiLU 平滑、非单调、负值区有小的非零输出，梯度比 ReLU 更平滑，缓解死神经元。Shazeer 2020《GLU Variants Improve Transformer》在相同参数/计算预算下，GLU 变体（SwiGLU/GeGLU）的 perplexity 一致优于 ReLU/GELU。</li>
+<li><strong>参数量对齐</strong>：原 FFN 两个 $d\times 4d$ 矩阵，参数 $8d^2$；SwiGLU 三个 $d\times h$ 矩阵，参数 $3hd$。令 $3hd=8d^2$ 得 $h=\tfrac{8}{3}d\approx 2.67d$。LLaMA 就是按此取整到 128 的倍数，例如 $d=4096$ 时 $h=11008$。</li>
+<li><strong>为什么不是 $4d$</strong>：若直接沿用 $4d$，参数量变成 $12d^2$，比原 FFN 多 50%，对比就不公平；论文的结论正是在「等参数」条件下比较，才说明门控本身有效，而非单纯堆参数。</li>
+<li><strong>工程代价</strong>：多一个矩阵意味着多一次 GEMM、权重读取与激活显存；推理是显存带宽受限，三个小矩阵可能比两个大矩阵更慢，需要 fused SwiGLU kernel 把门控与乘法融合，减少中间张量往返 HBM。</li>
+</ul></div>
+<div class="solution-block"><h4>⭐ 加分项</h4><ul class="answer-points">
+<li><strong>家族对比</strong>：GeGLU 用 GELU 做门、ReGLU 用 ReLU 做门，SwiGLU 通常略优且计算更便宜（sigmoid 比 erf 便宜）；这也是 LLaMA/Mistral/Qwen 等选择 SiLU 的工程原因。</li>
+<li><strong>与 MoE 的关系</strong>：MoE 的专家本质仍是 FFN，SwiGLU 是单个专家的标准配置；门控思路与 LSTM/GRU 的输入门、以及「条件计算」一脉相承——用输入决定信息通路。</li>
+<li><strong>训练稳定性</strong>：门控输出范围受 SiLU 控制，配合 Pre-LN/RMSNorm 时通常无需改动初始化；但 $h$ 取整、张量并行切分时，三个矩阵要按同一维度切，否则 all-reduce 会对不齐。</li>
+<li><strong>量化/推理</strong>：三个矩阵分别量化会累积误差，且 $W_{gate}$ 与 $W_{up}$ 的离群通道分布不同，GPTQ/AWQ 按通道 scale 时需分别统计；融合算子（如 vLLM 的 <code class="inline-code">SiluAndMul</code>）可省一次显存读写。</li>
+<li><strong>小模型例外</strong>：有复现显示在极小模型或小数据下 SwiGLU 收益不稳定，甚至不如 GELU；它的优势主要在中等以上规模与大数据预算下体现。</li>
+</ul></div>
+<div class="solution-block"><h4>🔮 追问预测</h4><ul class="answer-points">
+<li><strong>追问：门控为什么比单纯非线性强？</strong> 回答思路：乘性交互提供了二阶特征组合，且门控值随输入变化，等价于输入相关的软路由；单分支 MLP 只能对固定子空间做统一变换。</li>
+<li><strong>追问：$h=11008$ 是怎么来的？</strong> 回答思路：$8d/3=10922.\overline{6}$，为满足张量并行与对齐，向上取到 128 的倍数得 11008；TP=8 时可被 8 整除，切分均匀。</li>
+<li><strong>追问：推理时 SwiGLU 一定更快吗？</strong> 回答思路：不一定。FLOPs 相近甚至略高，但多了权重读取；decode 阶段是 memory-bound，需看权重总量与 kernel 融合程度，融合后通常持平或略优，未融合时可能变慢。</li>
+<li><strong>追问：能不能把门控去掉做蒸馏？</strong> 回答思路：可以把三分支蒸馏回两分支的小 FFN，但会损失门控带来的表达力；常见做法是保留结构、用宽度或层数压缩，而不是改结构。</li>
+</ul></div>
+</div>
+</div>
+
+<div class="footer">
+  坚持每日练习，积少成多 💪<br>
+  Powered by TeleAgent · daily-algo-ai-quiz
+</div>
+
+<script>
+// ===== Pyodide 隔离执行测试运行器 =====
+const RUNNER_CODE = "\nimport json, traceback, io, contextlib\n\ndef run_tests(user_code, func_name, test_cases, expected):\n    ns = {}\n    user_stdout = io.StringIO()\n    user_error = None\n\n    try:\n        with contextlib.redirect_stdout(user_stdout):\n            exec(user_code, ns)\n    except Exception:\n        user_error = traceback.format_exc()\n\n    user_out = user_stdout.getvalue()\n\n    if user_error:\n        return {\"error\": user_error, \"stdout\": user_out}\n\n    func = ns.get(func_name)\n    if func is None:\n        return {\"error\": \"未找到函数 \" + str(func_name) + \"，请确保代码中定义了该函数\", \"stdout\": user_out}\n\n    test_results = []\n    for i, tc in enumerate(test_cases):\n        try:\n            actual = func(*tc)\n            exp = expected[i]\n            passed = actual == exp\n            test_results.append({\n                \"passed\": passed,\n                \"input\": str(tc),\n                \"expected\": str(exp),\n                \"actual\": str(actual)\n            })\n        except Exception as e:\n            exp = str(expected[i]) if i < len(expected) else \"N/A\"\n            test_results.append({\n                \"passed\": False,\n                \"input\": str(tc),\n                \"expected\": exp,\n                \"actual\": \"Error: \" + str(e)\n            })\n\n    return {\"stdout\": user_out, \"tests\": test_results}\n";
+
+// ===== 显示/隐藏解析 =====
+function revealSolution(qid) {
+  const sol = document.getElementById('solution_' + qid);
+  const btn = document.getElementById('reveal_btn_' + qid);
+  if (sol.style.display === 'none') {
+    sol.style.display = 'block';
+    btn.innerHTML = '📕 收起解析';
+    // 渲染该区域数学公式
+    if (typeof renderMathInElement !== 'undefined') {
+      renderMathInElement(sol, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '$', right: '$', display: false}
+        ]
+      });
+    }
+  } else {
+    sol.style.display = 'none';
+    btn.innerHTML = '📖 显示答案与解析';
+  }
+}
+
+// ===== 选择题作答反馈 =====
+function checkAnswer(qid, selected) {
+  const card = document.querySelector(`[data-qid="${qid}"]`);
+  if (!card) return;
+  const correctAnswer = card.getAttribute('data-correct') || '';
+  // 从全局 quizData 获取
+  const qData = window.__quizData__.questions.find(q => q.id == qid);
+  if (!qData || !qData.correct_answer) return;
+
+  const correct = qData.correct_answer;
+  const feedback = document.getElementById('feedback_' + qid);
+  const options = card.querySelectorAll('.option-item');
+
+  options.forEach(opt => {
+    const letter = opt.getAttribute('data-letter');
+    opt.classList.remove('correct', 'wrong');
+    if (letter === correct) {
+      opt.classList.add('correct');
+    } else if (letter === selected && selected !== correct) {
+      opt.classList.add('wrong');
+    }
+  });
+
+  if (feedback) {
+    feedback.className = 'option-feedback show ' + (selected === correct ? 'correct' : 'wrong');
+    feedback.textContent = selected === correct
+      ? '✅ 回答正确！'
+      : `❌ 正确答案是 ${correct}，再想想？`;
+    feedback.style.display = 'block';
+  }
+}
+
+// ===== Pyodide 代码执行 =====
+let pyodideReady = null;
+let pyodideLoading = false;
+
+function loadPyodideAsync() {
+  if (pyodideReady) return pyodideReady;
+  if (pyodideLoading) return pyodideReady;
+  pyodideLoading = true;
+
+  pyodideReady = new Promise((resolve, reject) => {
+    if (typeof loadPyodide !== 'undefined') {
+      loadPyodide({
+        indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.25.0/full/'
+      }).then(py => {
+        pyodideLoading = false;
+        resolve(py);
+      }).catch(reject);
+    } else {
+      // 动态加载 Pyodide
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js';
+      script.onload = () => {
+        loadPyodide({
+          indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.25.0/full/'
+        }).then(py => {
+          pyodideLoading = false;
+          resolve(py);
+        }).catch(reject);
+      };
+      script.onerror = () => {
+        pyodideLoading = false;
+        reject(new Error('Pyodide 加载失败，请检查网络连接'));
+      };
+      document.head.appendChild(script);
+    }
+  });
+  return pyodideReady;
+}
+
+async function runCode(qid) {
+    const editor = document.getElementById('editor_' + qid);
+    const resultDiv = document.getElementById('result_' + qid);
+    const btn = document.getElementById('run_btn_' + qid);
+    const code = editor.innerText;
+    const funcNameInput = document.getElementById('func_name_' + qid);
+    const funcName = funcNameInput ? funcNameInput.value : 'solve';
+    const tcInput = document.getElementById('test_cases_' + qid);
+    const eoInput = document.getElementById('expected_outputs_' + qid);
+    let testCases = [];
+    let expectedOutputs = [];
+    try {
+        testCases = JSON.parse(tcInput.value || '[]');
+        expectedOutputs = JSON.parse(eoInput.value || '[]');
+    } catch(e) {}
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> 运行中...';
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = '<span style="color:var(--text-dim)">⏳ 正在加载 Python 运行环境...</span>';
+
+    try {
+        const pyodide = await loadPyodideAsync();
+        resultDiv.innerHTML = '<span style="color:var(--text-dim)">⏳ 正在执行代码...</span>';
+
+        // 确保 run_tests 函数只定义一次
+        if (!window.__runner_ready__) {
+            pyodide.runPython(RUNNER_CODE);
+            window.__runner_ready__ = true;
+        }
+
+        // 调用 run_tests 函数，通过返回值获取结果（不依赖 stdout，每次调用独立）
+        const runTests = pyodide.globals.get('run_tests');
+        const pyResult = runTests(code, funcName, testCases, expectedOutputs);
+        // pyResult 是 Python dict，转为 JS 对象
+        const result = pyResult.toJs({dict_converter: Object.fromEntries});
+
+        let resultHtml = '';
+
+        // 显示用户代码标准输出
+        if (result.stdout && result.stdout.trim()) {
+            resultHtml += '<div style="color:var(--text)">📝 标准输出：</div>';
+            resultHtml += '<pre style="color:var(--text);margin:4px 0;">' + escapeHtml(result.stdout) + '</pre>';
+        }
+
+        // 显示错误信息
+        if (result.error) {
+            resultHtml += '<div class="stderr">⚠️ 错误信息：</div>';
+            resultHtml += '<pre class="stderr" style="margin:4px 0;">' + escapeHtml(result.error) + '</pre>';
+        }
+
+        // 显示测试用例结果
+        if (result.tests && result.tests.length > 0) {
+            let allPassed = result.tests.every(t => t.passed);
+            resultHtml += '<div style="margin-top:8px;color:' + (allPassed ? 'var(--green)' : 'var(--accent)') + '">';
+            resultHtml += allPassed ? '🎉 全部通过！' : '🧪 测试用例结果：';
+            resultHtml += '</div>';
+
+            for (let i = 0; i < result.tests.length; i++) {
+                const t = result.tests[i];
+                if (t.passed) {
+                    resultHtml += '<div class="test-pass">✅ 用例 ' + (i+1) + ' 通过</div>';
+                } else {
+                    resultHtml += '<div class="test-fail">❌ 用例 ' + (i+1) + ' 未通过</div>';
+                    resultHtml += '<pre style="color:var(--text-dim);margin:2px 0;">  输入: ' + escapeHtml(t.input) + '\n  期望: ' + escapeHtml(t.expected) + '\n  实际: ' + escapeHtml(t.actual) + '</pre>';
+                }
+            }
+        }
+
+        if (!resultHtml) {
+            resultHtml = '<span style="color:var(--text-dim)">（代码执行完毕，无输出）</span>';
+        }
+
+        resultDiv.innerHTML = resultHtml;
+
+    } catch(e) {
+        resultDiv.innerHTML = '<div class="stderr">❌ ' + escapeHtml(e.message || String(e)) + '</div>';
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '▶ 运行';
+    }
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// Ctrl+Enter 运行代码
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    const focused = document.activeElement;
+    if (focused && focused.classList.contains('code-editor')) {
+      const qid = focused.id.replace('editor_', '');
+      runCode(qid);
+    }
+  }
+});
+
+// Tab 键在编辑器中插入空格
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab' && document.activeElement.classList.contains('code-editor')) {
+    e.preventDefault();
+    document.execCommand('insertText', false, '    ');
+  }
+});
+
+// 将 quiz 数据存入全局变量供选择题使用
+window.__quizData__ = {"date": "2026-12-08", "title": "每日算法 AI 出题 · 第 37 期", "subtitle": "算法 2 道 + AI 2 道 · 图论最短路 / 哈夫曼 / RMSNorm / SwiGLU", "questions": [{"id": 1, "type": "algorithm_code", "type_label": "算法编程", "difficulty": 3, "title": "网络延迟时间：小顶堆 Dijkstra 的单源最短路", "description": "某城域网完成割接后，需要验证从网管节点 $k$ 发出的探测报文，最迟多久能覆盖全部 $n$ 个节点。给定 $n$ 个节点（编号 $1\\sim n$）和若干**有向**链路 $times[i]=(u_i, v_i, w_i)$，表示信号从 $u_i$ 传到 $v_i$ 需要 $w_i$ 毫秒；同一对节点之间可能有多条链路（取最短的一条），也可能出现自环。求从 $k$ 出发，使所有节点都收到信号所需的**最短时间**；如果有节点始终收不到信号，返回 $-1$。", "input_format": "第 1 行三个整数 $n, m, k$；随后 $m$ 行，每行三个整数 $u\\ v\\ w$ 描述一条有向边。函数签名为 `network_delay_time(n, times, k)`，其中 `times` 为二维列表。", "output_format": "返回一个整数：所有节点都收到信号的最短时间；不可达返回 $-1$。", "examples": [{"input": "n = 4, times = [[2,1,1],[2,3,1],[3,4,1]], k = 2", "output": "2", "explanation": "2→1 需 1ms，2→3 需 1ms，3→4 再需 1ms；最远的节点 4 在 2ms 时收到信号。"}, {"input": "n = 2, times = [[1,2,1]], k = 2", "output": "-1", "explanation": "链路是 1→2 的单向边，从 2 出发无法到达 1，故返回 -1。"}], "constraints": "$1 \\le k \\le n \\le 100$；$0 \\le m \\le 6000$；$1 \\le u, v \\le n$；$1 \\le w \\le 100$。边权均为正，保证 Dijkstra 适用。", "solution": {"approach": "**建模**：把节点看成顶点、链路看成带权有向边，问题就是「从源点 $k$ 出发的单源最短路」，答案是所有顶点最短距离的最大值；只要有一个顶点不可达就返回 $-1$。\n\n**为什么用 Dijkstra**：边权全为正，最短路满足最优子结构——若 $k\\to v$ 的最短路经过 $u$，则 $k\\to u$ 那一段也必是最短路。于是可以像「不断确定当前最近的未确定点」一样向外扩张。\n\n**小顶堆优化**：朴素 Dijkstra 每轮线性扫描找最小距离点，复杂度 $O(n^2)$；用 `heapq` 维护 $(dist, node)$，每次取出全局最小者，复杂度降到 $O((n+m)\\log n)$。注意两个工程细节：①**过期堆项**——同一节点可能多次入堆，弹出时若 `d > dist[u]` 直接跳过；②**重边与自环**——邻接表里全部保留，松弛时自然取最小，自环因 $d+w>d$ 不会更新，无需特判。\n\n**边界**：$n=1$ 时答案为 0；$m=0$ 且 $n>1$ 时有节点不可达，返回 $-1$。", "code": "import heapq\n\n\ndef network_delay_time(n, times, k):\n    # 邻接表：graph[u] = [(v, w), ...]\n    graph = [[] for _ in range(n + 1)]\n    for u, v, w in times:\n        graph[u].append((v, w))\n\n    INF = float(\"inf\")\n    dist = [INF] * (n + 1)\n    dist[k] = 0\n    pq = [(0, k)]  # (当前最短距离, 节点)\n\n    while pq:\n        d, u = heapq.heappop(pq)\n        if d > dist[u]:          # 过期堆项，跳过\n            continue\n        for v, w in graph[u]:\n            nd = d + w\n            if nd < dist[v]:     # 松弛成功才入堆\n                dist[v] = nd\n                heapq.heappush(pq, (nd, v))\n\n    ans = 0\n    for v in range(1, n + 1):\n        if dist[v] == INF:       # 有节点不可达\n            return -1\n        ans = max(ans, dist[v])\n    return ans\n", "starter_code": "def network_delay_time(n, times, k):\n    # 在这里编写你的代码\n    # 提示：邻接表 + 小顶堆（heapq）实现 Dijkstra\n    pass\n", "code_language": "python", "complexity_time": "$O((n+m)\\log n)$：每条边最多触发一次成功松弛、一次入堆，堆操作 $O(\\log n)$。", "complexity_space": "$O(n+m)$：邻接表存边，`dist` 数组与堆各 $O(n)$（堆中最多 $O(m)$ 个过期项）。", "key_points": "① 单源最短路建模与「最大最短路」的转化；② 小顶堆 Dijkstra 的松弛与过期项剪枝；③ 重边取小、自环无害、不可达返回 -1 三类边界；④ 与 Bellman-Ford（可处理负权、$O(nm)$）、Floyd（全源、$O(n^3)$）的适用场景对比。", "test_cases": [[4, [[2, 1, 1], [2, 3, 1], [3, 4, 1]], 2], [2, [[1, 2, 1]], 1], [2, [[1, 2, 1]], 2], [1, [], 1], [3, [[1, 2, 1], [2, 3, 2], [1, 3, 4]], 1], [4, [[1, 2, 1], [2, 3, 1]], 1], [3, [[1, 2, 10], [1, 2, 1], [2, 3, 1]], 1], [2, [[1, 1, 5], [1, 2, 3]], 1], [5, [[1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1], [1, 5, 10]], 1], [3, [[1, 2, 2], [2, 3, 2], [1, 3, 1]], 1], [100, [[1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1], [5, 6, 1], [6, 7, 1], [7, 8, 1], [8, 9, 1], [9, 10, 1], [10, 11, 1], [11, 12, 1], [12, 13, 1], [13, 14, 1], [14, 15, 1], [15, 16, 1], [16, 17, 1], [17, 18, 1], [18, 19, 1], [19, 20, 1], [20, 21, 1], [21, 22, 1], [22, 23, 1], [23, 24, 1], [24, 25, 1], [25, 26, 1], [26, 27, 1], [27, 28, 1], [28, 29, 1], [29, 30, 1], [30, 31, 1], [31, 32, 1], [32, 33, 1], [33, 34, 1], [34, 35, 1], [35, 36, 1], [36, 37, 1], [37, 38, 1], [38, 39, 1], [39, 40, 1], [40, 41, 1], [41, 42, 1], [42, 43, 1], [43, 44, 1], [44, 45, 1], [45, 46, 1], [46, 47, 1], [47, 48, 1], [48, 49, 1], [49, 50, 1], [50, 51, 1], [51, 52, 1], [52, 53, 1], [53, 54, 1], [54, 55, 1], [55, 56, 1], [56, 57, 1], [57, 58, 1], [58, 59, 1], [59, 60, 1], [60, 61, 1], [61, 62, 1], [62, 63, 1], [63, 64, 1], [64, 65, 1], [65, 66, 1], [66, 67, 1], [67, 68, 1], [68, 69, 1], [69, 70, 1], [70, 71, 1], [71, 72, 1], [72, 73, 1], [73, 74, 1], [74, 75, 1], [75, 76, 1], [76, 77, 1], [77, 78, 1], [78, 79, 1], [79, 80, 1], [80, 81, 1], [81, 82, 1], [82, 83, 1], [83, 84, 1], [84, 85, 1], [85, 86, 1], [86, 87, 1], [87, 88, 1], [88, 89, 1], [89, 90, 1], [90, 91, 1], [91, 92, 1], [92, 93, 1], [93, 94, 1], [94, 95, 1], [95, 96, 1], [96, 97, 1], [97, 98, 1], [98, 99, 1], [99, 100, 1]], 1], [100, [[1, 2, 100], [2, 3, 100], [3, 4, 100], [4, 5, 100], [5, 6, 100], [6, 7, 100], [7, 8, 100], [8, 9, 100], [9, 10, 100], [10, 11, 100], [11, 12, 100], [12, 13, 100], [13, 14, 100], [14, 15, 100], [15, 16, 100], [16, 17, 100], [17, 18, 100], [18, 19, 100], [19, 20, 100], [20, 21, 100], [21, 22, 100], [22, 23, 100], [23, 24, 100], [24, 25, 100], [25, 26, 100], [26, 27, 100], [27, 28, 100], [28, 29, 100], [29, 30, 100], [30, 31, 100], [31, 32, 100], [32, 33, 100], [33, 34, 100], [34, 35, 100], [35, 36, 100], [36, 37, 100], [37, 38, 100], [38, 39, 100], [39, 40, 100], [40, 41, 100], [41, 42, 100], [42, 43, 100], [43, 44, 100], [44, 45, 100], [45, 46, 100], [46, 47, 100], [47, 48, 100], [48, 49, 100], [49, 50, 100], [50, 51, 100], [51, 52, 100], [52, 53, 100], [53, 54, 100], [54, 55, 100], [55, 56, 100], [56, 57, 100], [57, 58, 100], [58, 59, 100], [59, 60, 100], [60, 61, 100], [61, 62, 100], [62, 63, 100], [63, 64, 100], [64, 65, 100], [65, 66, 100], [66, 67, 100], [67, 68, 100], [68, 69, 100], [69, 70, 100], [70, 71, 100], [71, 72, 100], [72, 73, 100], [73, 74, 100], [74, 75, 100], [75, 76, 100], [76, 77, 100], [77, 78, 100], [78, 79, 100], [79, 80, 100], [80, 81, 100], [81, 82, 100], [82, 83, 100], [83, 84, 100], [84, 85, 100], [85, 86, 100], [86, 87, 100], [87, 88, 100], [88, 89, 100], [89, 90, 100], [90, 91, 100], [91, 92, 100], [92, 93, 100], [93, 94, 100], [94, 95, 100], [95, 96, 100], [96, 97, 100], [97, 98, 100], [98, 99, 100], [99, 100, 100]], 1], [2, [], 1], [6, [[1, 2, 7], [1, 3, 9], [1, 6, 14], [2, 3, 10], [2, 4, 15], [3, 4, 11], [3, 6, 2], [4, 5, 6], [5, 6, 9]], 1], [6, [[1, 2, 7], [1, 3, 9], [1, 6, 14], [2, 3, 10], [2, 4, 15], [3, 4, 11], [3, 6, 2], [4, 5, 6], [5, 6, 9]], 2], [50, [[1, 2, 66], [2, 3, 22], [3, 4, 87], [4, 5, 5], [5, 6, 69], [6, 7, 87], [7, 8, 47], [8, 9, 41], [9, 10, 16], [10, 11, 79], [11, 12, 58], [12, 13, 30], [13, 14, 77], [14, 15, 67], [15, 16, 68], [16, 17, 77], [17, 18, 83], [18, 19, 84], [19, 20, 80], [20, 21, 34], [21, 22, 74], [22, 23, 57], [23, 24, 76], [24, 25, 81], [25, 26, 51], [26, 27, 48], [27, 28, 9], [28, 29, 8], [29, 30, 67], [30, 31, 27], [31, 32, 62], [32, 33, 17], [33, 34, 92], [34, 35, 43], [35, 36, 12], [36, 37, 89], [37, 38, 9], [38, 39, 58], [39, 40, 100], [40, 41, 41], [41, 42, 76], [42, 43, 92], [43, 44, 85], [44, 45, 20], [45, 46, 8], [46, 47, 23], [47, 48, 4], [48, 49, 23], [49, 50, 44], [14, 47, 20], [13, 6, 22], [2, 27, 33], [16, 1, 35], [42, 21, 53], [21, 20, 63], [10, 25, 36], [48, 47, 8], [40, 2, 93], [21, 17, 27], [5, 47, 22], [49, 27, 35], [9, 27, 74], [48, 15, 24], [38, 31, 45], [24, 10, 53], [30, 45, 76], [33, 48, 59], [48, 32, 76], [37, 19, 99], [1, 34, 85], [37, 42, 19], [44, 9, 18], [49, 15, 12], [1, 8, 50], [21, 4, 62], [24, 2, 30], [5, 36, 37], [21, 8, 56], [11, 8, 24], [10, 23, 52], [33, 1, 60], [10, 13, 43], [39, 5, 92], [34, 11, 40], [3, 30, 87], [37, 43, 57], [18, 16, 66], [11, 31, 15], [14, 39, 22], [8, 34, 70], [19, 6, 6], [13, 2, 99], [48, 23, 46], [7, 16, 19], [24, 29, 77], [2, 11, 88], [47, 18, 78], [43, 22, 82], [45, 46, 47], [35, 28, 25], [12, 21, 57], [49, 32, 63], [39, 44, 66], [2, 2, 26], [10, 29, 85], [15, 37, 42], [41, 11, 36], [36, 1, 66], [43, 30, 40], [26, 46, 59], [16, 28, 84], [25, 31, 32], [50, 11, 38], [11, 6, 24], [6, 37, 42], [10, 12, 26], [41, 50, 23], [33, 11, 32], [23, 28, 46], [3, 38, 88], [45, 44, 52], [9, 17, 67], [12, 47, 36], [20, 5, 42], [7, 47, 20], [10, 40, 71], [1, 34, 56], [30, 3, 96], [38, 49, 69], [2, 38, 27], [36, 19, 81], [22, 4, 84], [42, 37, 40], [12, 21, 51], [25, 6, 35], [17, 26, 50], [39, 16, 14], [46, 49, 20], [48, 39, 58], [3, 44, 8], [16, 45, 6], [3, 27, 48], [29, 35, 6], [14, 9, 78], [8, 44, 3], [11, 31, 21], [10, 7, 10], [48, 35, 27], [45, 14, 25], [45, 32, 38], [34, 22, 52], [49, 6, 53], [8, 48, 53], [24, 26, 9], [21, 17, 90], [12, 2, 71], [45, 16, 78], [28, 40, 21], [7, 1, 93], [39, 34, 57], [22, 36, 73], [43, 39, 90], [29, 34, 68], [1, 40, 6], [28, 18, 84], [18, 33, 10], [40, 10, 46], [43, 34, 95], [44, 44, 30], [3, 37, 37], [11, 50, 24], [45, 45, 92], [43, 40, 1], [5, 5, 55], [10, 44, 32], [43, 37, 91], [30, 22, 2], [33, 30, 70], [36, 35, 43], [13, 20, 50], [7, 34, 52], [31, 35, 13], [36, 14, 100], [1, 6, 8], [38, 49, 13], [20, 28, 12], [47, 29, 50], [12, 7, 69], [50, 43, 30], [42, 38, 95], [39, 5, 84], [11, 42, 61], [17, 31, 44], [48, 8, 4], [1, 44, 14], [44, 25, 14], [7, 29, 15], [6, 3, 6], [11, 40, 43], [13, 22, 8], [40, 3, 83], [18, 49, 86], [7, 36, 90], [30, 50, 35], [42, 44, 89], [42, 11, 79], [33, 35, 6], [30, 46, 32], [34, 18, 38], [40, 44, 89], [3, 18, 44], [28, 20, 88], [50, 50, 46], [43, 15, 95], [37, 42, 36], [4, 2, 14], [32, 42, 30], [21, 6, 55], [40, 31, 3], [28, 4, 83], [5, 5, 29], [26, 9, 88], [41, 20, 50], [47, 29, 2], [34, 38, 63], [37, 20, 95], [7, 37, 86], [41, 23, 29], [20, 26, 32], [21, 38, 2], [3, 11, 56], [21, 8, 37], [19, 48, 48], [46, 29, 57], [34, 41, 54], [15, 23, 85], [1, 39, 93], [38, 4, 71], [32, 16, 68], [30, 33, 91], [27, 35, 68], [45, 17, 7], [16, 43, 19], [22, 3, 97], [7, 6, 46], [50, 33, 15], [42, 19, 16], [27, 39, 99], [12, 50, 5], [45, 45, 39], [19, 23, 58], [41, 7, 94], [46, 2, 49], [16, 32, 13], [29, 28, 29], [18, 19, 30], [46, 47, 4], [23, 6, 52], [41, 32, 86], [11, 9, 12], [3, 2, 8], [34, 19, 50], [31, 38, 1], [13, 38, 37], [33, 2, 34], [45, 15, 36], [26, 34, 4], [20, 27, 26], [31, 33, 58], [30, 2, 45], [26, 46, 41], [31, 24, 47], [46, 4, 57], [50, 27, 42], [5, 3, 85], [9, 40, 54], [3, 14, 6], [48, 12, 5], [5, 20, 82], [2, 33, 10], [8, 29, 93], [45, 9, 91], [18, 18, 7], [41, 32, 25], [49, 14, 72], [18, 42, 78], [38, 23, 30], [46, 9, 4], [6, 46, 63], [34, 26, 51], [22, 3, 25], [38, 41, 75], [19, 41, 90], [31, 11, 100], [12, 16, 21], [10, 18, 12], [31, 15, 93], [39, 23, 32], [6, 16, 56]], 1], [50, [[1, 2, 66], [2, 3, 22], [3, 4, 87], [4, 5, 5], [5, 6, 69], [6, 7, 87], [7, 8, 47], [8, 9, 41], [9, 10, 16], [10, 11, 79], [11, 12, 58], [12, 13, 30], [13, 14, 77], [14, 15, 67], [15, 16, 68], [16, 17, 77], [17, 18, 83], [18, 19, 84], [19, 20, 80], [20, 21, 34], [21, 22, 74], [22, 23, 57], [23, 24, 76], [24, 25, 81], [25, 26, 51], [26, 27, 48], [27, 28, 9], [28, 29, 8], [29, 30, 67], [30, 31, 27], [31, 32, 62], [32, 33, 17], [33, 34, 92], [34, 35, 43], [35, 36, 12], [36, 37, 89], [37, 38, 9], [38, 39, 58], [39, 40, 100], [40, 41, 41], [41, 42, 76], [42, 43, 92], [43, 44, 85], [44, 45, 20], [45, 46, 8], [46, 47, 23], [47, 48, 4], [48, 49, 23], [49, 50, 44], [14, 47, 20], [13, 6, 22], [2, 27, 33], [16, 1, 35], [42, 21, 53], [21, 20, 63], [10, 25, 36], [48, 47, 8], [40, 2, 93], [21, 17, 27], [5, 47, 22], [49, 27, 35], [9, 27, 74], [48, 15, 24], [38, 31, 45], [24, 10, 53], [30, 45, 76], [33, 48, 59], [48, 32, 76], [37, 19, 99], [1, 34, 85], [37, 42, 19], [44, 9, 18], [49, 15, 12], [1, 8, 50], [21, 4, 62], [24, 2, 30], [5, 36, 37], [21, 8, 56], [11, 8, 24], [10, 23, 52], [33, 1, 60], [10, 13, 43], [39, 5, 92], [34, 11, 40], [3, 30, 87], [37, 43, 57], [18, 16, 66], [11, 31, 15], [14, 39, 22], [8, 34, 70], [19, 6, 6], [13, 2, 99], [48, 23, 46], [7, 16, 19], [24, 29, 77], [2, 11, 88], [47, 18, 78], [43, 22, 82], [45, 46, 47], [35, 28, 25], [12, 21, 57], [49, 32, 63], [39, 44, 66], [2, 2, 26], [10, 29, 85], [15, 37, 42], [41, 11, 36], [36, 1, 66], [43, 30, 40], [26, 46, 59], [16, 28, 84], [25, 31, 32], [50, 11, 38], [11, 6, 24], [6, 37, 42], [10, 12, 26], [41, 50, 23], [33, 11, 32], [23, 28, 46], [3, 38, 88], [45, 44, 52], [9, 17, 67], [12, 47, 36], [20, 5, 42], [7, 47, 20], [10, 40, 71], [1, 34, 56], [30, 3, 96], [38, 49, 69], [2, 38, 27], [36, 19, 81], [22, 4, 84], [42, 37, 40], [12, 21, 51], [25, 6, 35], [17, 26, 50], [39, 16, 14], [46, 49, 20], [48, 39, 58], [3, 44, 8], [16, 45, 6], [3, 27, 48], [29, 35, 6], [14, 9, 78], [8, 44, 3], [11, 31, 21], [10, 7, 10], [48, 35, 27], [45, 14, 25], [45, 32, 38], [34, 22, 52], [49, 6, 53], [8, 48, 53], [24, 26, 9], [21, 17, 90], [12, 2, 71], [45, 16, 78], [28, 40, 21], [7, 1, 93], [39, 34, 57], [22, 36, 73], [43, 39, 90], [29, 34, 68], [1, 40, 6], [28, 18, 84], [18, 33, 10], [40, 10, 46], [43, 34, 95], [44, 44, 30], [3, 37, 37], [11, 50, 24], [45, 45, 92], [43, 40, 1], [5, 5, 55], [10, 44, 32], [43, 37, 91], [30, 22, 2], [33, 30, 70], [36, 35, 43], [13, 20, 50], [7, 34, 52], [31, 35, 13], [36, 14, 100], [1, 6, 8], [38, 49, 13], [20, 28, 12], [47, 29, 50], [12, 7, 69], [50, 43, 30], [42, 38, 95], [39, 5, 84], [11, 42, 61], [17, 31, 44], [48, 8, 4], [1, 44, 14], [44, 25, 14], [7, 29, 15], [6, 3, 6], [11, 40, 43], [13, 22, 8], [40, 3, 83], [18, 49, 86], [7, 36, 90], [30, 50, 35], [42, 44, 89], [42, 11, 79], [33, 35, 6], [30, 46, 32], [34, 18, 38], [40, 44, 89], [3, 18, 44], [28, 20, 88], [50, 50, 46], [43, 15, 95], [37, 42, 36], [4, 2, 14], [32, 42, 30], [21, 6, 55], [40, 31, 3], [28, 4, 83], [5, 5, 29], [26, 9, 88], [41, 20, 50], [47, 29, 2], [34, 38, 63], [37, 20, 95], [7, 37, 86], [41, 23, 29], [20, 26, 32], [21, 38, 2], [3, 11, 56], [21, 8, 37], [19, 48, 48], [46, 29, 57], [34, 41, 54], [15, 23, 85], [1, 39, 93], [38, 4, 71], [32, 16, 68], [30, 33, 91], [27, 35, 68], [45, 17, 7], [16, 43, 19], [22, 3, 97], [7, 6, 46], [50, 33, 15], [42, 19, 16], [27, 39, 99], [12, 50, 5], [45, 45, 39], [19, 23, 58], [41, 7, 94], [46, 2, 49], [16, 32, 13], [29, 28, 29], [18, 19, 30], [46, 47, 4], [23, 6, 52], [41, 32, 86], [11, 9, 12], [3, 2, 8], [34, 19, 50], [31, 38, 1], [13, 38, 37], [33, 2, 34], [45, 15, 36], [26, 34, 4], [20, 27, 26], [31, 33, 58], [30, 2, 45], [26, 46, 41], [31, 24, 47], [46, 4, 57], [50, 27, 42], [5, 3, 85], [9, 40, 54], [3, 14, 6], [48, 12, 5], [5, 20, 82], [2, 33, 10], [8, 29, 93], [45, 9, 91], [18, 18, 7], [41, 32, 25], [49, 14, 72], [18, 42, 78], [38, 23, 30], [46, 9, 4], [6, 46, 63], [34, 26, 51], [22, 3, 25], [38, 41, 75], [19, 41, 90], [31, 11, 100], [12, 16, 21], [10, 18, 12], [31, 15, 93], [39, 23, 32], [6, 16, 56]], 7]], "expected_outputs": [2, 1, -1, 0, 3, -1, 2, 3, 4, 2, 99, 9900, -1, 26, -1, 101, 109]}}, {"id": 2, "type": "algorithm_concept", "type_label": "算法概念", "difficulty": 2, "title": "哈夫曼编码：贪心为什么能得到最优前缀码？", "description": "哈夫曼编码是压缩与通信协议里的经典变长前缀码。关于它的构造与性质，下列说法**正确**的是哪一项？", "options": ["A. 字符出现频率越高，编码应当越长，因为高频字符需要更细的分支来区分。", "B. 哈夫曼编码是唯一的：只要字符频率集合确定，最优前缀码的码长分配就唯一确定。", "C. 对 $n\\ge 2$ 个字符，每次合并频率最小的两棵子树、共合并 $n-1$ 次；若两个字符频率相同，互换它们的编码不会改变加权路径长度（WPL）。", "D. 哈夫曼编码必须让所有字符码长相等，才能保证任何码都不是另一个码的前缀。"], "correct_answer": "C", "solution": {"approach": "哈夫曼算法是**贪心**：把每个字符看成一个带权叶子，反复取权值最小的两棵子树合并成新子树，直到只剩一棵树；左分支记 0、右分支记 1，从根到叶的路径就是编码。\n\n正确性来自「贪心选择性质 + 最优子结构」：在最优树中，频率最小的两个字符一定位于最深层且互为兄弟（否则把它们与更深的叶子交换不会增大 WPL），于是可以先合并这两个节点，把问题缩成 $n-1$ 个字符的子问题，归纳即得全局最优。", "option_analysis": ["A 错误：频率越高，码应越**短**。前缀码的平均码长 $\\sum p_i \\ell_i$ 要最小，高频字符若编码更长会直接增大期望长度。", "B 错误：最优前缀码**不唯一**。当存在相同频率、或合并时出现并列最小权值时，可产生结构不同的最优树（码长集合可能相同，但具体 0/1 分配与部分码长可不同），因此不能断言码长分配唯一。", "C 正确：正是哈夫曼算法的合并规则（每次取最小两棵、共 $n-1$ 次）。频率相同的两个叶子互换编码，只交换了它们各自的 $p_i\\ell_i$ 项，而 $p_i$ 相同，故 WPL 不变。", "D 错误：等长码（如定长编码）确实是前缀码，但不是**最优**的；哈夫曼的精髓就是允许变长，靠「前缀性质」保证可唯一解码，而非等长。"], "key_points": "① 前缀码与解码无歧义的关系；② 哈夫曼贪心规则与「最小频率两叶子在最优树最深层且为兄弟」的交换论证；③ 最优前缀码不唯一，但最小 WPL 唯一；④ 复杂度：用小顶堆 $O(n\\log n)$，WPL 的计算与编码长度上界（最坏 $n-1$，当频率呈斐波那契式增长时可达）。"}}, {"id": 3, "type": "ai_derivation", "type_label": "AI公式推导", "difficulty": 3, "title": "RMSNorm 的前向定义与反向传播：为什么它敢去掉均值中心化？", "description": "RMSNorm 是 LLaMA 等主流大模型的标配归一化层，与 LayerNorm 最大的区别是**不减均值**，只用均方根做缩放。设输入向量 $x\\in\\mathbb{R}^n$、可学习缩放参数 $g\\in\\mathbb{R}^n$，定义为\n\n$$ r=\\mathrm{RMS}(x)=\\sqrt{\\frac{1}{n}\\sum_{k=1}^{n}x_k^2+\\epsilon},\\qquad y_i=g_i\\frac{x_i}{r}. $$\n\n已知上游梯度 $\\dfrac{\\partial L}{\\partial y_i}$，请完整推导 $\\dfrac{\\partial L}{\\partial x_j}$ 与 $\\dfrac{\\partial L}{\\partial g_i}$，写出向量形式，并说明与 LayerNorm 的差异。", "solution": {"derivation": "**第 1 步：明确依赖关系。** $y_i$ 同时依赖 $x_i$（分子）与 $r$（分母），而 $r$ 又依赖**所有** $x_k$，所以对 $x_j$ 求导必须走两条路径：\n\n$$\\frac{\\partial L}{\\partial x_j}=\\sum_{i=1}^{n}\\frac{\\partial L}{\\partial y_i}\\frac{\\partial y_i}{\\partial x_j}.$$\n\n**第 2 步：先求 $r$ 对 $x_j$ 的偏导。** 令 $s=\\sum_k x_k^2$，则 $r=(s/n+\\epsilon)^{1/2}$：\n\n$$\\frac{\\partial r}{\\partial x_j}=\\frac{1}{2}\\left(\\frac{s}{n}+\\epsilon\\right)^{-1/2}\\cdot\\frac{2x_j}{n}=\\frac{x_j}{n\\,r}.$$\n\n**第 3 步：求 $y_i$ 对 $x_j$ 的偏导（分 $i=j$ 与 $i\\ne j$）。** 由 $y_i=g_i x_i r^{-1}$：\n\n- 当 $i=j$：$\\dfrac{\\partial y_i}{\\partial x_i}=\\dfrac{g_i}{r}+g_i x_i\\cdot\\left(-\\dfrac{1}{r^2}\\right)\\dfrac{\\partial r}{\\partial x_i}=\\dfrac{g_i}{r}-\\dfrac{g_i x_i^2}{n r^3}$；\n- 当 $i\\ne j$：$\\dfrac{\\partial y_i}{\\partial x_j}=-\\dfrac{g_i x_i}{r^2}\\dfrac{\\partial r}{\\partial x_j}=-\\dfrac{g_i x_i x_j}{n r^3}$。\n\n合并成统一形式（$\\delta_{ij}$ 为克罗内克符号）：\n\n$$\\frac{\\partial y_i}{\\partial x_j}=\\frac{g_i}{r}\\delta_{ij}-\\frac{g_i x_i x_j}{n r^3}.$$\n\n**第 4 步：代入链式法则。** 把上式代入第 1 步：\n\n$$\\frac{\\partial L}{\\partial x_j}=\\sum_i\\frac{\\partial L}{\\partial y_i}\\left(\\frac{g_i}{r}\\delta_{ij}-\\frac{g_i x_i x_j}{n r^3}\\right)=\\frac{g_j}{r}\\frac{\\partial L}{\\partial y_j}-\\frac{x_j}{n r^3}\\sum_i g_i x_i\\frac{\\partial L}{\\partial y_i}.$$\n\n**第 5 步：把第二项写成与 $y$ 有关的形式。** 注意 $g_i x_i=r\\,y_i$，于是 $\\sum_i g_i x_i\\frac{\\partial L}{\\partial y_i}=r\\sum_i y_i\\frac{\\partial L}{\\partial y_i}$，代入得：\n\n$$\\boxed{\\frac{\\partial L}{\\partial x_j}=\\frac{g_j}{r}\\frac{\\partial L}{\\partial y_j}-\\frac{x_j}{n r^2}\\sum_{i=1}^{n}y_i\\frac{\\partial L}{\\partial y_i}}$$\n\n**第 6 步：写成向量形式。** 记 $\\nabla_y L$ 为上游梯度向量、$\\odot$ 为逐元素乘，则\n\n$$\\nabla_x L=\\frac{1}{r}\\left(g\\odot\\nabla_y L\\right)-\\frac{x}{n r^2}\\left\\langle y,\\ \\nabla_y L\\right\\rangle.$$\n\n第一项是「沿本元素方向的直接缩放」，第二项是「所有元素共享的径向修正」——因为 $r$ 是所有 $x_k$ 的函数，每个元素都要为整体范数变化分摊梯度。\n\n**第 7 步：对 $g$ 求导。** $y_i$ 对 $g_i$ 是线性的（$\\partial y_i/\\partial g_i=x_i/r$），且 $g_i$ 不出现在其他 $y_k$ 中：\n\n$$\\boxed{\\frac{\\partial L}{\\partial g_i}=\\frac{x_i}{r}\\frac{\\partial L}{\\partial y_i}}\\qquad\\Longleftrightarrow\\qquad \\nabla_g L=\\frac{x}{r}\\odot\\nabla_y L.$$\n\n**第 8 步：与 LayerNorm 对比。** LayerNorm 用 $\\mu=\\frac1n\\sum_k x_k$、$\\sigma=\\sqrt{\\frac1n\\sum_k(x_k-\\mu)^2+\\epsilon}$，输出 $\\hat y_i=g_i\\frac{x_i-\\mu}{\\sigma}$，其反向梯度会多出「减均值」带来的投影项，可写成 $\\frac{1}{\\sigma}\\left(I-\\frac{\\mathbf{1}\\mathbf{1}^\\top}{n}\\right)\\left(g\\odot\\nabla_y L-\\hat y\\langle\\hat y,g\\odot\\nabla_y L\\rangle\\right)$ 这类正交投影形式；RMSNorm 相当于把中心化项拿掉，只保留径向（范数）方向的一维修正。\n\n**第 9 步：$\\epsilon$ 与数值细节。** 直接对 $s/n+\\epsilon$ 求导会得到 $\\partial r/\\partial x_j=x_j/(n r)$，在 $r\\to 0$ 时梯度会爆；实现上常把 $\\epsilon$ 放在开方**内**（如上式），并保证 $r\\ge\\sqrt{\\epsilon}$。若用 FP16 计算 $\\sum x_k^2$，$x_k$ 较大时容易上溢，实际框架多在 FP32 中累计平方和后再转回。", "intuition": "$r$ 是一个「整条向量共享」的尺度，所以每个分量的梯度都由两部分组成：自己方向的缩放（第一项）加上所有人共同承担的范数修正（第二项）。RMSNorm 去掉了减均值，只保留尺度归一，因此少了一次均值统计与相应投影，计算更省，同时保留了对输入整体缩放的鲁棒性。", "key_points": "① 复合函数中「分母依赖全部输入」导致的双路径求导；② $\\partial r/\\partial x_j=x_j/(nr)$ 与 $\\delta_{ij}$ 分类讨论；③ 利用 $g_i x_i=r y_i$ 把结果整理成「直接项 + 径向修正项」；④ $\\partial L/\\partial g$ 的线性性；⑤ RMSNorm 无中心化、只对正缩放不变（$\\mathrm{RMS}(\\alpha x)=\\alpha\\,\\mathrm{RMS}(x)$，$\\alpha>0$），不做平移不变；⑥ $\\epsilon$ 位置与 FP16 上溢的工程细节。"}}, {"id": 4, "type": "ai_interview", "type_label": "AI面试问答", "difficulty": 2, "title": "SwiGLU 为什么成为大模型 FFN 的标配？参数量对齐时隐藏维度怎么取？", "description": "面试官问：LLaMA、PaLM、Mistral 等主流大模型的 FFN 普遍用 SwiGLU 取代了 ReLU/GELU 的两层前馈网络。它到底好在哪？如果要求**总参数量与原 4d 维 FFN 对齐**，中间隐藏维度该取多少？工程上有什么代价？", "solution": {"answer_points": ["**结构**：标准 FFN 是 $\\mathrm{FFN}(x)=\\mathrm{GELU}(xW_1)W_2$，两个矩阵；SwiGLU 是三分支门控：$\\mathrm{SwiGLU}(x)=\\left(\\mathrm{SiLU}(xW_{\\text{gate}})\\odot xW_{\\text{up}}\\right)W_{\\text{down}}$，其中 $\\mathrm{SiLU}(z)=z\\,\\sigma(z)$（也叫 Swish，$\\beta=1$），$\\odot$ 为逐元素乘。", "**为什么更强**：门控分支 $\\mathrm{SiLU}(xW_g)$ 对另一分支做**乘性调制**，相当于让网络按输入内容动态决定每个隐藏单元放行多少，表达能力优于单一非线性；SiLU 平滑、非单调、负值区有小的非零输出，梯度比 ReLU 更平滑，缓解死神经元。Shazeer 2020《GLU Variants Improve Transformer》在相同参数/计算预算下，GLU 变体（SwiGLU/GeGLU）的 perplexity 一致优于 ReLU/GELU。", "**参数量对齐**：原 FFN 两个 $d\\times 4d$ 矩阵，参数 $8d^2$；SwiGLU 三个 $d\\times h$ 矩阵，参数 $3hd$。令 $3hd=8d^2$ 得 $h=\\tfrac{8}{3}d\\approx 2.67d$。LLaMA 就是按此取整到 128 的倍数，例如 $d=4096$ 时 $h=11008$。", "**为什么不是 $4d$**：若直接沿用 $4d$，参数量变成 $12d^2$，比原 FFN 多 50%，对比就不公平；论文的结论正是在「等参数」条件下比较，才说明门控本身有效，而非单纯堆参数。", "**工程代价**：多一个矩阵意味着多一次 GEMM、权重读取与激活显存；推理是显存带宽受限，三个小矩阵可能比两个大矩阵更慢，需要 fused SwiGLU kernel 把门控与乘法融合，减少中间张量往返 HBM。"], "bonus": ["**家族对比**：GeGLU 用 GELU 做门、ReGLU 用 ReLU 做门，SwiGLU 通常略优且计算更便宜（sigmoid 比 erf 便宜）；这也是 LLaMA/Mistral/Qwen 等选择 SiLU 的工程原因。", "**与 MoE 的关系**：MoE 的专家本质仍是 FFN，SwiGLU 是单个专家的标准配置；门控思路与 LSTM/GRU 的输入门、以及「条件计算」一脉相承——用输入决定信息通路。", "**训练稳定性**：门控输出范围受 SiLU 控制，配合 Pre-LN/RMSNorm 时通常无需改动初始化；但 $h$ 取整、张量并行切分时，三个矩阵要按同一维度切，否则 all-reduce 会对不齐。", "**量化/推理**：三个矩阵分别量化会累积误差，且 $W_{gate}$ 与 $W_{up}$ 的离群通道分布不同，GPTQ/AWQ 按通道 scale 时需分别统计；融合算子（如 vLLM 的 `SiluAndMul`）可省一次显存读写。", "**小模型例外**：有复现显示在极小模型或小数据下 SwiGLU 收益不稳定，甚至不如 GELU；它的优势主要在中等以上规模与大数据预算下体现。"], "followup_predictions": ["**追问：门控为什么比单纯非线性强？** 回答思路：乘性交互提供了二阶特征组合，且门控值随输入变化，等价于输入相关的软路由；单分支 MLP 只能对固定子空间做统一变换。", "**追问：$h=11008$ 是怎么来的？** 回答思路：$8d/3=10922.\\overline{6}$，为满足张量并行与对齐，向上取到 128 的倍数得 11008；TP=8 时可被 8 整除，切分均匀。", "**追问：推理时 SwiGLU 一定更快吗？** 回答思路：不一定。FLOPs 相近甚至略高，但多了权重读取；decode 阶段是 memory-bound，需看权重总量与 kernel 融合程度，融合后通常持平或略优，未融合时可能变慢。", "**追问：能不能把门控去掉做蒸馏？** 回答思路：可以把三分支蒸馏回两分支的小 FFN，但会损失门控带来的表达力；常见做法是保留结构、用宽度或层数压缩，而不是改结构。"]}}]};
+</script>
+</body>
+</html>
