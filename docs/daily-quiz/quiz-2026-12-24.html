@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>每日算法 AI 出题 · 第 39 期 · 2026-12-24</title>
+  <!-- KaTeX 数学公式渲染 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card-bg: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-dim: #8b949e;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --orange: #d29922;
+      --red: #f85149;
+      --purple: #a855f7;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+      line-height: 1.7;
+      padding: 16px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      padding: 24px 0 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .header h1 {
+      font-size: 1.5em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .header .subtitle {
+      color: var(--text-dim);
+      font-size: 0.9em;
+    }
+    .header .date-tag {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 2px 12px;
+      border-radius: 12px;
+      background: var(--border);
+      font-size: 0.8em;
+      color: var(--text-dim);
+    }
+
+    /* 题目卡片 */
+    .question-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .question-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .type-badge {
+      padding: 2px 10px;
+      border-radius: 10px;
+      font-size: 0.75em;
+      color: white;
+      font-weight: 600;
+    }
+    .difficulty { font-size: 0.85em; }
+    .qid-label { color: var(--text-dim); font-size: 0.8em; margin-left: auto; }
+    .question-title {
+      font-size: 1.25em;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .question-body { margin-bottom: 14px; }
+    .question-body code.inline-code {
+      background: var(--border);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+
+    /* 信息块 */
+    .info-block {
+      background: rgba(88,166,255,0.05);
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      margin: 10px 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .info-label {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85em;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .info-block pre {
+      white-space: pre-wrap;
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-size: 0.85em;
+      color: var(--text);
+    }
+
+    /* 示例 */
+    .example-block {
+      background: rgba(63,185,80,0.05);
+      border: 1px solid rgba(63,185,80,0.2);
+      border-radius: 8px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    .example-title {
+      color: var(--green);
+      font-weight: 600;
+      font-size: 0.85em;
+      margin-bottom: 6px;
+    }
+    .example-io {
+      font-family: monospace;
+      font-size: 0.85em;
+      white-space: pre-wrap;
+      margin: 2px 0;
+    }
+    .io-label { color: var(--text-dim); }
+    .example-explanation {
+      color: var(--text-dim);
+      font-size: 0.85em;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* 选项 */
+    .options-container { margin: 12px 0; }
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 14px;
+      margin: 6px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .option-item:hover { border-color: var(--accent); background: rgba(88,166,255,0.05); }
+    .option-item.correct { border-color: var(--green); background: rgba(63,185,80,0.1); }
+    .option-item.wrong { border-color: var(--red); background: rgba(248,81,73,0.1); }
+    .option-item input[type=radio] { accent-color: var(--accent); margin-top: 4px; }
+    .option-letter {
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 20px;
+    }
+    .option-text { flex: 1; font-size: 0.9em; }
+    .option-feedback {
+      margin: 8px 0;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.85em;
+      display: none;
+    }
+    .option-feedback.show { display: block; }
+    .option-feedback.correct {
+      background: rgba(63,185,80,0.1);
+      color: var(--green);
+    }
+    .option-feedback.wrong { background: rgba(248,81,73,0.1); color: var(--red); }
+
+    /* 代码编辑器 */
+    .code-section {
+      margin: 16px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: rgba(88,166,255,0.08);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85em;
+      color: var(--accent);
+    }
+    .editor-wrap {
+      position: relative;
+    }
+    .code-editor {
+      min-height: 180px;
+      max-height: 400px;
+      overflow: auto;
+      padding: 12px;
+      font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre;
+      color: var(--text);
+      background: #0d1117;
+      outline: none;
+      tabs: 4;
+    }
+    .btn-run {
+      background: var(--green);
+      color: white;
+      border: none;
+      padding: 4px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85em;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-run:hover { opacity: 0.85; }
+    .btn-run:disabled { opacity: 0.5; cursor: not-allowed; }
+    .code-result {
+      padding: 12px;
+      background: #0d1117;
+      border-top: 1px solid var(--border);
+      font-family: monospace;
+      font-size: 0.85em;
+      white-space: pre-wrap;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .code-result .test-pass { color: var(--green); }
+    .code-result .test-fail { color: var(--red); }
+    .code-result .stderr { color: var(--orange); }
+
+    /* 显示解析按钮 */
+    .btn-reveal {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 16px;
+      background: transparent;
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      color: var(--text-dim);
+      font-size: 0.95em;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-reveal:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(88,166,255,0.03);
+    }
+    .btn-reveal.loading {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    /* 解析区域 */
+    .solution-section {
+      margin-top: 16px;
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn { from{opacity:0; transform:translateY(10px) } to{opacity:1; transform:translateY(0) } }
+    .solution-divider {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.8em;
+      margin: 16px 0;
+      letter-spacing: 1px;
+    }
+    .answer-highlight {
+      background: rgba(63,185,80,0.1);
+      border: 1px solid var(--green);
+      border-radius: 8px;
+      padding: 10px 16px;
+      margin: 10px 0;
+      font-size: 1.05em;
+      color: var(--green);
+      font-weight: 600;
+    }
+    .solution-block {
+      margin: 14px 0;
+      padding: 14px;
+      background: rgba(255,255,255,0.02);
+      border-radius: 8px;
+    }
+    .solution-block h4 {
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-size: 0.95em;
+    }
+    .solution-block ul.answer-points {
+      padding-left: 20px;
+    }
+    .solution-block ul.answer-points li {
+      margin: 6px 0;
+      font-size: 0.9em;
+    }
+    .code-block {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-size: 0.85em;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--text);
+    }
+    .complexity-tag {
+      display: inline-block;
+      padding: 2px 10px;
+      margin-right: 8px;
+      border-radius: 6px;
+      background: var(--border);
+      font-size: 0.85em;
+      font-family: monospace;
+    }
+    .derivation-content {
+      font-size: 0.9em;
+      line-height: 1.8;
+    }
+
+    /* 运行中加载动画 */
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--text-dim);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* 底部 */
+    .footer {
+      text-align: center;
+      padding: 24px 0;
+      color: var(--text-dim);
+      font-size: 0.8em;
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 8px; }
+      .question-card { padding: 14px; }
+      .question-title { font-size: 1.1em; }
+      .code-editor { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>每日算法 AI 出题 · 第 39 期</h1>
+  <div class="subtitle">算法 2 道（并查集判环 / LRU 结构选型） + AI 2 道（投机采样加速比推导 / BPE 分词）</div>
+  <div class="date-tag">📅 2026-12-24 ｜ 算法 2 道 · AI 2 道</div>
+</div>
+
+<div class="question-card" data-qid="1">
+
+    <div class="question-header">
+      <span class="type-badge" style="background:#3b82f6">算法编程</span>
+      <span class="difficulty">⭐⭐</span>
+      <span class="qid-label">第 1 题</span>
+    </div>
+<h2 class="question-title">机房链路冗余排查：并查集定位多余的一条线</h2>
+<div class="question-body">机房里 <code class="inline-code">n</code> 台交换机编号 <code class="inline-code">1..n</code>，运维按配置下发顺序记录了 <code class="inline-code">n</code> 条级联链路 <code class="inline-code">edges</code>。设计上这 <code class="inline-code">n</code> 台设备应当由 <code class="inline-code">n-1</code> 条链路连成一棵树（无环、全连通），因此这 <code class="inline-code">n</code> 条记录中<strong>有且仅有一条是多余的</strong>——它把某段已经连通的路径又接了一次，形成环路。<br>
+<br>
+请按下发顺序逐条检查，找出并返回<strong>最后一条使网络出现环路的链路</strong>。<br>
+<br>
+- 若存在多种删法，题目保证按「下发顺序最后一条造成环路的边」为唯一答案；<br>
+- 链路无向，<code class="inline-code">edges</code> 中可能有平行边（<code class="inline-code">[1,2]</code> 出现两次，此时第二条即为答案）。<br>
+<br>
+&gt; 本质是 LeetCode 684「冗余连接」的业务等价表述。</div>
+<div class="info-block"><span class="info-label">输入</span><pre>二维整数数组 `edges`，`edges[i] = [u, v]` 表示第 i 条下发的链路（判题时函数直接接收该数组，节点数 `n = len(edges)`）。</pre></div>
+<div class="info-block"><span class="info-label">输出</span><pre>一个长度为 2 的数组 `[u, v]`，表示应当摘除的多余链路。</pre></div>
+<div class="example-block">
+<div class="example-title">示例 1</div>
+<pre class="example-io"><span class="io-label">输入：</span>edges = [[1,2],[1,3],[2,3]]</pre>
+<pre class="example-io"><span class="io-label">输出：</span>[2, 3]</pre>
+<div class="example-explanation">先连通 1-2、1-3，此时 1、2、3 已互通；第 3 条 2-3 的两端已在同一连通块，成环，返回 [2, 3]。</div>
+</div>
+<div class="example-block">
+<div class="example-title">示例 2</div>
+<pre class="example-io"><span class="io-label">输入：</span>edges = [[1,2],[2,3],[3,4],[1,4],[1,5]]</pre>
+<pre class="example-io"><span class="io-label">输出：</span>[1, 4]</pre>
+<div class="example-explanation">1-2-3-4 已成链，第 4 条 1-4 两端已连通 → 成环；第 5 条 1-5 只是给节点 5 挂上去，不成环。</div>
+</div>
+<div class="example-block">
+<div class="example-title">示例 3</div>
+<pre class="example-io"><span class="io-label">输入：</span>edges = [[1,2],[1,2]]</pre>
+<pre class="example-io"><span class="io-label">输出：</span>[1, 2]</pre>
+<div class="example-explanation">两条平行边，第二条重复连接已连通的 1、2，即为多余链路。</div>
+</div>
+<div class="info-block"><span class="info-label">约束</span><div>2 ≤ n ≤ 10^5；1 ≤ u, v ≤ n；`edges` 恰好 n 条，去掉答案那条后为树。要求近似 O(n·α(n)) 时间、O(n) 空间。</div></div>
+
+    <div class="code-section">
+      <div class="code-header">
+        <span>🧑‍💻 在线代码编辑器</span>
+        <button class="btn-run" onclick="runCode(1)" id="run_btn_1">▶ 运行</button>
+      </div>
+      <div class="editor-wrap">
+        <div class="code-editor" id="editor_1" contenteditable="true" spellcheck="false">def solve(edges):
+    # edges: List[List[int]]，如 [[1, 2], [1, 3], [2, 3]]
+    # 节点编号 1..n，共 n 条边（一棵树 + 1 条多余边）
+    # 返回：最后一条「使图出现环」的边 [u, v]
+    pass
+</div>
+      </div>
+      <div class="code-result" id="result_1" style="display:none;"></div>
+      <input type="hidden" id="func_name_1" value="solve">
+      <input type="hidden" id="test_cases_1" value='[[[[1, 2], [1, 3], [2, 3]]], [[[1, 2], [2, 3], [3, 4], [1, 4], [1, 5]]], [[[1, 2], [1, 2]]], [[[1, 2], [1, 3], [1, 4], [1, 5], [2, 3]]], [[[1, 2], [2, 3], [1, 3]]], [[[1, 2], [2, 3], [3, 4], [4, 5], [5, 1]]], [[[1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [2, 3]]], [[[1, 2], [2, 3], [3, 4], [4, 5], [2, 4]]], [[[1, 2], [2, 3], [3, 1], [3, 4]]], [[[1, 2], [1, 3], [3, 4], [2, 4], [4, 5]]], [[[1, 2], [2, 3], [3, 4], [4, 1], [4, 5]]], [[[1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [3, 6]]], [[[94, 113], [38, 94], [18, 113], [28, 94], [60, 38], [98, 113], [93, 60], [99, 113], [23, 18], [118, 38], [21, 93], [86, 94], [67, 86], [61, 113], [106, 38], [36, 106], [104, 18], [103, 118], [115, 98], [35, 106], [72, 94], [34, 72], [46, 118], [70, 104], [116, 35], [17, 35], [15, 98], [96, 99], [56, 23], [57, 61], [29, 118], [25, 46], [59, 60], [20, 29], [71, 21], [74, 99], [108, 15], [37, 34], [7, 108], [44, 34], [3, 36], [31, 93], [62, 18], [92, 21], [101, 35], [2, 37], [8, 28], [19, 62], [45, 74], [112, 57], [111, 92], [27, 23], [51, 104], [39, 104], [63, 103], [117, 111], [1, 38], [90, 60], [49, 93], [83, 70], [50, 28], [105, 49], [55, 98], [4, 67], [12, 4], [16, 63], [80, 62], [85, 19], [10, 117], [42, 38], [97, 28], [65, 50], [64, 112], [88, 62], [22, 101], [9, 4], [41, 86], [77, 49], [89, 34], [102, 101], [84, 4], [107, 8], [6, 72], [119, 39], [81, 85], [73, 85], [66, 96], [26, 8], [53, 118], [78, 20], [33, 111], [3, 80], [68, 6], [43, 99], [87, 93], [30, 38], [14, 96], [52, 98], [13, 53], [75, 15], [54, 15], [24, 87], [95, 42], [58, 6], [82, 61], [91, 116], [32, 39], [109, 111], [47, 112], [79, 87], [100, 47], [11, 85], [76, 25], [114, 56], [110, 113], [69, 104], [120, 43], [5, 21], [40, 1], [48, 31]]], [[[254, 26], [211, 26], [289, 26], [415, 211], [196, 26], [164, 415], [140, 289], [75, 26], [28, 196], [343, 415], [142, 26], [255, 343], [479, 140], [124, 415], [447, 124], [287, 254], [147, 254], [381, 142], [404, 254], [357, 381], [122, 211], [463, 254], [309, 196], [347, 211], [113, 147], [461, 124], [302, 381], [486, 255], [285, 479], [411, 26], [446, 26], [445, 357], [214, 211], [275, 447], [222, 411], [252, 289], [427, 381], [397, 411], [201, 113], [209, 427], [32, 275], [478, 289], [288, 75], [80, 479], [499, 447], [395, 479], [492, 255], [71, 211], [291, 222], [121, 140], [30, 397], [382, 309], [460, 211], [406, 140], [358, 343], [127, 287], [401, 127], [125, 222], [54, 209], [248, 411], [272, 71], [239, 343], [87, 272], [31, 125], [303, 125], [392, 140], [97, 31], [108, 125], [259, 196], [85, 381], [465, 479], [175, 392], [296, 108], [324, 343], [46, 85], [104, 288], [25, 113], [453, 104], [286, 125], [436, 296], [9, 401], [471, 87], [111, 28], [52, 85], [178, 286], [208, 436], [244, 196], [109, 178], [131, 108], [152, 239], [468, 164], [57, 127], [47, 446], [91, 286], [321, 125], [485, 175], [92, 395], [103, 296], [299, 214], [370, 25], [326, 52], [27, 9], [128, 152], [432, 478], [262, 446], [118, 499], [399, 196], [351, 397], [171, 303], [246, 427], [153, 288], [258, 303], [298, 214], [36, 326], [207, 30], [114, 324], [490, 447], [328, 97], [117, 28], [433, 432], [400, 255], [454, 287], [223, 302], [58, 152], [308, 131], [464, 103], [270, 478], [344, 255], [387, 289], [319, 401], [323, 248], [170, 289], [353, 122], [23, 468], [19, 286], [267, 358], [274, 31], [434, 463], [430, 299], [149, 404], [197, 85], [212, 302], [494, 58], [159, 254], [11, 347], [269, 28], [243, 121], [393, 453], [305, 494], [229, 447], [396, 289], [242, 19], [473, 27], [144, 411], [174, 26], [475, 91], [320, 427], [414, 239], [350, 499], [43, 289], [181, 201], [456, 396], [359, 111], [1, 453], [386, 47], [417, 427], [257, 258], [232, 350], [438, 127], [317, 71], [99, 85], [290, 114], [500, 430], [8, 321], [88, 31], [107, 343], [93, 347], [155, 296], [198, 31], [313, 326], [34, 252], [163, 359], [339, 289], [261, 434], [363, 339], [81, 155], [33, 131], [183, 149], [488, 127], [467, 57], [265, 175], [458, 181], [123, 417], [371, 108], [188, 178], [65, 214], [14, 8], [84, 244], [409, 456], [418, 244], [420, 197], [129, 397], [7, 275], [215, 326], [385, 358], [283, 153], [101, 31], [282, 323], [383, 131], [276, 404], [293, 34], [78, 232], [237, 257], [39, 258], [72, 80], [63, 383], [364, 65], [439, 371], [496, 411], [345, 406], [68, 72], [134, 78], [79, 43], [435, 101], [391, 159], [466, 500], [141, 305], [116, 78], [202, 288], [179, 88], [224, 436], [426, 276], [182, 243], [228, 80], [161, 433], [301, 287], [356, 242], [156, 58], [210, 140], [410, 385], [137, 454], [455, 23], [77, 433], [16, 32], [451, 31], [419, 179], [476, 296], [421, 383], [487, 164], [295, 80], [6, 299], [354, 267], [335, 92], [266, 487], [177, 104], [374, 9], [51, 79], [428, 421], [330, 299], [133, 363], [306, 272], [67, 400], [105, 463], [253, 396], [70, 358], [336, 323], [462, 486], [380, 475], [416, 313], [483, 358], [338, 224], [425, 492], [372, 370], [376, 116], [5, 453], [130, 285], [325, 500], [327, 285], [146, 409], [148, 476], [334, 46], [292, 146], [234, 232], [340, 107], [388, 54], [375, 478], [219, 8], [213, 317], [495, 289], [45, 494], [331, 183], [491, 270], [165, 46], [300, 58], [98, 36], [337, 149], [62, 121], [90, 141], [408, 252], [53, 75], [231, 306], [4, 299], [249, 124], [431, 78], [477, 363], [100, 298], [185, 303], [368, 426], [360, 71], [35, 487], [459, 351], [225, 494], [195, 309], [251, 344], [186, 71], [250, 77], [22, 343], [442, 435], [365, 399], [227, 198], [450, 372], [369, 285], [200, 487], [126, 446], [349, 92], [307, 222], [154, 134], [361, 80], [204, 105], [441, 58], [60, 458], [484, 171], [82, 232], [37, 299], [180, 34], [221, 186], [55, 181], [115, 351], [40, 478], [112, 9], [86, 265], [192, 465], [59, 122], [167, 375], [96, 374], [348, 213], [482, 221], [73, 201], [377, 307], [316, 348], [312, 101], [407, 428], [332, 494], [172, 344], [405, 93], [498, 433], [424, 476], [311, 221], [74, 487], [378, 461], [310, 147], [42, 249], [264, 74], [329, 487], [367, 129], [279, 378], [13, 177], [3, 386], [12, 414], [216, 406], [203, 406], [162, 329], [66, 466], [206, 201], [173, 286], [284, 374], [352, 156], [217, 154], [412, 496], [236, 442], [143, 113], [429, 72], [38, 116], [110, 446], [403, 243], [297, 466], [220, 471], [21, 312], [24, 371], [480, 27], [238, 468], [138, 242], [280, 202], [187, 351], [497, 483], [135, 3], [373, 414], [157, 360], [17, 185], [83, 93], [190, 406], [346, 303], [333, 405], [493, 312], [245, 272], [102, 25], [413, 395], [398, 101], [20, 214], [457, 5], [160, 445], [390, 16], [132, 387], [277, 274], [256, 462], [226, 497], [342, 479], [440, 418], [315, 429], [304, 424], [218, 42], [49, 371], [470, 201], [379, 206], [268, 333], [56, 409], [169, 252], [281, 369], [341, 62], [273, 441], [205, 357], [2, 333], [61, 286], [235, 157], [106, 211], [355, 323], [64, 355], [449, 419], [263, 30], [89, 259], [322, 409], [422, 383], [191, 98], [444, 112], [150, 125], [139, 307], [136, 187], [437, 12], [119, 479], [176, 208], [94, 197], [158, 21], [199, 439], [394, 283], [402, 232], [294, 204], [69, 422], [10, 103], [76, 204], [48, 207], [362, 272], [389, 13], [15, 337], [44, 40], [193, 283], [489, 164], [247, 307], [353, 441], [41, 117], [423, 299], [189, 178], [271, 238], [472, 222], [318, 6], [469, 80], [241, 339], [240, 406], [29, 464], [230, 351], [194, 261], [184, 192], [260, 281], [314, 77], [168, 88], [278, 404], [50, 220], [233, 15], [474, 49], [481, 411], [166, 56], [18, 271], [120, 476], [95, 131], [366, 72], [145, 280], [151, 478], [452, 195], [448, 188], [384, 354], [443, 419]]]]'>
+      <input type="hidden" id="expected_outputs_1" value='[[2, 3], [1, 4], [1, 2], [2, 3], [1, 3], [5, 1], [2, 3], [2, 4], [3, 1], [2, 4], [4, 1], [3, 6], [3, 80], [353, 441]]'>
+    </div>
+
+    <button class="btn-reveal" onclick="revealSolution(1)" id="reveal_btn_1">
+      📖 显示答案与解析
+    </button>
+<div class="solution-section" id="solution_1" style="display:none;">
+<div class="solution-divider">--- 以下为答案与解析 ---</div>
+<div class="solution-block"><h4>💡 解题思路</h4><div><strong>并查集（Union-Find）判环</strong>：按下发顺序处理每条边，把两端所在集合合并。<br>
+<br>
+- 若 <code class="inline-code">find(u) == find(v)</code>：说明这条边的两端<strong>早已连通</strong>，加进去必然成环 → 直接返回这条边；<br>
+- 否则正常合并。<br>
+<br>
+为什么返回的正是「最后一条造成环路的边」？因为算法一旦返回就停止，说明<strong>在它之后的边都没有成环</strong>（都只是把新节点接进现有森林）；而在它之前成环的边会更早被返回。所以在「所有可删边」中，它在下发顺序里最靠后，符合题目唯一性约定。<br>
+<br>
+优化：<strong>路径压缩 + 按秩合并</strong>，单次操作近似 O(α(n))，总复杂度近似线性。</div></div>
+<div class="solution-block"><h4>📝 参考代码（python）</h4><pre class="code-block">def solve(edges):
+    &quot;&quot;&quot;edges: [[u, v], ...]，节点编号 1..n，共 n 条边（树 + 1 条多余边）
+    返回：最后一条造成环路的边 [u, v]&quot;&quot;&quot;
+    n = len(edges)
+    parent = list(range(n + 1))   # 并查集父指针，节点 1..n
+    rank = [0] * (n + 1)          # 按秩合并的秩
+
+    def find(x):
+        # 路径压缩（迭代写法，避免深递归爆栈）
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for u, v in edges:            # 按配置下发顺序处理
+        ru, rv = find(u), find(v)
+        if ru == rv:              # 两端已在同一连通块 → 这条边成环
+            return [u, v]
+        if rank[ru] &lt; rank[rv]:   # 让秩大的当根，控制树高
+            ru, rv = rv, ru
+        parent[rv] = ru
+        if rank[ru] == rank[rv]:
+            rank[ru] += 1
+    return []                     # 理论上不会走到这里
+
+
+if __name__ == &quot;__main__&quot;:
+    print(solve([[1, 2], [1, 3], [2, 3]]))          # [2, 3]
+    print(solve([[1, 2], [2, 3], [3, 4], [1, 4], [1, 5]]))  # [1, 4]
+</pre></div>
+<div class="solution-block"><h4>⚡ 复杂度分析</h4><div>
+<span class="complexity-tag">时间 O(n·α(n))，近似 O(n)</span>
+<span class="complexity-tag">空间 O(n)</span>
+</div></div>
+<div class="solution-block"><h4>🎯 考点</h4><div>并查集「同集合即成环」的判环思想；路径压缩用迭代避免深递归；按秩合并控制树高；按输入顺序处理保证返回的是最后一条成环边；平行边场景（[1,2] 出现两次）自然被覆盖。</div></div>
+</div>
+</div>
+<div class="question-card" data-qid="2">
+
+    <div class="question-header">
+      <span class="type-badge" style="background:#10b981">算法概念</span>
+      <span class="difficulty">⭐⭐</span>
+      <span class="qid-label">第 2 题</span>
+    </div>
+<h2 class="question-title">LRU 缓存：为什么必须是「哈希表 + 双向链表」？</h2>
+<div class="question-body">网关要在本地缓存最近使用的路由表项，容量固定为 <code class="inline-code">C</code>，淘汰策略为 <strong>LRU（Least Recently Used，最久未使用先淘汰）</strong>，要求 <code class="inline-code">get(key)</code> 与 <code class="inline-code">put(key, value)</code> 都是 <strong>O(1)</strong>。<br>
+<br>
+关于「哈希表 + 双向链表」这一经典实现，下列说法<strong>正确</strong>的是：</div>
+<div class="options-container">
+
+            <label class="option-item" data-letter="A">
+              <input type="radio" name="quiz_2" value="A" onchange="checkAnswer(2, 'A')">
+              <span class="option-letter">A</span>
+              <span class="option-text">哈希表存 key → 节点引用，负责 O(1) 定位；双向链表按访问顺序串起节点，负责 O(1) 的摘除与头插。两者缺一不可，这才使 get/put 都是 O(1)。</span>
+            </label>
+
+            <label class="option-item" data-letter="B">
+              <input type="radio" name="quiz_2" value="B" onchange="checkAnswer(2, 'B')">
+              <span class="option-letter">B</span>
+              <span class="option-text">用「哈希表 + 单链表」同样能做到 O(1)：因为哈希表里已经存了节点引用，摘除节点时不需要再找前驱。</span>
+            </label>
+
+            <label class="option-item" data-letter="C">
+              <input type="radio" name="quiz_2" value="C" onchange="checkAnswer(2, 'C')">
+              <span class="option-letter">C</span>
+              <span class="option-text">淘汰最久未使用项时必须遍历链表才能找到它，所以 put 的最坏情况是 O(n)。</span>
+            </label>
+
+            <label class="option-item" data-letter="D">
+              <input type="radio" name="quiz_2" value="D" onchange="checkAnswer(2, 'D')">
+              <span class="option-letter">D</span>
+              <span class="option-text">双向链表的作用是让 key 保持有序，从而可以用二分查找快速定位某个 key。</span>
+            </label>
+</div>
+<div class="option-feedback" id="feedback_2"></div>
+
+    <button class="btn-reveal" onclick="revealSolution(2)" id="reveal_btn_2">
+      📖 显示答案与解析
+    </button>
+<div class="solution-section" id="solution_2" style="display:none;">
+<div class="solution-divider">--- 以下为答案与解析 ---</div>
+<div class="answer-highlight">✅ 正确答案：A</div>
+<div class="solution-block"><h4>💡 解题思路</h4><div>把「按 key 定位」和「按访问时间排序」两件事拆给两种结构各做擅长的一段：<br>
+<br>
+| 需求 | 由谁负责 | 代价 |<br>
+|---|---|---|<br>
+| 按 key 找到节点 | 哈希表 <code class="inline-code">key → node</code> | 平均 O(1) |<br>
+| 把节点移到「最近使用」头部 | 双向链表头插 | O(1) |<br>
+| 淘汰时取「最久未使用」 | 双向链表尾节点 | O(1) |<br>
+| 命中后把节点从中间摘除 | 双向链表（有 prev/next） | O(1) |<br>
+<br>
+<code class="inline-code">get</code>：哈希表命中 → 从链表摘下 → 头插 → 返回值；<code class="inline-code">put</code>：已存在则更新并前移，不存在则头插，超容则删尾节点并在哈希表中删键。所有操作都是常数次指针修改，故 O(1)。</div></div>
+<div class="solution-block"><h4>🎯 考点</h4><div>复合数据结构的分工思想：哈希表给定位、双向链表给顺序与 O(1) 增删；单链表不能 O(1) 删任意节点（缺前驱）；LRU 用「访问序」而非「key 序」；延伸：LFU 需要额外维护频次桶/小顶堆，复杂度取舍不同。</div></div>
+<div class="solution-block"><h4>🔍 逐项分析</h4><ul class="answer-points">
+<li>A 正确：哈希表解决「找得到」，双向链表解决「O(1) 摘除 + O(1) 找最旧」。任一单独使用都会在某一环退化成 O(n)。</li>
+<li>B 错误：单链表删除节点必须知道<strong>前驱</strong>，只拿到节点引用无法回退，摘除仍是 O(n)（除非用「二级指针 / 延迟删除」等技巧，但那不是标准 O(1) 方案）。双向链表有 prev 指针才能 O(1) 摘除。</li>
+<li>C 错误：链表尾节点就是最久未使用项，维护 tail 指针即可 O(1) 取到，无需遍历；遍历只是「用数组/队列实现」时才会出现。</li>
+<li>D 错误：链表本身不提供随机访问，也不维护 key 的大小序；定位靠哈希表，链表只负责「访问顺序」（顺序链表 ≠ 有序链表）。</li>
+</ul></div>
+</div>
+</div>
+<div class="question-card" data-qid="3">
+
+    <div class="question-header">
+      <span class="type-badge" style="background:#a855f7">AI公式推导</span>
+      <span class="difficulty">⭐⭐⭐</span>
+      <span class="qid-label">第 3 题</span>
+    </div>
+<h2 class="question-title">投机采样（Speculative Decoding）：期望接受长度与加速比推导</h2>
+<div class="question-body">大模型自回归解码是「一个 token 一次前向」的串行过程，受显存带宽限制，GPU 利用率很低。<strong>投机采样</strong>用一个小的草稿模型 $D$ 先连续猜 $\gamma$ 个 token，再让目标模型 $T$ 一次并行验证，被接受的就白赚。<br>
+<br>
+设：草稿单 token 成本为目标模型的 $c$ 倍（$0&lt;c\ll 1$）；每个草稿 token 被目标模型接受的概率均为 $\alpha$（$0&lt;\alpha&lt;1$），且各位置近似独立。<br>
+<br>
+<strong>请推导</strong>：<br>
+1. 每一轮期望输出多少个 token；<br>
+2. 每一轮的等价计算成本；<br>
+3. 加速比 $S(\gamma)$ 的表达式，以及最优草稿长度 $\gamma^\star$ 的近似条件。</div>
+
+    <button class="btn-reveal" onclick="revealSolution(3)" id="reveal_btn_3">
+      📖 显示答案与解析
+    </button>
+<div class="solution-section" id="solution_3" style="display:none;">
+<div class="solution-divider">--- 以下为答案与解析 ---</div>
+<div class="solution-block"><h4>🎯 考点</h4><div>几何级数求和得到期望接受长度；无偏性的来源是拒绝采样 + 残差重采样；成本模型（草稿串行 γ 次 + 目标 1 次并行验证）；边际分析求最优 γ；α 随位置漂移导致理论值需按实测校准。</div></div>
+<div class="solution-block"><h4>📐 推导过程</h4><div class="derivation-content"><strong>符号约定</strong>：$\gamma$ 为草稿长度，$\alpha$ 为单 token 接受率，$c$ 为草稿单 token 成本相对目标模型的比值；目标模型单 token 前向成本记为 1。<br>
+<br>
+### 第 1 步：第 $i$ 个草稿 token 被接受的概率<br>
+<br>
+目标模型对第 $i$ 个位置给出分布 $p$，草稿模型给出 $q$，从 $q$ 采样出 $\tilde{x}_i$ 后以<br>
+$$P_{\text{acc}} = \min\left(1,\ \frac{p(\tilde{x}_i)}{q(\tilde{x}_i)}\right)$$<br>
+的概率接受（拒绝采样）；被拒绝时从残差分布 $(p-q)_+ / \lVert (p-q)_+ \rVert_1$ 重采样一个 token 补上，因此<strong>输出分布与目标模型完全一致（无偏）</strong>。<br>
+<br>
+第 $i$ 个草稿 token 要真正被采用，必须<strong>前面 $i-1$ 个全部被接受</strong>且自己也被接受。在各位置近似独立的假设下：<br>
+$$P(\text{第 } i \text{ 个被接受}) = \alpha^{\,i}, \qquad i=1,2,\dots,\gamma$$<br>
+<br>
+### 第 2 步：每轮期望接受的草稿 token 数<br>
+<br>
+令 $X_i\sim \mathrm{Bernoulli}(\alpha^{i})$ 表示第 $i$ 个是否被接受，$A=\sum_{i=1}^{\gamma}X_i$，则<br>
+$$\mathbb{E}[A]=\sum_{i=1}^{\gamma}\alpha^{i}=\frac{\alpha\,(1-\alpha^{\gamma})}{1-\alpha}$$<br>
+<br>
+（等比数列求和：$\alpha+\alpha^2+\cdots+\alpha^{\gamma}=\dfrac{\alpha(1-\alpha^{\gamma})}{1-\alpha}$。）<br>
+<br>
+### 第 3 步：每轮总输出 token 数<br>
+<br>
+拒绝发生时，目标模型会按其自身分布<strong>再采一个</strong> token，所以无论接受多少，每轮至少输出 1 个：<br>
+$$N_{\text{out}}=1+\mathbb{E}[A]=1+\frac{\alpha-\alpha^{\gamma+1}}{1-\alpha}=\frac{1-\alpha^{\gamma+1}}{1-\alpha}$$<br>
+<br>
+即 $N_{\text{out}}=1+\alpha+\alpha^2+\cdots+\alpha^{\gamma}$，是一个<strong>几何级数</strong>：$\alpha$ 越接近 1，一轮能吐出越多 token；上限为 $\dfrac{1}{1-\alpha}$。<br>
+<br>
+### 第 4 步：每轮等价成本<br>
+<br>
+草稿模型需要 $\gamma$ 次<strong>串行</strong>前向（自回归，无法并行），每次成本 $c$；目标模型只做 <strong>1 次并行前向</strong>（同时验证 $\gamma+1$ 个位置，prefill 式批处理，成本按 1 个 token 的等价单位计）：<br>
+$$C_{\text{step}}=\gamma c+1$$<br>
+<br>
+### 第 5 步：加速比<br>
+<br>
+以「目标模型纯自回归每 token 成本为 1」为基准：<br>
+$$S(\gamma)=\frac{N_{\text{out}}}{C_{\text{step}}}=\frac{1-\alpha^{\gamma+1}}{(1-\alpha)\,(1+\gamma c)}$$<br>
+<br>
+边界检查：$\gamma=0$ 时 $S=\dfrac{1-\alpha}{(1-\alpha)\cdot 1}=1$，退化为普通解码，正确。<br>
+<br>
+### 第 6 步：最优草稿长度<br>
+<br>
+把 $\gamma$ 视作连续变量，对 $\ln S$ 求导：<br>
+$$\frac{\mathrm{d}}{\mathrm{d}\gamma}\ln S=\frac{-\alpha^{\gamma+1}\ln\alpha}{1-\alpha^{\gamma+1}}-\frac{c}{1+\gamma c}=0$$<br>
+<br>
+等价于边际收益 = 边际成本：<br>
+$$\underbrace{\alpha^{\gamma+1}}_{\text{多猜一个 token 的期望新增产出}}\;=\;\underbrace{c\cdot\frac{1-\alpha^{\gamma+1}}{1+\gamma c}}_{\text{多猜一个 token 的成本增量（按产出归一）}}$$<br>
+<br>
+当 $1-\alpha^{\gamma+1}\approx (1-\alpha)(1+\gamma c)S$ 量级接近时，可粗略化简为<br>
+$$\alpha^{\gamma+1}\approx c \quad\Longrightarrow\quad \gamma^{\star}\approx\frac{\ln c}{\ln\alpha}-1$$<br>
+<br>
+<strong>数值例</strong>：$\alpha=0.7,\ c=0.05$ → $\gamma^\star\approx\ln 0.05/\ln 0.7-1\approx 3.00/0.357-1\approx 7.4$，取 $\gamma=7$。代入 $S$：$N_{\text{out}}=\dfrac{1-0.7^{8}}{0.3}\approx\dfrac{1-0.0576}{0.3}\approx 3.14$，$C=1+7\times0.05=1.35$，$S\approx2.3$ 倍。<br>
+<br>
+<strong>工程注意</strong>：$\alpha$ 实际上<strong>随位置递减</strong>（后面位置受前面内容影响），且与「文本可预测性」强相关（代码、模板化文本 $\alpha$ 高，开放创作 $\alpha$ 低），所以真实加速比要看线上统计的 <strong>acceptance length</strong>（每轮实际接受 token 数），并用 <code class="inline-code">(1-α^{γ+1})/((1-α)(1+γc))</code> 做容量规划。</div></div>
+<div class="solution-block"><h4>🧠 直觉解释</h4><div>每轮产出是几何级数 $1+\alpha+\alpha^2+\dots$，几何衰减让收益迅速饱和；而成本随草稿长度线性增长，两者交点就是最优草稿长度——「多猜一个」只有在期望多赚的 $\alpha^{\gamma+1}$ 还大于成本 $c$ 时才划算。</div></div>
+</div>
+</div>
+<div class="question-card" data-qid="4">
+
+    <div class="question-header">
+      <span class="type-badge" style="background:#f59e0b">AI面试问答</span>
+      <span class="difficulty">⭐⭐⭐</span>
+      <span class="qid-label">第 4 题</span>
+    </div>
+<h2 class="question-title">BPE 分词：原理、词表大小怎么定、为什么中文和数字总是「吃亏」？</h2>
+<div class="question-body">面试官问：我们用的 tokenizer 基本都是 BPE。请讲清楚 BPE 到底在做什么、词表大小如何取舍，以及为什么中文文本和数字（比如 <code class="inline-code">12345</code>）在 token 数上常常「吃亏」。</div>
+
+    <button class="btn-reveal" onclick="revealSolution(4)" id="reveal_btn_4">
+      📖 显示答案与解析
+    </button>
+<div class="solution-section" id="solution_4" style="display:none;">
+<div class="solution-divider">--- 以下为答案与解析 ---</div>
+<div class="solution-block"><h4>📌 回答要点</h4><ul class="answer-points">
+<li><strong>BPE 的本质是「高频相邻对合并」</strong>：从字符（或字节）级初始词表出发，反复统计语料中相邻符号对的频次，把最高频的一对合并成一个新符号，重复到达到目标 merge 次数。最终词表 = 基础字符表 + 学到的 merges，压缩率随语料分布自适应。</li>
+<li><strong>字节级 BPE 消除 OOV</strong>：GPT-2 之后以 UTF-8 字节作为最小单元，任意字符串都能拆成字节序列，永远不会出现 <code class="inline-code">&lt;UNK&gt;</code>；代价是非拉丁文字更费 token（一个汉字通常 3 字节、约 1~2 个 token；英文常用词常压成 1 个 token），因此同样长度中文的 token 数明显更多。</li>
+<li><strong>词表大小的取舍</strong>：词表大 → 序列短、注意力和 KV Cache 开销小、解码步数少，但 embedding 与输出层参数 $V\times d$ 增大（如 256k×4096 ≈ 1B 参数）、长尾 token 训练信号稀疏、softmax 计算变贵；词表小 → 参数省但序列长、单 token 语义粒度细。主流实践：英文/多语通用 50k~128k，多语言大模型 150k~256k。</li>
+<li><strong>数字与代码为什么吃亏</strong>：BPE 是按频率合并的，数字组合分布极散，于是常被切成多个 token（<code class="inline-code">12345</code> → <code class="inline-code">12</code>+<code class="inline-code">345</code> 或逐位），导致模型对「同一数字的不同写法」表示不一致，直接影响算术、数值比较与格式化输出；工程上常用 digit-level 预切分、数字分组规范（如千分位/固定格式）或特定 tokenizer 变体来缓解。</li>
+<li><strong>工程约束</strong>：tokenizer 与模型权重强绑定——换 tokenizer 等于换模型，旧 token id 必须保持兼容；特殊 token（BOS/EOS/PAD、chat template、工具调用边界）必须与训练一致；padding 侧（左/右）与 truncation 策略影响 batch 结果；上下文预算与计费都按 token 计，估算成本必须用对应 tokenizer 实测而不是按字数。</li>
+</ul></div>
+<div class="solution-block"><h4>⭐ 加分项</h4><ul class="answer-points">
+<li><strong>其他子词算法对比</strong>：WordPiece（BERT）按「提升语料似然」选择合并、用 <code class="inline-code">##</code> 标记词内续接；Unigram（SentencePiece/T5、LLaMA 系）自顶向下从大词表剪枝，带概率模型，天然支持子词正则化采样；BPE 则是自底向上、纯频次驱动，实现最简单、最主流。</li>
+<li><strong>压缩率指标</strong>：用 tokens/字符 或 bytes/token 衡量，中文在 128k 词表下常见约 1.5~2 bytes/token，英文约 4 bytes/token——这就是「同等上下文窗口下小语种更贵、更容易被截断」的根因，也是多语言公平性讨论的核心。</li>
+<li><strong>glitch tokens</strong>：词表里存在但训练中几乎没出现的 token，会引发模型异常输出（如输出乱码或复读），说明词表与训练数据的覆盖必须匹配；BPE-dropout（训练时随机不合并）可增强子词鲁棒性。</li>
+<li><strong>词表扩容的热启动</strong>：扩词表需重新初始化新 embedding 行（可用旧 token 均值或相似 token 初始化），并继续预训练若干步；旧 token id 不变以兼容历史 ckpt 与下游提示词。</li>
+</ul></div>
+<div class="solution-block"><h4>🔮 追问预测</h4><ul class="answer-points">
+<li><strong>追问：同一个中文句子在不同模型上 token 数差很多，怎么估算成本和上下文预算？</strong><br>
+回答思路：差异来自词表大小与合并规则，必须用目标模型自己的 tokenizer 实测（<code class="inline-code">len(tokenizer.encode(text))</code>），不要按字数×系数估；还要预留 chat template、系统提示、工具 schema 的固定 token 开销，并按 P95 长度而非平均值做预算。</li>
+<li><strong>追问：词表越大越好吗？现在扩词表要重训吗？</strong><br>
+回答思路：边际收益递减且长尾稀疏，通常 100k~256k 之后再扩收益很小；扩词表必须重训或至少热启动新 embedding + 继续预训练，且要评估对已有能力（尤其数学、代码）的冲击，并用旧 token id 不变的方案保证兼容。</li>
+<li><strong>追问：BPE 会不会把整个高频短语合成一个 token，导致模型「记短语」而不「学语法」？</strong><br>
+回答思路：会的，长 token 会削弱组合泛化；可通过限制 merge 次数、给合并加长度/频率惩罚，或改用 Unigram 的概率剪枝控制子词粒度；这也是「throat」类长 token 在跨语言迁移中表现差的原因之一。</li>
+</ul></div>
+</div>
+</div>
+
+<div class="footer">
+  坚持每日练习，积少成多 💪<br>
+  Powered by TeleAgent · daily-algo-ai-quiz
+</div>
+
+<script>
+// ===== Pyodide 隔离执行测试运行器 =====
+const RUNNER_CODE = "\nimport json, traceback, io, contextlib\n\ndef run_tests(user_code, func_name, test_cases, expected):\n    ns = {}\n    user_stdout = io.StringIO()\n    user_error = None\n\n    try:\n        with contextlib.redirect_stdout(user_stdout):\n            exec(user_code, ns)\n    except Exception:\n        user_error = traceback.format_exc()\n\n    user_out = user_stdout.getvalue()\n\n    if user_error:\n        return {\"error\": user_error, \"stdout\": user_out}\n\n    func = ns.get(func_name)\n    if func is None:\n        return {\"error\": \"未找到函数 \" + str(func_name) + \"，请确保代码中定义了该函数\", \"stdout\": user_out}\n\n    test_results = []\n    for i, tc in enumerate(test_cases):\n        try:\n            actual = func(*tc)\n            exp = expected[i]\n            passed = actual == exp\n            test_results.append({\n                \"passed\": passed,\n                \"input\": str(tc),\n                \"expected\": str(exp),\n                \"actual\": str(actual)\n            })\n        except Exception as e:\n            exp = str(expected[i]) if i < len(expected) else \"N/A\"\n            test_results.append({\n                \"passed\": False,\n                \"input\": str(tc),\n                \"expected\": exp,\n                \"actual\": \"Error: \" + str(e)\n            })\n\n    return {\"stdout\": user_out, \"tests\": test_results}\n";
+
+// ===== 显示/隐藏解析 =====
+function revealSolution(qid) {
+  const sol = document.getElementById('solution_' + qid);
+  const btn = document.getElementById('reveal_btn_' + qid);
+  if (sol.style.display === 'none') {
+    sol.style.display = 'block';
+    btn.innerHTML = '📕 收起解析';
+    // 渲染该区域数学公式
+    if (typeof renderMathInElement !== 'undefined') {
+      renderMathInElement(sol, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '$', right: '$', display: false}
+        ]
+      });
+    }
+  } else {
+    sol.style.display = 'none';
+    btn.innerHTML = '📖 显示答案与解析';
+  }
+}
+
+// ===== 选择题作答反馈 =====
+function checkAnswer(qid, selected) {
+  const card = document.querySelector(`[data-qid="${qid}"]`);
+  if (!card) return;
+  const correctAnswer = card.getAttribute('data-correct') || '';
+  // 从全局 quizData 获取
+  const qData = window.__quizData__.questions.find(q => q.id == qid);
+  if (!qData || !qData.correct_answer) return;
+
+  const correct = qData.correct_answer;
+  const feedback = document.getElementById('feedback_' + qid);
+  const options = card.querySelectorAll('.option-item');
+
+  options.forEach(opt => {
+    const letter = opt.getAttribute('data-letter');
+    opt.classList.remove('correct', 'wrong');
+    if (letter === correct) {
+      opt.classList.add('correct');
+    } else if (letter === selected && selected !== correct) {
+      opt.classList.add('wrong');
+    }
+  });
+
+  if (feedback) {
+    feedback.className = 'option-feedback show ' + (selected === correct ? 'correct' : 'wrong');
+    feedback.textContent = selected === correct
+      ? '✅ 回答正确！'
+      : `❌ 正确答案是 ${correct}，再想想？`;
+    feedback.style.display = 'block';
+  }
+}
+
+// ===== Pyodide 代码执行 =====
+let pyodideReady = null;
+let pyodideLoading = false;
+
+function loadPyodideAsync() {
+  if (pyodideReady) return pyodideReady;
+  if (pyodideLoading) return pyodideReady;
+  pyodideLoading = true;
+
+  pyodideReady = new Promise((resolve, reject) => {
+    if (typeof loadPyodide !== 'undefined') {
+      loadPyodide({
+        indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.25.0/full/'
+      }).then(py => {
+        pyodideLoading = false;
+        resolve(py);
+      }).catch(reject);
+    } else {
+      // 动态加载 Pyodide
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js';
+      script.onload = () => {
+        loadPyodide({
+          indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.25.0/full/'
+        }).then(py => {
+          pyodideLoading = false;
+          resolve(py);
+        }).catch(reject);
+      };
+      script.onerror = () => {
+        pyodideLoading = false;
+        reject(new Error('Pyodide 加载失败，请检查网络连接'));
+      };
+      document.head.appendChild(script);
+    }
+  });
+  return pyodideReady;
+}
+
+async function runCode(qid) {
+    const editor = document.getElementById('editor_' + qid);
+    const resultDiv = document.getElementById('result_' + qid);
+    const btn = document.getElementById('run_btn_' + qid);
+    const code = editor.innerText;
+    const funcNameInput = document.getElementById('func_name_' + qid);
+    const funcName = funcNameInput ? funcNameInput.value : 'solve';
+    const tcInput = document.getElementById('test_cases_' + qid);
+    const eoInput = document.getElementById('expected_outputs_' + qid);
+    let testCases = [];
+    let expectedOutputs = [];
+    try {
+        testCases = JSON.parse(tcInput.value || '[]');
+        expectedOutputs = JSON.parse(eoInput.value || '[]');
+    } catch(e) {}
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> 运行中...';
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = '<span style="color:var(--text-dim)">⏳ 正在加载 Python 运行环境...</span>';
+
+    try {
+        const pyodide = await loadPyodideAsync();
+        resultDiv.innerHTML = '<span style="color:var(--text-dim)">⏳ 正在执行代码...</span>';
+
+        // 确保 run_tests 函数只定义一次
+        if (!window.__runner_ready__) {
+            pyodide.runPython(RUNNER_CODE);
+            window.__runner_ready__ = true;
+        }
+
+        // 调用 run_tests 函数，通过返回值获取结果（不依赖 stdout，每次调用独立）
+        const runTests = pyodide.globals.get('run_tests');
+        const pyResult = runTests(code, funcName, testCases, expectedOutputs);
+        // pyResult 是 Python dict，转为 JS 对象
+        const result = pyResult.toJs({dict_converter: Object.fromEntries});
+
+        let resultHtml = '';
+
+        // 显示用户代码标准输出
+        if (result.stdout && result.stdout.trim()) {
+            resultHtml += '<div style="color:var(--text)">📝 标准输出：</div>';
+            resultHtml += '<pre style="color:var(--text);margin:4px 0;">' + escapeHtml(result.stdout) + '</pre>';
+        }
+
+        // 显示错误信息
+        if (result.error) {
+            resultHtml += '<div class="stderr">⚠️ 错误信息：</div>';
+            resultHtml += '<pre class="stderr" style="margin:4px 0;">' + escapeHtml(result.error) + '</pre>';
+        }
+
+        // 显示测试用例结果
+        if (result.tests && result.tests.length > 0) {
+            let allPassed = result.tests.every(t => t.passed);
+            resultHtml += '<div style="margin-top:8px;color:' + (allPassed ? 'var(--green)' : 'var(--accent)') + '">';
+            resultHtml += allPassed ? '🎉 全部通过！' : '🧪 测试用例结果：';
+            resultHtml += '</div>';
+
+            for (let i = 0; i < result.tests.length; i++) {
+                const t = result.tests[i];
+                if (t.passed) {
+                    resultHtml += '<div class="test-pass">✅ 用例 ' + (i+1) + ' 通过</div>';
+                } else {
+                    resultHtml += '<div class="test-fail">❌ 用例 ' + (i+1) + ' 未通过</div>';
+                    resultHtml += '<pre style="color:var(--text-dim);margin:2px 0;">  输入: ' + escapeHtml(t.input) + '\n  期望: ' + escapeHtml(t.expected) + '\n  实际: ' + escapeHtml(t.actual) + '</pre>';
+                }
+            }
+        }
+
+        if (!resultHtml) {
+            resultHtml = '<span style="color:var(--text-dim)">（代码执行完毕，无输出）</span>';
+        }
+
+        resultDiv.innerHTML = resultHtml;
+
+    } catch(e) {
+        resultDiv.innerHTML = '<div class="stderr">❌ ' + escapeHtml(e.message || String(e)) + '</div>';
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '▶ 运行';
+    }
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// Ctrl+Enter 运行代码
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    const focused = document.activeElement;
+    if (focused && focused.classList.contains('code-editor')) {
+      const qid = focused.id.replace('editor_', '');
+      runCode(qid);
+    }
+  }
+});
+
+// Tab 键在编辑器中插入空格
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab' && document.activeElement.classList.contains('code-editor')) {
+    e.preventDefault();
+    document.execCommand('insertText', false, '    ');
+  }
+});
+
+// 将 quiz 数据存入全局变量供选择题使用
+window.__quizData__ = {"date": "2026-12-24", "title": "每日算法 AI 出题 · 第 39 期", "subtitle": "算法 2 道（并查集判环 / LRU 结构选型） + AI 2 道（投机采样加速比推导 / BPE 分词）", "questions": [{"id": 1, "type": "algorithm_code", "type_label": "算法编程", "difficulty": 2, "title": "机房链路冗余排查：并查集定位多余的一条线", "description": "机房里 `n` 台交换机编号 `1..n`，运维按配置下发顺序记录了 `n` 条级联链路 `edges`。设计上这 `n` 台设备应当由 `n-1` 条链路连成一棵树（无环、全连通），因此这 `n` 条记录中**有且仅有一条是多余的**——它把某段已经连通的路径又接了一次，形成环路。\n\n请按下发顺序逐条检查，找出并返回**最后一条使网络出现环路的链路**。\n\n- 若存在多种删法，题目保证按「下发顺序最后一条造成环路的边」为唯一答案；\n- 链路无向，`edges` 中可能有平行边（`[1,2]` 出现两次，此时第二条即为答案）。\n\n> 本质是 LeetCode 684「冗余连接」的业务等价表述。", "input_format": "二维整数数组 `edges`，`edges[i] = [u, v]` 表示第 i 条下发的链路（判题时函数直接接收该数组，节点数 `n = len(edges)`）。", "output_format": "一个长度为 2 的数组 `[u, v]`，表示应当摘除的多余链路。", "examples": [{"input": "edges = [[1,2],[1,3],[2,3]]", "output": "[2, 3]", "explanation": "先连通 1-2、1-3，此时 1、2、3 已互通；第 3 条 2-3 的两端已在同一连通块，成环，返回 [2, 3]。"}, {"input": "edges = [[1,2],[2,3],[3,4],[1,4],[1,5]]", "output": "[1, 4]", "explanation": "1-2-3-4 已成链，第 4 条 1-4 两端已连通 → 成环；第 5 条 1-5 只是给节点 5 挂上去，不成环。"}, {"input": "edges = [[1,2],[1,2]]", "output": "[1, 2]", "explanation": "两条平行边，第二条重复连接已连通的 1、2，即为多余链路。"}], "constraints": "2 ≤ n ≤ 10^5；1 ≤ u, v ≤ n；`edges` 恰好 n 条，去掉答案那条后为树。要求近似 O(n·α(n)) 时间、O(n) 空间。", "solution": {"approach": "**并查集（Union-Find）判环**：按下发顺序处理每条边，把两端所在集合合并。\n\n- 若 `find(u) == find(v)`：说明这条边的两端**早已连通**，加进去必然成环 → 直接返回这条边；\n- 否则正常合并。\n\n为什么返回的正是「最后一条造成环路的边」？因为算法一旦返回就停止，说明**在它之后的边都没有成环**（都只是把新节点接进现有森林）；而在它之前成环的边会更早被返回。所以在「所有可删边」中，它在下发顺序里最靠后，符合题目唯一性约定。\n\n优化：**路径压缩 + 按秩合并**，单次操作近似 O(α(n))，总复杂度近似线性。", "code": "def solve(edges):\n    \"\"\"edges: [[u, v], ...]，节点编号 1..n，共 n 条边（树 + 1 条多余边）\n    返回：最后一条造成环路的边 [u, v]\"\"\"\n    n = len(edges)\n    parent = list(range(n + 1))   # 并查集父指针，节点 1..n\n    rank = [0] * (n + 1)          # 按秩合并的秩\n\n    def find(x):\n        # 路径压缩（迭代写法，避免深递归爆栈）\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n\n    for u, v in edges:            # 按配置下发顺序处理\n        ru, rv = find(u), find(v)\n        if ru == rv:              # 两端已在同一连通块 → 这条边成环\n            return [u, v]\n        if rank[ru] < rank[rv]:   # 让秩大的当根，控制树高\n            ru, rv = rv, ru\n        parent[rv] = ru\n        if rank[ru] == rank[rv]:\n            rank[ru] += 1\n    return []                     # 理论上不会走到这里\n\n\nif __name__ == \"__main__\":\n    print(solve([[1, 2], [1, 3], [2, 3]]))          # [2, 3]\n    print(solve([[1, 2], [2, 3], [3, 4], [1, 4], [1, 5]]))  # [1, 4]\n", "starter_code": "def solve(edges):\n    # edges: List[List[int]]，如 [[1, 2], [1, 3], [2, 3]]\n    # 节点编号 1..n，共 n 条边（一棵树 + 1 条多余边）\n    # 返回：最后一条「使图出现环」的边 [u, v]\n    pass\n", "code_language": "python", "complexity_time": "O(n·α(n))，近似 O(n)", "complexity_space": "O(n)", "key_points": "并查集「同集合即成环」的判环思想；路径压缩用迭代避免深递归；按秩合并控制树高；按输入顺序处理保证返回的是最后一条成环边；平行边场景（[1,2] 出现两次）自然被覆盖。", "test_cases": [[[[1, 2], [1, 3], [2, 3]]], [[[1, 2], [2, 3], [3, 4], [1, 4], [1, 5]]], [[[1, 2], [1, 2]]], [[[1, 2], [1, 3], [1, 4], [1, 5], [2, 3]]], [[[1, 2], [2, 3], [1, 3]]], [[[1, 2], [2, 3], [3, 4], [4, 5], [5, 1]]], [[[1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [2, 3]]], [[[1, 2], [2, 3], [3, 4], [4, 5], [2, 4]]], [[[1, 2], [2, 3], [3, 1], [3, 4]]], [[[1, 2], [1, 3], [3, 4], [2, 4], [4, 5]]], [[[1, 2], [2, 3], [3, 4], [4, 1], [4, 5]]], [[[1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [3, 6]]], [[[94, 113], [38, 94], [18, 113], [28, 94], [60, 38], [98, 113], [93, 60], [99, 113], [23, 18], [118, 38], [21, 93], [86, 94], [67, 86], [61, 113], [106, 38], [36, 106], [104, 18], [103, 118], [115, 98], [35, 106], [72, 94], [34, 72], [46, 118], [70, 104], [116, 35], [17, 35], [15, 98], [96, 99], [56, 23], [57, 61], [29, 118], [25, 46], [59, 60], [20, 29], [71, 21], [74, 99], [108, 15], [37, 34], [7, 108], [44, 34], [3, 36], [31, 93], [62, 18], [92, 21], [101, 35], [2, 37], [8, 28], [19, 62], [45, 74], [112, 57], [111, 92], [27, 23], [51, 104], [39, 104], [63, 103], [117, 111], [1, 38], [90, 60], [49, 93], [83, 70], [50, 28], [105, 49], [55, 98], [4, 67], [12, 4], [16, 63], [80, 62], [85, 19], [10, 117], [42, 38], [97, 28], [65, 50], [64, 112], [88, 62], [22, 101], [9, 4], [41, 86], [77, 49], [89, 34], [102, 101], [84, 4], [107, 8], [6, 72], [119, 39], [81, 85], [73, 85], [66, 96], [26, 8], [53, 118], [78, 20], [33, 111], [3, 80], [68, 6], [43, 99], [87, 93], [30, 38], [14, 96], [52, 98], [13, 53], [75, 15], [54, 15], [24, 87], [95, 42], [58, 6], [82, 61], [91, 116], [32, 39], [109, 111], [47, 112], [79, 87], [100, 47], [11, 85], [76, 25], [114, 56], [110, 113], [69, 104], [120, 43], [5, 21], [40, 1], [48, 31]]], [[[254, 26], [211, 26], [289, 26], [415, 211], [196, 26], [164, 415], [140, 289], [75, 26], [28, 196], [343, 415], [142, 26], [255, 343], [479, 140], [124, 415], [447, 124], [287, 254], [147, 254], [381, 142], [404, 254], [357, 381], [122, 211], [463, 254], [309, 196], [347, 211], [113, 147], [461, 124], [302, 381], [486, 255], [285, 479], [411, 26], [446, 26], [445, 357], [214, 211], [275, 447], [222, 411], [252, 289], [427, 381], [397, 411], [201, 113], [209, 427], [32, 275], [478, 289], [288, 75], [80, 479], [499, 447], [395, 479], [492, 255], [71, 211], [291, 222], [121, 140], [30, 397], [382, 309], [460, 211], [406, 140], [358, 343], [127, 287], [401, 127], [125, 222], [54, 209], [248, 411], [272, 71], [239, 343], [87, 272], [31, 125], [303, 125], [392, 140], [97, 31], [108, 125], [259, 196], [85, 381], [465, 479], [175, 392], [296, 108], [324, 343], [46, 85], [104, 288], [25, 113], [453, 104], [286, 125], [436, 296], [9, 401], [471, 87], [111, 28], [52, 85], [178, 286], [208, 436], [244, 196], [109, 178], [131, 108], [152, 239], [468, 164], [57, 127], [47, 446], [91, 286], [321, 125], [485, 175], [92, 395], [103, 296], [299, 214], [370, 25], [326, 52], [27, 9], [128, 152], [432, 478], [262, 446], [118, 499], [399, 196], [351, 397], [171, 303], [246, 427], [153, 288], [258, 303], [298, 214], [36, 326], [207, 30], [114, 324], [490, 447], [328, 97], [117, 28], [433, 432], [400, 255], [454, 287], [223, 302], [58, 152], [308, 131], [464, 103], [270, 478], [344, 255], [387, 289], [319, 401], [323, 248], [170, 289], [353, 122], [23, 468], [19, 286], [267, 358], [274, 31], [434, 463], [430, 299], [149, 404], [197, 85], [212, 302], [494, 58], [159, 254], [11, 347], [269, 28], [243, 121], [393, 453], [305, 494], [229, 447], [396, 289], [242, 19], [473, 27], [144, 411], [174, 26], [475, 91], [320, 427], [414, 239], [350, 499], [43, 289], [181, 201], [456, 396], [359, 111], [1, 453], [386, 47], [417, 427], [257, 258], [232, 350], [438, 127], [317, 71], [99, 85], [290, 114], [500, 430], [8, 321], [88, 31], [107, 343], [93, 347], [155, 296], [198, 31], [313, 326], [34, 252], [163, 359], [339, 289], [261, 434], [363, 339], [81, 155], [33, 131], [183, 149], [488, 127], [467, 57], [265, 175], [458, 181], [123, 417], [371, 108], [188, 178], [65, 214], [14, 8], [84, 244], [409, 456], [418, 244], [420, 197], [129, 397], [7, 275], [215, 326], [385, 358], [283, 153], [101, 31], [282, 323], [383, 131], [276, 404], [293, 34], [78, 232], [237, 257], [39, 258], [72, 80], [63, 383], [364, 65], [439, 371], [496, 411], [345, 406], [68, 72], [134, 78], [79, 43], [435, 101], [391, 159], [466, 500], [141, 305], [116, 78], [202, 288], [179, 88], [224, 436], [426, 276], [182, 243], [228, 80], [161, 433], [301, 287], [356, 242], [156, 58], [210, 140], [410, 385], [137, 454], [455, 23], [77, 433], [16, 32], [451, 31], [419, 179], [476, 296], [421, 383], [487, 164], [295, 80], [6, 299], [354, 267], [335, 92], [266, 487], [177, 104], [374, 9], [51, 79], [428, 421], [330, 299], [133, 363], [306, 272], [67, 400], [105, 463], [253, 396], [70, 358], [336, 323], [462, 486], [380, 475], [416, 313], [483, 358], [338, 224], [425, 492], [372, 370], [376, 116], [5, 453], [130, 285], [325, 500], [327, 285], [146, 409], [148, 476], [334, 46], [292, 146], [234, 232], [340, 107], [388, 54], [375, 478], [219, 8], [213, 317], [495, 289], [45, 494], [331, 183], [491, 270], [165, 46], [300, 58], [98, 36], [337, 149], [62, 121], [90, 141], [408, 252], [53, 75], [231, 306], [4, 299], [249, 124], [431, 78], [477, 363], [100, 298], [185, 303], [368, 426], [360, 71], [35, 487], [459, 351], [225, 494], [195, 309], [251, 344], [186, 71], [250, 77], [22, 343], [442, 435], [365, 399], [227, 198], [450, 372], [369, 285], [200, 487], [126, 446], [349, 92], [307, 222], [154, 134], [361, 80], [204, 105], [441, 58], [60, 458], [484, 171], [82, 232], [37, 299], [180, 34], [221, 186], [55, 181], [115, 351], [40, 478], [112, 9], [86, 265], [192, 465], [59, 122], [167, 375], [96, 374], [348, 213], [482, 221], [73, 201], [377, 307], [316, 348], [312, 101], [407, 428], [332, 494], [172, 344], [405, 93], [498, 433], [424, 476], [311, 221], [74, 487], [378, 461], [310, 147], [42, 249], [264, 74], [329, 487], [367, 129], [279, 378], [13, 177], [3, 386], [12, 414], [216, 406], [203, 406], [162, 329], [66, 466], [206, 201], [173, 286], [284, 374], [352, 156], [217, 154], [412, 496], [236, 442], [143, 113], [429, 72], [38, 116], [110, 446], [403, 243], [297, 466], [220, 471], [21, 312], [24, 371], [480, 27], [238, 468], [138, 242], [280, 202], [187, 351], [497, 483], [135, 3], [373, 414], [157, 360], [17, 185], [83, 93], [190, 406], [346, 303], [333, 405], [493, 312], [245, 272], [102, 25], [413, 395], [398, 101], [20, 214], [457, 5], [160, 445], [390, 16], [132, 387], [277, 274], [256, 462], [226, 497], [342, 479], [440, 418], [315, 429], [304, 424], [218, 42], [49, 371], [470, 201], [379, 206], [268, 333], [56, 409], [169, 252], [281, 369], [341, 62], [273, 441], [205, 357], [2, 333], [61, 286], [235, 157], [106, 211], [355, 323], [64, 355], [449, 419], [263, 30], [89, 259], [322, 409], [422, 383], [191, 98], [444, 112], [150, 125], [139, 307], [136, 187], [437, 12], [119, 479], [176, 208], [94, 197], [158, 21], [199, 439], [394, 283], [402, 232], [294, 204], [69, 422], [10, 103], [76, 204], [48, 207], [362, 272], [389, 13], [15, 337], [44, 40], [193, 283], [489, 164], [247, 307], [353, 441], [41, 117], [423, 299], [189, 178], [271, 238], [472, 222], [318, 6], [469, 80], [241, 339], [240, 406], [29, 464], [230, 351], [194, 261], [184, 192], [260, 281], [314, 77], [168, 88], [278, 404], [50, 220], [233, 15], [474, 49], [481, 411], [166, 56], [18, 271], [120, 476], [95, 131], [366, 72], [145, 280], [151, 478], [452, 195], [448, 188], [384, 354], [443, 419]]]], "expected_outputs": [[2, 3], [1, 4], [1, 2], [2, 3], [1, 3], [5, 1], [2, 3], [2, 4], [3, 1], [2, 4], [4, 1], [3, 6], [3, 80], [353, 441]]}}, {"id": 2, "type": "algorithm_concept", "type_label": "算法概念", "difficulty": 2, "title": "LRU 缓存：为什么必须是「哈希表 + 双向链表」？", "description": "网关要在本地缓存最近使用的路由表项，容量固定为 `C`，淘汰策略为 **LRU（Least Recently Used，最久未使用先淘汰）**，要求 `get(key)` 与 `put(key, value)` 都是 **O(1)**。\n\n关于「哈希表 + 双向链表」这一经典实现，下列说法**正确**的是：", "options": ["哈希表存 key → 节点引用，负责 O(1) 定位；双向链表按访问顺序串起节点，负责 O(1) 的摘除与头插。两者缺一不可，这才使 get/put 都是 O(1)。", "用「哈希表 + 单链表」同样能做到 O(1)：因为哈希表里已经存了节点引用，摘除节点时不需要再找前驱。", "淘汰最久未使用项时必须遍历链表才能找到它，所以 put 的最坏情况是 O(n)。", "双向链表的作用是让 key 保持有序，从而可以用二分查找快速定位某个 key。"], "correct_answer": "A", "solution": {"approach": "把「按 key 定位」和「按访问时间排序」两件事拆给两种结构各做擅长的一段：\n\n| 需求 | 由谁负责 | 代价 |\n|---|---|---|\n| 按 key 找到节点 | 哈希表 `key → node` | 平均 O(1) |\n| 把节点移到「最近使用」头部 | 双向链表头插 | O(1) |\n| 淘汰时取「最久未使用」 | 双向链表尾节点 | O(1) |\n| 命中后把节点从中间摘除 | 双向链表（有 prev/next） | O(1) |\n\n`get`：哈希表命中 → 从链表摘下 → 头插 → 返回值；`put`：已存在则更新并前移，不存在则头插，超容则删尾节点并在哈希表中删键。所有操作都是常数次指针修改，故 O(1)。", "option_analysis": ["A 正确：哈希表解决「找得到」，双向链表解决「O(1) 摘除 + O(1) 找最旧」。任一单独使用都会在某一环退化成 O(n)。", "B 错误：单链表删除节点必须知道**前驱**，只拿到节点引用无法回退，摘除仍是 O(n)（除非用「二级指针 / 延迟删除」等技巧，但那不是标准 O(1) 方案）。双向链表有 prev 指针才能 O(1) 摘除。", "C 错误：链表尾节点就是最久未使用项，维护 tail 指针即可 O(1) 取到，无需遍历；遍历只是「用数组/队列实现」时才会出现。", "D 错误：链表本身不提供随机访问，也不维护 key 的大小序；定位靠哈希表，链表只负责「访问顺序」（顺序链表 ≠ 有序链表）。"], "key_points": "复合数据结构的分工思想：哈希表给定位、双向链表给顺序与 O(1) 增删；单链表不能 O(1) 删任意节点（缺前驱）；LRU 用「访问序」而非「key 序」；延伸：LFU 需要额外维护频次桶/小顶堆，复杂度取舍不同。"}}, {"id": 3, "type": "ai_derivation", "type_label": "AI公式推导", "difficulty": 3, "title": "投机采样（Speculative Decoding）：期望接受长度与加速比推导", "description": "大模型自回归解码是「一个 token 一次前向」的串行过程，受显存带宽限制，GPU 利用率很低。**投机采样**用一个小的草稿模型 $D$ 先连续猜 $\\gamma$ 个 token，再让目标模型 $T$ 一次并行验证，被接受的就白赚。\n\n设：草稿单 token 成本为目标模型的 $c$ 倍（$0<c\\ll 1$）；每个草稿 token 被目标模型接受的概率均为 $\\alpha$（$0<\\alpha<1$），且各位置近似独立。\n\n**请推导**：\n1. 每一轮期望输出多少个 token；\n2. 每一轮的等价计算成本；\n3. 加速比 $S(\\gamma)$ 的表达式，以及最优草稿长度 $\\gamma^\\star$ 的近似条件。", "solution": {"derivation": "**符号约定**：$\\gamma$ 为草稿长度，$\\alpha$ 为单 token 接受率，$c$ 为草稿单 token 成本相对目标模型的比值；目标模型单 token 前向成本记为 1。\n\n### 第 1 步：第 $i$ 个草稿 token 被接受的概率\n\n目标模型对第 $i$ 个位置给出分布 $p$，草稿模型给出 $q$，从 $q$ 采样出 $\\tilde{x}_i$ 后以\n$$P_{\\text{acc}} = \\min\\left(1,\\ \\frac{p(\\tilde{x}_i)}{q(\\tilde{x}_i)}\\right)$$\n的概率接受（拒绝采样）；被拒绝时从残差分布 $(p-q)_+ / \\lVert (p-q)_+ \\rVert_1$ 重采样一个 token 补上，因此**输出分布与目标模型完全一致（无偏）**。\n\n第 $i$ 个草稿 token 要真正被采用，必须**前面 $i-1$ 个全部被接受**且自己也被接受。在各位置近似独立的假设下：\n$$P(\\text{第 } i \\text{ 个被接受}) = \\alpha^{\\,i}, \\qquad i=1,2,\\dots,\\gamma$$\n\n### 第 2 步：每轮期望接受的草稿 token 数\n\n令 $X_i\\sim \\mathrm{Bernoulli}(\\alpha^{i})$ 表示第 $i$ 个是否被接受，$A=\\sum_{i=1}^{\\gamma}X_i$，则\n$$\\mathbb{E}[A]=\\sum_{i=1}^{\\gamma}\\alpha^{i}=\\frac{\\alpha\\,(1-\\alpha^{\\gamma})}{1-\\alpha}$$\n\n（等比数列求和：$\\alpha+\\alpha^2+\\cdots+\\alpha^{\\gamma}=\\dfrac{\\alpha(1-\\alpha^{\\gamma})}{1-\\alpha}$。）\n\n### 第 3 步：每轮总输出 token 数\n\n拒绝发生时，目标模型会按其自身分布**再采一个** token，所以无论接受多少，每轮至少输出 1 个：\n$$N_{\\text{out}}=1+\\mathbb{E}[A]=1+\\frac{\\alpha-\\alpha^{\\gamma+1}}{1-\\alpha}=\\frac{1-\\alpha^{\\gamma+1}}{1-\\alpha}$$\n\n即 $N_{\\text{out}}=1+\\alpha+\\alpha^2+\\cdots+\\alpha^{\\gamma}$，是一个**几何级数**：$\\alpha$ 越接近 1，一轮能吐出越多 token；上限为 $\\dfrac{1}{1-\\alpha}$。\n\n### 第 4 步：每轮等价成本\n\n草稿模型需要 $\\gamma$ 次**串行**前向（自回归，无法并行），每次成本 $c$；目标模型只做 **1 次并行前向**（同时验证 $\\gamma+1$ 个位置，prefill 式批处理，成本按 1 个 token 的等价单位计）：\n$$C_{\\text{step}}=\\gamma c+1$$\n\n### 第 5 步：加速比\n\n以「目标模型纯自回归每 token 成本为 1」为基准：\n$$S(\\gamma)=\\frac{N_{\\text{out}}}{C_{\\text{step}}}=\\frac{1-\\alpha^{\\gamma+1}}{(1-\\alpha)\\,(1+\\gamma c)}$$\n\n边界检查：$\\gamma=0$ 时 $S=\\dfrac{1-\\alpha}{(1-\\alpha)\\cdot 1}=1$，退化为普通解码，正确。\n\n### 第 6 步：最优草稿长度\n\n把 $\\gamma$ 视作连续变量，对 $\\ln S$ 求导：\n$$\\frac{\\mathrm{d}}{\\mathrm{d}\\gamma}\\ln S=\\frac{-\\alpha^{\\gamma+1}\\ln\\alpha}{1-\\alpha^{\\gamma+1}}-\\frac{c}{1+\\gamma c}=0$$\n\n等价于边际收益 = 边际成本：\n$$\\underbrace{\\alpha^{\\gamma+1}}_{\\text{多猜一个 token 的期望新增产出}}\\;=\\;\\underbrace{c\\cdot\\frac{1-\\alpha^{\\gamma+1}}{1+\\gamma c}}_{\\text{多猜一个 token 的成本增量（按产出归一）}}$$\n\n当 $1-\\alpha^{\\gamma+1}\\approx (1-\\alpha)(1+\\gamma c)S$ 量级接近时，可粗略化简为\n$$\\alpha^{\\gamma+1}\\approx c \\quad\\Longrightarrow\\quad \\gamma^{\\star}\\approx\\frac{\\ln c}{\\ln\\alpha}-1$$\n\n**数值例**：$\\alpha=0.7,\\ c=0.05$ → $\\gamma^\\star\\approx\\ln 0.05/\\ln 0.7-1\\approx 3.00/0.357-1\\approx 7.4$，取 $\\gamma=7$。代入 $S$：$N_{\\text{out}}=\\dfrac{1-0.7^{8}}{0.3}\\approx\\dfrac{1-0.0576}{0.3}\\approx 3.14$，$C=1+7\\times0.05=1.35$，$S\\approx2.3$ 倍。\n\n**工程注意**：$\\alpha$ 实际上**随位置递减**（后面位置受前面内容影响），且与「文本可预测性」强相关（代码、模板化文本 $\\alpha$ 高，开放创作 $\\alpha$ 低），所以真实加速比要看线上统计的 **acceptance length**（每轮实际接受 token 数），并用 `(1-α^{γ+1})/((1-α)(1+γc))` 做容量规划。", "intuition": "每轮产出是几何级数 $1+\\alpha+\\alpha^2+\\dots$，几何衰减让收益迅速饱和；而成本随草稿长度线性增长，两者交点就是最优草稿长度——「多猜一个」只有在期望多赚的 $\\alpha^{\\gamma+1}$ 还大于成本 $c$ 时才划算。", "key_points": "几何级数求和得到期望接受长度；无偏性的来源是拒绝采样 + 残差重采样；成本模型（草稿串行 γ 次 + 目标 1 次并行验证）；边际分析求最优 γ；α 随位置漂移导致理论值需按实测校准。"}}, {"id": 4, "type": "ai_interview", "type_label": "AI面试问答", "difficulty": 3, "title": "BPE 分词：原理、词表大小怎么定、为什么中文和数字总是「吃亏」？", "description": "面试官问：我们用的 tokenizer 基本都是 BPE。请讲清楚 BPE 到底在做什么、词表大小如何取舍，以及为什么中文文本和数字（比如 `12345`）在 token 数上常常「吃亏」。", "solution": {"answer_points": ["**BPE 的本质是「高频相邻对合并」**：从字符（或字节）级初始词表出发，反复统计语料中相邻符号对的频次，把最高频的一对合并成一个新符号，重复到达到目标 merge 次数。最终词表 = 基础字符表 + 学到的 merges，压缩率随语料分布自适应。", "**字节级 BPE 消除 OOV**：GPT-2 之后以 UTF-8 字节作为最小单元，任意字符串都能拆成字节序列，永远不会出现 `<UNK>`；代价是非拉丁文字更费 token（一个汉字通常 3 字节、约 1~2 个 token；英文常用词常压成 1 个 token），因此同样长度中文的 token 数明显更多。", "**词表大小的取舍**：词表大 → 序列短、注意力和 KV Cache 开销小、解码步数少，但 embedding 与输出层参数 $V\\times d$ 增大（如 256k×4096 ≈ 1B 参数）、长尾 token 训练信号稀疏、softmax 计算变贵；词表小 → 参数省但序列长、单 token 语义粒度细。主流实践：英文/多语通用 50k~128k，多语言大模型 150k~256k。", "**数字与代码为什么吃亏**：BPE 是按频率合并的，数字组合分布极散，于是常被切成多个 token（`12345` → `12`+`345` 或逐位），导致模型对「同一数字的不同写法」表示不一致，直接影响算术、数值比较与格式化输出；工程上常用 digit-level 预切分、数字分组规范（如千分位/固定格式）或特定 tokenizer 变体来缓解。", "**工程约束**：tokenizer 与模型权重强绑定——换 tokenizer 等于换模型，旧 token id 必须保持兼容；特殊 token（BOS/EOS/PAD、chat template、工具调用边界）必须与训练一致；padding 侧（左/右）与 truncation 策略影响 batch 结果；上下文预算与计费都按 token 计，估算成本必须用对应 tokenizer 实测而不是按字数。"], "bonus": ["**其他子词算法对比**：WordPiece（BERT）按「提升语料似然」选择合并、用 `##` 标记词内续接；Unigram（SentencePiece/T5、LLaMA 系）自顶向下从大词表剪枝，带概率模型，天然支持子词正则化采样；BPE 则是自底向上、纯频次驱动，实现最简单、最主流。", "**压缩率指标**：用 tokens/字符 或 bytes/token 衡量，中文在 128k 词表下常见约 1.5~2 bytes/token，英文约 4 bytes/token——这就是「同等上下文窗口下小语种更贵、更容易被截断」的根因，也是多语言公平性讨论的核心。", "**glitch tokens**：词表里存在但训练中几乎没出现的 token，会引发模型异常输出（如输出乱码或复读），说明词表与训练数据的覆盖必须匹配；BPE-dropout（训练时随机不合并）可增强子词鲁棒性。", "**词表扩容的热启动**：扩词表需重新初始化新 embedding 行（可用旧 token 均值或相似 token 初始化），并继续预训练若干步；旧 token id 不变以兼容历史 ckpt 与下游提示词。"], "followup_predictions": ["**追问：同一个中文句子在不同模型上 token 数差很多，怎么估算成本和上下文预算？**\n回答思路：差异来自词表大小与合并规则，必须用目标模型自己的 tokenizer 实测（`len(tokenizer.encode(text))`），不要按字数×系数估；还要预留 chat template、系统提示、工具 schema 的固定 token 开销，并按 P95 长度而非平均值做预算。", "**追问：词表越大越好吗？现在扩词表要重训吗？**\n回答思路：边际收益递减且长尾稀疏，通常 100k~256k 之后再扩收益很小；扩词表必须重训或至少热启动新 embedding + 继续预训练，且要评估对已有能力（尤其数学、代码）的冲击，并用旧 token id 不变的方案保证兼容。", "**追问：BPE 会不会把整个高频短语合成一个 token，导致模型「记短语」而不「学语法」？**\n回答思路：会的，长 token 会削弱组合泛化；可通过限制 merge 次数、给合并加长度/频率惩罚，或改用 Unigram 的概率剪枝控制子词粒度；这也是「throat」类长 token 在跨语言迁移中表现差的原因之一。"]}}]};
+</script>
+</body>
+</html>
