@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-24",
+    "filename": "quiz-2026-12-24.html",
+    "url": "https://syypretend.github.io/test/daily-quiz/quiz-2026-12-24.html",
+    "title": "每日算法 AI 出题 · 第 39 期",
+    "subtitle": "算法 2 道（并查集判环 / LRU 结构选型） + AI 2 道（投机采样加速比推导 / BPE 分词）",
+    "questions": [
+      {
+        "id": 1,
+        "type": "algorithm_code",
+        "type_label": "算法编程",
+        "title": "机房链路冗余排查：并查集定位多余的一条线",
+        "difficulty": 2
+      },
+      {
+        "id": 2,
+        "type": "algorithm_concept",
+        "type_label": "算法概念",
+        "title": "LRU 缓存：为什么必须是「哈希表 + 双向链表」？",
+        "difficulty": 2
+      },
+      {
+        "id": 3,
+        "type": "ai_derivation",
+        "type_label": "AI公式推导",
+        "title": "投机采样（Speculative Decoding）：期望接受长度与加速比推导",
+        "difficulty": 3
+      },
+      {
+        "id": 4,
+        "type": "ai_interview",
+        "type_label": "AI面试问答",
+        "title": "BPE 分词：原理、词表大小怎么定、为什么中文和数字总是「吃亏」？",
+        "difficulty": 3
+      }
+    ]
+  },
+  {
     "date": "2026-12-08",
     "filename": "quiz-2026-12-08.html",
     "url": "https://syypretend.github.io/test/daily-quiz/quiz-2026-12-08.html",
