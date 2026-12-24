@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日算法讲解 · 2026年12月24日</title>
+<!-- MathJax for LaTeX math formula rendering -->
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\(', '\)']],
+      displayMath: [['$$', '$$'], ['\[', '\]']],
+      processEscapes: true
+    },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+<style>
+:root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --bg: #0f172a;
+  --card-bg: #1e293b;
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --accent: #818cf8;
+  --border: #334155;
+  --code-bg: #0d1117;
+  --code-text: #e6edf3;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.container { max-width: 1400px; margin: 0 auto; padding: 24px 32px; }
+.header {
+  text-align: center;
+  padding: 40px 0 30px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+.header h1 {
+  font-size: 28px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.header h1 .date { color: var(--accent); }
+.header .subtitle { color: var(--text-dim); font-size: 15px; }
+.repo-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 16px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+.repo-link:hover { background: var(--primary-dark); }
+.history-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 32px;
+  padding: 16px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.history-nav a {
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+  text-decoration: none;
+  background: rgba(99,102,241,0.08);
+  transition: all 0.2s;
+}
+.history-nav a:hover { color: var(--text); background: rgba(99,102,241,0.2); }
+.history-nav a.active { color: #fff; background: var(--primary); }
+.history-nav a.back-index { color: var(--accent); font-weight: 600; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); }
+.history-nav a.back-index:hover { color: #fff; background: var(--primary); border-color: var(--primary); }
+.content { margin-bottom: 40px; max-width: 1100px; }
+.content h2 {
+  font-size: 24px;
+  color: var(--accent);
+  margin: 40px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--primary);
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.content h2:first-child { border-top: none; padding-top: 0; }
+.content h3 {
+  font-size: 18px;
+  color: var(--text);
+  margin: 24px 0 12px;
+}
+.content h4 {
+  font-size: 16px;
+  color: var(--accent);
+  margin: 20px 0 10px;
+}
+.content h5 {
+  font-size: 15px;
+  color: #a5b4fc;
+  font-weight: 600;
+  margin: 18px 0 8px;
+}
+.content p { margin-bottom: 12px; color: var(--text); }
+.content ul { margin: 8px 0 16px 20px; }
+.content li { margin-bottom: 6px; }
+.content strong { color: var(--accent); }
+.content blockquote {
+  border-left: 4px solid var(--primary);
+  padding: 12px 16px;
+  margin: 16px 0;
+  background: rgba(99,102,241,0.08);
+  border-radius: 0 8px 8px 0;
+}
+.content blockquote p { color: var(--text-dim); margin: 4px 0; }
+.content hr {
+  border: none;
+  height: 1px;
+  background: var(--border);
+  margin: 32px 0;
+}
+.code-block {
+  background: var(--code-bg);
+  border-radius: 10px;
+  padding: 18px 24px;
+  overflow-x: auto;
+  margin: 16px 0;
+  border: 1px solid var(--border);
+  max-width: 100%;
+}
+.code-block code {
+  font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+  font-size: 14px;
+  color: var(--code-text);
+  line-height: 1.6;
+  white-space: pre;
+}
+.inline-code {
+  background: rgba(99,102,241,0.15);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: "Consolas", monospace;
+  font-size: 0.9em;
+  color: var(--accent);
+}
+/* Math formula block */
+.content .math-block {
+  background: rgba(99,102,241,0.06);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 24px;
+  margin: 16px 0;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.content .math-label {
+  font-size: 13px; color: var(--text-dim); margin-bottom: 6px; }
+.content .math-vars {
+  margin: 8px 0 16px 20px; }
+.content .math-vars li { margin-bottom: 4px; color: var(--text-dim); }
+.footer {
+  text-align: center;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  background: rgba(99,102,241,0.15);
+  color: var(--accent);
+  margin-left: 8px;
+}
+.content .ref-link {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(99,102,241,0.4);
+  transition: all 0.2s;
+  word-break: break-all;
+}
+.content .ref-link:hover {
+  color: #fff;
+  border-bottom-color: var(--primary);
+}
+.content li {
+  word-break: break-all;
+}
+/* Table */
+.table-wrapper {
+  overflow-x: auto;
+  margin: 16px 0;
+  max-width: 100%;
+}
+.algo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--card-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.algo-table thead {
+  background: rgba(99,102,241,0.15);
+}
+.algo-table th {
+  padding: 10px 16px;
+  text-align: left;
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom: 2px solid var(--primary);
+  white-space: nowrap;
+}
+.algo-table td {
+  padding: 8px 16px;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  word-break: break-all;
+}
+.algo-table tr:last-child td {
+  border-bottom: none;
+}
+.algo-table tr:hover td {
+  background: rgba(99,102,241,0.06);
+}
+/* Algorithm architecture image */
+.algo-image {
+  margin: 20px 0;
+  text-align: center;
+}
+.algo-image img {
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.algo-image .image-caption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.algo-image svg {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* ======== 移动端响应式适配 ======== */
+@media (max-width: 768px) {
+  .container { max-width: 100%; padding: 16px 14px; }
+  .header { padding: 24px 0 20px; margin-bottom: 20px; }
+  .header h1 { font-size: 20px; margin-bottom: 4px; }
+  .header .subtitle { font-size: 13px; }
+  .repo-link { margin-top: 10px; padding: 5px 14px; font-size: 12px; }
+  .history-nav { gap: 6px; padding: 10px 12px; margin-bottom: 20px; }
+  .history-nav a { padding: 3px 10px; font-size: 12px; }
+  .content { max-width: 100%; margin-bottom: 28px; }
+  .content h2 { font-size: 20px; margin: 28px 0 12px; }
+  .content h3 { font-size: 17px; margin: 20px 0 10px; }
+  .content h4 { font-size: 15px; margin: 16px 0 8px; }
+  .content h5 { font-size: 14px; margin: 14px 0 6px; }
+  .content p { font-size: 14px; margin-bottom: 10px; }
+  .content ul { margin: 6px 0 12px 16px; }
+  .content li { font-size: 14px; margin-bottom: 5px; }
+  .content blockquote { padding: 10px 12px; margin: 12px 0; }
+  .content blockquote p { font-size: 13px; }
+  .content .math-block { padding: 10px 14px; margin: 12px 0; }
+  .code-block { padding: 12px 14px; margin: 12px 0; }
+  .code-block code { font-size: 12px; line-height: 1.5; }
+  .inline-code { font-size: 0.88em; padding: 1px 5px; }
+  .algo-table { font-size: 12px; }
+  .algo-table th { padding: 6px 10px; }
+  .algo-table td { padding: 6px 10px; }
+  .algo-image { margin: 14px 0; }
+  .algo-image svg { max-width: 100%; height: auto; }
+  .footer { padding: 18px 0; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>每日算法讲解 · <span class="date">2026年12月24日</span></h1>
+    <p class="subtitle">每天 1 个基础算法 + 2 个 AI/机器学习算法，持续精进</p>
+    <a href="https://syypretend.github.io/test/daily-algorithm" target="_blank" class="repo-link">GitHub 仓库</a>
+  </div>
+  <div class="history-nav"><a href="index.html" class="back-index">← 历史索引</a>
+<a href="2026-12-24.html" class="active">12月24日</a>
+<a href="2026-12-08.html">12月08日</a>
+<a href="2026-12-07.html">12月07日</a>
+<a href="2026-12-04.html">12月04日</a>
+<a href="2026-12-03.html">12月03日</a>
+<a href="2026-12-01.html">12月01日</a>
+<a href="2026-11-27.html">11月27日</a>
+<a href="2026-11-26.html">11月26日</a>
+<a href="2026-11-12.html">11月12日</a>
+<a href="2026-11-11.html">11月11日</a>
+<a href="2026-11-10.html">11月10日</a>
+<a href="2026-11-09.html">11月09日</a>
+<a href="2026-11-06.html">11月06日</a>
+<a href="2026-11-05.html">11月05日</a>
+<a href="2026-11-04.html">11月04日</a>
+<a href="2026-10-28.html">10月28日</a>
+<a href="2026-10-26.html">10月26日</a>
+<a href="2026-10-19.html">10月19日</a>
+<a href="2026-10-16.html">10月16日</a>
+<a href="2026-10-14.html">10月14日</a>
+<a href="2026-10-13.html">10月13日</a>
+<a href="2026-10-12.html">10月12日</a>
+<a href="2026-10-10.html">10月10日</a>
+<a href="2026-10-09.html">10月09日</a>
+<a href="2026-10-08.html">10月08日</a>
+<a href="2026-09-30.html">09月30日</a>
+<a href="2026-09-29.html">09月29日</a>
+<a href="2026-09-28.html">09月28日</a>
+<a href="2026-09-24.html">09月24日</a>
+<a href="2026-09-17.html">09月17日</a>
+<a href="2026-09-15.html">09月15日</a>
+<a href="2026-09-14.html">09月14日</a>
+<a href="2026-09-11.html">09月11日</a>
+<a href="2026-09-10.html">09月10日</a>
+<a href="2026-09-09.html">09月09日</a>
+<a href="2026-09-08.html">09月08日</a>
+<a href="2026-09-07.html">09月07日</a>
+</div>
+  <div class="content">
+  <h2>每日算法讲解 · 2026-12-24</h2>
+
+<blockquote>
+<p>今日内容：1 个基础算法 + 2 个 AI/机器学习算法 | 逐参数详解</p>
+</blockquote>
+
+<hr>
+
+<h3>蒙特卡洛方法</h3>
+
+<p><strong>类别</strong>：随机算法 | <strong>难度</strong>：中等</p>
+
+<h4>算法简介</h4>
+
+<p>蒙特卡洛方法（Monte Carlo Method）是一类以“随机采样 + 统计平均”为核心思想的数值计算方法的统称。当目标量可以写成某个随机变量的期望 $ \theta = E[g(X)] $（$ X \sim p $）时，我们只需从分布 $ p $ 中独立抽取 $ N $ 个样本 $ X_1,\dots,X_N $，用样本均值 $ \hat\theta_N = \frac{1}{N}\sum_{i=1}^{N} g(X_i) $ 作为 $ \theta $ 的估计。由大数定律，$ \hat\theta_N $ 几乎必然收敛到 $ \theta $；由中心极限定理，估计误差以 $ \sigma/\sqrt{N} $ 的速度衰减，且方差 $ \sigma^2 $ 与维度 $ d $ 无关——这正是蒙特卡洛在高维积分、高维期望计算中相对网格法（误差 $ O(h^{k/d}) $，受“维数灾难”制约）的根本优势。最经典的入门例子是用随机投点估计圆周率：在单位正方形内均匀撒点，落在四分之一圆内的比例近似等于面积比 $ \pi/4 $。工程上，蒙特卡洛的精度完全由样本量 $ N $ 和估计量方差 $ \sigma^2 $ 决定，因此“如何用更少样本达到同样精度”催生了重要性采样、对偶变量、控制变量、分层采样、拟蒙特卡洛等一整套方差缩减（Variance Reduction）技术；而“如何从难以直接采样的分布中抽样本”则催生了拒绝采样、逆变换采样与马尔可夫链蒙特卡洛（MCMC）。理解蒙特卡洛，关键是同时把握三点：无偏性（估计量的期望等于真值）、收敛速率（$ 1/\sqrt{N} $ 的根号律）、方差控制（决定实际可用性的工程杠杆）。</p>
+
+<h4>原理示意图</h4>
+
+<p><div class="algo-image"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 900 470" font-family="sans-serif">
+  <defs>
+    <marker id="mcArrow" markerWidth="9" markerHeight="7" refX="5" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#6366f1"/>
+    </marker>
+  </defs>
+  <rect width="900" height="470" fill="#1e293b" rx="12"/>
+  <text x="450" y="30" text-anchor="middle" fill="#818cf8" font-size="16" font-weight="600">蒙特卡洛估计 π：随机投点 → 频率逼近概率 → 面积比 π/4</text>
+
+  <!-- 单位正方形 -->
+  <rect x="60" y="60" width="300" height="300" fill="#0f172a" stroke="#6366f1" stroke-width="2"/>
+  <path d="M60,360 L60,60 A300,300 0 0,1 360,360 Z" fill="#312e81" fill-opacity="0.45" stroke="#818cf8" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="150" y="250" fill="#c7d2fe" font-size="14">四分之一圆</text>
+  <text x="150" y="270" fill="#94a3b8" font-size="13">面积 = π/4 ≈ 0.7854</text>
+  <text x="70" y="52" fill="#94a3b8" font-size="12">(0,1)</text>
+  <text x="352" y="382" fill="#94a3b8" font-size="12">(1,0)</text>
+
+  <!-- 落入圆内的点（命中） -->
+  <g fill="#22c55e">
+    <circle cx="120" cy="330" r="4"/><circle cx="200" cy="300" r="4"/><circle cx="280" cy="340" r="4"/>
+    <circle cx="150" cy="220" r="4"/><circle cx="260" cy="250" r="4"/><circle cx="320" cy="320" r="4"/>
+    <circle cx="100" cy="150" r="4"/><circle cx="330" cy="360" r="4"/><circle cx="240" cy="180" r="4"/>
+    <circle cx="180" cy="350" r="4"/><circle cx="130" cy="290" r="4"/><circle cx="215" cy="235" r="4"/>
+  </g>
+  <!-- 落在圆外的点（未命中） -->
+  <g fill="#f97316">
+    <circle cx="340" cy="90" r="4"/><circle cx="320" cy="150" r="4"/><circle cx="350" cy="200" r="4"/>
+    <circle cx="340" cy="250" r="4"/><circle cx="250" cy="100" r="4"/><circle cx="350" cy="140" r="4"/>
+  </g>
+
+  <!-- 图例 -->
+  <circle cx="66" cy="392" r="4" fill="#22c55e"/><text x="78" y="396" fill="#e2e8f0" font-size="12">命中（x²+y²≤1）</text>
+  <circle cx="226" cy="392" r="4" fill="#f97316"/><text x="238" y="396" fill="#e2e8f0" font-size="12">未命中</text>
+
+  <!-- 右侧流程 -->
+  <rect x="410" y="66" width="180" height="52" rx="8" fill="#334155" stroke="#6366f1"/>
+  <text x="500" y="88" text-anchor="middle" fill="#e2e8f0" font-size="13">① 均匀采样 N 个点</text>
+  <text x="500" y="106" text-anchor="middle" fill="#94a3b8" font-size="11">x,y ~ U(0,1)</text>
+  <line x1="500" y1="118" x2="500" y2="146" stroke="#6366f1" stroke-width="2" marker-end="url(#mcArrow)"/>
+
+  <rect x="410" y="150" width="180" height="52" rx="8" fill="#334155" stroke="#6366f1"/>
+  <text x="500" y="172" text-anchor="middle" fill="#e2e8f0" font-size="13">② 判定是否落入圆内</text>
+  <text x="500" y="190" text-anchor="middle" fill="#94a3b8" font-size="11">indicator = 1{x²+y² ≤ 1}</text>
+  <line x1="500" y1="202" x2="500" y2="230" stroke="#6366f1" stroke-width="2" marker-end="url(#mcArrow)"/>
+
+  <rect x="410" y="234" width="180" height="52" rx="8" fill="#334155" stroke="#6366f1"/>
+  <text x="500" y="256" text-anchor="middle" fill="#e2e8f0" font-size="13">③ 统计命中比例</text>
+  <text x="500" y="274" text-anchor="middle" fill="#94a3b8" font-size="11">p̂ = N_hit / N</text>
+  <line x1="500" y1="286" x2="500" y2="314" stroke="#6366f1" stroke-width="2" marker-end="url(#mcArrow)"/>
+
+  <rect x="410" y="318" width="180" height="56" rx="8" fill="#1e3a8a" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="500" y="341" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="600">④ 面积比 → π</text>
+  <text x="500" y="362" text-anchor="middle" fill="#93c5fd" font-size="14">π̂ = 4 · N_hit / N</text>
+
+  <!-- 右侧收敛示意 -->
+  <rect x="620" y="66" width="250" height="150" rx="8" fill="#0f172a" stroke="#475569"/>
+  <text x="745" y="88" text-anchor="middle" fill="#818cf8" font-size="13" font-weight="600">误差随 N 的衰减（双对数坐标）</text>
+  <line x1="650" y1="190" x2="850" y2="190" stroke="#475569"/>
+  <line x1="650" y1="190" x2="650" y2="104" stroke="#475569"/>
+  <path d="M652,110 C700,140 750,160 846,176" fill="none" stroke="#22c55e" stroke-width="2.5"/>
+  <text x="790" y="130" fill="#22c55e" font-size="12">误差 ∝ 1/√N</text>
+  <text x="700" y="204" fill="#94a3b8" font-size="11">log N →</text>
+
+  <text x="745" y="248" text-anchor="middle" fill="#e2e8f0" font-size="13">σ̂ = 4·√(p̂(1-p̂)/N)</text>
+  <text x="745" y="270" text-anchor="middle" fill="#94a3b8" font-size="12">95% 置信区间：π̂ ± 1.96·σ̂</text>
+  <text x="745" y="294" text-anchor="middle" fill="#94a3b8" font-size="12">N=10⁴ → 误差约 10⁻²</text>
+  <text x="745" y="314" text-anchor="middle" fill="#94a3b8" font-size="12">N=10⁸ → 误差约 10⁻⁴</text>
+  <text x="745" y="338" text-anchor="middle" fill="#f97316" font-size="12">样本量 ×100，精度仅提升 ×10</text>
+</svg></div></p>
+
+<h4>数学公式</h4>
+
+<p><strong>公式 1：蒙特卡洛积分（期望形式）</strong></p>
+
+<div class="math-block">$$ \theta = \int_{\Omega} f(x)\,p(x)\,dx = \mathbb{E}_{X\sim p}[f(X)] \approx \hat\theta_N = \frac{1}{N}\sum_{i=1}^{N} f(X_i),\quad X_i \stackrel{i.i.d.}{\sim} p $$</div>
+
+<ul>
+<li>$ \Omega $：积分区域（样本空间），$ d $ 维超立方体或一般可测集</li>
+<li>$ p(x) $：采样分布（概率密度或概率质量），必须满足 $ \int_\Omega p(x)dx = 1 $ 且 $ p(x)>0 $ 于 $ f(x)p(x)\neq 0 $ 处（支撑覆盖）</li>
+<li>$ f(x) $：被积函数（可测、平方可积即可）</li>
+<li>$ X_i $：第 $ i $ 个独立同分布（i.i.d.）样本，维度为 $ d $</li>
+<li>$ N $：样本总数（样本量），决定精度与成本</li>
+<li>$ \hat\theta_N $：样本均值估计量，是 $ \theta $ 的无偏估计（$ E[\hat\theta_N]=\theta $）</li>
+</ul>
+
+<p><strong>公式 2：估计量的方差与标准误</strong></p>
+
+<div class="math-block">$$ \mathrm{Var}(\hat\theta_N)=\frac{\sigma^2}{N},\quad \sigma^2=\mathrm{Var}(f(X)),\quad \mathrm{SE}=\frac{\sigma}{\sqrt{N}} $$</div>
+
+<ul>
+<li>$ \sigma^2 $：单个样本贡献 $ f(X) $ 的方差，与 $ N $ 无关，是个体噪声强度</li>
+<li>$ \mathrm{Var}(\hat\theta_N) $：$ N $ 个独立样本平均后的方差，按 $ 1/N $ 缩小</li>
+<li>$ \mathrm{SE} $：标准误，误差的典型尺度为 $ \sigma/\sqrt{N} $；要精度提高 10 倍，$ N $ 需增大 100 倍</li>
+</ul>
+
+<p><strong>公式 3：中心极限定理与置信区间</strong></p>
+
+<div class="math-block">$$ \frac{\hat\theta_N-\theta}{\sigma/\sqrt{N}} \xrightarrow{d} \mathcal{N}(0,1)\quad\Rightarrow\quad \theta\in\left[\hat\theta_N - z_{1-\alpha/2}\frac{\hat\sigma}{\sqrt{N}},\ \hat\theta_N + z_{1-\alpha/2}\frac{\hat\sigma}{\sqrt{N}}\right] $$</div>
+
+<ul>
+<li>$ \xrightarrow{d} $：依分布收敛，$ N\to\infty $ 时成立</li>
+<li>$ \mathcal{N}(0,1) $：标准正态分布</li>
+<li>$ z_{1-\alpha/2} $：标准正态分布的上分位点，置信水平 95% 时取 1.96，99% 时取 2.576</li>
+<li>$ \alpha $：显著性水平，$ 1-\alpha $ 为置信水平</li>
+<li>$ \hat\sigma $：样本标准差 $ \sqrt{\frac{1}{N-1}\sum_{i=1}^{N}(f(X_i)-\hat\theta_N)^2} $，用于替代未知的 $ \sigma $</li>
+</ul>
+
+<p><strong>公式 4：π 估计（投点法）</strong></p>
+
+<div class="math-block">$$ \hat\pi = 4\cdot\frac{N_{\text{hit}}}{N},\quad N_{\text{hit}}=\sum_{i=1}^{N}\mathbf{1}\{x_i^2+y_i^2\le 1\},\quad \mathrm{Var}(\hat\pi)=16\cdot\frac{p(1-p)}{N},\ p=\frac{\pi}{4} $$</div>
+
+<ul>
+<li>$ x_i,y_i $：第 $ i $ 个点坐标，独立服从 $ U(0,1) $</li>
+<li>$ \mathbf{1}\{\cdot\} $：示性函数，条件成立取 1 否则取 0</li>
+<li>$ N_{\text{hit}} $：落入四分之一圆内的点数，本身服从二项分布 $ B(N,p) $</li>
+<li>$ p=\pi/4 $：命中概率，等于四分之一圆面积与单位正方形面积之比</li>
+<li>$ 16p(1-p)/N $：可算得标准差约为 $ 1.64/\sqrt{N} $，这是该估计量的理论精度下界</li>
+</ul>
+
+<p><strong>公式 5：重要性采样与最优提议分布</strong></p>
+
+<div class="math-block">$$ \theta=\int f(x)p(x)dx=\int \frac{f(x)p(x)}{q(x)}q(x)dx \approx \frac{1}{N}\sum_{i=1}^{N}\frac{f(X_i)p(X_i)}{q(X_i)},\quad q^*(x)=\frac{|f(x)|p(x)}{\int |f(t)|p(t)dt} $$</div>
+
+<ul>
+<li>$ q(x) $：提议分布（importance distribution），要求 $ q(x)>0 $ 于 $ p(x)|f(x)|>0 $ 处，且易于采样</li>
+<li>$ w_i = p(X_i)/q(X_i) $：重要性权重，用于修正“从 $ q $ 采样但想算 $ p $ 下期望”的偏差</li>
+<li>$ q^*(x) $：使方差最小的理论最优提议分布，正比于被积函数的绝对值；实际中常取 $ q $ 近似 $ q^* $（如重尾化、高斯混合），并用 $ N $ 个样本的权重估计归一化常数</li>
+<li>方差：$ \mathrm{Var} = \frac{1}{N}\mathbb{E}_q\left[\frac{f^2p^2}{q^2}\right]-\theta^2 $，若 $ q $ 尾部比 $ p|f| $ 更轻，方差可能无穷大——这是重要性采样最常见的坑（权重爆炸）</li>
+</ul>
+
+<p><strong>公式 6：控制变量法（最优系数）</strong></p>
+
+<div class="math-block">$$ \hat\theta_{CV}=\frac{1}{N}\sum_{i=1}^{N}\left[f(X_i)-\beta\left(h(X_i)-\mathbb{E}[h(X)]\right)\right],\quad \beta^*=\frac{\mathrm{Cov}(f(X),h(X))}{\mathrm{Var}(h(X))} $$</div>
+
+<ul>
+<li>$ h(X) $：控制变量，要求 $ \mathbb{E}[h(X)] $ 已知（解析可得），且与 $ f(X) $ 强相关</li>
+<li>$ \beta $：调节系数，取 $ \beta^* $ 时方差降为 $ \sigma^2(1-\rho^2) $，$ \rho $ 为 $ f $ 与 $ h $ 的相关系数</li>
+<li>$ \rho^2 $：方差缩减比例，相关性越强收益越大；$ \rho=0.9 $ 时可减少约 81% 方差</li>
+<li>实践中 $ \beta^* $ 用样本协方差估计：$ \hat\beta=\frac{\sum_i (f_i-\bar f)(h_i-\bar h)}{\sum_i (h_i-\bar h)^2} $</li>
+</ul>
+
+<h4>核心要点</h4>
+
+<ul>
+<li>本质：把“求积分/求期望/求概率”转化为“大量随机样本的统计平均”，用频率逼近概率</li>
+<li>无偏性：样本均值是无偏估计，期望等于真值；误差主要来自随机波动而非系统偏差</li>
+<li>收敛慢但稳定：误差 $ O(1/\sqrt{N}) $，每多一位有效数字需要约 100 倍样本（这是它的“硬上限”）</li>
+<li>与维度无关：收敛速率不含维度 $ d $，因此在 $ d>10 $ 的高维积分上往往全面优于网格法（网格法误差 $ O(N^{-k/d}) $）</li>
+<li>方差是生命线：同样的 $ N $，方差缩减技术（对偶、控制变量、分层、重要性采样、QMC）可以把有效样本数放大数倍到数十倍</li>
+<li>可并行、无状态：样本之间完全独立，天然适合向量化、GPU 与多进程；也便于流式在线更新（增量均值）</li>
+<li>随机性换来的是“统计误差”，必须报告置信区间/标准误，而不是只报一个点估计</li>
+<li>依赖随机数质量：伪随机数周期、低差异序列的 scrambling 都会影响高精度结果</li>
+<li>常见变体：MCMC（难采样分布）、黑箱变分推断、序贯蒙特卡洛/粒子滤波（SMC）、拟蒙特卡洛（QMC）、蒙特卡洛树搜索（MCTS）</li>
+</ul>
+
+<h4>技术细节与参数详解</h4>
+
+<p>下面以一个通用的、接近工程实现的接口来逐参数说明（可对照 <code class="inline-code">numpy</code> / <code class="inline-code">scipy.stats.qmc</code> 的实现理解，所有参数在不同库中基本同名同义）：</p>
+
+<p><pre class="code-block"><code class="language-plaintext">mc_estimate(f, sampler, n_samples=100000, seed=None, batch_size=10000,
+            antithetic=False, control_variate=None, n_strata=0,
+            qmc=None, alpha=0.05, n_repeats=1, dtype=&quot;float64&quot;)</code></pre></p>
+
+<div class="table-wrapper"><table class="algo-table"><thead><tr><th>参数</th><th>含义</th><th>类型</th><th>典型默认值</th><th>取值范围</th><th>对结果的影响</th></tr></thead><tbody><tr><td>n_samples</td><td>样本量 N</td><td>int</td><td>100000</td><td>1e2 ~ 1e9</td><td>误差 ∝ N^(-1/2)，成本 ∝ N</td></tr><tr><td>sampler</td><td>采样器（分布 p）</td><td>callable</td><td>None</td><td>需可独立同分布采样</td><td>决定无偏性与方差大小</td></tr><tr><td>batch_size</td><td>每批样本数</td><td>int</td><td>10000</td><td>1 ~ N</td><td>只影响内存峰值，不影响结果</td></tr><tr><td>seed</td><td>随机种子</td><td>int / None</td><td>None</td><td>任意整数</td><td>可复现性；不改变期望只改变具体实现</td></tr><tr><td>antithetic</td><td>是否用对偶变量</td><td>bool</td><td>False</td><td>True/False</td><td>单调函数上方差可降 50% 以上</td></tr><tr><td>control_variate</td><td>控制变量 h 及其均值</td><td>tuple</td><td>None</td><td>(h, E[h]) 或仅 h</td><td>与 f 相关性越高降方差越多</td></tr><tr><td>n_strata</td><td>分层数（每维）</td><td>int</td><td>0（不分层）</td><td>0 或 ≥2</td><td>层内方差越小收益越大</td></tr><tr><td>qmc</td><td>拟蒙特卡洛序列</td><td>str / None</td><td>None</td><td>sobol / halton / latin</td><td>光滑低维问题上收敛可达 O(1/N) 量级</td></tr><tr><td>alpha</td><td>显著性水平</td><td>float</td><td>0.05</td><td>(0,1)</td><td>只影响置信区间宽度，不影响点估计</td></tr><tr><td>n_repeats</td><td>独立重复实验次数</td><td>int</td><td>1</td><td>1 ~ 100</td><td>用于估计方差/做收敛诊断</td></tr><tr><td>dtype</td><td>数值精度</td><td>str</td><td>float64</td><td>float32 / float64</td><td>float32 会因累加误差损失低阶精度</td></tr></tbody></table></div>
+
+<h5>参数1：n_samples（样本量 N）</h5>
+<ul>
+<li><strong>含义</strong>：从目标分布抽取并通过 $ f $ 计算的独立样本个数</li>
+<li><strong>类型</strong>：int（工程上可用 int64，默认 100000）</li>
+<li><strong>默认值</strong>：100000</li>
+<li><strong>取值范围</strong>：10² ~ 10⁹，受内存、时间与精度需求约束</li>
+<li><strong>对结果的影响</strong>：估计值始终无偏；标准误 $ \sigma/\sqrt{N} $ 按平方根缩小。N 从 10⁴ 增到 10⁶，误差降 10 倍，耗时增 100 倍</li>
+<li><strong>推荐设置</strong>：先用 1e4 快速试跑看方差量级；正式计算用 $ N \approx (\sigma/\varepsilon)^2 \cdot z^2 $ 反推（例如目标误差 $ \varepsilon=0.001 $，$ \sigma\approx0.5 $，95% 置信下 $ N\approx 1.96^2\times 0.5^2/10^{-6}\approx 9.6\times10^5 $）；注意用 <code class="inline-code">batch_size</code> 控制内存</li>
+</ul>
+
+<h5>参数2：sampler（采样分布 p）</h5>
+<ul>
+<li><strong>含义</strong>：能够产生 i.i.d. 样本的采样器或分布对象；对于积分 $ \int_\Omega f(x)dx $，通常取 $ \Omega $ 上的均匀分布，此时 $ p(x)=1/\mathrm{Vol}(\Omega) $</li>
+<li><strong>类型</strong>：callable(n) → ndarray(n,d) 或 scipy/numpy 分布对象</li>
+<li><strong>默认值</strong>：无（必填）</li>
+<li><strong>取值范围</strong>：任意可采样分布；但要求在 $ p(x)|f(x)|>0 $ 的集合上 $ p(x)>0 $</li>
+<li><strong>对结果的影响</strong>：决定估计量有无偏差。支撑未覆盖 → 系统性低估；尾部过轻 → 方差无穷大；分布形状与 $ f $ 匹配 → 方差大幅下降</li>
+<li><strong>推荐设置</strong>：默认取均匀分布（$ p=1 $）；若被积函数集中在少数区域（尾部事件、稀有事件），改造为重要性采样 $ q\propto|f|p $ 或使用分层/条件蒙特卡洛；采样器自身要保证真正独立（用 <code class="inline-code">numpy.random.Generator</code> 而不是全局随机状态）</li>
+</ul>
+
+<h5>参数3：seed（随机种子）</h5>
+<ul>
+<li><strong>含义</strong>：初始化伪随机数生成器的种子，保证结果可复现</li>
+<li><strong>类型</strong>：int 或 None</li>
+<li><strong>默认值</strong>：None（每次不同）</li>
+<li><strong>取值范围</strong>：任意非负整数（推荐不重复的 64 位整数）</li>
+<li><strong>对结果的影响</strong>：不改变期望，只改变具体样本序列与点估计的随机波动；固定 seed 便于回归测试和调试，但<strong>多个重复实验不要共用同一个 seed</strong>，否则重复实验不独立，方差估计被低估</li>
+<li><strong>推荐设置</strong>：开发/测试固定 seed；生产用 <code class="inline-code">np.random.default_rng(seed_list[i])</code> 派生独立子流；报告结果时给出标准误而非只给单个 seed 结果</li>
+</ul>
+
+<h5>参数4：batch_size（批大小）</h5>
+<ul>
+<li><strong>含义</strong>：分块生成样本并累加，控制峰值内存</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：10000</li>
+<li><strong>取值范围</strong>：1 ≤ batch_size ≤ N（推荐 1e4 ~ 1e6，取决于 $ d $ 与 $ f $ 的耗时）</li>
+<li><strong>对结果的影响</strong>：数学上不影响结果；但浮点累加顺序变化会带来 1e-12 量级的差异。若用 float32 累加，batch 太小会累加误差变大，需改用 Kahan/float64 累加</li>
+<li><strong>推荐设置</strong>：按内存反推：<code class="inline-code">batch_size × d × 8B ≤ 可用内存/4</code>；高维（d>100）或 f 单次开销大时调小；性能瓶颈在 Python 循环时调大</li>
+</ul>
+
+<h5>参数5：antithetic（对偶变量）</h5>
+<ul>
+<li><strong>含义</strong>：对每个样本 $ u $ 同时计算 $ f(u) $ 与 $ f(1-u) $，取平均值替代单个 $ f(u) $</li>
+<li><strong>类型</strong>：bool</li>
+<li><strong>默认值</strong>：False</li>
+<li><strong>取值范围</strong>：True / False（仅对 $ [0,1]^d $ 上的均匀采样有意义）</li>
+<li><strong>对结果的影响</strong>：仍是无偏估计；若 $ f $ 单调，$ f(u) $ 与 $ f(1-u) $ 强负相关，方差降为 $ \frac{1}{2}\left(\sigma_f^2+\mathrm{Cov}(f(u),f(1-u))\right) $，可接近 50% 以上。若 $ f $ 对称（如 $ f(u)=f(1-u) $）则几乎无收益，甚至因正相关变大</li>
+<li><strong>推荐设置</strong>：单调或近似单调的被积函数（CDF、期权收益、阈值函数）默认开启；样本量计算时按“每对 1 个有效样本”折算真实成本</li>
+</ul>
+
+<h5>参数6：control_variate（控制变量 h 与 E[h]）</h5>
+<ul>
+<li><strong>含义</strong>：减去一个均值为 0 的“辅助随机项”，并把其系数调到最优，使新估计量方差最小</li>
+<li><strong>类型</strong>：tuple(callable, float) 或 callable</li>
+<li><strong>默认值</strong>：None</li>
+<li><strong>取值范围</strong>：$ h $ 需与 $ f $ 相关、$ \mathbb{E}[h] $ 已知（能解析算出，如 $ h(x)=x $ 时 $ \mathbb{E}[x]=1/2 $；$ h(x)=x^2 $ 时 $ \mathbb{E}=1/3 $）</li>
+<li><strong>对结果的影响</strong>：方差缩减因子 $ 1-\rho^2 $；$ \rho=0.8 $ 时降 64%，$ \rho=0.99 $ 时降 98%。若相关性弱（$ |\rho|<0.3 $）收益不足反而增加计算量</li>
+<li><strong>推荐设置</strong>：线性/二次多项式作为 $ h $；系数 $ \beta $ 用样本回归估计 $ \hat\beta=\mathrm{Cov}(f,h)/\mathrm{Var}(h) $；注意用同一批样本估计 $ \beta $ 会引入即使 O(1/N) 的偏差，大样本下可忽略</li>
+</ul>
+
+<h5>参数7：n_strata（分层数）</h5>
+<ul>
+<li><strong>含义</strong>：把采样域按某一维（或多维）等分成 n_strata 层，每层分配固定样本量（比例分配或最优分配）</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：0（不分层）</li>
+<li><strong>取值范围</strong>：0 或 ≥2；一维上通常 5 ~ 50 层；高维时层数随维数指数增长不可用（可用拉丁超立方抽样替代）</li>
+<li><strong>对结果的影响</strong>：方差变为 $ \frac{1}{N}\sum_k W_k\sigma_k^2 $（层内方差加权），只要层间差异大就能显著降方差；极端情况下（每层内 $ f $ 近似常数）误差趋近于 0</li>
+<li><strong>推荐设置</strong>：先用一维分层（按 $ f $ 变化最大的维度分层）；维度高时用拉丁超立方采样（LHS）代替全因子分层；层数过多时每层样本数太少，方差不降反升，经验上每层 ≥ 30 个样本</li>
+</ul>
+
+<h5>参数8：qmc（拟蒙特卡洛序列）</h5>
+<ul>
+<li><strong>含义</strong>：用低差异序列（Sobol、Halton、Faure 等）替代伪随机数，使样本点在空间中分布更均匀</li>
+<li><strong>类型</strong>：str / None</li>
+<li><strong>默认值</strong>：None（普通伪随机）</li>
+<li><strong>取值范围</strong>：None / sobol / halton / latin（LHS）</li>
+<li><strong>对结果的影响</strong>：对光滑被积函数，QMC 误差可降到 $ O((\log N)^d/N) $，远优于 $ 1/\sqrt{N} $；但对不规则函数（有间断、高振荡）提升有限甚至不如 MC。低维（$ d\le 10 $）收益最明显，高维需配合随机化（scrambled Sobol）才能恢复误差估计</li>
+<li><strong>推荐设置</strong>：$ d\le 8 $ 且 $ f $ 连续光滑时优先 Sobol（<code class="inline-code">scipy.stats.qmc.Sobol</code>，<code class="inline-code">scramble=True</code>）；需要误差估计时用多个独立 scramble 的重复计算；高维或不连续函数退回普通 MC</li>
+</ul>
+
+<h5>参数9：alpha（显著性水平）</h5>
+<ul>
+<li><strong>含义</strong>：构造双侧置信区间时的显著性水平，置信水平为 $ 1-\alpha $</li>
+<li><strong>类型</strong>：float</li>
+<li><strong>默认值</strong>：0.05（95% 置信）</li>
+<li><strong>取值范围</strong>：0.001 ~ 0.2（越大越窄）</li>
+<li><strong>对结果的影响</strong>：只改变置信区间的宽度 $ z_{1-\alpha/2}\cdot\mathrm{SE} $，不改变点估计；$ \alpha $ 越小报告越保守（95%→99% 权重从 1.96 增到 2.576）</li>
+<li><strong>推荐设置</strong>：工程汇报用 0.05；高风险场景（金融、医疗）用 0.01；置信区间应使用 t 分布分位数或 bootstrap 校正小样本偏离</li>
+</ul>
+
+<h5>参数10：n_repeats（独立重复次数）</h5>
+<ul>
+<li><strong>含义</strong>：把总样本分成 R 组独立重复实验，各自得到一个估计，再用它们的均值和方差做统计推断</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：1</li>
+<li><strong>取值范围</strong>：1 ~ 100（常用 5 ~ 30）</li>
+<li><strong>对结果的影响</strong>：点估计等价于合并（数据量不变时精度不变）；但方差估计不再依赖分布正态近似，可直接用重复之间的样本标准差给出更稳健的置信区间，还能诊断收敛性（不同 seed 的估计是否漂移）</li>
+<li><strong>推荐设置</strong>：需要报告标准误或做 QMC 误差估计时用 R≥10；每组样本量需足够大（每组 ≥ 1e3）</li>
+</ul>
+
+<h5>参数11：dtype（数值精度）</h5>
+<ul>
+<li><strong>含义</strong>：样本与累加使用的浮点类型</li>
+<li><strong>类型</strong>：str / numpy dtype</li>
+<li><strong>默认值</strong>：float64</li>
+<li><strong>取值范围</strong>：float32 / float64</li>
+<li><strong>对结果的影响</strong>：float32 有 24 位尾数，累加 1e7 个量级相近的数会产生明显的舍入误差（相对误差可达 1e-4 以上），从而破坏 $ 1/\sqrt{N} $ 的精度；float64 足够</li>
+<li><strong>推荐设置</strong>：默认 float64；GPU 上为速度可用 float32 做前向计算，但累加/归约用 float64（或 Kahan 求和、分块求和）</li>
+</ul>
+
+<p><strong>参数推荐配置速查</strong>：</p>
+
+<div class="table-wrapper"><table class="algo-table"><thead><tr><th>场景</th><th>n_samples</th><th>方差缩减</th><th>建议</th></tr></thead><tbody><tr><td>快速看数量级</td><td>1e4</td><td>无</td><td>点估计即可，看标准误</td></tr><tr><td>三维以内光滑积分</td><td>1e5 ~ 1e6</td><td>对偶 + 控制变量</td><td>误差可到 1e-4</td></tr><tr><td>高维积分 d=50</td><td>1e6+</td><td>重要性采样（q 近似 \</td><td>f\</td><td>p）</td><td>否则方差指数爆炸</td></tr><tr><td>稀有事件 P(X>a)</td><td>1e6</td><td>重要性采样 / 分层</td><td>直接采样几乎采不到</td></tr><tr><td>在线/流式统计</td><td>增量更新</td><td>控制变量</td><td>维护 running mean / Welford 方差</td></tr><tr><td>需要误差估计的 QMC</td><td>1e5</td><td>Sobol + scramble + R 次重复</td><td>用重复样本方差构造 CI</td></tr></tbody></table></div>
+
+<h4>代码示例</h4>
+
+<p><pre class="code-block"><code class="language-python"># 依赖：numpy, scipy（仅 QMC 部分需要 scipy&gt;=1.7）
+import numpy as np                              # 数值计算与向量化随机采样
+from scipy.stats import qmc                     # 低差异序列（Sobol）实现
+
+
+# ---------- 1. 最朴素的投点法估计 π ----------
+def estimate_pi_basic(n: int, seed: int = 42) -&gt; float:
+    rng = np.random.default_rng(seed)             # 创建独立随机数生成器，保证可复现且不污染全局状态
+    x = rng.random(n)                             # 生成 n 个 [0,1) 均匀分布 x 坐标
+    y = rng.random(n)                             # 生成 n 个 [0,1) 均匀分布 y 坐标
+    hit = (x * x + y * y) &lt;= 1.0                  # 布尔数组：点是否落在单位四分之一圆内
+    return 4.0 * hit.mean()                       # 命中比例乘 4 即 π 的估计；mean 等价于 命中数/n
+
+
+# ---------- 2. 通用蒙特卡洛积分：带置信区间 ----------
+def mc_integrate(f, a, b, n: int, seed: int = 42, alpha: float = 0.05):
+    rng = np.random.default_rng(seed)             # 独立随机数生成器
+    d = len(a)                                    # 积分维度，a/b 为各维下界/上界数组
+    a = np.asarray(a, dtype=float)                # 转为 float 数组便于广播
+    b = np.asarray(b, dtype=float)                # 同上
+    batch = 100_000                               # 每批样本量，控制内存峰值
+    total = 0.0                                   # 累加器：∑ f(X_i)
+    total_sq = 0.0                                # 累加器：∑ f(X_i)²，用于算方差
+    m = 0                                         # 已处理样本计数
+    vol = np.prod(b - a)                          # 积分域的体积 ∏(b_j - a_j)
+    while m &lt; n:                                  # 分批循环直到累计 n 个样本
+        k = min(batch, n - m)                     # 本批实际样本数量
+        u = rng.random((k, d))                    # [0,1)^(k×d) 均匀随机数
+        x = a + u * (b - a)                       # 线性变换到 [a,b] 的采样域
+        fx = f(x)                                 # 被积函数向量化求值
+        total += fx.sum()                         # 累加本批 f 值
+        total_sq += (fx ** 2).sum()               # 累加本批 f 的平方
+        m += k                                    # 更新计数
+    mean = total / n                              # 样本均值（乘体积前）
+    var = (total_sq - n * mean ** 2) / (n - 1)    # 样本方差（无偏，用一阶二阶矩公式）
+    se = vol * np.sqrt(var / n)                   # 标准误 = 体积 × σ/√n
+    z = 1.959963984540054                         # 95% 置信对应的标准正态分位数
+    return vol * mean, (vol * mean - z * se, vol * mean + z * se)  # 返回点估计与置信区间
+
+
+# ---------- 3. 对偶变量法：f 单调时方差可大幅下降 ----------
+def mc_pi_antithetic(n: int, seed: int = 42):
+    rng = np.random.default_rng(seed)             # 独立随机数生成器
+    x = rng.random(n)                             # 前半批样本 x
+    y = rng.random(n)                             # 前半批样本 y
+    x2, y2 = 1.0 - x, 1.0 - y                     # 对偶样本：关于 0.5 镜像，与 (x,y) 强负相关
+    hit1 = ((x * x + y * y) &lt;= 1.0).astype(float) # 原样本的示性函数
+    hit2 = ((x2 * x2 + y2 * y2) &lt;= 1.0).astype(float)  # 对偶样本的示性函数
+    vals = 0.5 * (hit1 + hit2)                    # 每对样本取平均，作为一个新样本
+    est = 4.0 * vals.mean()                       # 使用 n 对样本的估计（等价于 2n 次 f 计算）
+    se = 4.0 * vals.std(ddof=1) / np.sqrt(n)      # 标准误按“独立对数 n”计算
+    return est, se                                # 返回估计与标准误
+
+
+# ---------- 4. 控制变量法：用 x 的已知均值 0.5 降低方差 ----------
+def mc_pi_control_variate(n: int, seed: int = 42):
+    rng = np.random.default_rng(seed)             # 独立随机数生成器
+    x = rng.random(n)                             # x ~ U(0,1)
+    y = rng.random(n)                             # y ~ U(0,1)
+    g = ((x * x + y * y) &lt;= 1.0).astype(float)    # 待估函数 g = 1{落入圆内}
+    h = x                                         # 控制变量 h = x，其解析均值 E[h]=0.5
+    beta = np.cov(g, h, ddof=1)[0, 1] / np.var(h, ddof=1)  # 最优系数 β* = Cov(g,h)/Var(h)
+    adj = g - beta * (h - 0.5)                    # 减去控制变量中心化项
+    return 4.0 * adj.mean(), 4.0 * adj.std(ddof=1) / np.sqrt(n)  # 返回估计与标准误
+
+
+# ---------- 5. 重要性采样：高维/尾部积分的通用替换思路 ----------
+def importance_sampling_example(n: int, seed: int = 42):
+    rng = np.random.default_rng(seed)             # 独立随机数生成器
+    # 目标：估计 ∫_0^1 exp(3x) dx（解析值 = (e^3-1)/3 ≈ 6.3618）
+    u = rng.random(n)                             # 提议分布 q = U(0,1) 的样本
+    f = np.exp(3 * u)                             # 被积函数
+    w = np.ones_like(u)                           # 均匀 q 与 p 相同，权重恒为 1
+    return (f * w).mean(), 6.361845641062556      # 返回普通 MC 估计与解析真值对比
+
+
+# ---------- 6. 拟蒙特卡洛：Sobol 序列，误差 O((log N)^d / N) ----------
+def qmc_pi(n: int, seed: int = 42):
+    sampler = qmc.Sobol(d=2, scramble=True, seed=seed)  # 2 维 Sobol，scramble 支持误差估计
+    u = sampler.random(n)                         # 生成低差异点，比伪随机更均匀
+    hit = (u[:, 0] ** 2 + u[:, 1] ** 2) &lt;= 1.0    # 判定是否落入四分之一圆
+    return 4.0 * hit.mean()                       # 面积比估计
+
+
+# ---------- 7. 误差与收敛速度的实证 ----------
+if __name__ == &quot;__main__&quot;:
+    print(&quot;π 估计（投点法, N=1e6）:&quot;, estimate_pi_basic(10 ** 6))       # 直方估计
+    print(&quot;对偶变量:&quot;, mc_pi_antithetic(500_000))                        # 比较标准误
+    print(&quot;控制变量:&quot;, mc_pi_control_variate(500_000))                   # 比较标准误
+    print(&quot;Sobol QMC:&quot;, qmc_pi(2 ** 16))                                # 低差异序列
+    for k in range(3, 7):                                               # 遍历 N = 10^3 .. 10^6
+        n = 10 ** k                                                     # 当前样本量
+        est = estimate_pi_basic(n, seed=k)                              # 一次估计
+        print(f&quot;N={n:&gt;8d}  π̂={est:.6f}  |误差|={abs(est - np.pi):.2e}&quot;)   # 打印误差，观察 ~1/√N</code></pre></p>
+
+<h4>复杂度分析</h4>
+
+<p><strong>时间复杂度</strong>：每个样本要做 $ d $ 次随机数生成与一次 $ f $ 求值，共 $ N $ 个样本，故</p>
+
+<div class="math-block">$$ T(N,d) = O(N\cdot(d + C_f)) $$</div>
+
+<ul>
+<li>$ C_f $：单次被积函数求值代价（若 $ f $ 本身是神经网络前向，$ C_f $ 远大于 $ d $）</li>
+<li>向量化/并行只改变常数因子，不改变渐近阶</li>
+<li>若采用 MCMC，还要加上链的 burn-in 与自相关时间：有效样本数 $ N_{\text{eff}} = N/\tau $（$ \tau\approx(1+\rho)/(1-\rho) $ 为积分自相关时间），实际代价 $ O(N\tau) $</li>
+</ul>
+
+<p><strong>误差（收敛）复杂度</strong>：由中心极限定理，误差的标准差</p>
+
+<div class="math-block">$$ \mathrm{RMSE} = \frac{\sigma}{\sqrt{N}} = O\left(N^{-1/2}\right) $$</div>
+
+<ul>
+<li>即要达到 $ -\log_{10}\varepsilon $ 位精度，需要 $ N \propto \varepsilon^{-2} $ 个样本</li>
+<li>对比确定性格点法在 $ d $ 维上的误差 $ O(h^{k/d}) = O(N^{-k/d}) $（$ k $ 为被积函数光滑阶数）：当 $ d>2k $ 时蒙特卡洛更优；$ d\le 4 $ 且 $ f $ 光滑时，高阶求积公式（Gauss 求积、稀疏网格）更准更快</li>
+<li>拟蒙特卡洛（QMC）：Koksma–Hlawka 不等式给出 $ |\hat\theta-\theta|\le V(f)\cdot D_N^* $，其中 $ D_N^* $ 为星形差异度，Sobol 序列 $ D_N^*=O((\log N)^d/N) $，故 QMC 误差 $ O((\log N)^d/N) $；随 $ d $ 增长对数因子不可忽视，实际在 $ d\lesssim 10 $ 才明显优于 MC</li>
+</ul>
+
+<p><strong>空间复杂度</strong>：</p>
+
+<ul>
+<li>流式（分批）实现：$ O(\text{batch}\cdot d) $，与 $ N $ 无关；只保留累加器（均值、二阶矩）时额外 $ O(1) $</li>
+<li>一次性向量化实现：$ O(N\cdot d) $，$ N=10^{8} $、$ d=100 $ 时约 80 GB，必须分批</li>
+<li>MCMC 需保存链（$ O(N) $）以及每条链当前状态</li>
+</ul>
+
+<h4>应用场景</h4>
+
+<ul>
+<li><strong>数值积分与高维期望</strong>：金融期权定价（路径依赖 payoff 的期望）、统计物理配分函数、积分方程求解</li>
+<li><strong>概率与稀有事件估计</strong>：可靠性分析、风险价值 VaR/ES、网络丢包率、大模型生成质量指标（如 pass@k 的无偏估计）</li>
+<li><strong>随机仿真</strong>：排队系统、库存策略、交通流、蒙特卡洛树搜索（MCTS，AlphaGo 与各类博弈/规划）</li>
+<li><strong>机器学习中的隐式采样</strong>：Dropout 可视为对子网络集成做蒙特卡洛近似；MC Dropout 估计贝叶斯不确定性；SGLD / MCMC 后验采样；变分推断的 ELBO 估计与 REINFORCE 梯度估计</li>
+<li><strong>参数不确定性与敏感性分析</strong>：把输入参数的分布传播到输出（Monte Carlo 传播），做 Sobol 敏感性指数估计</li>
+<li><strong>优化与搜索</strong>：随机梯度估计、模拟退火、交叉熵方法、粒子滤波（序贯蒙特卡洛）</li>
+<li><strong>图形学与渲染</strong>：路径追踪（path tracing）本身就是一个递归的蒙特卡洛积分器；方差缩减的采样策略是渲染质量的核心</li>
+</ul>
+
+<h4>参考文档</h4>
+
+<ul>
+<li><a href="https://blog.csdn.net/weixin_34581040/article/details/151587268" target="_blank" class="ref-link">蒙特卡洛算法从入门到实战讲义</a></li>
+<li><a href="https://blog.csdn.net/tsh2005974tsh/article/details/163088952" target="_blank" class="ref-link">蒙特卡洛方法：方差缩减与拟蒙特卡洛</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/365624460" target="_blank" class="ref-link">数值分析：数值积分（蒙特卡洛积分）</a></li>
+<li><a href="https://blog.csdn.net/Algorhythm/article/details/155776228" target="_blank" class="ref-link">从经典到量子：蒙特卡洛模拟在金融定价中的并行优化路径</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Monte_Carlo_method" target="_blank" class="ref-link">Monte Carlo method - Wikipedia</a></li>
+</ul>
+
+<hr>
+
+<h3>Prefix Tuning 前缀微调</h3>
+
+<p><strong>类别</strong>：大模型微调 | <strong>难度</strong>：困难</p>
+
+<h4>算法简介</h4>
+
+<p>Prefix Tuning（前缀微调，Li & Liang 2021）是参数高效微调（PEFT）的代表方法之一。全量微调需要为每个下游任务保存一份完整的模型副本，显存与存储开销不可接受；Prompt Tuning 只在输入层拼接可学习的离散/连续提示向量，表达能力受限于输入层；Prefix Tuning 的关键改进是把“提示”提升为<strong>每一层 Transformer 的 Key/Value 缓存中的可学习前缀</strong>：为每个任务维护一组前缀参数 $ P_\theta \in \mathbb{R}^{l\times d} $（$ l $ 为前缀长度，$ d $ 为隐藏维度），在每一层的自注意力计算中把前缀拼接到 $ K $ 与 $ V $ 的序列前面，即 $ K=[P_K; K_x] $、$ V=[P_V; V_x] $，使所有真实 token 的注意力可以“看见”这 $ l $ 个可控的虚拟 token。微调时冻结预训练模型全部参数，只更新前缀参数（约 $ 0.1\% $ 参数量）；训练完成后只需保存每个任务的前缀文件（几百 KB），推理时按任务加载即可多任务共存。为避免前缀参数在训练初期难以优化，论文提出<strong>重参数化</strong>技巧：用一个小的 MLP（先投影到低维 $ h $ 再投影回 $ d $）生成前缀，训练结束只保留生成好的前缀矩阵，故推理时零额外开销。Prefix Tuning 在 GPT-2/ChatGPT 文本生成、BART 摘要、表到文本等任务上以 1000 倍更少参数达到与全量微调相当的效果；其局限是占据注意力的上下文位置（增加推理长度与 KV 缓存），且长序列上会挤占有效上下文。</p>
+
+<h4>原理示意图</h4>
+
+<p><div class="algo-image"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 900 480" font-family="sans-serif">
+  <defs>
+    <marker id="ptArrow" markerWidth="9" markerHeight="7" refX="5" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#6366f1"/>
+    </marker>
+    <marker id="ptArrowG" markerWidth="9" markerHeight="7" refX="5" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#22c55e"/>
+    </marker>
+  </defs>
+  <rect width="900" height="480" fill="#1e293b" rx="12"/>
+  <text x="450" y="30" text-anchor="middle" fill="#818cf8" font-size="16" font-weight="600">Prefix Tuning：冻结主干，在每一层注意力的 K/V 前拼接可学习前缀</text>
+
+  <!-- 主干 Transformer 层（堆叠） -->
+  <rect x="40" y="60" width="470" height="380" rx="10" fill="#0f172a" stroke="#475569" stroke-dasharray="5 4"/>
+  <text x="60" y="84" fill="#94a3b8" font-size="13">预训练 Transformer（冻结，不更新）</text>
+
+  <!-- 第 L 层 -->
+  <rect x="70" y="100" width="410" height="90" rx="8" fill="#334155" stroke="#64748b"/>
+  <text x="86" y="122" fill="#e2e8f0" font-size="13">第 L 层 · Multi-Head Self-Attention</text>
+  <rect x="86" y="132" width="112" height="40" rx="6" fill="#1e3a8a" stroke="#818cf8"/>
+  <text x="142" y="150" text-anchor="middle" fill="#c7d2fe" font-size="12">P_K^(L)  l×d</text>
+  <text x="142" y="164" text-anchor="middle" fill="#93c5fd" font-size="10">可学习前缀</text>
+  <rect x="210" y="132" width="112" height="40" rx="6" fill="#0f766e" stroke="#2dd4bf"/>
+  <text x="266" y="150" text-anchor="middle" fill="#ccfbf1" font-size="12">K_x = h W_K</text>
+  <text x="266" y="164" text-anchor="middle" fill="#99f6e4" font-size="10">真实 token</text>
+  <rect x="334" y="132" width="128" height="40" rx="6" fill="#7c2d12" stroke="#fb923c"/>
+  <text x="398" y="150" text-anchor="middle" fill="#fed7aa" font-size="12">P_V^(L)  l×d</text>
+  <text x="398" y="164" text-anchor="middle" fill="#fdba74" font-size="10">可学习前缀</text>
+  <line x1="198" y1="152" x2="208" y2="152" stroke="#818cf8" stroke-width="2" marker-end="url(#ptArrow)"/>
+
+  <!-- 第 L-1 层 -->
+  <rect x="70" y="205" width="410" height="90" rx="8" fill="#334155" stroke="#64748b"/>
+  <text x="86" y="227" fill="#e2e8f0" font-size="13">第 L-1 层 · Multi-Head Self-Attention</text>
+  <rect x="86" y="237" width="112" height="40" rx="6" fill="#1e3a8a" stroke="#818cf8"/>
+  <text x="142" y="255" text-anchor="middle" fill="#c7d2fe" font-size="12">P_K^(L-1) l×d</text>
+  <rect x="210" y="237" width="112" height="40" rx="6" fill="#0f766e" stroke="#2dd4bf"/>
+  <text x="266" y="255" text-anchor="middle" fill="#ccfbf1" font-size="12">K_x</text>
+  <rect x="334" y="237" width="128" height="40" rx="6" fill="#7c2d12" stroke="#fb923c"/>
+  <text x="398" y="255" text-anchor="middle" fill="#fed7aa" font-size="12">P_V^(L-1) l×d</text>
+  <text x="142" y="296" text-anchor="middle" fill="#94a3b8" font-size="11">⋮ 每层各自拥有独立前缀</text>
+
+  <!-- 第 1 层 -->
+  <rect x="70" y="310" width="410" height="90" rx="8" fill="#334155" stroke="#64748b"/>
+  <text x="86" y="332" fill="#e2e8f0" font-size="13">第 1 层 · Multi-Head Self-Attention</text>
+  <rect x="86" y="342" width="112" height="40" rx="6" fill="#1e3a8a" stroke="#818cf8"/>
+  <text x="142" y="360" text-anchor="middle" fill="#c7d2fe" font-size="12">P_K^(1)  l×d</text>
+  <rect x="210" y="342" width="112" height="40" rx="6" fill="#0f766e" stroke="#2dd4bf"/>
+  <text x="266" y="360" text-anchor="middle" fill="#ccfbf1" font-size="12">K_x</text>
+  <rect x="334" y="342" width="128" height="40" rx="6" fill="#7c2d12" stroke="#fb923c"/>
+  <text x="398" y="360" text-anchor="middle" fill="#fed7aa" font-size="12">P_V^(1)  l×d</text>
+
+  <!-- 前缀生成器 -->
+  <rect x="540" y="70" width="320" height="128" rx="10" fill="#1e3a8a" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="700" y="94" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="600">前缀生成器（仅训练阶段）</text>
+  <rect x="562" y="106" width="110" height="34" rx="6" fill="#0f172a" stroke="#818cf8"/>
+  <text x="617" y="128" text-anchor="middle" fill="#c7d2fe" font-size="12">P′  l×d</text>
+  <text x="700" y="128" text-anchor="middle" fill="#94a3b8" font-size="12">→</text>
+  <rect x="726" y="106" width="118" height="34" rx="6" fill="#0f172a" stroke="#818cf8"/>
+  <text x="785" y="128" text-anchor="middle" fill="#c7d2fe" font-size="12">MLP: d→h→d</text>
+  <text x="700" y="164" text-anchor="middle" fill="#93c5fd" font-size="12">P = MLP(P′)，P′ 与 MLP 均可训练</text>
+  <text x="700" y="184" text-anchor="middle" fill="#94a3b8" font-size="11">推理时只保留 P，丢弃 MLP → 零额外延迟</text>
+
+  <!-- 箭头：生成器到各层 -->
+  <line x1="700" y1="198" x2="700" y2="230" stroke="#818cf8" stroke-width="2"/>
+  <line x1="700" y1="230" x2="520" y2="145" stroke="#818cf8" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="700" y1="230" x2="520" y2="250" stroke="#818cf8" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="700" y1="230" x2="520" y2="355" stroke="#818cf8" stroke-width="2" stroke-dasharray="5 4"/>
+
+  <!-- 注意力拼接结果 -->
+  <rect x="540" y="270" width="320" height="170" rx="10" fill="#0f172a" stroke="#475569"/>
+  <text x="700" y="296" text-anchor="middle" fill="#818cf8" font-size="13" font-weight="600">拼接后的注意力输入</text>
+  <text x="700" y="324" text-anchor="middle" fill="#e2e8f0" font-size="13">K = [ P_K ; K_x ]  形状 (l+n)×d</text>
+  <text x="700" y="350" text-anchor="middle" fill="#e2e8f0" font-size="13">V = [ P_V ; V_x ]  形状 (l+n)×d</text>
+  <text x="700" y="378" text-anchor="middle" fill="#93c5fd" font-size="12">Attention(Q_x, K, V) = softmax(Q_x Kᵀ/√d_k) V</text>
+  <text x="700" y="404" text-anchor="middle" fill="#94a3b8" font-size="12">真实 token 的注意力权重会分配给这 l 个前缀位</text>
+  <text x="700" y="426" text-anchor="middle" fill="#f97316" font-size="12">代价：KV 缓存增加 2·L·l·d 个元素，推理变慢</text>
+
+  <!-- 底部说明 -->
+  <rect x="40" y="448" width="820" height="24" rx="6" fill="#0f172a"/>
+  <text x="450" y="465" text-anchor="middle" fill="#94a3b8" font-size="12">蓝 = 可学习前缀（占参数量 ~0.1%）；青 = 冻结主干的真实 token 表示；橙 = 前缀对应的 V 向量</text>
+</svg></div></p>
+
+<h4>数学公式</h4>
+
+<p><strong>公式 1：带前缀的缩放点积注意力</strong></p>
+
+<div class="math-block">$$ \mathrm{Attn}(Q, K, V)=\mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V,\quad K=\begin{bmatrix}P_K\\ K_x\end{bmatrix},\ V=\begin{bmatrix}P_V\\ V_x\end{bmatrix} $$</div>
+
+<ul>
+<li>$ Q\in\mathbb{R}^{n\times d_k} $：真实 token 的查询矩阵，由隐藏状态 $ h $ 经 $ W_Q $ 投影得到（前缀不注入 $ Q $）</li>
+<li>$ K_x, V_x\in\mathbb{R}^{n\times d_k} $：真实 token 的键/值矩阵</li>
+<li>$ P_K, P_V\in\mathbb{R}^{l\times d_k} $：第 $ i $ 层的可学习前缀键/值，$ l $ 为前缀长度</li>
+<li>$ d_k $：单头维度，缩放因子 $ \sqrt{d_k} $ 防止点积随维度增大导致 softmax 饱和</li>
+<li>拼接口径：$ K $ 形状为 $ (l+n)\times d_k $，softmax 归一化在 $ l+n $ 个位置上做（含 $ l $ 个前缀位置）</li>
+<li>结果：真实 token 的输出表示为 $ n $ 个前缀“虚拟 token”与 $ n $ 个真实 token 的加权组合</li>
+</ul>
+
+<p><strong>公式 2：重参数化（Reparameterization）</strong></p>
+
+<div class="math-block">$$ P_i = \mathrm{MLP}_\theta(P_i'),\quad P_i' \in \mathbb{R}^{l\times d},\quad \mathrm{MLP}_\theta: \mathbb{R}^{d}\to\mathbb{R}^{h}\to\mathbb{R}^{d} $$</div>
+
+<ul>
+<li>$ P_i' $：第 $ i $ 层的原始前缀嵌入（可训练参数，随机初始化）</li>
+<li>$ \mathrm{MLP}_\theta $：两层前馈网络，$ W_1\in\mathbb{R}^{h\times d} $、$ W_2\in\mathbb{R}^{d\times h} $，激活函数 $ \tanh $，可选 dropout</li>
+<li>$ h $：瓶颈维度（PEFT 默认 <code class="inline-code">encoder_hidden_size=512</code>），$ h\ll d $ 时起到低秩正则作用</li>
+<li>训练完成后仅导出 $ P_i=\mathrm{MLP}_\theta(P_i') $ 作为固定前缀，推理不再需要 $ \mathrm{MLP}_\theta $；因此这部分参数只影响优化轨迹，不影响推理显存</li>
+</ul>
+
+<p><strong>公式 3：训练目标与梯度流</strong></p>
+
+<div class="math-block">$$ \mathcal{L}(\theta)=\sum_{t=1}^{T}\log p_\theta(y_t\mid y_{<t}, x),\qquad \nabla_\theta \mathcal{L}=\sum_{i=1}^{L}\left(\frac{\partial \mathcal{L}}{\partial P_i}\frac{\partial P_i}{\partial \theta}\right) $$</div>
+
+<ul>
+<li>$ \mathcal{L} $：自回归语言建模的负对数似然（或 seq2seq 的交叉熵）</li>
+<li>$ T $：目标序列长度；$ x $：输入序列；$ y_{<t} $：前文</li>
+<li>$ L $：Transformer 层数；$ \theta $ 只包含前缀参数（$ P' $ 与 $ \mathrm{MLP} $ 的权重）</li>
+<li>$ \partial \mathcal{L}/\partial P_i $：注意力计算对前缀 K/V 的回传梯度；主干权重虽参与前向与反向，但被 <code class="inline-code">requires_grad=False</code> 冻结，不保存其优化器状态</li>
+</ul>
+
+<p><strong>公式 4：可训练参数量</strong></p>
+
+<div class="math-block">$$ \#\text{Prefix params}\approx L\times 2\times l\times d + \underbrace{2dh}_{\text{MLP 重参数化}},\qquad \frac{\#\text{Prefix params}}{\#\text{LM params}}\ll 1\% $$</div>
+
+<ul>
+<li>$ L $：注入前缀的层数（GPT-2 medium 为 24 层）</li>
+<li>系数 2：每层有 $ P_K $ 与 $ P_V $ 两份前缀矩阵</li>
+<li>$ l $：前缀长度，论文 GPT-2 摘要任务取 10，PEFT 默认 <code class="inline-code">num_virtual_tokens=20</code></li>
+<li>$ d $：隐藏维度（GPT-2 medium 为 1024）；$ h=512 $ 为 MLP 瓶颈宽度</li>
+<li>计算示例：$ L=24 $，$ l=10 $，$ d=1024 $ 时前缀参数约 $ 24\times2\times10\times1024\approx 4.9\times10^{5} $，相比 GPT-2 medium 的 3.55 亿参数仅约 0.14%</li>
+<li>对编码器-解码器模型，需同时给编码器自注意力、解码器自注意力与交叉注意力注入前缀，参数量再乘对应子模块数量</li>
+</ul>
+
+<p><strong>公式 5：注意力复杂度与 KV 缓存开销</strong></p>
+
+<div class="math-block">$$ \mathrm{Cost}_{\text{self-attn}} = O\big((n+l)^2 d\big),\qquad \Delta\mathrm{Mem}_{\text{KV}} = 2\cdot L\cdot l\cdot d \cdot \text{bytes} $$</div>
+
+<ul>
+<li>$ n $：真实序列长度；$ l $：前缀长度；$ d $：模型隐藏维度</li>
+<li>对比无前缀 $ O(n^2d) $：前缀使复杂度按 $ (n+l)^2 $ 增长（每层还要多算 $ l $ 个前缀键值）</li>
+<li>$ \Delta\mathrm{Mem}_{\text{KV}} $：增量 KV 缓存，$ l=10 $、$ L=24 $、$ d=1024 $、fp16 时约 1 MB/条序列</li>
+<li>卷积式前缀（P-Tuning v2 的深层提示）与 Prefix Tuning 形式一致，此公式同样适用</li>
+</ul>
+
+<h4>核心要点</h4>
+
+<ul>
+<li>与 Prompt Tuning 的本质区别：<strong>前缀注入到每一层的 K/V</strong>，而不是仅拼在输入 embedding 前</li>
+<li>主干全冻结：只需保存每个任务的前缀文件（几百 KB），多任务切换只需换前缀、共享同一份基座权重</li>
+<li>重参数化（MLP）只用于训练期优化，推理时可折叠掉，<strong>推理延迟与全量微调一致</strong>（除前缀长度带来的少量注意力开销）</li>
+<li>只注入 K/V 而不注入 Q：$ Q $ 仍由真实 token 计算，避免“虚拟 token 自己生成输出”的语义错位（论文做过消融，K/V 均注入效果最好）</li>
+<li>与 LoRA/Adapter 对比：LoRA 是权重低秩增量（可合并），Prefix 是激活层前缀（不能合并进权重，但可与 LoRA 叠加）</li>
+<li>初始化与优化超参敏感：论文发现 <code class="inline-code">weight_decay=0</code> 对前缀优化很关键；前缀长度 10~30 已足够，过长会挤占上下文</li>
+<li>适用场景偏生成（GPT-2/BART/LLaMA 生成、翻译、摘要）；分类任务上常被 Prompt Tuning/LoRA 超越</li>
+<li>与 P-Tuning v2 的关系：P-Tuning v2 可视为 Prefix Tuning 的深度化 + 分类头化版本，在 NLU 任务上更强</li>
+</ul>
+
+<h4>技术细节与参数详解</h4>
+
+<p>以 HuggingFace PEFT 的 <code class="inline-code">PrefixTuningConfig</code> 与 <code class="inline-code">get_peft_model</code> 为核心（各版本字段名略有差异，含义一致）：</p>
+
+<p><pre class="code-block"><code class="language-python">PrefixTuningConfig(
+    task_type=&quot;CAUSAL_LM&quot;,          # 任务类型
+    num_virtual_tokens=20,          # 前缀长度 l
+    token_dim=None,                 # 模型隐藏维度 d，自动推断
+    num_transformer_submodules=1,   # 注入前缀的子模块数
+    num_attention_heads=None,       # 注意力头数，自动推断
+    num_layers=None,                # Transformer 层数 L
+    encoder_hidden_size=512,        # 重参数化 MLP 的瓶颈维度 h
+    prefix_projection=False,        # 是否启用 MLP 重参数化
+)</code></pre></p>
+
+<h5>参数1：num_virtual_tokens（前缀长度 l）</h5>
+<ul>
+<li><strong>含义</strong>：每层注入的可学习前缀 token 数量，即 attention 中额外拼接的 K/V 位置数</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：20（PEFT 默认）；原论文摘要任务 l=10，表到文本 l=10，ChatGPT 风格应用常取 10~30</li>
+<li><strong>取值范围</strong>：1 ~ 200（一般不超过 64；l 过大会显著影响推理与上下文窗口）</li>
+<li><strong>对结果的影响</strong>：l 太小（1~2）表达能力不足，效果接近 prompt tuning；l=10~30 通常已饱和；l>64 收益递减，且推理时每个生成步都要多算 l 个 K/V 位置，KV 缓存与延迟线性增加；同时会挤占真实上下文长度</li>
+<li><strong>推荐设置</strong>：从 20 开始；分类/序列标注类任务 10~16；生成类任务 20~32；用验证集做 5/10/20/32 的消融；若显存紧张优先减 l 而不是减 batch</li>
+</ul>
+
+<h5>参数2：token_dim（隐藏维度 d）</h5>
+<ul>
+<li><strong>含义</strong>：前缀向量的宽度，必须等于模型 hidden_size（每个头的拼接后维度 $ d=n_{\text{heads}}\times d_{\text{head}} $）</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：None（PEFT 自动从模型配置推断）</li>
+<li><strong>取值范围</strong>：等于模型 hidden_size；GPT-2 small 768、medium 1024，LLaMA-7B 4096</li>
+<li><strong>对结果的影响</strong>：维度不匹配会直接报形状错误；若手动改小会破坏与 $ W_K/W_V $ 投影的一致性（因为 $ P_K $ 直接参与 $ QK^\top $，需与 $ Q $ 的维度匹配）</li>
+<li><strong>推荐设置</strong>：不手动指定，交给 PEFT 自动推断；自写实现时 <code class="inline-code">prefix.shape = (l, num_heads * head_dim)</code>，并在多头拆分前拼接</li>
+</ul>
+
+<h5>参数3：num_attention_heads / num_key_value_heads</h5>
+<ul>
+<li><strong>含义</strong>：注意力头数与 KV 头数，决定前缀张量在多头之间如何切分；GQA/MQA 模型里 KV 头数少于 Q 头数</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：None（自动从 config 推断）</li>
+<li><strong>取值范围</strong>：与模型配置一致（GPT-2 medium 16 头；LLaMA-3 8B 为 32 Q 头 / 8 KV 头）</li>
+<li><strong>对结果的影响</strong>：如果按 Q 头数切分 KV 前缀会产生形状错配；GQA 模型必须按 <code class="inline-code">num_key_value_heads</code> 组织 $ P_K/P_V $，否则广播会错位或报错</li>
+<li><strong>推荐设置</strong>：交给 PEFT 处理；自定义实现时检查 <code class="inline-code">model.config.num_key_value_heads</code>（不存在时回退 <code class="inline-code">num_attention_heads</code>）</li>
+</ul>
+
+<h5>参数4：num_layers</h5>
+<ul>
+<li><strong>含义</strong>：前缀注入的层数 $ L $。PEFT 实现按模型的层列表逐层注册</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：None（自动推断）</li>
+<li><strong>取值范围</strong>：1 ~ 模型总层数；可只注入后几层做“浅层冻结”变体</li>
+<li><strong>对结果的影响</strong>：注入层数越多表达能力越强、参数量与 KV 缓存线性增加；论文与后续工作发现深层注入收益更大（低层更多是词法/句法特征），仅注入上半层可省参数</li>
+<li><strong>推荐设置</strong>：默认全层；参数预算紧时可注入后 50% 层；调试时可只用 1 层确认流程</li>
+</ul>
+
+<h5>参数5：encoder_hidden_size（MLP 瓶颈宽度 h）</h5>
+<ul>
+<li><strong>含义</strong>：重参数化 MLP 的中间维度，<code class="inline-code">d → h → d</code></li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：512</li>
+<li><strong>取值范围</strong>：32 ~ 4096；常用 128/256/512</li>
+<li><strong>对结果的影响</strong>：只影响训练期优化（参数轨迹）与训练参数量，推理时被折叠掉；h 太小限制前缀生成能力，h 太大增加训练显存且可能过拟合（类似低秩分解的秩）</li>
+<li><strong>推荐设置</strong>：默认 512；d=4096 的 7B 模型可用 512~1024；小模型（d=768）可用 256~512；参数量预算：$ 2dh + 2Lld $</li>
+</ul>
+
+<h5>参数6：prefix_projection（是否启用重参数化）</h5>
+<ul>
+<li><strong>含义</strong>：是否用 MLP 从原始前缀嵌入生成层前缀；False 表示每层直接独立学习 $ P_i $</li>
+<li><strong>类型</strong>：bool</li>
+<li><strong>默认值</strong>：False</li>
+<li><strong>取值范围</strong>：True / False</li>
+<li><strong>对结果的影响</strong>：论文发现对生成任务，不加 MLP 的直接学习在训练充分时效果相当，但<strong>不加重参数化在低资源/少步数时更不稳定、易过拟合</strong>；加 MLP 提升稳定性并共享层间结构（PEFT 也支持给不同层共享投影）。加 MLP 会增加训练参数（$ 2dh $ 量级），推理时无差异</li>
+<li><strong>推荐设置</strong>：参数量允许时开启（<code class="inline-code">prefix_projection=True</code>）；少步数（<1000 steps）与低资源场景强烈建议开启；超大数据量下可关闭以直接优化</li>
+</ul>
+
+<h5>参数7：task_type</h5>
+<ul>
+<li><strong>含义</strong>：PEFT 的模型适配类型，决定前缀注入到哪些模块（causal LM 只注入解码器自注意力；seq2seq 还要注入编码器自注意力与交叉注意力）</li>
+<li><strong>类型</strong>：str（PEFT 枚举）</li>
+<li><strong>默认值</strong>：None（需显式给出，否则报错）</li>
+<li><strong>取值范围</strong>：CAUSAL_LM / SEQ_2_SEQ_LM / SEQ_CLS / TOKEN_CLS / FEATURE_EXTRACTION</li>
+<li><strong>对结果的影响</strong>：选错会注入错误的模块导致效果异常或报错；SEQ_CLS 场景前缀注入后需配合分类头（P-Tuning v2 做法）</li>
+<li><strong>推荐设置</strong>：GPT/LLaMA 生成用 CAUSAL_LM；BART/T5 用 SEQ_2_SEQ_LM；若做分类且效果不佳，改用 LoRA 或 P-Tuning v2</li>
+</ul>
+
+<h5>参数8：num_transformer_submodules</h5>
+<ul>
+<li><strong>含义</strong>：每个 Transformer block 内注入前缀的子模块数量（自注意力 1 个；seq2seq 的 block 含自注意力 + 交叉注意力 2 个）</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：1</li>
+<li><strong>取值范围</strong>：1 或 2（seq2seq 模型需为 2）</li>
+<li><strong>对结果的影响</strong>：设置过小时编码器-解码器模型只注入一半，效果明显下降；设为 2 在纯解码器模型上会产生多余占位但不报错</li>
+<li><strong>推荐设置</strong>：CAUSAL_LM 用 1；SEQ_2_SEQ_LM 用 2；以 PEFT 自动设置（默认在 <code class="inline-code">get_peft_model</code> 中按 task_type 推断）为准</li>
+</ul>
+
+<h5>参数9：learning_rate（训练超参）</h5>
+<ul>
+<li><strong>含义</strong>：前缀参数的优化步长</li>
+<li><strong>类型</strong>：float</li>
+<li><strong>默认值</strong>：无（需在 Trainer 中指定）；论文对 GPT-2 用 5e-5，对 BART 用 5e-4，步数 3e4~1e5</li>
+<li><strong>取值范围</strong>：1e-5 ~ 5e-3；前缀参数比全量微调更“自由”，容忍更大学习率</li>
+<li><strong>对结果的影响</strong>：过小（<1e-5）在数百步内几乎不更新；过大（>1e-2）导致训练震荡、生成退化；配合 warmup 10% 与余弦/线性衰减更稳</li>
+<li><strong>推荐设置</strong>：从 5e-4（小模型）/ 1e-4（7B 级）起调，warmup_ratio=0.1；观察 loss 是否在 500 步内明显下降，否则×3</li>
+</ul>
+
+<h5>参数10：weight_decay（权重衰减）</h5>
+<ul>
+<li><strong>含义</strong>：L2 正则强度</li>
+<li><strong>类型</strong>：float</li>
+<li><strong>默认值</strong>：框架常为 0.01，但<strong>论文明确建议设为 0</strong></li>
+<li><strong>取值范围</strong>：0 ~ 0.1</li>
+<li><strong>对结果的影响</strong>：前缀参数本身是“激活偏置”性质，权重衰减会把前缀拉向 0，削弱其调制能力；论文实验显示 weight_decay=0 比 0.01 明显更好</li>
+<li><strong>推荐设置</strong>：w=0（或 ≤1e-5）；dropout 同理保持较小（0~0.1）</li>
+</ul>
+
+<h5>参数11：batch_size / max_steps / max_length（训练配置）</h5>
+<ul>
+<li><strong>含义</strong>：批大小、训练步数、序列截断长度</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：无固定；论文常用 batch 64、steps 3e4~1e5、max_length 512~1024</li>
+<li><strong>取值范围</strong>：batch 8~128（受显存限制）；steps 1e3~1e5；max_length 依任务</li>
+<li><strong>对结果的影响</strong>：前缀参数少，需足够步数收敛；batch 太小梯度噪声大，太大显存吃紧；max_length 影响能否看到长程依赖</li>
+<li><strong>推荐设置</strong>：显存允许下 batch 32~64 + 梯度累积；steps 2000~10000 足够多数任务；用验证集 loss 早停</li>
+</ul>
+
+<h5>参数12：prefix_init（前缀初始化）</h5>
+<ul>
+<li><strong>含义</strong>：前缀参数的初值策略</li>
+<li><strong>类型</strong>：str</li>
+<li><strong>默认值</strong>：随机初始化（PEFT 用 <code class="inline-code">nn.init.uniform_</code>，约 ±0.5；部分实现用 $ N(0,0.02) $）</li>
+<li><strong>取值范围</strong>：random / vocab（用任务相关词如 "summarize" 的 embedding 初始化）/ zero</li>
+<li><strong>对结果的影响</strong>：论文指出用任务相关词表的 embedding 初始化可在低资源下加快收敛；零初始化会让前缀在初期无区分度、梯度对称，收敛慢。PEFT 的随机初始化在充分训练下效果相当</li>
+<li><strong>推荐设置</strong>：默认随机；低资源（<1000 样本）时尝试用任务描述词的 embedding 初始化；不要全零</li>
+</ul>
+
+<h5>参数13：dropout（前缀 MLP 的 dropout）</h5>
+<ul>
+<li><strong>含义</strong>：重参数化 MLP 中间层的丢弃率</li>
+<li><strong>类型</strong>：float</li>
+<li><strong>默认值</strong>：0.0（PEFT 映射中通常为 0）</li>
+<li><strong>取值范围</strong>：0 ~ 0.3</li>
+<li><strong>对结果的影响</strong>：前缀参数少，dropout 过大会引入噪声使收敛变慢；低资源场景 0.05~0.1 可轻微正则</li>
+<li><strong>推荐设置</strong>：默认 0；过拟合（训练 loss 远低于验证）时加到 0.05~0.1</li>
+</ul>
+
+<h5>参数14：past_key_values（运行时数据结构）</h5>
+<ul>
+<li><strong>含义</strong>：推理时缓存的每层 KV，前缀就“藏”在这个张量的最前 $ l $ 个位置；生成时每步只算新 token 的 KV 再拼接</li>
+<li><strong>类型</strong>：tuple(tuple(torch.Tensor))，长度 $ 2\times L $，每个形如 (batch, num_kv_heads, l+n, head_dim)</li>
+<li><strong>默认值</strong>：None（首次前向由模型初始化）</li>
+<li><strong>取值范围</strong>：形状随 batch、层数、序列长度变化</li>
+<li><strong>对结果的影响</strong>：前缀必须每步都保留在缓存里；如果实现时在 <code class="inline-code">prepare_inputs_for_generation</code> 中把缓存裁掉前缀，会导致第二次解码起前缀失效（常见 bug）</li>
+<li><strong>推荐设置</strong>：使用 PEFT 的 <code class="inline-code">PeftModel</code> 自动处理；自定义推理脚本时确认 <code class="inline-code">past_key_values</code> 中前 $ l $ 个位置未被截断，且 <code class="inline-code">attention_mask</code> 对前缀位给 1</li>
+</ul>
+
+<h4>代码示例</h4>
+
+<p><strong>示例 A：PEFT 官方用法（推荐，约 30 行）</strong></p>
+
+<p><pre class="code-block"><code class="language-python"># 依赖：pip install transformers peft datasets accelerate
+import torch                                       # PyTorch 基础库
+from transformers import AutoModelForCausalLM, AutoTokenizer, TrainingArguments, Trainer  # 模型/分词器/训练器
+from peft import PrefixTuningConfig, TaskType, get_peft_model  # PEFT 前缀微调配置与包装
+from datasets import load_dataset                  # 加载示例数据集
+
+model_name = &quot;gpt2&quot;                                # 基座模型（可换为 LLaMA / Qwen 等）
+tokenizer = AutoTokenizer.from_pretrained(model_name)  # 加载分词器
+tokenizer.pad_token = tokenizer.eos_token           # GPT-2 无 pad token，用 eos 代替对齐 batch
+
+model = AutoModelForCausalLM.from_pretrained(model_name)  # 加载预训练权重（float32 便于小显存调试）
+
+config = PrefixTuningConfig(                        # 构造前缀微调配置
+    task_type=TaskType.CAUSAL_LM,                   # 因果语言模型任务
+    num_virtual_tokens=20,                          # 前缀长度 l=20
+    prefix_projection=True,                         # 启用 MLP 重参数化，训练更稳
+    encoder_hidden_size=512,                        # MLP 瓶颈维度 h=512
+)
+model = get_peft_model(model, config)               # 冻结全部主干参数，仅前缀参数可训练
+model.print_trainable_parameters()                  # 打印可训练参数占比（应远小于 1%）
+
+data = load_dataset(&quot;json&quot;, data_files=&quot;train.jsonl&quot;, split=&quot;train&quot;)  # 每行 {&quot;text&quot;: &quot;...&quot;}
+def tokenize(ex):                                   # 定义分词函数
+    return tokenizer(ex[&quot;text&quot;], truncation=True, max_length=512)  # 截断到 512
+data = data.map(tokenize, batched=True, remove_columns=[&quot;text&quot;])  # 批量分词并去掉原始文本列
+
+args = TrainingArguments(                           # 训练参数
+    output_dir=&quot;./prefix_out&quot;,                      # 输出目录
+    per_device_train_batch_size=8,                  # 单卡 batch，显存小
+    gradient_accumulation_steps=4,                  # 梯度累积，等效 batch=32
+    learning_rate=5e-4,                             # 前缀参数学习率（可调）
+    num_train_epochs=3,                             # 训练轮数
+    warmup_ratio=0.1,                               # 10% 步数线性预热
+    logging_steps=50,                               # 每 50 步打日志
+    save_strategy=&quot;epoch&quot;,                          # 每 epoch 保存一次
+    report_to=&quot;none&quot;,                               # 关闭外部日志
+)
+trainer = Trainer(model=model, args=args, train_dataset=data)  # 构造 Trainer
+trainer.train()                                     # 开始训练（仅更新前缀参数）
+model.save_pretrained(&quot;./prefix_out/final&quot;)         # 仅保存前缀权重（adapter_model.bin 几百 KB）
+
+# 推理：加载同一基座 + 多个前缀，按任务切换
+model.eval()                                        # 切换评估模式
+inputs = tokenizer(&quot;Chinese input:&quot;, return_tensors=&quot;pt&quot;)  # 编码输入
+with torch.no_grad():                               # 关闭梯度
+    out = model.generate(**inputs, max_new_tokens=64)  # 自回归生成（内部自动注入前缀 KV）
+print(tokenizer.decode(out[0], skip_special_tokens=True))  # 解码输出</code></pre></p>
+
+<p><strong>示例 B：手写前缀注入（理解 past_key_values 的真实结构）</strong></p>
+
+<p><pre class="code-block"><code class="language-python"># 依赖：pip install transformers torch（无需 peft），以 GPT-2 为例
+import torch                                        # PyTorch
+import torch.nn as nn                               # 神经网络模块
+from transformers import GPT2LMHeadModel             # 基座模型
+from transformers.models.gpt2.modeling_gpt2 import GPT2Attention  # 目标注意力模块类
+
+class PrefixEmbedding(nn.Module):                    # 前缀参数容器（对应论文的 P′ 与 MLP）
+    def __init__(self, n_layers, n_heads, head_dim, prefix_len, hidden=512, use_mlp=True):
+        super().__init__()                           # 调用父类构造函数
+        self.prefix_len = prefix_len                 # 前缀长度 l
+        dim = n_heads * head_dim                     # 拼接后的前缀维度 d
+        self.keys = nn.Parameter(torch.randn(n_layers, prefix_len, dim) * 0.02)   # 每层 K 前缀
+        self.values = nn.Parameter(torch.randn(n_layers, prefix_len, dim) * 0.02) # 每层 V 前缀
+        self.use_mlp = use_mlp                       # 是否启用重参数化
+        if use_mlp:                                  # 若启用，构造共享的瓶颈 MLP
+            self.mlp = nn.Sequential(                # d → hidden → d
+                nn.Linear(dim, hidden),              # 投影到瓶颈 h
+                nn.Tanh(),                           # 非线性激活（论文用 tanh）
+                nn.Linear(hidden, dim),              # 回到 d
+            )
+
+    def forward(self, layer_idx):                    # 取第 layer_idx 层的前缀
+        k = self.keys[layer_idx]                     # 形状 (l, d)
+        v = self.values[layer_idx]                   # 形状 (l, d)
+        if self.use_mlp:                             # 若使用重参数化
+            k = self.mlp(k)                          # 对 K 前缀做 MLP 映射
+            v = self.mlp(v)                          # 对 V 前缀做 MLP 映射（可共享或独立）
+        return k, v                                  # 返回该层前缀
+
+def reshape_prefix(p, n_heads, head_dim):             # 把 (l, d) 变成长度在前的 (l, n_heads, head_dim)
+    return p.view(p.size(0), n_heads, head_dim)       # 按头拆分，供 attention 拼接
+
+class PrefixAttentionWrapper(nn.Module):              # 包装 GPT2Attention，在 K/V 前拼接前缀
+    def __init__(self, attn: GPT2Attention, prefix: PrefixEmbedding, layer_idx: int):
+        super().__init__()                           # 父类初始化
+        self.attn = attn                             # 原始注意力模块（参数被冻结）
+        self.prefix = prefix                         # 共享的前缀参数容器
+        self.layer_idx = layer_idx                   # 当前层编号
+        self.head_dim = attn.head_dim                # 单头维度 d_k
+        self.n_heads = attn.num_heads                # 头数
+
+    def forward(self, hidden_states, layer_past=None, attention_mask=None, **kwargs):
+        # 简化演示：直接用原 attention 的投影层算出 Q/K/V，再手写拼接与注意力
+        bsz, seq, d = hidden_states.shape            # batch、序列长度、隐藏维度
+        qkv = self.attn.c_attn(hidden_states)        # GPT-2 的 QKV 融合线性层，输出 3d 维
+        q, k_x, v_x = qkv.split(d, dim=2)            # 拆成 Q、K、V 三段，各 (b, n, d)
+        q = q.view(bsz, seq, self.n_heads, self.head_dim).transpose(1, 2)    # (b, h, n, d_k)
+        k_x = k_x.view(bsz, seq, self.n_heads, self.head_dim).transpose(1, 2)  # (b, h, n, d_k)
+        v_x = v_x.view(bsz, seq, self.n_heads, self.head_dim).transpose(1, 2)  # (b, h, n, d_k)
+
+        pk, pv = self.prefix(self.layer_idx)         # 当前层前缀 (l, d)
+        pk = reshape_prefix(pk, self.n_heads, self.head_dim).unsqueeze(0).expand(bsz, -1, -1, -1)  # (b, l, h, d_k)
+        pv = reshape_prefix(pv, self.n_heads, self.head_dim).unsqueeze(0).expand(bsz, -1, -1, -1)  # (b, l, h, d_k)
+        pk = pk.transpose(1, 2)                      # (b, h, l, d_k)
+        pv = pv.transpose(1, 2)                      # (b, h, l, d_k)
+
+        k = torch.cat([pk, k_x], dim=2)              # 在序列维拼接：K = [P_K; K_x]，得到 (b,h,l+n,d_k)
+        v = torch.cat([pv, v_x], dim=2)              # 同理 V = [P_V; V_x]
+
+        scores = torch.matmul(q, k.transpose(-1, -2)) / (self.head_dim ** 0.5)  # 缩放点积 QKᵀ/√d_k
+        mask = torch.ones(bsz, 1, seq, self.prefix.prefix_len + seq, device=q.device)  # 演示用全可见 mask
+        scores = scores.masked_fill(mask == 0, float(&quot;-inf&quot;))  # 按要求屏蔽不可见位置
+        probs = torch.softmax(scores.float(), dim=-1).type_as(q)  # 在 l+n 个位置上归一化
+        out = torch.matmul(probs, v)                 # 加权求和得到 (b, h, n, d_k)
+        out = out.transpose(1, 2).contiguous().view(bsz, seq, d)  # 合并多头回 (b, n, d)
+        return out                                   # 返回与真实 token 等长的输出（前缀不出现在输出里）
+
+def attach_prefix(model: GPT2LMHeadModel, prefix_len=20, hidden=512):  # 给模型每层挂上前缀
+    for p in model.parameters():                     # 遍历所有主干参数
+        p.requires_grad = False                      # 全部冻结
+    prefix = PrefixEmbedding(                        # 构造前缀容器
+        n_layers=model.config.n_layer,                # 层数 L
+        n_heads=model.config.n_head,                  # 头数
+        head_dim=model.config.n_embd // model.config.n_head,  # 单头维度
+        prefix_len=prefix_len,                        # 前缀长度
+        hidden=hidden,                                # MLP 瓶颈宽度
+    )
+    for i, block in enumerate(model.transformer.h):  # 遍历每个 Transformer block
+        block.attn = PrefixAttentionWrapper(block.attn, prefix, i)  # 用带前缀的包装器替换原注意力
+    return prefix                                     # 返回前缀模块，供优化器单独优化
+
+# 训练时只把 prefix.parameters() 交给优化器
+model = GPT2LMHeadModel.from_pretrained(&quot;gpt2&quot;)      # 加载基座
+prefix = attach_prefix(model)                         # 注入前缀参数
+optimizer = torch.optim.AdamW(prefix.parameters(), lr=5e-4, weight_decay=0.0)  # 仅优化前缀，wd=0
+print(&quot;可训练参数量:&quot;, sum(p.numel() for p in prefix.parameters()))  # 打印前缀参数量</code></pre></p>
+
+<h4>复杂度分析</h4>
+
+<p><strong>训练时间</strong>：前向与反向都要处理长度 $ n+l $ 的序列，$ L $ 层自注意力</p>
+
+<div class="math-block">$$ T_{\text{train}} = O\!\left(L\,(n+l)^2 d + L\,(n+l)\,d^2\right) $$</div>
+
+<ul>
+<li>$ L $：层数，$ n $：真实序列长度，$ l $：前缀长度，$ d $：隐藏维度</li>
+<li>第一项是注意力计算（$ QK^\top $ 与 $ PV $），第二项是 FFN 与投影层</li>
+<li>与全量微调相比前向几乎相同（多 $ l $ 个位置），<strong>但反向只更新前缀</strong>，无需为主干保存优化器状态与梯度（可用 <code class="inline-code">requires_grad=False</code> 省显存），显存从约 $ 16\times $ 模型参数降到约 $ 2\times $ 模型参数（fp16 前向 + 少量前缀梯度）</li>
+</ul>
+
+<p><strong>训练显存</strong>：$ M_{\text{train}}\approx M_{\text{fwd}} + O(L\cdot l\cdot d) $</p>
+
+<ul>
+<li>$ M_{\text{fwd}} $：前向激活（与序列长度平方相关，可用梯度检查点降低）</li>
+<li>$ O(L\cdot l\cdot d) $：前缀参数与梯度；相比 Adam 状态 $ 2\times $ 可训练参数，因可训练参数极少而几乎可忽略</li>
+<li>参数量比：$ \text{trainable}/\text{total}\approx \frac{2Lld}{12Ld^2}=\frac{l}{6d} $，$ l=20,\ d=1024 $ 时约 0.33%（不含 MLP），含 MLP 也 <1%</li>
+</ul>
+
+<p><strong>推理时间</strong>：每步解码的注意力长度从 $ n $ 变成 $ n+l $，且前缀 KV 需常驻缓存</p>
+
+<div class="math-block">$$ T_{\text{decode}} = O\!\left(L\,(n+l)\,d\right)\ \text{/token},\qquad M_{\text{KV}}=2L(n+l)h_{\text{kv}}d_{\text{head}} $$</div>
+
+<ul>
+<li>相比无前缀，每 token 计算量增加比例约 $ l/n $（$ n=512,l=20 $ 约 4%）</li>
+<li>KV 缓存增加 $ \Delta = 2L\,l\,h_{\text{kv}}d_{\text{head}} $，与 batch 成线性</li>
+<li>若使用 <code class="inline-code">prefix_projection=True</code>，推理时已折叠 MLP，不产生额外计算</li>
+</ul>
+
+<p><strong>空间复杂度</strong>：保存的前缀权重为 $ O(Lld) $，GPT-2 medium 约 0.5M 参数 ≈ 2 MB（fp32），远小于基座 1.4 GB</p>
+
+<h4>应用场景</h4>
+
+<ul>
+<li><strong>多任务服务的统一基座</strong>：一个基座 + 每个任务一个几百 KB 前缀文件，按请求路由加载，显存只在切换时交换前缀</li>
+<li><strong>生成式任务适配</strong>：文本摘要、机器翻译、表格到文本、对话风格迁移、SQL 生成、代码补全风格控制</li>
+<li><strong>低资源领域适配</strong>：只有几百到几千条标注数据时，比全量微调更不易过拟合，训练显存需求低</li>
+<li><strong>可控生成与个性化</strong>：前缀可编码人设、语气、格式约束（如“输出 JSON”），与 LoRA 叠加实现“任务 + 风格”两级适配</li>
+<li><strong>持续学习/多租户</strong>：不同客户/租户各自持有前缀，互不干扰，便于灰度与回滚（删掉前缀即回退）</li>
+<li><strong>与其它 PEFT 的组合</strong>：Prefix + LoRA、Prefix + Adapter，用于既需要改注意力行为又需要改权重的场景</li>
+<li><strong>不适合的场景</strong>：需要精确改变模型内部知识（用 LoRA/全量）、超长上下文（前缀占位代价高）、纯 NLU 分类（Prompt Tuning/P-Tuning v2 或 LoRA 通常更好）</li>
+</ul>
+
+<h4>参考文档</h4>
+
+<ul>
+<li><a href="https://arxiv.org/abs/2101.00190" target="_blank" class="ref-link">Prefix-Tuning: Optimizing Continuous Prompts for Generation（原论文，arXiv:2101.00190）</a></li>
+<li><a href="https://blog.csdn.net/weixin_29048775/article/details/172725495" target="_blank" class="ref-link">Prefix-Tuning 原理与实战：软提示如何注入 Transformer 注意力机制</a></li>
+<li><a href="https://blog.csdn.net/weixin_29046035/article/details/172667097" target="_blank" class="ref-link">Prefix-Tuning 原理与工程实践：高效微调大模型的参数经济之道</a></li>
+<li><a href="https://blog.csdn.net/qq_44426403/article/details/142345158" target="_blank" class="ref-link">transformers 之 Prefix-Tuning 微调</a></li>
+<li><a href="https://cloud.tencent.com/developer/article/2518361" target="_blank" class="ref-link">6 种大模型微调技术（含 Prefix Tuning 论文信息）</a></li>
+</ul>
+
+<hr>
+
+<h3>DBSCAN 密度聚类</h3>
+
+<p><strong>类别</strong>：无监督学习 | <strong>难度</strong>：中等</p>
+
+<h4>算法简介</h4>
+
+<p>DBSCAN（Density-Based Spatial Clustering of Applications with Noise）是一种基于密度的空间聚类算法。与 k-means 假定“簇是凸的、需要预先给 $ k $”不同，DBSCAN 把簇定义为“密度相连的样本的最大集合”：只要一个点的 $ \varepsilon $-邻域内至少有 MinPts 个样本，它就是<strong>核心点</strong>；不能成为核心点但落在某个核心点邻域内的点是<strong>边界点</strong>；既非核心也非边界的点是<strong>噪声点</strong>。算法从任意未访问的核心点出发，把其 $ \varepsilon $-邻域内所有点并入同一簇，并递归扩张：遇到核心点就继续把它的邻域并入（密度可达），直到没有新的核心点可以扩张为止（密度相连）。因此 DBSCAN 可以自动发现任意形状（非凸、环形、长条形）的簇、自动识别离群点、且不需要指定簇的数量 $ k $，仅由 $ \varepsilon $ 和 MinPts 两个参数控制“多密才算密”。代价是对参数敏感（$ \varepsilon $ 稍变聚类结果可能剧变）、在高维空间中距离失效导致密度估计困难，以及当各簇密度差异很大时单一全局阈值难以同时适配（OPTICS 与 HDBSCAN 是其改进方向）。核心实现技巧是用 KD 树/Ball 树做 $ \varepsilon $-邻域查询，把复杂度从 $ O(n^2) $ 降到平均 $ O(n\log n) $。</p>
+
+<h4>原理示意图</h4>
+
+<p><div class="algo-image"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 900 470" font-family="sans-serif">
+  <defs>
+    <marker id="dbArrow" markerWidth="9" markerHeight="7" refX="5" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 Z" fill="#6366f1"/>
+    </marker>
+  </defs>
+  <rect width="900" height="470" fill="#1e293b" rx="12"/>
+  <text x="450" y="30" text-anchor="middle" fill="#818cf8" font-size="16" font-weight="600">DBSCAN：ε-邻域计数判定核心点，密度可达扩张成簇，孤立点判为噪声</text>
+
+  <!-- 簇 A 的 ε 邻域圆（核心点） -->
+  <circle cx="150" cy="170" r="62" fill="#312e81" fill-opacity="0.35" stroke="#818cf8" stroke-dasharray="6 4"/>
+  <text x="150" y="100" text-anchor="middle" fill="#a5b4fc" font-size="11">ε-邻域 |N_ε(p)| ≥ MinPts</text>
+  <!-- 簇 A 点集 -->
+  <g fill="#22c55e">
+    <circle cx="128" cy="140" r="5"/><circle cx="165" cy="135" r="5"/><circle cx="118" cy="182" r="5"/>
+    <circle cx="186" cy="168" r="5"/><circle cx="140" cy="212" r="5"/>
+    <circle cx="178" cy="205" r="5"/>
+  </g>
+  <circle cx="152" cy="178" r="7" fill="#22c55e"/>
+  <text x="152" y="182" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">p</text>
+
+  <!-- 簇 A 的边界点 -->
+  <circle cx="222" cy="150" r="5" fill="#f97316"/>
+  <text x="238" y="146" fill="#fdba74" font-size="11">边界点 q</text>
+  <line x1="152" y1="178" x2="216" y2="153" stroke="#f97316" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- 簇 B：非凸长条形 -->
+  <g fill="#38bdf8">
+    <circle cx="420" cy="300" r="5"/><circle cx="452" cy="316" r="5"/><circle cx="486" cy="330" r="5"/>
+    <circle cx="520" cy="322" r="5"/><circle cx="548" cy="296" r="5"/><circle cx="530" cy="266" r="5"/>
+    <circle cx="492" cy="262" r="5"/><circle cx="460" cy="278" r="5"/><circle cx="566" cy="258" r="5"/>
+  </g>
+  <path d="M420,300 Q470,340 520,322 Q560,300 548,268" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="480" y="358" text-anchor="middle" fill="#7dd3fc" font-size="12">簇 B（非凸/长条形，k-means 难处理）</text>
+
+  <!-- 噪声点 -->
+  <g fill="#f97316">
+    <circle cx="330" cy="120" r="5"/><circle cx="372" cy="96" r="5"/>
+  </g>
+  <text x="352" y="78" text-anchor="middle" fill="#fdba74" font-size="11">噪声点（邻域内点数不足）</text>
+
+  <!-- 右侧判定流程 -->
+  <rect x="620" y="64" width="250" height="44" rx="8" fill="#334155" stroke="#6366f1"/>
+  <text x="745" y="92" text-anchor="middle" fill="#e2e8f0" font-size="13">① 对每个点 p 查 ε-邻域点数</text>
+  <line x1="745" y1="108" x2="745" y2="134" stroke="#6366f1" stroke-width="2" marker-end="url(#dbArrow)"/>
+
+  <rect x="620" y="138" width="250" height="56" rx="8" fill="#334155" stroke="#6366f1"/>
+  <text x="745" y="160" text-anchor="middle" fill="#e2e8f0" font-size="13">② |N_ε(p)| ≥ MinPts ?</text>
+  <text x="745" y="182" text-anchor="middle" fill="#94a3b8" font-size="11">是 → 核心点；否 → 暂标非核心</text>
+  <line x1="745" y1="194" x2="745" y2="220" stroke="#6366f1" stroke-width="2" marker-end="url(#dbArrow)"/>
+
+  <rect x="620" y="224" width="250" height="56" rx="8" fill="#1e3a8a" stroke="#818cf8"/>
+  <text x="745" y="246" text-anchor="middle" fill="#e2e8f0" font-size="13">③ 从核心点 BFS/DFS 扩张</text>
+  <text x="745" y="268" text-anchor="middle" fill="#93c5fd" font-size="11">邻域内的核心点继续扩张 → 密度可达</text>
+  <line x1="745" y1="280" x2="745" y2="306" stroke="#6366f1" stroke-width="2" marker-end="url(#dbArrow)"/>
+
+  <rect x="620" y="310" width="250" height="56" rx="8" fill="#334155" stroke="#6366f1"/>
+  <text x="745" y="332" text-anchor="middle" fill="#e2e8f0" font-size="13">④ 未被任何簇吸收 &amp; 非核心</text>
+  <text x="745" y="354" text-anchor="middle" fill="#f97316" font-size="12">→ 标记为噪声（label = -1）</text>
+
+  <!-- 图例 -->
+  <circle cx="630" cy="398" r="5" fill="#22c55e"/><text x="642" y="402" fill="#e2e8f0" font-size="12">核心点</text>
+  <circle cx="710" cy="398" r="5" fill="#f97316"/><text x="722" y="402" fill="#e2e8f0" font-size="12">边界点</text>
+  <circle cx="790" cy="398" r="5" fill="#f97316"/><text x="802" y="402" fill="#e2e8f0" font-size="12">噪声</text>
+  <text x="630" y="428" fill="#94a3b8" font-size="11">注：边界点也画为橙色，区别在于是否在核心点 ε-邻域内</text>
+  <text x="630" y="448" fill="#94a3b8" font-size="11">MinPts 含点自身，故每个核心点邻域至少有 MinPts 个点（含自己）</text>
+</svg></div></p>
+
+<h4>数学公式</h4>
+
+<p><strong>公式 1：ε-邻域与核心点判定</strong></p>
+
+<div class="math-block">$$ N_\varepsilon(p)=\{q\in D\mid \mathrm{dist}(p,q)\le \varepsilon\},\qquad p\ \text{是核心点}\iff |N_\varepsilon(p)|\ge \text{MinPts} $$</div>
+
+<ul>
+<li>$ D=\{x_1,\dots,x_n\} $：样本数据集，维度 $ d $</li>
+<li>$ \varepsilon $：邻域半径参数，度量的“距离尺度”</li>
+<li>$ \mathrm{dist}(\cdot,\cdot) $：距离函数（默认欧氏距离，也可曼哈顿、余弦等）</li>
+<li>$ N_\varepsilon(p) $：以 $ p $ 为球心、$ \varepsilon $ 为半径的闭球内的样本集合（<strong>包含 $ p $ 自身</strong>）</li>
+<li>$ \text{MinPts} $：成为核心点所需的最少邻域点数，$ |N_\varepsilon(p)| $ 统计含自身在内的点个数</li>
+</ul>
+
+<p><strong>公式 2：密度可达与密度相连</strong></p>
+
+<div class="math-block">$$ p \leadsto q:\ \exists\, p_1,\dots,p_m\ (p_1=p,\ p_m=q),\ \forall i<m:\ p_i\ \text{核心点}\ \wedge\ p_{i+1}\in N_\varepsilon(p_i) $$</div>
+
+<div class="math-block">$$ p \sim q:\ \exists\, o\ \text{核心点},\ o\leadsto p\ \wedge\ o\leadsto q $$</div>
+
+<ul>
+<li>$ p\leadsto q $（密度可达，density-reachable）：存在一条从 $ p $ 到 $ q $ 的链，链上除最后一个点外<strong>都是核心点</strong>，且相邻点距离 ≤ ε</li>
+<li>$ p\sim q $（密度相连，density-connected）：存在一个核心点 $ o $ 同时密度可达 $ p $ 与 $ q $；密度相连是<strong>对称</strong>关系</li>
+<li>簇的定义：$ C $ 是 $ D $ 的非空子集，满足 ① 极大性（若 $ p\in C $ 且 $ q $ 密度可达自 $ p $ 则 $ q\in C $）② 连通性（$ C $ 中任意两点密度相连）</li>
+<li>注意：密度可达是<strong>非对称</strong>的（边界点不可达核心点），因此聚类结果与遍历顺序无关、但边界点的归属可能依赖访问顺序（这是 DBSCAN 的已知性质）</li>
+</ul>
+
+<p><strong>公式 3：k-距离图选 eps</strong></p>
+
+<div class="math-block">$$ k\text{-dist}(p)=\mathrm{dist}\big(p,\ \text{第 }k\text{ 个最近邻}\big),\quad \text{取 }k=\text{MinPts}-1\ \text{或}\ \text{MinPts} $$</div>
+
+<ul>
+<li>$ k $-dist(p)：点 $ p $ 到其第 $ k $ 近邻的距离（不含自身，故常取 $ k=\text{MinPts}-1 $ 与含自身的口径对齐）</li>
+<li>把所有点的 $ k $-dist 升序排列作图，曲线在“肘部/膝点”处急剧上升，该处的纵坐标即合适的 $ \varepsilon $</li>
+<li>原理：核心点要求 $ |N_\varepsilon(p)|\ge\text{MinPts} $，等价于 $ k $-dist(p) ≤ ε（$ k=\text{MinPts}-1 $）；肘点左侧是核心点，右侧大部分是噪声/边界点</li>
+</ul>
+
+<p><strong>公式 4：簇内密度与密度差异的局限</strong></p>
+
+<div class="math-block">$$ \rho(p)=\frac{|N_\varepsilon(p)|}{\pi^{d/2}\varepsilon^d/\Gamma(d/2+1)} $$</div>
+
+<ul>
+<li>$ \rho(p) $：以 $ p $ 为中心的局部密度估计；分母是 $ d $ 维球体积 $ V_d(\varepsilon)=\frac{\pi^{d/2}}{\Gamma(d/2+1)}\varepsilon^d $</li>
+<li>固定 $ \varepsilon $ 时，$ \rho $ 与邻域点数成正比；当两个簇的密度相差很大（如 $ \rho_1\gg\rho_2 $），同一个 $ \varepsilon $ 很难同时把低密度簇的点和噪声区分开</li>
+<li>高维时 $ V_d(\varepsilon) $ 随 $ d $ 指数增长，固定 $ \varepsilon $ 下邻域点数随维度迅速稀疏，“距离集中现象”使密度区分度下降——这是 DBSCAN 在高维表现差的原因；应先做降维（PCA）或标准化</li>
+</ul>
+
+<p><strong>公式 5：复杂度</strong></p>
+
+<div class="math-block">$$ T = \underbrace{O\!\left(n\log n\right)}_{\text{KD/Ball 树范围查询}} \quad\text{（平均）},\qquad T = O\!\left(n^2\right)\ \text{（最坏/暴力搜索）},\qquad M=O(n) $$</div>
+
+<ul>
+<li>$ n $：样本数；$ d $：维度</li>
+<li>平均情况：用空间索引（KD 树、Ball 树）把每个点的 ε-邻域查询从 $ O(n) $ 降到 $ O(\log n) $，总复杂度 $ O(n\log n) $；此结论在低维（$ d\lesssim 10 $）成立</li>
+<li>最坏情况：高维或数据退化时 KD 树退化为线性扫描，总复杂度 $ O(n^2) $</li>
+<li>空间：存储标签、核心点标记、KD 树，$ O(n) $；<code class="inline-code">algorithm='brute'</code> 时需 $ O(n^2) $ 的距离矩阵（sklearn 分块计算，峰值可控）</li>
+</ul>
+
+<h4>核心要点</h4>
+
+<ul>
+<li>两个参数：$ \varepsilon $（邻域半径）与 MinPts（核心点的最小邻域点数），<strong>不需要指定簇数 $ k $</strong></li>
+<li>三类点：核心点（邻域点数 ≥ MinPts）、边界点（在核心点邻域内但自身不满足核心条件）、噪声点（其余，标签 -1）</li>
+<li>簇 = 密度相连的最大点集，可以是非凸、环形、长条形，这是相对 k-means 的核心优势</li>
+<li>密度可达非对称 → 边界点归属可能随数据访问顺序变化；核心点与噪声点判定是稳定的</li>
+<li>参数敏感性：$ \varepsilon $ 过小 → 大量点被判为噪声、簇被切碎；$ \varepsilon $ 过大 → 多个簇合并成一个大簇；MinPts 的主要作用是抑制噪声、稳定核心点判定</li>
+<li>MinPts 选择经验：至少为 $ d+1 $（$ d $ 为维度），稳健实践取 $ 2d $ 或更大；数据量 $ n $ 大时可放宽到数十</li>
+<li>必须先标准化（StandardScaler/MinMaxScaler），否则某个量纲大的特征会支配距离</li>
+<li>对密度差异大的簇效果差 → 用 OPTICS（生成可达图，自动按密度层级聚类）或 HDBSCAN（层次化密度聚类，对参数更稳健）</li>
+<li>结果中有噪声标签 -1，下游评估要用 <code class="inline-code">silhouette_score(..., sample_size, metric)</code> 并剔除/单独处理噪声</li>
+</ul>
+
+<h4>技术细节与参数详解</h4>
+
+<p>scikit-learn 接口（1.4+，<code class="inline-code">min_samples</code> 等为 keyword-only）：</p>
+
+<p><pre class="code-block"><code class="language-python">sklearn.cluster.DBSCAN(
+    eps=0.5, *, min_samples=5, metric=&quot;euclidean&quot;, metric_params=None,
+    algorithm=&quot;auto&quot;, leaf_size=30, p=None, n_jobs=None,
+)</code></pre></p>
+
+<div class="table-wrapper"><table class="algo-table"><thead><tr><th>参数</th><th>含义</th><th>类型</th><th>默认值</th><th>常用范围</th><th>对结果的影响</th></tr></thead><tbody><tr><td>eps</td><td>邻域半径 ε</td><td>float</td><td>0.5</td><td>依尺度，0.05 ~ 2.0</td><td>最关键；小则碎、大则并</td></tr><tr><td>min_samples</td><td>核心点最小邻域点数</td><td>int</td><td>5</td><td>4 ~ 2d</td><td>大则噪声多、簇更核心</td></tr><tr><td>metric</td><td>距离度量</td><td>str/callable</td><td>euclidean</td><td>euclidean/manhattan/cosine</td><td>决定“近”的定义与簇形状</td></tr><tr><td>metric_params</td><td>度量附加参数</td><td>dict</td><td>None</td><td>—</td><td>仅特定 metric 有效</td></tr><tr><td>algorithm</td><td>邻域搜索实现</td><td>str</td><td>auto</td><td>auto/ball_tree/kd_tree/brute</td><td>只影响速度，不影响结果</td></tr><tr><td>leaf_size</td><td>树叶子大小</td><td>int</td><td>30</td><td>10 ~ 100</td><td>只影响查询速度与内存</td></tr><tr><td>p</td><td>Minkowski 指数</td><td>float</td><td>None</td><td>1 / 2 / 其他</td><td>metric=“minkowski” 时生效</td></tr><tr><td>n_jobs</td><td>并行任务数</td><td>int</td><td>None(1)</td><td>-1 或正整数</td><td>只影响速度</td></tr><tr><td>sample_weight（fit 参数）</td><td>样本权重</td><td>array</td><td>None</td><td>非负</td><td>加权邻域计数，影响核心判定</td></tr></tbody></table></div>
+
+<h5>参数1：eps（邻域半径 ε）</h5>
+<ul>
+<li><strong>含义</strong>：判定“邻近”的距离阈值；点 $ q $ 在 $ p $ 的 ε-邻域内当且仅当 $ \mathrm{dist}(p,q)\le\varepsilon $</li>
+<li><strong>类型</strong>：float（需与数据尺度同单位）</li>
+<li><strong>默认值</strong>：0.5</li>
+<li><strong>取值范围</strong>：任何正实数；标准化后常用 0.05 ~ 2.0；原始数据需按量纲调整（如经纬度数据用 0.01 度 ≈ 1 km）</li>
+<li><strong>对结果的影响</strong>：<strong>最敏感参数</strong>。ε 过小 → 几乎所有点邻域点数不足，全变成噪声（label -1），簇数暴增或为 0；ε 过大 → 邻域连成一片，多个簇被合并，退化为一个大簇；ε 变化 10% 就可能让簇数明显变化</li>
+<li><strong>推荐设置</strong>：用 k-distance 图（取 k = min_samples-1）找肘点；或对 eps 做网格搜索（0.05~2.0 对数等距）看 <code class="inline-code">n_clusters_</code> 与噪声率的稳定区间；能拿业务先验（“两点距离小于 X 米算邻居”）时优先用先验</li>
+</ul>
+
+<h5>参数2：min_samples（MinPts）</h5>
+<ul>
+<li><strong>含义</strong>：邻域内至少包含多少样本（包含点本身）才算核心点；也是 sklearn 文档里“min_samples 越大簇越少/噪声越多”的来源</li>
+<li><strong>类型</strong>：int（或 float in (0,1]，表示按样本比例，如 0.01 表示 n 的 1%）</li>
+<li><strong>默认值</strong>：5</li>
+<li><strong>取值范围</strong>：1 ~ n；常用 4 ~ 20</li>
+<li><strong>对结果的影响</strong>：值越大 → 核心点门槛越高，更多点被标为噪声，簇更小更“核心”；值过小（1~2）→ 几乎所有点都成核心点，噪声几乎消失，失去抗噪能力。对两簇密度不同的数据，增大 min_samples 会优先淘汰稀疏簇</li>
+<li><strong>推荐设置</strong>：经验下界 $ d+1 $；稳健实践 <code class="inline-code">min_samples = 2*d</code>（二维数据取 4~8 足够）；$ n $ 大且噪声多时用 max(2d, 10)；若设成小数（如 0.005）要清楚它是按 n 的占比解释的</li>
+</ul>
+
+<h5>参数3：metric（距离度量）</h5>
+<ul>
+<li><strong>含义</strong>：计算距离的函数，决定“邻域”的形状与簇的几何性质</li>
+<li><strong>类型</strong>：str 或 callable(两点 → 距离)</li>
+<li><strong>默认值</strong>：<code class="inline-code">"euclidean"</code>（欧氏距离）</li>
+<li><strong>取值范围</strong>：euclidean / manhattan (l1) / chebyshev / cosine / minkowski / precomputed（预计算距离矩阵）</li>
+<li><strong>对结果的影响</strong>：欧氏适合稠密数值特征，邻域是球；曼哈顿邻域是菱形，对噪声更稳；余弦度量方向、忽略模长，适合文本/embedding（但要先归一化，否则距离口径会变）；<code class="inline-code">precomputed</code> 需传入 $ n\times n $ 距离矩阵（大 n 时内存 O(n²)）</li>
+<li><strong>推荐设置</strong>：默认真实数值连续特征用 euclidean；文本或归一化 embedding 用 cosine；高维稀疏用 cosine 前先 L2 归一化；混合类型先编码再做特征缩放</li>
+</ul>
+
+<h5>参数4：metric_params（度量附加参数）</h5>
+<ul>
+<li><strong>含义</strong>：传给 metric 的额外关键字参数</li>
+<li><strong>类型</strong>：dict 或 None</li>
+<li><strong>默认值</strong>：None</li>
+<li><strong>取值范围</strong>：例如 <code class="inline-code">metric="minkowski"</code> 时 <code class="inline-code">{"p": 3}</code>；<code class="inline-code">metric="mahalanobis"</code> 时需 <code class="inline-code">{"VI": 协方差逆矩阵}</code></li>
+<li><strong>对结果的影响</strong>：仅在特定 metric 下生效；例如马氏距离必须给出 VI，否则报错</li>
+<li><strong>推荐设置</strong>：默认 None；用 Minkowski 时直接给 <code class="inline-code">p</code> 参数更直观；马氏距离先算协方差逆矩阵并确认可逆</li>
+</ul>
+
+<h5>参数5：algorithm（邻域搜索算法）</h5>
+<ul>
+<li><strong>含义</strong>：用于 ε-邻域查询的底层实现</li>
+<li><strong>类型</strong>：str</li>
+<li><strong>默认值</strong>：<code class="inline-code">"auto"</code>（按数据与 metric 自动选择）</li>
+<li><strong>取值范围</strong>：auto / ball_tree / kd_tree / brute</li>
+<li><strong>对结果的影响</strong>：<strong>不影响聚类结果</strong>（三者计算结果等价，只是速度不同）；kd_tree 在低维（$ d\lesssim 10 $）欧氏距离下最快；ball_tree 在高维或非欧距离下更稳；brute 对任意 metric 都可用但复杂度 $ O(n^2) $</li>
+<li><strong>推荐设置</strong>：默认 auto；数据量大且低维时显式 <code class="inline-code">kd_tree</code>；metric 非标准时用 <code class="inline-code">brute</code>（或不指定，auto 会选）</li>
+</ul>
+
+<h5>参数6：leaf_size（树叶子大小）</h5>
+<ul>
+<li><strong>含义</strong>：KD 树/Ball 树每个叶子节点容纳的样本数</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：30</li>
+<li><strong>取值范围</strong>：10 ~ 100（越大建树越快、查询越慢；越小建树越慢、查询越快）</li>
+<li><strong>对结果的影响</strong>：不影响聚类结果，只影响时间与内存</li>
+<li><strong>推荐设置</strong>：默认 30；n 很大（>1e5）时 40~60 减少建树开销；频繁查询时 20~30</li>
+</ul>
+
+<h5>参数7：p（Minkowski 指数）</h5>
+<ul>
+<li><strong>含义</strong>：闵可夫斯基距离的幂次 $ (\sum |x_i-y_i|^p)^{1/p} $</li>
+<li><strong>类型</strong>：float</li>
+<li><strong>默认值</strong>：None（由 metric 决定：euclidean 对应 p=2，manhattan 对应 p=1）</li>
+<li><strong>取值范围</strong>：$ p\ge 1 $（$ p<1 $ 不满足三角不等式，树查询不安全）</li>
+<li><strong>对结果的影响</strong>：$ p=1 $ 曼哈顿（对离群更稳）、$ p=2 $ 欧氏、$ p\to\infty $ 切比雪夫</li>
+<li><strong>推荐设置</strong>：一般不单独设置；直接用 <code class="inline-code">metric="manhattan"</code> 更清晰</li>
+</ul>
+
+<h5>参数8：n_jobs（并行度）</h5>
+<ul>
+<li><strong>含义</strong>：并行执行邻域查询的 CPU 核数（仅 brute 与部分查询并行）</li>
+<li><strong>类型</strong>：int</li>
+<li><strong>默认值</strong>：None（=1）</li>
+<li><strong>取值范围</strong>：-1（用全部核）或正整数</li>
+<li><strong>对结果的影响</strong>：只影响速度，不影响结果</li>
+<li><strong>推荐设置</strong>：数据量大于 1e5 且用 brute 时设 -1；否则保持 1 避免进程开销</li>
+</ul>
+
+<h5>参数9：sample_weight（fit 样本权重）</h5>
+<ul>
+<li><strong>含义</strong>：每个样本在邻域计数中的权重，默认每个样本 1</li>
+<li><strong>类型</strong>：array-like，长度 n，非负</li>
+<li><strong>默认值</strong>：None（等价全 1）</li>
+<li><strong>取值范围</strong>：$ w_i\ge 0 $；核心点条件变为 $ \sum_{q\in N_\varepsilon(p)} w_q \ge \text{MinPts} $</li>
+<li><strong>对结果的影响</strong>：可用于表示样本重要度/重复次数；权重为 0 的点仍可作邻居但不贡献密度计数；权重极大时单个点即可让邻域成为核心</li>
+<li><strong>推荐设置</strong>：默认 None；需要“去重后的权重计数”或业务重要性时使用，注意此时 MinPts 的含义随之变为“权重和”阈值</li>
+</ul>
+
+<p><strong>调参流程建议</strong>：</p>
+
+<p>1. 标准化特征（StandardScaler 或对距离敏感的 RobustScaler，视离群点而定）</p>
+<p>2. 选 MinPts：先按 $ 2d $ 或 10 定一个值，后续微调</p>
+<p>3. 画 k-distance 图（k = MinPts - 1）找肘点，作为 eps 初值</p>
+<p>4. 在初值附近扫描 eps（例如 0.8x ~ 1.5x），观察：簇数量、噪声比例、平均簇大小</p>
+<p>5. 用业务指标或轮廓系数（<code class="inline-code">silhouette_score</code>，需排除噪声并选合适 metric）做最终选择</p>
+<p>6. 若不同簇密度差异大，换 OPTICS / HDBSCAN</p>
+
+<h4>代码示例</h4>
+
+<p><pre class="code-block"><code class="language-python"># 依赖：numpy, scikit-learn, matplotlib（可视化部分可选）
+import numpy as np                                  # 数值计算
+import matplotlib.pyplot as plt                     # 画图（k-distance 图与聚类结果）
+from sklearn.cluster import DBSCAN                  # DBSCAN 实现
+from sklearn.datasets import make_moons             # 非凸数据集，演示 DBSCAN 优势
+from sklearn.preprocessing import StandardScaler    # 标准化，避免量纲影响距离
+from sklearn.neighbors import NearestNeighbors      # 用于 k-distance 图
+from sklearn.metrics import silhouette_score        # 轮廓系数评估
+from sklearn.cluster import KMeans                  # 对比基线
+
+
+# ---------- 1. 数据准备 ----------
+X, y_true = make_moons(n_samples=600, noise=0.06, random_state=42)  # 两个交错的月牙，非凸
+X = StandardScaler().fit_transform(X)               # 标准化到均值 0 方差 1
+rng = np.random.default_rng(0)                       # 独立随机数生成器
+noise = rng.uniform(low=-2, high=2, size=(20, 2))    # 人工加入 20 个均匀分布的离群点
+X = np.vstack([X, noise])                           # 拼到数据里（数量 n=620）
+
+
+# ---------- 2. 用 k-distance 图选 eps ----------
+def plot_k_distance(X, k=4):                         # k 取 MinPts - 1（MinPts=5）
+    nn = NearestNeighbors(n_neighbors=k + 1).fit(X)  # 多取 1 个邻居：第 0 个是自身
+    dist, _ = nn.kneighbors(X)                       # 每个点到各邻居的距离（升序）
+    k_dist = np.sort(dist[:, -1])                    # 取第 k 近邻距离并升序排序
+    return k_dist                                    # 返回序列，用于找肘点
+
+k_dist = plot_k_distance(X, k=4)                     # 计算 k-distance 序列
+elbow = k_dist[int(0.95 * len(k_dist))]              # 粗略取 95 分位作为 eps 的经验值
+print(f&quot;k-distance 肘点附近 eps ≈ {elbow:.3f}&quot;)        # 打印建议 eps
+
+
+# ---------- 3. 拟合 DBSCAN ----------
+dbscan = DBSCAN(
+    eps=0.25,                                        # 邻域半径（按 k-distance 图调整）
+    min_samples=5,                                   # 核心点所需最少邻域点数（含自身）
+    metric=&quot;euclidean&quot;,                              # 欧氏距离
+    algorithm=&quot;auto&quot;,                                # 自动选择 KD 树/Ball 树/暴力
+    leaf_size=30,                                    # 树叶子大小，仅影响速度
+    n_jobs=1,                                        # 单线程即可
+)
+labels = dbscan.fit_predict(X)                       # 拟合并返回每个点的簇标签，噪声为 -1
+
+n_clusters = len(set(labels)) - (1 if -1 in labels else 0)  # 簇数 = 去重标签数 - 噪声标签
+n_noise = int((labels == -1).sum())                  # 噪声点数量
+print(f&quot;簇数={n_clusters}, 噪声点={n_noise}, 核心点样本数={len(dbscan.core_sample_indices_)}&quot;)  # 打印统计
+
+
+# ---------- 4. 评估：噪声剔除后计算轮廓系数 ----------
+mask = labels != -1                                  # 布尔掩码：排除噪声
+if len(set(labels[mask])) &gt; 1:                       # 至少要有两个簇才能算轮廓系数
+    score = silhouette_score(X[mask], labels[mask])   # 轮廓系数（越高越好，范围 [-1,1]）
+    print(f&quot;轮廓系数（不含噪声）: {score:.3f}&quot;)         # 打印质量指标
+else:                                                # 只有一个簇时无意义
+    print(&quot;簇数不足，无法计算轮廓系数&quot;)                  # 提示
+
+
+# ---------- 5. 手写朴素实现（理解原理，O(n²)） ----------
+def dbscan_naive(X, eps, min_samples):                # 仅用于理解密度可达的细节
+    n = len(X)                                       # 样本数
+    dist = np.linalg.norm(X[:, None, :] - X[None, :, :], axis=-1)  # 全对距离矩阵（n×n）
+    neighbors = [np.where(dist[i] &lt;= eps)[0] for i in range(n)]     # 每点的 ε-邻域索引集合
+    is_core = np.array([len(nb) &gt;= min_samples for nb in neighbors]) # 是否核心点
+    labels = np.full(n, -2)                          # -2 表示未访问
+    cluster_id = 0                                   # 当前簇编号
+    for i in range(n):                               # 遍历每个点作为起点
+        if labels[i] != -2 or not is_core[i]:         # 已访问或非核心点：跳过（非核心点稍后统一标噪声）
+            continue                                 # 继续下一个
+        labels[i] = cluster_id                       # 核心点开新簇
+        queue = list(neighbors[i])                   # 其邻域点全部入队（种子集合）
+        while queue:                                 # BFS 扩张
+            j = queue.pop()                          # 取一个待处理点
+            if labels[j] == -2:                      # 若未访问
+                labels[j] = cluster_id               # 归入当前簇（边界点在此被吸收）
+            if is_core[j] and labels[j] == cluster_id:  # 若 j 是核心点（可继续扩张）
+                for k in neighbors[j]:               # 遍历 j 的邻域
+                    if labels[k] == -2:              # 只把未访问点入队
+                        labels[k] = cluster_id       # 先标记归属，防止重复入队
+                        queue.append(k)              # 加入扩张队列
+        cluster_id += 1                              # 当前簇完成，编号 +1
+    labels[labels == -2] = -1                        # 剩余未归簇的点全部标为噪声
+    return labels, is_core                           # 返回标签与核心点掩码
+
+labels_naive, core = dbscan_naive(X, eps=0.25, min_samples=5)  # 运行朴素实现
+print(&quot;朴素实现簇数:&quot;, len(set(labels_naive)) - (1 if -1 in labels_naive else 0))  # 与 sklearn 对比
+
+
+# ---------- 6. 对比 k-means（说明任意形状簇的优势） ----------
+km = KMeans(n_clusters=2, n_init=10, random_state=42).fit_predict(X)  # k-means 需指定 k
+plt.figure(figsize=(12, 4))                          # 新建画布
+plt.subplot(1, 3, 1); plt.scatter(X[:, 0], X[:, 1], c=labels, s=10)   # DBSCAN 结果（噪声为独立颜色）
+plt.subplot(1, 3, 2); plt.scatter(X[:, 0], X[:, 1], c=km, s=10)        # k-means 把月牙切成两半
+plt.subplot(1, 3, 3); plt.scatter(X[:, 0], X[:, 1], c=y_true, s=10)    # 真实标签
+plt.savefig(&quot;dbscan_compare.png&quot;, dpi=120)          # 保存对比图</code></pre></p>
+
+<h4>复杂度分析</h4>
+
+<p><strong>时间复杂度</strong>：</p>
+
+<div class="math-block">$$ T_{\text{DBSCAN}} = \underbrace{O(n\cdot\log n)}_{\text{范围查询}} + \underbrace{O(n\cdot\bar{k})}_{\text{扩张遍历}} $$</div>
+
+<ul>
+<li>$ n $：样本数；$ \bar{k} $：平均每个点的 ε-邻域点数（即平均邻域查询返回量）</li>
+<li>建空间索引：KD 树 $ O(n\log n) $、Ball 树 $ O(n\log n) $；每次范围查询平均 $ O(\log n + k_p) $，$ k_p $ 为返回点数</li>
+<li>总时间：$ \sum_p O(\log n + |N_\varepsilon(p)|) = O(n\log n + \sum_p |N_\varepsilon(p)|) $，其中 $ \sum_p |N_\varepsilon(p)| $ 在最坏时（ε 很大或高维）可达 $ O(n^2) $</li>
+<li>因此：低维 + 合理 ε 时约 $ O(n\log n) $；高维（KD 树失效）、metric 为 cosine/预计算、或 ε 极大时为 $ O(n^2) $</li>
+<li>对比：k-means 每次迭代 $ O(nkd) $、需 $ k $ 与迭代次数；DBSCAN 无需迭代但邻域查询是小批量多次</li>
+</ul>
+
+<p><strong>空间复杂度</strong>：</p>
+
+<div class="math-block">$$ M = O(n)\quad(\text{标签、核心标记、KD 树节点}) $$</div>
+
+<ul>
+<li>暴力/预计算模式需 $ O(n^2) $ 距离矩阵（<code class="inline-code">metric="precomputed"</code> 时由调用者提供，n=1e4 时即 800 MB，慎用）</li>
+<li>sklearn 的 <code class="inline-code">brute</code> 路径用分块计算距离，峰值内存可控在 $ O(n\cdot\text{chunk}) $</li>
+</ul>
+
+<p><strong>参数对复杂度的间接影响</strong>：</p>
+
+<ul>
+<li>$ \varepsilon $ 增大 → 平均邻域点数 $ \bar{k} $ 增大 → 扩张阶段遍历量增大（并可能让簇合并，减少簇数）</li>
+<li><code class="inline-code">algorithm="kd_tree"</code> 在 $ d>10 $ 时查询退化为线性扫描，故高维数据建议先 PCA 降维或改用 <code class="inline-code">brute</code></li>
+<li><code class="inline-code">min_samples</code> 增大 → 核心点减少 → BFS 扩张的种子变少，实际运行时间往往更短（但结果噪声更多）</li>
+</ul>
+
+<h4>应用场景</h4>
+
+<ul>
+<li><strong>任意形状簇发现</strong>：地理空间 POI/轨迹停留点聚类（环形商圈、沿路带状分布）、天文星团、分子构象聚类</li>
+<li><strong>异常检测/离群点识别</strong>：噪声标签 <code class="inline-code">-1</code> 天然是候选离群点（日志异常、传感器异常、交易反欺诈、设备故障检测），常配合业务规则二次筛选</li>
+<li><strong>图像与点云处理</strong>：LiDAR 点云地面分割与目标聚类、图像超像素/颜色空间聚类</li>
+<li><strong>客户分群与行为分析</strong>：基于 RFM/消费行为的密度聚类，识别“高密度核心人群”与长尾散客</li>
+<li><strong>潜伏/事件关联</strong>：网络安全中异常流量分群、社交网络异常群体发现</li>
+<li><strong>数据清洗与预处理</strong>：把噪声点剔除后再做 k-means、或作为其他算法的去噪步骤</li>
+<li><strong>不适合</strong>：簇密度差异极大（用 HDBSCAN/OPTICS）、高维稀疏数据（先降维）、需要软聚类/隶属度（用 GMM）、簇数必须精确指定（用 k-means/谱聚类）</li>
+</ul>
+
+<h4>参考文档</h4>
+
+<ul>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.cluster.DBSCAN.html" target="_blank" class="ref-link">DBSCAN - scikit-learn 官方文档</a></li>
+<li><a href="https://www.cnblogs.com/xiguapipipipi/p/10109789.html" target="_blank" class="ref-link">密度聚类（DBSCAN 参数与流程）</a></li>
+<li><a href="https://blog.csdn.net/2501_91237346/article/details/150118896" target="_blank" class="ref-link">机器学习——DBSCAN（各参数详细说明）</a></li>
+<li><a href="https://www.cnblogs.com/xujunkai/p/12115040.html" target="_blank" class="ref-link">scikit-learn 聚类——机器学习算法之 DBSCAN</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/515268801" target="_blank" class="ref-link">聚类算法也可以异常检测？DBSCAN 算法详解</a></li>
+</ul>
+
+<blockquote>
+<p>AI生成</p>
+</blockquote>
+
+  </div>
+  <div class="footer">
+    <p>由 TeleAgent · 每日算法推送 技能自动生成 | 2026-12-24 09:42</p>
+  </div>
+</div>
+</body>
+</html>
